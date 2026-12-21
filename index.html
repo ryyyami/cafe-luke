@@ -3217,6 +3217,7 @@
     var bits = [];
     bits.push(esc(fmtSyncTime(l.created_at)));
     if (l.trigger) bits.push(esc(syncTriggerLabel(l.trigger)));
+    if (l.error_code) bits.push(esc(l.error_code));
     if (l.row_count != null) bits.push(esc(tfmt('syncRows', { n: l.row_count })));
     if (l.duration_ms != null) bits.push(esc(l.duration_ms) + 'ms');
     var diffTxt = (l.summary && l.summary.diff) ? syncDiffText(l.summary.diff) : '';
