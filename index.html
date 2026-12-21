@@ -339,6 +339,11 @@
   .order-ok { color: #15803D; font-weight: 800; }
   /* 주문 메시지 복사 버튼: .btn.block(width:100%) 보다 우선해서 카드 안쪽(좌우 14px)에 딱 맞춘다 */
   .order-card .order-copy { box-sizing: border-box; display: flex; margin: 10px 14px 14px; width: calc(100% - 28px); max-width: calc(100% - 28px); }
+  /* v26: 발주 카드 하단 2버튼 줄 — 📋 주문 메시지 복사 + 💬 복사 + 바이버 열기 (읽기 전용 Admin 은 복사 버튼 하나만) */
+  .order-card .order-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6px; margin: 10px 14px 14px; }
+  .order-card .order-actions.one { grid-template-columns: 1fr; }
+  .order-card .order-actions .order-copy,
+  .order-card .order-actions .order-viber { box-sizing: border-box; display: flex; margin: 0; width: 100%; max-width: 100%; min-width: 0; padding: 0 4px; font-size: 12px; white-space: nowrap; }
 
   /* ---------- Catalog (v13 · admin only, inside Orders tab) ---------- */
   .cat-count { font-size: 12px; font-weight: 800; color: var(--muted); margin-left: 2px; }
@@ -706,6 +711,7 @@
       ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', recommend: 'Order', kitchenTag: 'Kitchen',
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
       copyOrderBtn: '📋 Copy order', copyOrderDone: 'Order message copied!', copyOrderNone: 'Nothing to copy — no items to order.',
+      copyOrderViberBtn: '💬 Copy & Open Viber', copyOrderViberToast: 'Copied! Paste it in your Viber group chat',
       ordersEmptyTitle: 'Nothing to order right now', ordersEmptyDesc: 'Items reported at or below their threshold will show up here.',
       payrollAll: 'All 4 weeks', hours: 'Hours', rateCol: 'Rate (₱/h)', rateShort: 'Rate', payCol: 'Pay', payrollTotal: 'Total',
       payrollHint: 'Enter hourly rates to calculate pay automatically. Rates are visible to admins only.', setRate: 'Set rate', staffName: 'Staff', noPayroll: 'No hours in this period.',
@@ -891,6 +897,7 @@
       ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', recommend: '추천', kitchenTag: '주방',
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
       copyOrderBtn: '📋 주문 메시지 복사', copyOrderDone: '주문 메시지 복사됐어요!', copyOrderNone: '복사할 주문 품목이 없어요',
+      copyOrderViberBtn: '💬 복사 + 바이버 열기', copyOrderViberToast: '복사했어요! 바이버 단톡방에 붙여넣기 하세요',
       ordersEmptyTitle: '지금 챙길 발주가 없어요', ordersEmptyDesc: '재고가 기준 이하로 보고되면 여기에 구매처별로 모여요.',
       payrollAll: '4주 전체', hours: '근무시간', rateCol: '시급 (₱/h)', rateShort: '시급', payCol: '급여', payrollTotal: '급여 합계',
       payrollHint: '시급을 입력하면 주간 급여가 자동 계산돼요. 시급은 관리자만 볼 수 있어요.', setRate: '시급 입력', staffName: '직원', noPayroll: '이 기간에 근무가 없어요.',
@@ -4699,6 +4706,20 @@
     if (!text) { toast(t('copyOrderNone')); return; }
     copyPlainText(text, function (ok) { toast(t(ok ? 'copyOrderDone' : 'copyPayFail')); });
   }
+  /* v26: 주문 메시지 복사 → 토스트 → 바이버 앱 바로 열기(viber://).
+     클립보드 복사가 끝난 뒤 250ms 기다렸다가 연다 (복사 완료 전 앱 전환이 일어나지 않게). */
+  function copyOrderViber(part, supId) {
+    if (!canEditNow()) return;
+    var orders = computeOrders(S.data.items || [], S.data.suppliers || []);
+    var o = orders.filter(function (x) { return x.part === part && x.supplier_id === supId; })[0];
+    var text = o ? orderMessageText(o) : '';
+    if (!text) { toast(t('copyOrderNone')); return; }
+    copyPlainText(text, function (ok) {
+      if (!ok) { toast(t('copyPayFail')); return; }
+      toast(t('copyOrderViberToast'));
+      setTimeout(function () { window.location.href = 'viber://'; }, 250);
+    });
+  }
   function ordersListHtml() {
     var items = S.data.items || [];
     var suppliers = S.data.suppliers || [];
@@ -4712,12 +4733,17 @@
       var orderRows = o.items.filter(function (it) { return it.short; });
       var restRows = o.items.filter(function (it) { return !it.short; });
       var canCopy = o.order_count > 0;
+      /* v26: '💬 복사 + 바이버 열기' 는 편집 가능한 관리자(role = 'admin')에게만 — 읽기 전용 Admin 은 복사 버튼만 */
+      var canViber = canEditNow();
       return '<section class="card order-card">' +
         '<div class="order-head"><div><div class="order-sup">' + esc(supName({ id: o.supplier_id, name: o.supplier_name })) + '</div></div>' +
         '<div class="order-side"><span class="pill orange">' + o.order_count + ' ' + esc(t('itemsWord')) + '</span></div></div>' +
         orderRows.map(orderRowHtml).join('') +
         (restRows.length ? '<div class="order-group-label">' + esc(t('orderRestLabel')) + '</div>' + restRows.map(orderRowHtml).join('') : '') +
-        '<button class="btn ghost block order-copy" data-action="copyOrder" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderBtn')) + '</button>' +
+        '<div class="order-actions' + (canViber ? '' : ' one') + '">' +
+          '<button class="btn ghost block order-copy" data-action="copyOrder" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderBtn')) + '</button>' +
+          (canViber ? '<button class="btn primary order-viber" data-action="copyOrderViber" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderViberBtn')) + '</button>' : '') +
+        '</div>' +
         '</section>';
     }
     function section(part, titleKey) {
@@ -6442,6 +6468,7 @@
       case 'setPayWeek': S.payWeek = el.getAttribute('data-week'); render(); break;
       case 'copyPay': copyPayroll(); break;
       case 'copyOrder': copyOrder(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
+      case 'copyOrderViber': copyOrderViber(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
       case 'openAddStaff': if (!canEditNow()) break; S.modal = { type: 'addStaff', positions: [], availability: cleanAvailability() }; renderModal(); break;
       case 'submitAddStaff': submitAddStaff(); break;
       case 'openPin': {

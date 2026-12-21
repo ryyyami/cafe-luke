@@ -1,5 +1,5 @@
-/* Cafe Luke — service worker (app shell cache + v25 Web Push) */
-var CACHE = 'cafe-luke-v25';
+/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button) */
+var CACHE = 'cafe-luke-v26';
 var SHELL = [
   './',
   './index.html',
