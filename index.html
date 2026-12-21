@@ -486,6 +486,34 @@
   .doc-photo-prev { width: 100%; height: auto; max-height: 200px; object-fit: contain; border-radius: 14px; display: block; background: #F1F1F3; }
   .photo-hint { font-size: 11.5px; font-weight: 600; color: var(--faint); line-height: 1.4; }
 
+  /* ---------- v20 Sheet sync (admin · LIVE only) ---------- */
+  .sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 9px 10px 9px 12px; }
+  .sync-bar.warn { border-color: #FAD1C4; background: #FFF8F5; }
+  .sync-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sync-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: #B9BDC4; }
+  .sync-dot.green { background: var(--green); }
+  .sync-dot.red { background: var(--red); }
+  .sync-dot.amber { background: var(--orange); }
+  .sync-dot.gray { background: #B9BDC4; }
+  .sync-title { font-size: 12.5px; font-weight: 800; color: #111; }
+  .sync-sub { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .sync-sub b { color: #222; font-weight: 800; }
+  .sync-btn { flex: 0 0 auto; white-space: nowrap; }
+  .wchip-warn { font-style: normal; font-size: 10px; font-weight: 800; background: #FDECEC; color: #C81E1E; border-radius: 999px; width: 16px; height: 16px; display: inline-grid; place-items: center; }
+  .sync-sect { margin: 6px 2px 0; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+  .sync-list { display: flex; flex-direction: column; gap: 7px; }
+  .sync-row { background: var(--bg); border-radius: 13px; padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; }
+  .sync-row-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .sync-row-title { font-size: 12.5px; font-weight: 800; color: #111; line-height: 1.35; }
+  .sync-row-meta { font-size: 11px; color: #8A8F96; font-weight: 600; line-height: 1.4; }
+  .sync-row-actions { display: flex; justify-content: flex-end; margin-top: 3px; }
+  .sync-issue { font-size: 11px; color: #9A3412; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .sync-issue.warn { color: #8A6A12; }
+  .sync-box { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; background: #fff; }
+  .sync-box-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #333; }
+  .sync-box-line span { color: var(--muted); font-weight: 600; }
+
   @media (min-width: 600px) {
     body { padding: 0; }
     #root { box-shadow: 0 0 0 1px var(--line); }
@@ -623,7 +651,21 @@
       invDeleteTitle: 'Delete “{name}”?', invDeleteDesc: 'This removes the item and its stock reports right away.',
       invSetupToast: 'Stock management DB setup (SQL) is needed',
       errInvPart: 'Pick a part.', errInvName: 'Please enter an item name.', errInvSupplier: 'Please enter a supplier.',
-      errInvUnit: 'Unit is too long.', errInvThreshold: 'Enter a valid minimum qty.', errInvOrderQty: 'Enter a valid order qty.', errInvTarget: 'Enter a valid target qty.', errInvAliases: 'An alias is too long.'
+      errInvUnit: 'Unit is too long.', errInvThreshold: 'Enter a valid minimum qty.', errInvOrderQty: 'Enter a valid order qty.', errInvTarget: 'Enter a valid target qty.', errInvAliases: 'An alias is too long.',
+      syncTitle: 'Sheet sync / History', syncBadge: '🔄 Sheet sync / History', syncBadgeTitle: 'Sheet sync', syncSetupTitle: 'Sheet sync DB setup (SQL) is needed',
+      syncLast: 'Last', syncNone: 'No sync yet', syncStatusOk: 'Synced', syncStatusNoChange: 'No change', syncStatusBlocked: 'Blocked', syncStatusError: 'Error',
+      syncStatusPending: 'Sync requested', syncIssueCount: '{n} issues', syncSetupNeeded: 'Sheet sync DB setup (SQL) is needed',
+      syncSetupToast: 'Sheet sync DB setup (SQL) is needed', syncSetupDesc: 'Run the Cafe Luke v20 SQL file once in the Supabase SQL Editor and sheet sync will work. Every other screen keeps working normally.',
+      syncNowBtn: 'Request sync now', syncNowBusy: 'Requesting…', syncNowDone: 'Sync requested · applies within 5 minutes', syncPendingN: '{n} pending',
+      syncLogsTitle: 'Recent sync logs', syncLogsEmpty: 'No sync logs yet.', syncVersionsTitle: 'Version history by week', syncVersionsEmpty: 'No versions saved yet.',
+      syncRestoreBtn: 'Restore this version', syncRestoreTitle: 'Restore this version?',
+      syncRestoreDesc: 'This replaces the {week} schedule with the v{no} snapshot ({kind}, {when}). The current schedule is saved as a snapshot first, and a new restore version is added. The sheet will re-sync on its next run.',
+      syncRestoreConfirm: 'Restore', syncRestoredToast: 'Schedule restored', syncRestoreNoChange: 'Already identical — nothing changed',
+      syncKindBaseline: 'Baseline', syncKindSync: 'Sheet sync', syncKindRestore: 'Restore', syncKindPreExternal: 'External snapshot',
+      syncTriggerSheetAuto: 'Sheet auto', syncTriggerSheetMenu: 'Sheet menu', syncTriggerAppRequest: 'App request', syncTriggerAdminRetry: 'Admin retry', syncTriggerRestore: 'Restore',
+      syncWindow: 'Sync window', syncDisabled: 'Sheet sync is disabled in the DB config.', syncOutOfWindow: 'Outside the sync window.', syncBadWeek: 'Not a Monday week.', errNotFound: 'Not found',
+      syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncReload: 'Reload',
+      syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting'
     },
     ko: {
       appName: 'Cafe Luke', loginSub: '직원 · 관리자', loginPick: '이름 선택', loginPin: 'PIN 입력',
@@ -717,7 +759,21 @@
       invDeleteTitle: '“{name}” 삭제할까요?', invDeleteDesc: '이 품목과 재고 보고 이력을 바로 지워요.',
       invSetupToast: '재고 관리 DB 설정(SQL)이 필요해요',
       errInvPart: '파트를 선택해 주세요.', errInvName: '품목명을 입력해 주세요.', errInvSupplier: '구매처를 입력해 주세요.',
-      errInvUnit: '단위가 너무 길어요.', errInvThreshold: '올바른 최소 수량을 입력해 주세요.', errInvOrderQty: '올바른 고정 주문수량을 입력해 주세요.', errInvTarget: '올바른 주간 목표수량을 입력해 주세요.', errInvAliases: '별칭이 너무 길어요.'
+      errInvUnit: '단위가 너무 길어요.', errInvThreshold: '올바른 최소 수량을 입력해 주세요.', errInvOrderQty: '올바른 고정 주문수량을 입력해 주세요.', errInvTarget: '올바른 주간 목표수량을 입력해 주세요.', errInvAliases: '별칭이 너무 길어요.',
+      syncTitle: '시트 동기화 / 이력', syncBadge: '🔄 시트 동기화 / 이력', syncBadgeTitle: '시트 동기화', syncSetupTitle: '시트 동기화 DB 설정(SQL)이 필요해요',
+      syncLast: '마지막', syncNone: '아직 동기화 기록이 없어요', syncStatusOk: '성공', syncStatusNoChange: '변경 없음', syncStatusBlocked: '차단', syncStatusError: '오류',
+      syncStatusPending: '동기화 요청됨', syncIssueCount: '문제 {n}건', syncSetupNeeded: '시트 동기화 DB 설정(SQL)이 필요해요',
+      syncSetupToast: '시트 동기화 DB 설정(SQL)이 필요해요', syncSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v20 SQL 파일을 한 번 실행하면 시트 동기화를 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.',
+      syncNowBtn: '지금 동기화 요청', syncNowBusy: '요청 중…', syncNowDone: '동기화 요청을 보냈어요 · 최대 5분 안에 반영돼요', syncPendingN: '대기 {n}건',
+      syncLogsTitle: '최근 동기화 로그', syncLogsEmpty: '최근 동기화 로그가 없어요', syncVersionsTitle: '주차별 변경 이력', syncVersionsEmpty: '저장된 버전이 없어요',
+      syncRestoreBtn: '이 버전으로 복원', syncRestoreTitle: '이 버전으로 복원할까요?',
+      syncRestoreDesc: '{week} 근무표를 v{no} 스냅샷({kind} · {when})으로 되돌려요. 지금 근무표는 먼저 스냅샷으로 보관되고, 복원 버전이 새로 쌓여요. 다음 자동 동기화 때 시트 내용으로 다시 맞춰질 수 있어요.',
+      syncRestoreConfirm: '복원', syncRestoredToast: '근무표를 복원했어요', syncRestoreNoChange: '이미 같은 상태예요 (변경 없음)',
+      syncKindBaseline: '기준', syncKindSync: '시트 동기화', syncKindRestore: '복원', syncKindPreExternal: '외부 변경 보관',
+      syncTriggerSheetAuto: '시트 자동', syncTriggerSheetMenu: '시트 메뉴', syncTriggerAppRequest: '앱 요청', syncTriggerAdminRetry: '관리자 재시도', syncTriggerRestore: '복원',
+      syncWindow: '동기화 창', syncDisabled: 'DB 설정에서 시트 동기화가 꺼져 있어요.', syncOutOfWindow: '동기화 허용 주차 밖이에요.', syncBadWeek: '월요일 주차가 아니에요.', errNotFound: '찾을 수 없어요',
+      syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncReload: '다시 불러오기',
+      syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요'
     }
   };
   function t(key) {
@@ -726,6 +782,11 @@
     return v != null ? v : key;
   }
   function tpl(str, name) { return String(str).replace('{n}', name).replace('{name}', name); }
+  function tfmt(key, vars) {
+    var s = t(key);
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(String(vars[k])); });
+    return s;
+  }
 
   /* ---------------------------------------------------------------- state */
   var S = {
@@ -1009,6 +1070,9 @@
       });
     },
     deleteInventoryItem: function (token, id) { return rpc('delete_inventory_item', { p_token: token, p_id: id }); },
+    getScheduleSyncAdmin: function (token, weekStart) { return rpc('get_schedule_sync_admin', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
+    requestScheduleSync: function (token, weekStart) { return rpc('request_schedule_sync', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
+    restoreScheduleVersion: function (token, versionId) { return rpc('restore_schedule_version', { p_token: token, p_version_id: versionId == null ? null : Number(versionId) }); },
     logout: function (token) { return rpc('logout', { p_token: token }); }
   };
 
@@ -2090,6 +2154,94 @@
     });
   }
 
+  /* ---------------------------------------------------------------- v20 sheet sync actions */
+  function openSyncModal() {
+    if (!syncAdminAvailable()) return;
+    S.modal = { type: 'sync', loading: true, data: null, err: '', busy: false };
+    renderModal();
+    loadSyncAdmin();
+  }
+  function loadSyncAdmin() {
+    var m = S.modal;
+    if (!m || m.type !== 'sync') return;
+    api.getScheduleSyncAdmin(S.token, null).then(function (res) {
+      if (!S.modal || S.modal.type !== 'sync') return;
+      if (res && res.ok) { S.modal.data = res; S.modal.loading = false; S.modal.err = ''; }
+      else if (res && res.error === 'not_configured') { S.modal.loading = false; S.modal.err = 'missing'; }
+      else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      else { S.modal.loading = false; S.modal.err = String((res && res.error) || 'error'); }
+      renderModal();
+    }).catch(function (err) {
+      if (!S.modal || S.modal.type !== 'sync') return;
+      S.modal.loading = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(err && err.message)) S.modal.err = 'missing';
+      else S.modal.err = (err && err.message) || 'error';
+      renderModal();
+    });
+  }
+  function requestSyncNow() {
+    var m = S.modal;
+    if (!m || m.type !== 'sync' || m.busy) return;
+    m.busy = true; renderModal();
+    api.requestScheduleSync(S.token, null).then(function (res) {
+      if (!S.modal || S.modal.type !== 'sync') return;
+      S.modal.busy = false;
+      if (res && res.ok) { toast(t('syncNowDone')); loadSyncAdmin(); }
+      else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      else { toast(errorText((res && res.error) || 'error')); renderModal(); }
+    }).catch(function (err) {
+      if (!S.modal || S.modal.type !== 'sync') return;
+      S.modal.busy = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(err && err.message)) { S.modal.err = 'missing'; renderModal(); return; }
+      toast(t('errGeneric')); renderModal();
+    });
+  }
+  function askRestoreVersion(id) {
+    if (!S.modal || S.modal.type !== 'sync' || !S.modal.data) return;
+    var list = S.modal.data.versions || [];
+    var v = null;
+    for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) { v = list[i]; break; } }
+    if (!v) return;
+    S.modal = { type: 'confirmRestore', versionId: v.id, week_start: v.week_start, version_no: v.version_no,
+      kind: v.kind, created_at: v.created_at, row_count: v.row_count, backData: S.modal.data };
+    renderModal();
+  }
+  function cancelRestoreModal() {
+    var m = S.modal;
+    if (m && m.type === 'confirmRestore' && m.backData) {
+      S.modal = { type: 'sync', loading: false, data: m.backData, err: '', busy: false };
+    } else S.modal = null;
+    renderModal();
+  }
+  function refreshAfterRestore() {
+    return api.getAppData(S.token).then(function (res) {
+      if (res && res.ok) { applySession(res); render(); openSyncModal(); }
+      return res;
+    }).catch(function (err) {
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      toast(t('errGeneric'));
+    });
+  }
+  function doRestoreVersion(id) {
+    var m = S.modal;
+    if (!m || m.type !== 'confirmRestore' || m.restoring) return;
+    m.restoring = true; renderModal();
+    api.restoreScheduleVersion(S.token, id).then(function (res) {
+      if (res && res.ok) {
+        toast(res.changed === false ? t('syncRestoreNoChange') : t('syncRestoredToast'));
+        S.modal = null; renderModal();
+        refreshAfterRestore();
+      } else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      else { m.restoring = false; renderModal(); toast(errorText((res && res.error) || 'error')); }
+    }).catch(function (err) {
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(err && err.message)) { S.modal = null; renderModal(); openSyncModal(); return; }
+      m.restoring = false; renderModal(); toast(t('errGeneric'));
+    });
+  }
+
   /* ---------------------------------------------------------------- modal actions */
   function modalFail(msg) {
     var el = $('m-error'); if (el) el.textContent = msg || '';
@@ -2125,7 +2277,11 @@
       case 'bad_order_qty': return t('errInvOrderQty');
       case 'bad_target': return t('errInvTarget');
       case 'bad_aliases': return t('errInvAliases');
-      case 'not_found': return t('errGeneric');
+      case 'not_found': return t('errNotFound');
+      case 'not_configured': return t('syncSetupToast');
+      case 'disabled': return t('syncDisabled');
+      case 'out_of_window': return t('syncOutOfWindow');
+      case 'bad_week_start': return t('syncBadWeek');
       default: return t('errGeneric') + (code ? ' (' + code + ')' : '');
     }
   }
@@ -2963,6 +3119,187 @@
     return '<div class="wk-grid" style="--wcols:' + positions.length + '">' + cols + '</div>';
   }
 
+  /* ---------------------------------------------------------------- v20 sheet sync (admin · LIVE only) */
+  function syncAdminAvailable() { return !!(LIVE && S.me && S.me.role === 'admin'); }
+  function syncSummary() { return (S.data && S.data.schedule_sync) ? S.data.schedule_sync : null; }
+  function syncStatusMeta(status) {
+    if (status === 'ok') return { cls: 'green', label: t('syncStatusOk') };
+    if (status === 'no_change') return { cls: 'gray', label: t('syncStatusNoChange') };
+    if (status === 'blocked') return { cls: 'red', label: t('syncStatusBlocked') };
+    if (status === 'error') return { cls: 'red', label: t('syncStatusError') };
+    return { cls: 'gray', label: '—' };
+  }
+  function fmtSyncTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function syncKindLabel(kind) {
+    if (kind === 'baseline') return t('syncKindBaseline');
+    if (kind === 'sync') return t('syncKindSync');
+    if (kind === 'restore') return t('syncKindRestore');
+    if (kind === 'pre_external') return t('syncKindPreExternal');
+    return String(kind || '');
+  }
+  function syncTriggerLabel(tr) {
+    if (tr === 'sheet_auto') return t('syncTriggerSheetAuto');
+    if (tr === 'sheet_menu') return t('syncTriggerSheetMenu');
+    if (tr === 'app_request') return t('syncTriggerAppRequest');
+    if (tr === 'admin_retry') return t('syncTriggerAdminRetry');
+    if (tr === 'restore') return t('syncTriggerRestore');
+    return String(tr || '');
+  }
+  function syncDiffText(d) {
+    if (!d) return '';
+    var bits = [];
+    if (d.added && d.added.length) bits.push(tfmt('syncDiffAdded', { n: d.added.length }));
+    if (d.removed && d.removed.length) bits.push(tfmt('syncDiffRemoved', { n: d.removed.length }));
+    if (d.changed && d.changed.length) bits.push(tfmt('syncDiffChanged', { n: d.changed.length }));
+    if (d.off_changed && d.off_changed.length) bits.push(tfmt('syncDiffOff', { n: d.off_changed.length }));
+    return bits.join(' · ');
+  }
+  function syncBarHtml() {
+    var sum = syncSummary();
+    if (!sum) {
+      return '<div class="sync-bar">' +
+        '<div class="sync-main"><div class="sync-line"><span class="sync-dot gray"></span><b class="sync-title">' + esc(t('syncBadgeTitle')) + '</b></div>' +
+        '<span class="sync-sub">' + esc(t('syncSetupNeeded')) + '</span></div>' +
+        '<button class="btn ghost sm sync-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button></div>';
+    }
+    var last = sum.last || null;
+    var meta = syncStatusMeta(last ? last.status : null);
+    var warnCls = (last && (last.status === 'blocked' || last.status === 'error')) ? ' warn' : '';
+    var subBits = [];
+    subBits.push(esc(t('syncLast')) + ': ' + (last ? esc(fmtSyncTime(last.created_at)) + ' · ' + esc(meta.label) : esc(t('syncNone'))));
+    if (last && (last.status === 'blocked' || last.status === 'error')) {
+      if (last.error_code) subBits.push(esc(last.error_code));
+      if (last.issue_count) subBits.push(esc(tfmt('syncIssueCount', { n: last.issue_count })));
+    }
+    if (sum.pending_count) subBits.push(esc(tfmt('syncPendingN', { n: sum.pending_count })));
+    return '<div class="sync-bar' + warnCls + '">' +
+      '<div class="sync-main"><div class="sync-line"><span class="sync-dot ' + meta.cls + '"></span><b class="sync-title">' + esc(t('syncBadgeTitle')) + '</b></div>' +
+      '<span class="sync-sub">' + subBits.join(' · ') + '</span></div>' +
+      '<button class="btn ghost sm sync-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button></div>';
+  }
+  function syncWeekWarnFlag(ws) {
+    var sum = syncSummary();
+    if (!sum || !Array.isArray(sum.by_week)) return '';
+    for (var i = 0; i < sum.by_week.length; i++) {
+      var x = sum.by_week[i];
+      if (x.week_start === ws && (x.status === 'blocked' || x.status === 'error')) {
+        return '<span class="wchip-warn" title="' + esc(t('syncStatusBlocked')) + '">!</span>';
+      }
+    }
+    return '';
+  }
+  function syncIssueBlockHtml(issues, blocked) {
+    var out = '';
+    var errs = [], warns = [];
+    (issues || []).forEach(function (it) { if (it && it.severity === 'warn') warns.push(it); else errs.push(it); });
+    if (blocked || errs.length) {
+      var lim = errs.slice(0, 8);
+      out += lim.map(function (it) {
+        return '<div class="sync-issue">✖ [' + esc(it.code || '') + ']' +
+          (it.day_iso ? ' ' + esc(String(it.day_iso).slice(5)) : '') + (it.pos ? ' ' + esc(it.pos) : '') +
+          (it.cell ? ' @' + esc(it.cell) : '') + ' — ' + esc(it.message || '') + '</div>';
+      }).join('');
+      if (errs.length > lim.length) out += '<div class="sync-issue">… ' + (errs.length - lim.length) + '</div>';
+    }
+    if (warns.length) {
+      if (blocked) out += '<div class="sync-issue warn">⚠ ' + esc(tfmt('syncWarnings', { n: warns.length })) + '</div>';
+      else out += '<div class="sync-row-meta">' + esc(tfmt('syncWarnings', { n: warns.length })) + '</div>';
+    }
+    return out;
+  }
+  function syncLogRowHtml(l) {
+    var meta = syncStatusMeta(l.status);
+    var bits = [];
+    bits.push(esc(fmtSyncTime(l.created_at)));
+    if (l.trigger) bits.push(esc(syncTriggerLabel(l.trigger)));
+    if (l.row_count != null) bits.push(esc(tfmt('syncRows', { n: l.row_count })));
+    if (l.duration_ms != null) bits.push(esc(l.duration_ms) + 'ms');
+    var diffTxt = (l.summary && l.summary.diff) ? syncDiffText(l.summary.diff) : '';
+    var issuesHtml = '';
+    if (l.status === 'blocked' || l.status === 'error') issuesHtml = syncIssueBlockHtml(l.issues, true);
+    else if (l.issues && l.issues.length) {
+      var wn = l.issues.filter(function (it) { return it && it.severity === 'warn'; }).length;
+      if (wn) issuesHtml = '<div class="sync-row-meta">' + esc(tfmt('syncWarnings', { n: wn })) + '</div>';
+    }
+    return '<div class="sync-row">' +
+      '<div class="sync-row-head"><span class="sync-row-title">' + esc(l.week_start || '—') + ' · ' + esc(l.tab_name || '') + '</span>' +
+        '<span class="pill ' + meta.cls + ' sm">' + esc(meta.label) + '</span></div>' +
+      '<div class="sync-row-meta">' + bits.join(' · ') + (diffTxt ? ' · ' + esc(diffTxt) : '') + '</div>' +
+      issuesHtml + '</div>';
+  }
+  function syncVersionRowHtml(v) {
+    var bits = [];
+    bits.push(esc(fmtSyncTime(v.created_at)));
+    if (v.source) bits.push(esc(syncTriggerLabel(v.source)));
+    var diffTxt = v.changed_summary ? syncDiffText(v.changed_summary) : '';
+    return '<div class="sync-row">' +
+      '<div class="sync-row-head"><span class="sync-row-title">' + esc(v.week_start) + ' · v' + esc(v.version_no) + ' · ' + esc(syncKindLabel(v.kind)) + '</span>' +
+        '<span class="pill gray sm">' + esc(tfmt('syncRows', { n: v.row_count || 0 })) + '</span></div>' +
+      '<div class="sync-row-meta">' + bits.join(' · ') + (diffTxt ? ' · ' + esc(diffTxt) : '') + '</div>' +
+      '<div class="sync-row-actions"><button type="button" class="btn ghost sm" data-action="askRestore" data-id="' + esc(v.id) + '">' + esc(t('syncRestoreBtn')) + '</button></div>' +
+      '</div>';
+  }
+  function syncModalHtml(m) {
+    var head = '<div class="sheet-head"><h2>' + esc(t('syncBadge')) + '</h2>' +
+      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    if (m.loading) return head + '<p class="muted small" style="margin:0">' + esc(t('loading')) + '</p>';
+    if (m.err === 'missing') {
+      return head + '<div class="card empty-box docs-notice" style="border:0;box-shadow:none;padding:14px 4px">' +
+        '<h2>' + esc(t('syncSetupTitle')) + '</h2>' +
+        '<p class="muted small">' + esc(t('syncSetupDesc')) + '</p></div>' +
+        '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    }
+    if (m.err) {
+      return head + '<p class="m-error">' + esc(m.err) + '</p>' +
+        '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button>' +
+        '<button type="button" class="btn primary" data-action="reloadSync">' + esc(t('syncReload')) + '</button></div>';
+    }
+    var d = m.data || {};
+    var cfg = d.config || {};
+    var win = d.window || {};
+    var logs = d.logs || [];
+    var versions = d.versions || [];
+    var pending = d.pending || [];
+    var html = head;
+    html += '<div class="sync-box">' +
+      '<div class="sync-box-line"><span>' + esc(t('syncWindow')) + '</span><b>' + esc((win.min_week || '') + ' ~ ' + (win.max_week || '')) + '</b></div>' +
+      '<div class="sync-box-line"><span>' + esc(t('syncStatusPending')) + '</span><b>' + (pending.length ? esc(tfmt('syncPendingN', { n: pending.length })) : esc(t('syncNoPending'))) + '</b></div>' +
+      (cfg.enabled === false ? '<div class="sync-issue">' + esc(t('syncDisabled')) + '</div>' : '') +
+      '</div>';
+    html += '<button type="button" class="btn primary block" data-action="requestSync"' + (m.busy ? ' disabled' : '') + '>' +
+      esc(m.busy ? t('syncNowBusy') : t('syncNowBtn')) + '</button>';
+    if (pending.length) {
+      html += '<div class="sync-list">' + pending.map(function (p) {
+        return '<div class="sync-row"><div class="sync-row-head"><span class="sync-row-title">' + esc(t('syncRequestLine')) + (p.week_start ? ' · ' + esc(p.week_start) : '') + '</span>' +
+          '<span class="pill ' + (p.status === 'claimed' ? 'orange' : 'amber') + ' sm">' + esc(t('syncStatusPending')) + '</span></div>' +
+          '<div class="sync-row-meta">' + esc(fmtSyncTime(p.requested_at)) + (p.requested_by_name ? ' · ' + esc(p.requested_by_name) : '') + '</div></div>';
+      }).join('') + '</div>';
+    }
+    html += '<h3 class="sync-sect">' + esc(t('syncLogsTitle')) + '</h3>';
+    html += logs.length ? '<div class="sync-list">' + logs.map(syncLogRowHtml).join('') + '</div>'
+      : '<p class="muted small" style="margin:0">' + esc(t('syncLogsEmpty')) + '</p>';
+    html += '<h3 class="sync-sect">' + esc(t('syncVersionsTitle')) + '</h3>';
+    html += versions.length ? '<div class="sync-list">' + versions.map(syncVersionRowHtml).join('') + '</div>'
+      : '<p class="muted small" style="margin:0">' + esc(t('syncVersionsEmpty')) + '</p>';
+    html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    return html;
+  }
+  function confirmRestoreHtml(m) {
+    var desc = tfmt('syncRestoreDesc', {
+      week: m.week_start || '', no: m.version_no, kind: syncKindLabel(m.kind), when: fmtSyncTime(m.created_at)
+    });
+    return '<div class="confirm-body">' +
+        '<h2>' + esc(t('syncRestoreTitle')) + '</h2>' +
+        '<p>' + esc(desc) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="cancelRestore">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn danger-solid" data-action="doRestore" data-id="' + esc(m.versionId) + '"' + (m.restoring ? ' disabled' : '') + '>' + esc(t('syncRestoreConfirm')) + '</button></div>';
+  }
+
   /* ---------------------------------------------------------------- view: schedule */
   function viewSchedule() {
     var weeks = S.data.weeks || [];
@@ -2982,7 +3319,7 @@
       var on = wk.week_start === w.week_start;
       var cur = inWeek(today, wk);
       return '<button class="wchip ' + (on ? 'on' : '') + '" data-action="setWeek" data-week="' + esc(wk.week_start) + '">' +
-        '<span>' + esc(wk.week_label) + '</span>' + (cur ? '<em>' + esc(t('thisWeek')) + '</em>' : '') + '</button>';
+        '<span>' + esc(wk.week_label) + '</span>' + (cur ? '<em>' + esc(t('thisWeek')) + '</em>' : '') + syncWeekWarnFlag(wk.week_start) + '</button>';
     }).join('');
 
     var my = [];
@@ -3052,7 +3389,8 @@
         '</section>';
     }
 
-    return '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
+    return (syncAdminAvailable() ? syncBarHtml() : '') +
+      '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
       myCard + modeSeg + zone + weekHours + pinLink;
   }
 
@@ -3914,6 +4252,8 @@
     else if (m.type === 'confirmCatalogDelete') inner = confirmCatalogDeleteHtml(m);
     else if (m.type === 'inventoryForm') inner = inventoryFormModalHtml(m);
     else if (m.type === 'confirmInventoryDelete') inner = confirmInventoryDeleteHtml(m);
+    else if (m.type === 'sync') inner = syncModalHtml(m);
+    else if (m.type === 'confirmRestore') inner = confirmRestoreHtml(m);
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
     var sheet = root.querySelector ? root.querySelector('.modal-sheet') : null;
     if (sheet && keepScroll) { try { sheet.scrollTop = keepScroll; } catch (e4) {} }
@@ -4176,6 +4516,12 @@
       case 'submitInventoryForm': submitInventoryForm(); break;
       case 'askDeleteInventory': askDeleteInventory(id); break;
       case 'doDeleteInventory': doDeleteInventory(id); break;
+      case 'openSync': openSyncModal(); break;
+      case 'reloadSync': if (S.modal && S.modal.type === 'sync') { S.modal.loading = true; S.modal.err = ''; renderModal(); loadSyncAdmin(); } break;
+      case 'requestSync': requestSyncNow(); break;
+      case 'askRestore': askRestoreVersion(id); break;
+      case 'doRestore': doRestoreVersion(id); break;
+      case 'cancelRestore': cancelRestoreModal(); break;
       default: break;
     }
   }
