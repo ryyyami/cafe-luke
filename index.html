@@ -173,7 +173,8 @@
   .pos-cashier { background: #111111; }
   .pos-barista { background: var(--orange); }
   .pos-kitchen { background: #7A7F86; }
-  .you { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 9px; line-height: 1.3; background: #D9480F; color: #fff; padding: 1px 6px; border-radius: 999px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  /* v25: YOU 배지 — 이름 줄에서 빼서 블록 우측 하단 고정 (이름이 전체 폭 사용) */
+  .you { position: absolute; right: 4px; bottom: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 7px; line-height: 1.25; background: #D9480F; color: #fff; padding: 1px 4px; border-radius: 999px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; pointer-events: none; z-index: 2; }
 
   /* ---------- Block timetable (day view) ---------- */
   .tt-card { padding: 12px 12px 14px; }
@@ -198,30 +199,33 @@
   .tt-time.end { padding-top: 2px; }
   .tt-bg { grid-column: 2 / -1; grid-row: 2 / 26; z-index: 0; pointer-events: none; background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)), linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: 100% var(--hour), calc(100% / var(--cols)) 100%; box-shadow: inset -1px 0 0 var(--line); }
   .tt-block { position: relative; z-index: 1; margin: 2px 2px 1px 2px; border-radius: 8px; padding: 4px 6px; color: #1e293b; overflow: hidden; min-width: 0; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }
-  /* v23: 이름은 말줄임, YOU 배지는 flex-shrink 0 으로 절대 잘리지 않게 */
+  /* v25: 이름 줄은 이름만 (YOU 배지는 우측 하단 absolute) · 메타 줄은 배지 폭만큼 오른쪽 여백 */
   .tt-name { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 11.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
   .tt-name-text { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tt-meta { display: block; margin-top: 1px; font-size: 9px; font-weight: 700; line-height: 1.2; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tt-block.mine { box-shadow: inset 0 0 0 2px #1e293b, 0 1px 3px rgba(15, 23, 42, .25); }
-  .tt-block.mine .tt-meta { opacity: .9; }
+  .tt-block.mine .tt-meta { padding-right: 20px; opacity: .9; }
+  .tt-block.mine .blk-badge, .wk-block.mine .blk-badge { padding-right: 20px; }
   .tt-block.mine .you, .wk-block.mine .you { background: #D9480F; color: #fff; }
+  /* 1시간짜리 짧은 블록: YOU 배지와 이름이 겹치지 않게 이름 영역을 배지 폭만큼 줄이고 메타는 숨김 */
+  .tt-block.mine.tt-1h { padding-right: 26px; }
+  .tt-block.mine.tt-1h .tt-meta { display: none; }
   .tt-grid:not([data-cols="4"]) .tt-block { padding: 4px 5px; }
   .tt-grid:not([data-cols="4"]) .tt-name { font-size: 10.5px; }
   .tt-grid:not([data-cols="4"]) .tt-meta { font-size: 8.5px; }
+  .tt-grid:not([data-cols="4"]) .tt-block.mine.tt-1h { padding-right: 26px; }
 
   /* ---------- Week blocks (week view) ---------- */
   .wk-grid { display: grid; grid-template-columns: repeat(var(--wcols, 4), minmax(0, 1fr)); gap: 5px; align-items: start; }
   .wk-col { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .wk-col-head { display: flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; padding: 0 1px 1px; white-space: nowrap; overflow: hidden; }
   .wk-col-head .pos-dot { width: 6px; height: 6px; }
-  .wk-block { border-radius: 8px; padding: 4px 6px; color: #1e293b; min-width: 0; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }
+  .wk-block { position: relative; overflow: hidden; border-radius: 8px; padding: 4px 6px; color: #1e293b; min-width: 0; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }
   .wk-b-name { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
   .wk-b-name-text { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .wk-b-meta { display: block; margin-top: 1px; font-size: 8.5px; font-weight: 700; line-height: 1.2; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wk-block.mine { box-shadow: inset 0 0 0 2px #1e293b, 0 1px 3px rgba(15, 23, 42, .25); }
-  .wk-block.mine .wk-b-meta { opacity: .9; }
-  .wk-b-name .you { font-size: 7.5px; padding: 1px 4px; }
-  .tt-name .you { font-size: 7.5px; padding: 1px 4px; }
+  .wk-block.mine .wk-b-meta { padding-right: 20px; opacity: .9; }
 
   .my-card .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
   .my-card h2 { font-size: 13.5px; margin: 0; color: var(--muted); font-weight: 800; }
@@ -501,20 +505,7 @@
   .doc-photo-prev { width: 100%; height: auto; max-height: 200px; object-fit: contain; border-radius: 14px; display: block; background: #F1F1F3; }
   .photo-hint { font-size: 11.5px; font-weight: 600; color: var(--faint); line-height: 1.4; }
 
-  /* ---------- v20 Sheet sync (admin · LIVE only) ---------- */
-  .sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 9px 10px 9px 12px; }
-  .sync-bar.warn { border-color: #FAD1C4; background: #FFF8F5; }
-  .sync-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .sync-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .sync-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: #B9BDC4; }
-  .sync-dot.green { background: var(--green); }
-  .sync-dot.red { background: var(--red); }
-  .sync-dot.amber { background: var(--orange); }
-  .sync-dot.gray { background: #B9BDC4; }
-  .sync-title { font-size: 12.5px; font-weight: 800; color: #111; }
-  .sync-sub { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-  .sync-sub b { color: #222; font-weight: 800; }
-  .sync-btn { flex: 0 0 auto; white-space: nowrap; }
+  /* ---------- v20 Sheet sync (admin · LIVE only) ---------- v25: 상단 상태 박스 제거 → 🔔 알림으로 통합 */
   .wchip-warn { font-style: normal; font-size: 10px; font-weight: 800; background: #FDECEC; color: #C81E1E; border-radius: 999px; width: 16px; height: 16px; display: inline-grid; place-items: center; }
   .sync-sect { margin: 6px 2px 0; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
   .sync-list { display: flex; flex-direction: column; gap: 7px; }
@@ -542,6 +533,26 @@
   .tt-block.mine .blk-badge { background: rgba(255, 255, 255, .92); }
   .bell-tabs button { font-size: 12px; }
   .bell-tab-n { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; margin-left: 3px; border-radius: 999px; background: #DC2626; color: #fff; font-size: 9px; font-weight: 800; }
+  /* v25: Web Push (OS 푸시 알림) 안내/토글 박스 */
+  .push-box { display: flex; flex-direction: column; gap: 6px; border-radius: 13px; padding: 10px 11px; background: #FFF8F1; border: 1px solid #FFD9BF; max-width: 100%; box-sizing: border-box; }
+  .push-box.hint { background: #F5F6F8; border-color: var(--line); }
+  .push-box.on { background: #F2F9F3; border-color: #BFE3C8; }
+  .push-title { font-size: 12.5px; font-weight: 800; color: #111; line-height: 1.3; }
+  .push-desc { font-size: 11.5px; font-weight: 600; color: #555; line-height: 1.45; overflow-wrap: anywhere; }
+  .push-actions { display: flex; justify-content: flex-end; }
+  /* v25: 시트 동기화 차단/오류·불일치 알림 카드 (🔔 모달 상단 · 누르면 시트 동기화 모달) */
+  .sync-alert-list { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+  .sync-alert-card { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; border: 1px solid #FAD1C4; background: #FFF8F5; border-radius: 13px; padding: 10px 11px; cursor: pointer; font: inherit; color: inherit; box-sizing: border-box; max-width: 100%; }
+  .sync-alert-card:active { background: #FFF1EA; }
+  .sync-alert-ic { font-size: 15px; line-height: 1.2; flex: 0 0 auto; }
+  .sync-alert-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+  .sync-alert-title { font-size: 12.5px; font-weight: 800; color: #9A3412; line-height: 1.3; }
+  .sync-alert-desc { font-size: 11.5px; font-weight: 600; color: #7C2D12; line-height: 1.4; overflow-wrap: anywhere; }
+  .sync-alert-go { flex: 0 0 auto; font-size: 16px; font-weight: 800; color: #C2410C; line-height: 1.1; }
+  .sync-alert-card.stock-alert-card { border-color: #FDE3B0; background: #FFFBF0; }
+  .sync-alert-card.stock-alert-card .sync-alert-title { color: #92400E; }
+  .sync-alert-card.stock-alert-card .sync-alert-desc { color: #78350F; }
+  .sync-alert-card.stock-alert-card .sync-alert-go { color: #B45309; }
   .req-list { display: flex; flex-direction: column; gap: 8px; max-width: 100%; overflow-x: hidden; }
   .req-card { border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #9AA0A6; background: var(--bg); max-width: 100%; overflow-x: hidden; overflow-wrap: anywhere; }
   .req-card.cover { background: #FFF5F0; border-left-color: #E11D48; }
@@ -789,7 +800,15 @@
       syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncReload: 'Reload',
       syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting',
       bellTitle: 'Notifications', bellTabIncoming: 'Received', bellTabMine: 'My requests', bellTabApprove: 'Waiting approval',
-      bellEmpty: 'No notifications.', reqBtn: '📝 Request Change / Cover', reqTitle: 'Request shift change / cover',
+      bellEmpty: 'No notifications.', reqBtn: '📝 Change/Cover Request', reqTitle: 'Request shift change / cover',
+      pushTitle: 'OS push notifications', pushDescOff: 'Get a notification on this device when a shift request or cover arrives, even when the app is closed.', pushDescOn: 'OS push notifications are on for this device.',
+      pushEnable: 'Turn on notifications', pushDisable: 'Turn off', pushBusy: 'Setting up…', pushOnToast: 'Push notifications turned on', pushOffToast: 'Push notifications turned off',
+      pushIosHint: "On iPhone, tap Share → 'Add to Home Screen', then open the app from the home screen to turn on notifications.",
+      pushDenied: 'Notifications are blocked for this app. Allow them in your device settings.',
+      pushErr: 'Could not turn on notifications. Try again.', pushErrUnsupported: 'This browser cannot turn on push notifications.',
+      pushSetupNeeded: 'Push notification DB setup (SQL) is needed — run the Cafe Luke v25 SQL file once in the Supabase SQL Editor.',
+      syncAlertTitle: 'Sheet sync alert', syncAlertMismatch: 'Approved change does not match the sheet', syncAlertError: 'Sync problem', syncAlertTap: 'Tap to view details',
+      stockAlertTitle: 'Order needed', stockAlertCount: '{n} items to order', stockAlertMore: ' +{n} more', stockAlertTap: 'Tap to open Orders',
       reqKindSwap: 'Shift change', reqKindCover: 'Emergency cover', reqPick: 'Pick your shift',
       reqNoUpcoming: 'No upcoming shifts you can request.', reqShiftPickHint: 'Tap your shift to start a request.', reqChangeShift: 'Change shift',
       reqDeadlinePassed: 'Shift-change requests close 12 hours before your shift starts.',
@@ -966,7 +985,15 @@
       syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncReload: '다시 불러오기',
       syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요',
       bellTitle: '알림', bellTabIncoming: '받은 요청', bellTabMine: '내 신청', bellTabApprove: '승인 대기',
-      bellEmpty: '알림이 없어요.', reqBtn: '📝 Request Change / Cover', reqTitle: '근무 변경 · 긴급 커버 요청',
+      bellEmpty: '알림이 없어요.', reqBtn: '📝 Change/Cover Request', reqTitle: '근무 변경 · 긴급 커버 요청',
+      pushTitle: 'OS 푸시 알림', pushDescOff: '앱을 닫아 두어도 근무 변경·커버 요청이 오면 이 기기로 알림이 와요.', pushDescOn: '이 기기에서 OS 푸시 알림이 켜져 있어요.',
+      pushEnable: '알림 켜기', pushDisable: '알림 끄기', pushBusy: '설정 중…', pushOnToast: 'OS 푸시 알림을 켰어요', pushOffToast: 'OS 푸시 알림을 껐어요',
+      pushIosHint: "아이폰은 공유 → '홈 화면에 추가' 후 앱을 열면 알림을 켤 수 있어요",
+      pushDenied: '알림 권한이 꺼져 있어요. 기기 설정에서 Cafe Luke 알림을 허용해 주세요.',
+      pushErr: '알림을 켜지 못했어요. 다시 시도해 주세요.', pushErrUnsupported: '이 브라우저에서는 OS 푸시 알림을 켤 수 없어요.',
+      pushSetupNeeded: '푸시 알림 DB 설정(SQL)이 필요해요 — Supabase SQL Editor에서 Cafe Luke v25 SQL 파일을 한 번 실행해 주세요.',
+      syncAlertTitle: '시트 동기화 알림', syncAlertMismatch: '승인 내용과 시트가 달라요', syncAlertError: '동기화 문제', syncAlertTap: '눌러서 상세 확인',
+      stockAlertTitle: '발주 필요', stockAlertCount: '발주 필요 {n}개', stockAlertMore: ' 외 {n}개', stockAlertTap: '눌러서 발주 확인',
       reqKindSwap: '타임 변경', reqKindCover: '긴급 커버', reqPick: '근무 선택',
       reqNoUpcoming: '신청할 수 있는 다가오는 근무가 없어요.', reqShiftPickHint: '근무를 눌러 요청을 시작하세요.', reqChangeShift: '근무 바꾸기',
       reqDeadlinePassed: '근무 시작 12시간 전이 지나 타임 변경을 신청할 수 없어요.',
@@ -1062,6 +1089,7 @@
     staffPos: 'all',
     modal: null,
     login: { id: '', step: 'id', pin: '', error: '', busy: false, shake: false },
+    pushOn: false, _pushBusy: false,
     bootError: ''
   };
 
@@ -1379,6 +1407,12 @@
     cancelShiftRequest: function (token, id) { return rpc('cancel_shift_request', { p_token: token, p_id: Number(id) }); },
     adminDecideShiftRequest: function (token, id, approve) { return rpc('admin_decide_shift_request', { p_token: token, p_id: Number(id), p_approve: !!approve }); },
     markShiftRequestsRead: function (token, ids) { return rpc('mark_shift_requests_read', { p_token: token, p_ids: ids == null ? null : ids }); },
+    /* v25: Web Push (OS 푸시 알림) 구독 */
+    savePushSubscription: function (token, endpoint, p256dh, auth, userAgent) {
+      return rpc('save_push_subscription', { p_token: token, p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth, p_user_agent: userAgent == null ? null : userAgent });
+    },
+    removePushSubscription: function (token, endpoint) { return rpc('remove_push_subscription', { p_token: token, p_endpoint: endpoint }); },
+    getPushStatus: function (token) { return rpc('get_push_status', { p_token: token }); },
     logout: function (token) { return rpc('logout', { p_token: token }); }
   };
 
@@ -1774,7 +1808,8 @@
         docs: (db.docs || []).map(function (d) { return demoPublicDoc(d); })
       };
       var myReads = (db.shift_request_reads && db.shift_request_reads[me.id]) || {};
-      out.shift_requests = (db.shift_requests || []).slice().sort(function (a, b) {
+      /* v25: 읽기 전용 관리자(admin_readonly)에게는 스케줄 요청을 내려주지 않는다 (SQL get_app_data 와 동일) */
+      out.shift_requests = me.role === 'admin_readonly' ? [] : (db.shift_requests || []).slice().sort(function (a, b) {
         return String(b.created_at || '').localeCompare(String(a.created_at || '')) || (b.id - a.id);
       }).filter(function (r) {
         return isAdmin || r.requester_id === me.id || r.target_id === me.id;
@@ -2418,6 +2453,46 @@
       demo.save(db);
       return { ok: true, id: r.id, status: r.status };
     },
+    /* v25: Web Push 구독 (데모 — localStorage 에만 저장 · SQL push_subscriptions 와 같은 규칙) */
+    getPushStatus: function (token) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      var n = (db.push_subscriptions || []).filter(function (x) { return x && x.staff_id === me.id; }).length;
+      return { ok: true, enabled: n > 0, count: n };
+    },
+    savePushSubscription: function (token, endpoint, p256dh, auth, userAgent) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      var ep = String(endpoint == null ? '' : endpoint).trim(), pk = String(p256dh == null ? '' : p256dh).trim(), ak = String(auth == null ? '' : auth).trim();
+      if (!ep || !pk || !ak) return { ok: false, error: 'bad_request' };
+      if (ep.length > 1000 || pk.length > 300 || ak.length > 200) return { ok: false, error: 'bad_request' };
+      db.push_subscriptions = db.push_subscriptions || [];
+      var nowIso = new Date().toISOString();
+      var ex = db.push_subscriptions.filter(function (x) { return x.endpoint === ep; })[0];
+      if (ex) {
+        ex.staff_id = me.id; ex.p256dh = pk; ex.auth = ak;
+        ex.user_agent = userAgent == null ? null : String(userAgent).slice(0, 300); ex.updated_at = nowIso;
+      } else {
+        var nid = db.push_subscriptions.reduce(function (m, x) { return Math.max(m, Number(x.id) || 0); }, 0) + 1;
+        db.push_subscriptions.push({ id: nid, staff_id: me.id, endpoint: ep, p256dh: pk, auth: ak, user_agent: userAgent == null ? null : String(userAgent).slice(0, 300), created_at: nowIso, updated_at: nowIso });
+      }
+      demo.save(db);
+      return { ok: true, endpoint: ep };
+    },
+    removePushSubscription: function (token, endpoint) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      var ep = String(endpoint == null ? '' : endpoint).trim();
+      if (!ep) return { ok: false, error: 'bad_request' };
+      var before = (db.push_subscriptions || []).length;
+      db.push_subscriptions = (db.push_subscriptions || []).filter(function (x) { return !(x.endpoint === ep && x.staff_id === me.id); });
+      var n = before - db.push_subscriptions.length;
+      demo.save(db);
+      return { ok: true, removed: n };
+    },
     markShiftRequestsRead: function (token, ids) {
       var db = demo.load();
       var me = demo.me(token, db);
@@ -2896,7 +2971,7 @@
   }
   function handleUnauthorized() {
     S.token = null; S.me = null; S.data = null; S.modal = null;
-    S.lang = 'en';
+    S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     renderModal(); render();
@@ -2905,7 +2980,7 @@
   function doLogout() {
     var tk = S.token;
     S.token = null; S.me = null; S.data = null; S.modal = null;
-    S.lang = 'en';
+    S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     renderModal(); render();
@@ -2972,6 +3047,7 @@
         return;
       }
       S.token = res.token;
+      S.pushOn = false; S._pushBusy = false;
       try { localStorage.setItem(TOKEN_KEY, res.token); } catch (e) {}
       return tryLoadData().then(function (ok) {
         if (!ok) throw new Error('load failed');
@@ -4009,9 +4085,12 @@
       var tap = '';
       if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
       else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
-      html += '<div class="tt-block' + (mine ? ' mine' : '') + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + ';background:' + blockColorOf(sh) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
-        '<span class="tt-name"><span class="tt-name-text">' + esc(sh.name) + '</span>' + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
-        '<span class="tt-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(d.iso, sh) + '</div>';
+      /* v25: YOU 배지를 이름 줄에서 빼고 블록 우측 하단으로 (이름이 전체 폭 사용 · 1시간 블록은 tt-1h) */
+      var shortCls = (mine && (sh.end - sh.start) <= 1) ? ' tt-1h' : '';
+      html += '<div class="tt-block' + (mine ? ' mine' : '') + shortCls + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + ';background:' + blockColorOf(sh) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
+        '<span class="tt-name"><span class="tt-name-text">' + esc(sh.name) + '</span></span>' +
+        '<span class="tt-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(d.iso, sh) +
+        (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</div>';
     });
     html += '</div>';
     return html;
@@ -4029,8 +4108,9 @@
         if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
         else if (incomingReqFor(dd.iso, sh)) tap = ' data-action="openBell"';
         return '<div class="wk-block' + (mine ? ' mine' : '') + '" style="background:' + blockColorOf(sh) + '" title="' + esc(aria) + '"' + tap + '>' +
-          '<span class="wk-b-name"><span class="wk-b-name-text">' + esc(sh.name) + '</span>' + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
-          '<span class="wk-b-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(dd.iso, sh) + '</div>';
+          '<span class="wk-b-name"><span class="wk-b-name-text">' + esc(sh.name) + '</span></span>' +
+          '<span class="wk-b-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(dd.iso, sh) +
+          (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</div>';
       }).join('');
       return '<div class="wk-col"><div class="wk-col-head"><span class="pos-dot pos-' + posKey(pos) + '"></span>' + esc(pos) + '</div>' + blocks + '</div>';
     }).join('');
@@ -4078,29 +4158,9 @@
     if (d.off_changed && d.off_changed.length) bits.push(tfmt('syncDiffOff', { n: d.off_changed.length }));
     return bits.join(' · ');
   }
-  function syncBarHtml() {
-    var sum = syncSummary();
-    /* v24: 상태 바 안의 '시트 동기화 / 이력' 버튼 제거 (아래 일간/주간 툴바 오른쪽 버튼만 유지) — 상태 텍스트만 표시 */
-    if (!sum) {
-      return '<div class="sync-bar">' +
-        '<div class="sync-main"><div class="sync-line"><span class="sync-dot gray"></span><b class="sync-title">' + esc(t('syncBadgeTitle')) + '</b></div>' +
-        '<span class="sync-sub">' + esc(t('syncSetupNeeded')) + '</span></div></div>';
-    }
-    var last = sum.last || null;
-    var meta = syncStatusMeta(last ? last.status : null);
-    var warnCls = (last && (last.status === 'blocked' || last.status === 'error')) ? ' warn' : '';
-    var subBits = [];
-    subBits.push(esc(t('syncLast')) + ': ' + (last ? esc(fmtSyncTime(last.created_at)) + ' · ' + esc(meta.label) : esc(t('syncNone'))));
-    if (last && (last.status === 'blocked' || last.status === 'error')) {
-      if (last.error_code) subBits.push(esc(last.error_code));
-      if (last.issue_count) subBits.push(esc(tfmt('syncIssueCount', { n: last.issue_count })));
-    }
-    if (sum.pending_count) subBits.push(esc(tfmt('syncPendingN', { n: sum.pending_count })));
-    return '<div class="sync-bar' + warnCls + '">' +
-      '<div class="sync-main"><div class="sync-line"><span class="sync-dot ' + meta.cls + '"></span><b class="sync-title">' + esc(t('syncBadgeTitle')) + '</b></div>' +
-      '<span class="sync-sub">' + subBits.join(' · ') + '</span></div></div>';
-  }
+  /* v25: 근무표 상단 '● 시트 동기화' 상태 박스 제거 — 시트 동기화 알림은 🔔 모달(syncAlertItems)로 통합 */
   function syncWeekWarnFlag(ws) {
+    if (!(S.me && S.me.role === 'admin')) return '';
     var sum = syncSummary();
     if (!sum || !Array.isArray(sum.by_week)) return '';
     for (var i = 0; i < sum.by_week.length; i++) {
@@ -4284,10 +4344,13 @@
     var modeSeg = '<div class="seg sm mode-seg" role="tablist">' +
       '<button class="' + (S.scheduleMode !== 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="day">' + esc(t('viewDay')) + '</button>' +
       '<button class="' + (S.scheduleMode === 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="week">' + esc(t('viewWeek')) + '</button></div>';
-    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼 */
-    var schedRightBtn = isAdminView()
+    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼
+       v25: 읽기 전용 Admin(admin_readonly)은 오른쪽 버튼 없음 (시트 동기화 버튼 · 알림 경고 숨김) */
+    var schedRightBtn = (S.me.role === 'admin')
       ? '<button class="btn ghost sm sched-req-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button>'
-      : '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>';
+      : (S.me.role === 'staff'
+        ? '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>'
+        : '');
     var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
 
     var zone;
@@ -4313,9 +4376,9 @@
         '</section>';
     }
 
-    /* v24: 근무표 상단 줄 순서 — (상태 바 텍스트만) → 1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
-    return (syncAdminAvailable() ? syncBarHtml() : '') +
-      schedToolbar +
+    /* v25: 상단 '● 시트 동기화' 상태 박스 제거 — 동기화 차단/오류·승인 불일치는 헤더 🔔 알림으로만 알린다
+       1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
+    return schedToolbar +
       '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
       zone + myCard + weekHours + pinLink;
   }
@@ -4336,6 +4399,9 @@
   }
   function itemRowHtml(it) {
     var mayEdit = canEditNow();
+    /* v25: 수량 · 상태 수동 수정(스테퍼 · No/Only back-up)은 직원도 가능 (admin_readonly 만 읽기 전용)
+       품목 추가·수정·삭제 버튼은 admin 전용 유지 */
+    var canQty = !isReadonly();
     var st = it.state || 'unknown';
     var qtyVal = it.qty == null ? '' : String(it.qty);
     var bits = [];
@@ -4345,11 +4411,11 @@
     /* v24: 헷더 행 = 품목명(왼쪽) · ✏️ 수정(오른쪽 끝 = 수량 스테퍼 오른쪽 끝선과 정렬) / 아래 행 = 상태·메모·퀵칩 + 스테퍼
        읽기 전용 Admin(admin_readonly)에게는 수정·퀵칩·스테퍼 없이 수량만 보여준다 */
     var editBtn = mayEdit ? '<button type="button" class="item-edit" data-action="openInventoryForm" data-id="' + esc(it.id) + '">✏️ ' + esc(t('invEditBtn')) + '</button>' : '';
-    var quick = mayEdit ? '<div class="item-quick">' +
+    var quick = canQty ? '<div class="item-quick">' +
           '<button class="qchip ' + (st === 'noback' ? 'on' : '') + '" data-action="setState" data-id="' + esc(it.id) + '" data-state="noback">No back-up</button>' +
           '<button class="qchip ' + (st === 'only' ? 'on' : '') + '" data-action="setState" data-id="' + esc(it.id) + '" data-state="only">Only back-up</button>' +
         '</div>' : '';
-    var qtyBox = mayEdit
+    var qtyBox = canQty
       ? '<div class="stepper">' +
         '<button class="step" data-action="step" data-id="' + esc(it.id) + '" data-delta="-1" aria-label="minus">−</button>' +
         '<input class="qty" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" value="' + esc(qtyVal) + '" placeholder="–" data-qty-input data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '">' +
@@ -4412,10 +4478,10 @@
           '<span class="chip ' + (counts.low ? 'amber' : '') + '">' + esc(t('lowLabel')) + ' <b>' + counts.low + '</b></span>' +
           '<span class="chip ' + (counts.only ? 'amber' : '') + '">' + esc(t('onlyLabel')) + ' <b>' + counts.only + '</b></span>' +
         '</div>' +
-        (isReadonly() ? '' : '<div class="stock-actions' + (mayEdit ? ' two' : '') + '">' +
+        (mayEdit ? '<div class="stock-actions two">' +
           '<button class="btn primary stock-act" data-action="openPaste">📋 ' + esc(t('pasteBtn')) + '</button>' +
-          (mayEdit ? '<button class="btn primary stock-act" data-action="openInventoryForm">＋ ' + esc(t('invAddBtn')) + '</button>' : '') +
-        '</div>') +
+          '<button class="btn primary stock-act" data-action="openInventoryForm">＋ ' + esc(t('invAddBtn')) + '</button>' +
+        '</div>' : '') +
       '</section>' +
       (cards || '<div class="card empty-box"><p class="muted">' + esc(t('noItems')) + '</p></div>');
   }
@@ -4480,7 +4546,8 @@
     if (S.recipeCat !== 'all' && cats.indexOf(S.recipeCat) === -1) S.recipeCat = 'all';
     var catChips = '';
     if (cats.length) {
-      catChips = '<div class="fchip-row" role="tablist" aria-label="' + esc(t('docCategory')) + '">' +
+      /* v25: 레시피 카테고리 칩 스트립 — 누른 카테고리 위치 유지 (render 가 scrollLeft 를 보존/복원) */
+      catChips = '<div class="fchip-row" id="recipe-cats" data-cat-strip="recipe" role="tablist" aria-label="' + esc(t('docCategory')) + '">' +
         '<button class="fchip ' + (S.recipeCat === 'all' ? 'on' : '') + '" data-action="setRecipeCat" data-cat="all">' + esc(t('manualAll')) + '</button>' +
         cats.map(function (c) {
           return '<button class="fchip ' + (S.recipeCat === c ? 'on' : '') + '" data-action="setRecipeCat" data-cat="' + esc(c) + '">' + esc(recipeCatLabel(c)) + '</button>';
@@ -5303,6 +5370,40 @@
   function shiftReqReady() { return !!(S.data && Array.isArray(S.data.shift_requests)); }
   function allShiftRequests() { return (S.data && Array.isArray(S.data.shift_requests)) ? S.data.shift_requests : []; }
   function myUnreadReqs() { return allShiftRequests().filter(function (r) { return r && r.unread; }); }
+  /* v25: 시트 동기화 차단/오류(blocked/error) · 승인 건 시트 불일치(mismatch)만 🔔 알림으로 노출.
+     정상(ok/no_change) · 기록 없음 · 대기 요청은 표시하지 않는다 (상단 상태 박스는 제거됨). */
+  function syncAlertItems() {
+    /* v25: 동기화 오류/불일치 알림은 role='admin'(량키)만 — admin_readonly 알림창엔 재고 부족 알림만 */
+    if (!(S.me && S.me.role === 'admin')) return [];
+    var out = [], seenWeeks = {};
+    var sum = syncSummary();
+    if (sum) {
+      (Array.isArray(sum.by_week) ? sum.by_week : []).forEach(function (x) {
+        if (x && (x.status === 'blocked' || x.status === 'error') && x.week_start && !seenWeeks[x.week_start]) {
+          seenWeeks[x.week_start] = 1;
+          out.push({ kind: 'sync_error', week_start: x.week_start, status: x.status, error_code: x.error_code || '', issue_count: x.issue_count || 0, created_at: x.created_at || '' });
+        }
+      });
+      var last = sum.last || null;
+      if (last && (last.status === 'blocked' || last.status === 'error') && !seenWeeks[last.week_start || '']) {
+        seenWeeks[last.week_start || ''] = 1;
+        out.push({ kind: 'sync_error', week_start: last.week_start || '', status: last.status, error_code: last.error_code || '', issue_count: last.issue_count || 0, created_at: last.created_at || '' });
+      }
+    }
+    allShiftRequests().forEach(function (r) {
+      if (r && r.status === 'mismatch') out.push({ kind: 'mismatch', req: r });
+    });
+    return out;
+  }
+  function syncAlertUnreadCount() {
+    var n = 0;
+    syncAlertItems().forEach(function (a) {
+      if (a.kind === 'sync_error') n++;
+      else if (a.kind === 'mismatch' && !(a.req && a.req.unread)) n++;
+    });
+    return n;
+  }
+  function bellUnreadTotal() { return myUnreadReqs().length + syncAlertUnreadCount(); }
   function shiftTsMs(dayIso, idx) {
     var p = String(dayIso || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return NaN;
@@ -5589,6 +5690,235 @@
       '<div class="cmp-title" style="margin-top:4px">' + esc(t('cmpHoursPay')) + '</div>' + staffHtml + totalHtml + '</div>';
   }
 
+  /* ----- v25: Web Push (OS 푸시 알림) — 홈 화면 PWA / Android Chrome / Desktop ----- */
+  function pushKey() { return String((CFG && CFG.VAPID_PUBLIC_KEY) || '').trim(); }
+  function pushConfigured() { return !!pushKey(); }
+  function isIOSDevice() {
+    try {
+      var ua = String((navigator && navigator.userAgent) || '');
+      if (/iPad|iPhone|iPod/.test(ua)) return true;
+      if (navigator && navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints) > 1) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isStandalonePWA() {
+    try {
+      if (navigator && navigator.standalone === true) return true;
+      if (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+  function pushEnv() {
+    var env = { kind: 'unsupported', ios: false, standalone: false, permission: 'default' };
+    try {
+      env.ios = isIOSDevice();
+      env.standalone = isStandalonePWA();
+      if (typeof Notification !== 'undefined' && Notification && Notification.permission) env.permission = Notification.permission;
+      /* iOS Safari (홈 화면 미추가) → '공유 → 홈 화면에 추가' 안내 */
+      if (env.ios && !env.standalone) { env.kind = 'ios-browser'; return env; }
+      var hasSW = !!(typeof navigator !== 'undefined' && navigator && navigator.serviceWorker);
+      var hasPush = !!(typeof window !== 'undefined' && window && ('PushManager' in window));
+      if (hasSW && hasPush && typeof Notification !== 'undefined') env.kind = 'ready';
+    } catch (e) {}
+    return env;
+  }
+  function urlBase64ToUint8Array(base64String) {
+    var padN = (4 - (String(base64String).length % 4)) % 4;
+    var padding = '===='.slice(0, padN);
+    var base64 = (String(base64String) + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var raw = atob(base64);
+    var arr = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+  function pushBufToB64Url(buf) {
+    try {
+      if (!buf) return '';
+      var bytes = new Uint8Array(buf), s = '';
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) { return ''; }
+  }
+  function pushSubKeys(sub) {
+    var j = null;
+    try { j = sub && sub.toJSON ? sub.toJSON() : null; } catch (e) {}
+    var p256 = (j && j.keys && j.keys.p256dh) || '';
+    var auth = (j && j.keys && j.keys.auth) || '';
+    if (!p256 && sub && sub.getKey) p256 = pushBufToB64Url(sub.getKey('p256dh'));
+    if (!auth && sub && sub.getKey) auth = pushBufToB64Url(sub.getKey('auth'));
+    return { endpoint: String((sub && sub.endpoint) || ''), p256dh: p256, auth: auth };
+  }
+  function pushSwReady() {
+    try {
+      if (!navigator.serviceWorker) return Promise.reject(new Error('unsupported'));
+      return Promise.resolve(navigator.serviceWorker.ready);
+    } catch (e) { return Promise.reject(e); }
+  }
+  function pushBannerHtml() {
+    if (!pushConfigured()) return '';
+    var env = pushEnv();
+    if (env.kind === 'unsupported') return '';
+    if (env.kind === 'ios-browser') {
+      return '<div class="push-box hint"><div class="push-title">🔔 ' + esc(t('pushTitle')) + '</div>' +
+        '<div class="push-desc">' + esc(t('pushIosHint')) + '</div></div>';
+    }
+    var busy = !!S._pushBusy;
+    var on = !!S.pushOn;
+    if (env.permission === 'denied') {
+      return '<div class="push-box"><div class="push-title">🔔 ' + esc(t('pushTitle')) + '</div>' +
+        '<div class="push-desc">' + esc(t('pushDenied')) + '</div></div>';
+    }
+    var desc = on ? t('pushDescOn') : t('pushDescOff');
+    var btn = on
+      ? '<button type="button" class="btn ghost sm" data-action="disablePush"' + (busy ? ' disabled' : '') + '>' + esc(busy ? t('pushBusy') : t('pushDisable')) + '</button>'
+      : '<button type="button" class="btn primary sm" data-action="enablePush"' + (busy ? ' disabled' : '') + '>' + esc(busy ? t('pushBusy') : t('pushEnable')) + '</button>';
+    return '<div class="push-box' + (on ? ' on' : '') + '"><div class="push-title">🔔 ' + esc(t('pushTitle')) + '</div>' +
+      '<div class="push-desc">' + esc(desc) + '</div><div class="push-actions">' + btn + '</div></div>';
+  }
+  function refreshPushState() {
+    if (!pushConfigured() || !S.token) return;
+    var env = pushEnv();
+    if (env.kind !== 'ready') return;
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') { S.pushOn = false; return; }
+    pushSwReady().then(function (reg) {
+      if (!reg || !reg.pushManager || !reg.pushManager.getSubscription) return null;
+      return Promise.resolve(reg.pushManager.getSubscription()).then(function (sub) {
+        if (!sub) {
+          S.pushOn = false;
+          if (S.modal && S.modal.type === 'bell') renderModal();
+          return null;
+        }
+        var k = pushSubKeys(sub);
+        return Promise.resolve(api.getPushStatus(S.token)).then(function (st) {
+          if (st && st.ok && st.enabled) { S.pushOn = true; return null; }
+          if (st && !st.ok && st.error === 'unauthorized') { handleUnauthorized(); return null; }
+          /* 브라우저엔 구독이 있는데 서버에 없으면 다시 저장 (자가 복구) */
+          return Promise.resolve(api.savePushSubscription(S.token, k.endpoint, k.p256dh, k.auth, (navigator && navigator.userAgent) || null)).then(function (res) {
+            S.pushOn = !!(res && res.ok);
+          });
+        }).then(function () { if (S.modal && S.modal.type === 'bell') renderModal(); });
+      });
+    }).catch(function () {});
+  }
+  function enablePush() {
+    if (S._pushBusy || !pushConfigured()) return;
+    S._pushBusy = true;
+    if (S.modal && S.modal.type === 'bell') renderModal();
+    var token = S.token;
+    var UA = (typeof navigator !== 'undefined' && navigator.userAgent) || null;
+    Promise.resolve().then(function () {
+      if (typeof Notification === 'undefined' || !Notification.requestPermission) throw new Error('unsupported');
+      return Notification.requestPermission();
+    }).then(function (perm) {
+      if (perm !== 'granted') {
+        S._pushBusy = false;
+        if (S.modal && S.modal.type === 'bell') renderModal();
+        return null;
+      }
+      return pushSwReady().then(function (reg) {
+        if (!reg || !reg.pushManager) throw new Error('unsupported');
+        return Promise.resolve(reg.pushManager.getSubscription()).then(function (sub) {
+          if (sub) return sub;
+          return Promise.resolve(reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(pushKey())
+          }));
+        });
+      }).then(function (sub) {
+        var k = pushSubKeys(sub);
+        return Promise.resolve(api.savePushSubscription(token, k.endpoint, k.p256dh, k.auth, UA)).then(function (res) {
+          S._pushBusy = false;
+          if (res && res.ok) { S.pushOn = true; toast(t('pushOnToast')); }
+          else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+          else toast(t('pushErr'));
+          if (S.modal && S.modal.type === 'bell') renderModal();
+        });
+      });
+    }).catch(function (err) {
+      S._pushBusy = false;
+      var msg = String((err && err.message) || '');
+      toast(isMissingFnError(msg) ? t('pushSetupNeeded') : (msg === 'unsupported' ? t('pushErrUnsupported') : t('pushErr')));
+      if (S.modal && S.modal.type === 'bell') renderModal();
+    });
+  }
+  function disablePush() {
+    if (S._pushBusy) return;
+    S._pushBusy = true;
+    if (S.modal && S.modal.type === 'bell') renderModal();
+    var token = S.token;
+    var endpoint = '';
+    pushSwReady().then(function (reg) {
+      if (!reg || !reg.pushManager || !reg.pushManager.getSubscription) return null;
+      return Promise.resolve(reg.pushManager.getSubscription()).then(function (sub) {
+        if (!sub) return null;
+        endpoint = String(sub.endpoint || '');
+        return Promise.resolve(sub.unsubscribe ? sub.unsubscribe() : true);
+      });
+    }).catch(function () { return null; }).then(function () {
+      if (!endpoint) {
+        S._pushBusy = false; S.pushOn = false;
+        if (S.modal && S.modal.type === 'bell') renderModal();
+        return null;
+      }
+      return Promise.resolve(api.removePushSubscription(token, endpoint)).then(function (res) {
+        S._pushBusy = false;
+        S.pushOn = false;
+        if (res && !res.ok && res.error === 'unauthorized') { handleUnauthorized(); return; }
+        toast(t('pushOffToast'));
+        if (S.modal && S.modal.type === 'bell') renderModal();
+      });
+    }).catch(function () {
+      S._pushBusy = false;
+      if (S.modal && S.modal.type === 'bell') renderModal();
+    });
+  }
+  function syncAlertCardHtml(a) {
+    if (a.kind === 'sync_error') {
+      var meta = syncStatusMeta(a.status);
+      var bits = [];
+      if (a.week_start) bits.push(a.week_start);
+      bits.push(meta.label);
+      if (a.error_code) bits.push(a.error_code);
+      if (a.issue_count) bits.push(tfmt('syncIssueCount', { n: a.issue_count }));
+      bits.push(t('syncAlertTap'));
+      return '<button type="button" class="sync-alert-card" data-action="openSync">' +
+        '<span class="sync-alert-ic" aria-hidden="true">⚠️</span>' +
+        '<span class="sync-alert-main"><span class="sync-alert-title">' + esc(t('syncAlertTitle')) + '</span>' +
+        '<span class="sync-alert-desc">' + esc(bits.join(' · ')) + '</span></span>' +
+        '<span class="sync-alert-go" aria-hidden="true">›</span></button>';
+    }
+    var r = a.req;
+    var desc = t('syncAlertMismatch') + ' · ' + reqWhoText(r) + ' · ' + reqDayLabel(r.day_iso) + ' ' + r.pos + ' ' + shiftRangeText(r.start_idx, r.end_idx) + ' · ' + t('syncAlertTap');
+    return '<button type="button" class="sync-alert-card" data-action="openSync">' +
+      '<span class="sync-alert-ic" aria-hidden="true">⚠️</span>' +
+      '<span class="sync-alert-main"><span class="sync-alert-title">' + esc(t('syncAlertTitle')) + '</span>' +
+      '<span class="sync-alert-desc">' + esc(desc) + '</span></span>' +
+      '<span class="sync-alert-go" aria-hidden="true">›</span></button>';
+  }
+  function syncAlertsHtml() {
+    var items = syncAlertItems();
+    if (!items.length) return '';
+    return '<div class="sync-alert-list">' + items.map(syncAlertCardHtml).join('') + '</div>';
+  }
+  /* v25: 발주 필요 품목 요약 알림 카드 (관리자 · admin_readonly 둘 다 · 누르면 🛒 발주 탭으로) */
+  function lowStockItems() {
+    if (!isAdminView()) return [];
+    var items = (S.data && Array.isArray(S.data.items)) ? S.data.items : [];
+    return items.filter(function (it) { return !!it && needsOrder(it); });
+  }
+  function stockAlertHtml() {
+    var low = lowStockItems();
+    if (!low.length) return '';
+    var names = low.slice(0, 2).map(function (it) { return it.name; }).join(', ');
+    var more = low.length > 2 ? tfmt('stockAlertMore', { n: low.length - 2 }) : '';
+    var desc = tfmt('stockAlertCount', { n: low.length }) + ' · ' + names + more + ' · ' + t('stockAlertTap');
+    return '<div class="sync-alert-list"><button type="button" class="sync-alert-card stock-alert-card" data-action="openOrdersFromBell">' +
+      '<span class="sync-alert-ic" aria-hidden="true">📦</span>' +
+      '<span class="sync-alert-main"><span class="sync-alert-title">' + esc(t('stockAlertTitle')) + '</span>' +
+      '<span class="sync-alert-desc">' + esc(desc) + '</span></span>' +
+      '<span class="sync-alert-go" aria-hidden="true">›</span></button></div>';
+  }
+
   /* ----- 🔔 알림 모달 ----- */
   function inBellTab(tab, r) {
     var me = S.me;
@@ -5671,14 +6001,20 @@
     return html;
   }
   function bellModalHtml(m) {
+    var head = '<div class="sheet-head"><h2>🔔 ' + esc(t('bellTitle')) + '</h2>' +
+      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    var foot = '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    /* v25: 읽기 전용 관리자(admin_readonly)는 스케줄 요청 탭 없이 재고 부족 · 시트 동기화 오류 알림만 본다 */
+    if (S.me && S.me.role === 'admin_readonly') {
+      var alertsOnly = syncAlertsHtml() + stockAlertHtml();
+      return head + alertsOnly + pushBannerHtml() + (alertsOnly ? '' : '<p class="muted small" style="margin:0">' + esc(t('bellEmpty')) + '</p>') + foot;
+    }
     var defs = isAdminView()
       ? [['approve', 'bellTabApprove'], ['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']]
       : [['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']];
     var tab = m.tab || defs[0][0];
     if (!defs.some(function (x) { return x[0] === tab; })) tab = defs[0][0];
     m.tab = tab;
-    var head = '<div class="sheet-head"><h2>🔔 ' + esc(t('bellTitle')) + '</h2>' +
-      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
     var tabs = '<div class="seg sm bell-tabs" role="tablist">' + defs.map(function (d) {
       var n = allShiftRequests().filter(function (r) { return r && r.unread && inBellTab(d[0], r); }).length;
       return '<button type="button" class="' + (d[0] === tab ? 'on' : '') + '" data-action="setBellTab" data-tab="' + d[0] + '">' + esc(t(d[1])) +
@@ -5688,7 +6024,8 @@
     var body = items.length ? '<div class="req-list">' + items.map(function (r) { return reqCardHtml(r, tab); }).join('') + '</div>'
       : '<p class="muted small" style="margin:0">' + esc(t('bellEmpty')) + '</p>';
     var missing = m.missing ? '<p class="muted small">' + esc(t('reqErrMissing')) + '</p>' : '';
-    return head + tabs + body + missing + '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    /* v25: 시트 동기화 차단/오류·승인 건 불일치 + 발주 필요 요약 카드 + OS 푸시 알림 토글 */
+    return head + syncAlertsHtml() + stockAlertHtml() + pushBannerHtml() + tabs + body + missing + foot;
   }
   function openBell() {
     if (!S.me) return;
@@ -5696,6 +6033,9 @@
     S.modal = { type: 'bell', tab: isAdmin ? 'approve' : 'incoming' };
     if (!shiftReqReady()) { S.modal.missing = true; renderModal(); return; }
     renderModal();
+    refreshPushState();
+    /* v25: admin_readonly 에게는 스케줄 요청이 내려오지 않으므로 읽음 처리 호출 없음 */
+    if (S.me.role === 'admin_readonly') return;
     Promise.resolve().then(function () { return api.markShiftRequestsRead(S.token, null); }).then(function (res) {
       if (res && res.ok) {
         allShiftRequests().forEach(function (r) { r.unread = false; });
@@ -5990,7 +6330,7 @@
   var TABS_ADMIN = [['schedule', '📅', 'tabSchedule'], ['payroll', '💸', 'tabPayroll'], ['stock', '📦', 'tabStock'], ['orders', '🛒', 'tabOrders'], ['manual', '📖', 'tabManual'], ['recipe', '🥤', 'tabRecipe'], ['staff', '👥', 'tabStaff']];
 
   function headerHtml() {
-    var unread = myUnreadReqs().length;
+    var unread = bellUnreadTotal();
     return '<header class="topbar">' +
       '<div class="topbar-left"><img class="wordmark" src="assets/luke-logo.png" alt="Cafe Luke"></div>' +
       '<div class="topbar-right">' +
@@ -6039,7 +6379,19 @@
       root.innerHTML = loginHtml();
       return;
     }
+    /* v25: 레시피 카테고리 칩 가로 스크롤 위치 보존 — 카테고리를 누르면 render 로 DOM 이 다시 그려져도
+       보던 위치에 머물고, 선택된 칩이 화면 밖이면 scrollIntoView 로만 보정한다. */
+    var prevCats = (root.querySelector ? root.querySelector('#recipe-cats') : null);
+    var prevCatScroll = prevCats ? (prevCats.scrollLeft || 0) : 0;
     root.innerHTML = appHtml();
+    var nextCats = (root.querySelector ? root.querySelector('#recipe-cats') : null);
+    if (nextCats) {
+      try { nextCats.scrollLeft = prevCatScroll; } catch (e4) {}
+      var onChip = nextCats.querySelector ? nextCats.querySelector('.fchip.on') : null;
+      if (onChip && onChip.scrollIntoView) {
+        try { onChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e5) {}
+      }
+    }
   }
 
   /* ---------------------------------------------------------------- events */
@@ -6083,7 +6435,7 @@
       }
       case 'step': stepItem(id, parseInt(el.getAttribute('data-delta'), 10)); break;
       case 'setState': setItemState(id, el.getAttribute('data-state')); break;
-      case 'openPaste': if (isReadonly()) break; S.modal = { type: 'paste', part: S.stockPart, text: '' }; renderModal(); break;
+      case 'openPaste': if (!canEditNow()) break; S.modal = { type: 'paste', part: S.stockPart, text: '' }; renderModal(); break;
       case 'pastePart': if (S.modal) { S.modal.part = el.getAttribute('data-part'); renderModal(); } break;
       case 'applyPaste': applyPaste(); break;
       case 'closeModal': S.modal = null; renderModal(); break;
@@ -6201,6 +6553,14 @@
       case 'cancelRestore': cancelRestoreModal(); break;
       /* v22: 근무 변경 · 긴급 커버 · 🔔 알림 */
       case 'openBell': openBell(); break;
+      case 'enablePush': enablePush(); break;
+      case 'disablePush': disablePush(); break;
+      /* v25: 발주 필요 요약 카드 → 🛒 발주 탭으로 이동 */
+      case 'openOrdersFromBell':
+        if (!isAdminView()) break;
+        S.modal = null; S.tab = 'orders'; S.ordersSeg = 'orders';
+        renderModal(); render();
+        break;
       case 'setBellTab': if (S.modal && S.modal.type === 'bell') { S.modal.tab = el.getAttribute('data-tab'); renderModal(); } break;
       case 'respondReq': respondReq(id, el.getAttribute('data-accept') === '1'); break;
       case 'cancelReq': cancelReq(id); break;

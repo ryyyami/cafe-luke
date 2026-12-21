@@ -1,5 +1,5 @@
-/* Cafe Luke — service worker (app shell cache) */
-var CACHE = 'cafe-luke-v24';
+/* Cafe Luke — service worker (app shell cache + v25 Web Push) */
+var CACHE = 'cafe-luke-v25';
 var SHELL = [
   './',
   './index.html',
@@ -72,6 +72,47 @@ self.addEventListener('fetch', function (event) {
         }
         return res;
       });
+    })
+  );
+});
+
+/* ----- v25: Web Push (OS 푸시 알림) ----- */
+self.addEventListener('push', function (event) {
+  var data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) { data = {}; }
+  }
+  var title = data.title || 'Cafe Luke';
+  var options = {
+    body: data.body || '',
+    icon: './assets/icon-192.png',
+    badge: './assets/icon-192.png',
+    tag: data.tag || undefined,
+    data: { url: data.url || './' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var target = './';
+  try {
+    var d = event.notification.data || {};
+    if (d.url) target = d.url;
+  } catch (e) {}
+  var absUrl = new URL(target, self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url && c.url.indexOf(self.registration.scope) === 0 && 'focus' in c) {
+          return c.focus();
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(absUrl);
+      return null;
     })
   );
 });
