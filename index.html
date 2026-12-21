@@ -172,7 +172,7 @@
   .pos-cashier { background: #111111; }
   .pos-barista { background: var(--orange); }
   .pos-kitchen { background: #7A7F86; }
-  .you { font-size: 9px; background: var(--orange); color: #fff; padding: 2px 5px; border-radius: 999px; margin-left: 5px; vertical-align: middle; font-weight: 800; letter-spacing: .04em; }
+  .you { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 9px; line-height: 1.3; background: #D9480F; color: #fff; padding: 1px 6px; border-radius: 999px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
 
   /* ---------- Block timetable (day view) ---------- */
   .tt-card { padding: 12px 12px 14px; }
@@ -196,13 +196,15 @@
   .tt-time.major { color: #333; font-weight: 800; }
   .tt-time.end { padding-top: 2px; }
   .tt-bg { grid-column: 2 / -1; grid-row: 2 / 26; z-index: 0; pointer-events: none; background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)), linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: 100% var(--hour), calc(100% / var(--cols)) 100%; box-shadow: inset -1px 0 0 var(--line); }
-  .tt-block { position: relative; z-index: 1; margin: 2px 2px 1px 2px; border-radius: 8px; padding: 4px 5px; color: #16181B; overflow: hidden; min-width: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
-  .tt-name { display: block; font-size: 11.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tt-meta { display: block; margin-top: 1px; font-size: 9px; font-weight: 700; line-height: 1.2; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tt-block.mine { background: var(--orange); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 1px 3px rgba(255, 107, 0, .28); }
-  .tt-block.mine .tt-meta { opacity: .92; }
-  .tt-block.mine .you, .wk-block.mine .you { background: #fff; color: var(--orange-dark); }
-  .tt-grid:not([data-cols="4"]) .tt-block { padding: 4px 4px; }
+  .tt-block { position: relative; z-index: 1; margin: 2px 2px 1px 2px; border-radius: 8px; padding: 4px 6px; color: #1e293b; overflow: hidden; min-width: 0; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }
+  /* v23: 이름은 말줄임, YOU 배지는 flex-shrink 0 으로 절대 잘리지 않게 */
+  .tt-name { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 11.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .tt-name-text { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tt-meta { display: block; margin-top: 1px; font-size: 9px; font-weight: 700; line-height: 1.2; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tt-block.mine { box-shadow: inset 0 0 0 2px #1e293b, 0 1px 3px rgba(15, 23, 42, .25); }
+  .tt-block.mine .tt-meta { opacity: .9; }
+  .tt-block.mine .you, .wk-block.mine .you { background: #D9480F; color: #fff; }
+  .tt-grid:not([data-cols="4"]) .tt-block { padding: 4px 5px; }
   .tt-grid:not([data-cols="4"]) .tt-name { font-size: 10.5px; }
   .tt-grid:not([data-cols="4"]) .tt-meta { font-size: 8.5px; }
 
@@ -211,13 +213,14 @@
   .wk-col { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .wk-col-head { display: flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; padding: 0 1px 1px; white-space: nowrap; overflow: hidden; }
   .wk-col-head .pos-dot { width: 6px; height: 6px; }
-  .wk-block { border-radius: 8px; padding: 4px 5px; color: #16181B; min-width: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
-  .wk-b-name { display: block; font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wk-b-meta { display: block; margin-top: 1px; font-size: 8.5px; font-weight: 700; line-height: 1.2; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wk-block.mine { background: var(--orange); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 1px 3px rgba(255, 107, 0, .28); }
-  .wk-block.mine .wk-b-meta { opacity: .92; }
-  .wk-b-name .you { font-size: 7.5px; padding: 1px 3px; margin-left: 2px; }
-  .tt-name .you { font-size: 7.5px; padding: 1px 3px; margin-left: 3px; }
+  .wk-block { border-radius: 8px; padding: 4px 6px; color: #1e293b; min-width: 0; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }
+  .wk-b-name { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .wk-b-name-text { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wk-b-meta { display: block; margin-top: 1px; font-size: 8.5px; font-weight: 700; line-height: 1.2; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wk-block.mine { box-shadow: inset 0 0 0 2px #1e293b, 0 1px 3px rgba(15, 23, 42, .25); }
+  .wk-block.mine .wk-b-meta { opacity: .9; }
+  .wk-b-name .you { font-size: 7.5px; padding: 1px 4px; }
+  .tt-name .you { font-size: 7.5px; padding: 1px 4px; }
 
   .my-card .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
   .my-card h2 { font-size: 13.5px; margin: 0; color: var(--muted); font-weight: 800; }
@@ -337,9 +340,10 @@
   .staff-list { display: flex; flex-direction: column; gap: 10px; }
   .staff-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 14px; box-shadow: 0 1px 2px rgba(17, 17, 17, .03); }
   .staff-card.inactive { background: #F3F3F5; }
-  .staff-card.inactive .avatar { background: #B9BDC4; }
+  .staff-card.inactive .avatar { opacity: .55; }
   .staff-top { display: flex; align-items: center; gap: 10px; }
-  .avatar { width: 40px; height: 40px; border-radius: 12px; background: #111; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; }
+  /* v23: 직원별 고정 파스텔톤 — 동그라미 아바타 배경 = 근무표 블록 색 (배경색은 인라인 style 로 staff.color 를 넣는다) */
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #E5E7EB; color: #1e293b; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08); }
   .staff-mid { flex: 1; min-width: 0; }
   .staff-name { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .badge-orange { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; background: var(--orange-soft); color: var(--orange-dark); border-radius: 5px; padding: 2px 5px; }
@@ -387,10 +391,15 @@
   .login-word { height: 34px; width: auto; display: block; margin-top: 2px; }
   .login-sub { font-size: 12.5px; color: #8A8F96; font-weight: 700; margin: 2px 0 0; letter-spacing: .02em; }
   .login h1 { margin: 4px 0 0; font-size: 19px; font-weight: 800; }
-  .staff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
-  .pick { border: 1px solid var(--line); background: #fff; border-radius: 15px; padding: 11px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; box-shadow: 0 1px 2px rgba(17, 17, 17, .03); }
-  .pick b { font-size: 14px; font-weight: 800; color: #111; line-height: 1.25; }
-  .pick:active { transform: scale(.98); }
+  /* v23: ID + 4자리 PIN 로그인 (이름 목록 버튼 그리드 제거) */
+  .login-id-wrap { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .login-id-input { width: 100%; height: 52px; border: 1px solid #D9DADF; border-radius: 15px; padding: 0 14px; font-size: 17px; font-weight: 700; background: #fff; color: #111; outline: none; text-align: center; letter-spacing: .01em; -webkit-appearance: none; }
+  .login-id-input:focus { border-color: var(--orange); }
+  .login-id-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; background: #F1F1F3; border-radius: 999px; padding: 5px 6px 5px 12px; font-size: 13px; font-weight: 800; color: #222; }
+  .login-id-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+  .login-change-id { border: 0; background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; color: var(--orange-dark); cursor: pointer; flex: 0 0 auto; box-shadow: 0 1px 2px rgba(17, 17, 17, .06); }
+  .login-step { width: 100%; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 2px; }
+  .login-pin-label { font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
   .pin-dots { display: flex; gap: 13px; justify-content: center; margin: 12px 0 2px; }
   .dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #C9CBD1; background: transparent; transition: all .1s; }
   .dot.on { background: #111; border-color: #111; }
@@ -521,11 +530,22 @@
   .req-card { border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #9AA0A6; background: var(--bg); }
   .req-card.cover { background: #FFF5F0; border-left-color: #E11D48; }
   .req-card.swap { background: #F2F6FC; border-left-color: #3B82F6; }
+  /* v23: 1차 스케줄 수정 요청(draft_adjustment) 카드 */
+  .req-card.draft { background: #F5F2FC; border-left-color: #7C3AED; }
+  .req-kind.draft { background: #E9E1FB; color: #5B21B6; }
+  .blk-badge.draft { background: #E9E1FB; color: #5B21B6; }
+  .acct-cur { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .acct-cur b { font-family: var(--mono); font-weight: 800; color: #111; font-size: 14px; overflow-wrap: anywhere; }
+  .req-deadline { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #EEF2FF; color: #3730A3; white-space: nowrap; }
+  .req-deadline.soon { background: #FFF4E0; color: var(--amber); }
+  .req-deadline.closed { background: #FDECEC; color: #C81E1E; }
+  .req-deadline-list { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .req-kind-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .req-kind-btns button { font-size: 11.5px; padding: 0 4px; }
   .req-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .req-kind { font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
   .req-kind.cover { background: #FDE7E1; color: #B42318; }
-  .req-kind.swap { background: #E3EDFB; color: #1D4ED8; }
-  .req-card-when { font-size: 13px; font-weight: 800; color: #111; }
+  .req-kind.swap { background: #E3EDFB; color: #1D4ED8; }  .req-card-when { font-size: 13px; font-weight: 800; color: #111; }
   .req-card-who { font-size: 12px; font-weight: 700; color: #333; }
   .req-card-reason { font-size: 12px; color: #444; font-weight: 600; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
   .req-card-reason em { font-style: normal; color: var(--muted); font-weight: 800; margin-right: 2px; }
@@ -627,6 +647,9 @@
   var I18N = {
     en: {
       appName: 'Cafe Luke', loginSub: 'Cafe Luke team', loginPick: 'Select your name', loginPin: 'Enter your PIN',
+      loginTitle: 'Sign in with your ID', loginIdLabel: 'Staff ID', loginIdPh: 'Enter your ID', loginNext: 'Next',
+      loginChangeId: 'Change ID', loginIdRequired: 'Enter your ID.', loginPinStep: 'Enter your 4-digit PIN',
+      loginInvalid: 'Incorrect ID or PIN. Try again.', loginDemoNote: 'Demo ID — admin_demo · demo_1, PIN 9999 · 5555',
       loginDemoPins: 'Demo PIN — 9999 · 5555',
       wrongPin: 'Incorrect PIN. Try again.', wrongPinLeft: 'Incorrect PIN. {n} tries left.',
       locked: 'Locked after 5 failed tries. Ask the admin to unlock your account.',
@@ -654,7 +677,12 @@
       copyPayBtn: '📋 Copy as text', copyPayDone: 'Copied!', copyPayFail: 'Could not copy', copyPayTotal: 'Total', copyPayAllHead: '4 Weeks Total',
       addStaff: 'Add staff', fieldName: 'Name', fieldRole: 'Role', fieldPin: 'PIN (4 digits)', fieldRate: 'Hourly rate ₱ (optional)',
       roleStaff: 'Staff', roleAdmin: 'Admin',
-      active: 'Active', blocked: 'Former', activeTag: 'Active', blockedTag: 'Former', resetPin: 'Reset PIN', deleteBtn: 'Delete', meWord: 'ME', renameBtn: 'Rename',
+      active: 'Active', blocked: 'Former', activeTag: 'Active', blockedTag: 'Former', resetPin: '🔑 Account', deleteBtn: 'Delete', meWord: 'ME', renameBtn: 'Rename',
+      accountTitle: '🔑 Account · {name}', accountTabPin: 'Reset PIN', accountTabId: 'Change ID', accountCurrentId: 'Current ID',
+      accountNewId: 'New login ID', accountNewIdPh: 'e.g. alex', accountIdRule: '2–32 characters · lowercase letters, numbers, . _ -',
+      accountIdHint: 'Schedules, requests and sessions move to the new ID automatically. If it is your own ID, you stay signed in.',
+      accountPinHint: 'Resetting the PIN also unlocks the account.', accountIdChanged: 'Login ID updated',
+      errBadId: 'Use 2–32 lowercase letters, numbers, . _ or -.', errIdExists: 'That ID is already taken.', errIdSame: 'That is already the ID.',
       lockedBadge: '🔒 Locked',
       staffActiveSeg: 'Active', staffFormerSeg: 'Former', staffFormerEmpty: 'No former staff yet.', staffActiveEmpty: 'No active staff.',
       offboardBtn: 'Deactivate', offboardTitle: 'Deactivate {name}?', offboardDesc: 'Their login is blocked right away and they move to the Former tab. Hire date, phone and notes are kept.', offboardConfirm: 'Deactivate', offboardedToast: '{name} moved to Former',
@@ -741,6 +769,15 @@
       reqKindSwap: 'Shift change', reqKindCover: 'Emergency cover', reqPick: 'Pick your shift',
       reqNoUpcoming: 'No upcoming shifts you can request.', reqShiftPickHint: 'Tap your shift to start a request.', reqChangeShift: 'Change shift',
       reqDeadlinePassed: 'Shift-change requests close 12 hours before your shift starts.',
+      reqDeadlineSwap: 'Closes 12 hours before the shift starts', reqDeadlineDraft: 'Closes Sunday 12:00 PM (noon) before the week starts',
+      reqDeadlineCover: 'No deadline — until the shift starts', reqDeadlineLeft: 'in {t}', reqDeadlineAt: '{when}', reqDeadlineClosed: 'Closed',
+      reqKindDraft: '1st draft fix', reqSubmitDraft: 'Send to admin',
+      reqDraftHint: 'Ask the admin directly to adjust your shift in next week\'s first-draft schedule. No other staff approval is needed.',
+      reqDraftWeekOnly: '1st draft fixes only apply to next week\'s schedule.',
+      reqDraftDeadlinePassed: '1st draft fixes close Sunday 12:00 PM (noon) before the week starts.',
+      reqErrDraftWeek: 'Only next week\'s schedule can be adjusted.', reqErrDraftDeadline: '1st draft fixes close Sunday 12:00 PM before the week starts.',
+      adminDraftHint: 'Approving does not change the app schedule. Edit the Google Sheet, then run sheet sync — it becomes Applied.',
+      blkDraftIn: 'Draft fix',
       reqSwapHint: 'Swap your shift time with another same-position shift. The first candidate to accept is matched, then the admin approves it.',
       reqCandidates: 'Candidate shifts (choose one or more)', reqNoCandidates: 'No same-position shifts to swap with.',
       reqReason: 'Reason (required · visible to admin only)', reqReasonPh: 'e.g. Clinic appointment, family event…',
@@ -780,6 +817,9 @@
     },
     ko: {
       appName: 'Cafe Luke', loginSub: '카페 루크', loginPick: '이름 선택', loginPin: 'PIN 입력',
+      loginTitle: '아이디로 로그인', loginIdLabel: '직원 아이디', loginIdPh: 'Enter your ID', loginNext: '다음',
+      loginChangeId: '아이디 변경', loginIdRequired: '아이디를 입력해 주세요.', loginPinStep: '4자리 PIN을 입력하세요',
+      loginInvalid: '아이디 또는 PIN이 맞지 않아요. 다시 시도해 주세요.', loginDemoNote: '데모 아이디 — admin_demo · demo_1, PIN 9999 · 5555',
       loginDemoPins: '데모 PIN — 9999 · 5555',
       wrongPin: 'PIN이 맞지 않아요. 다시 시도해 주세요.', wrongPinLeft: 'PIN이 맞지 않아요. {n}번 남았어요.',
       locked: '5회 실패로 잠겼어요. 관리자에게 잠금 해제를 요청해 주세요.',
@@ -807,7 +847,12 @@
       copyPayBtn: '📋 텍스트로 복사하기', copyPayDone: '복사됐어요!', copyPayFail: '복사하지 못했어요', copyPayTotal: '총합계', copyPayAllHead: '4주 전체',
       addStaff: '직원 추가', fieldName: '이름', fieldRole: '역할', fieldPin: 'PIN (4자리)', fieldRate: '시급 ₱ (선택)',
       roleStaff: '직원', roleAdmin: '관리자',
-      active: '재직 중', blocked: '퇴사자', activeTag: '활성', blockedTag: '퇴사', resetPin: 'PIN 초기화', deleteBtn: '삭제', meWord: '나', renameBtn: '이름 변경',
+      active: '재직 중', blocked: '퇴사자', activeTag: '활성', blockedTag: '퇴사', resetPin: '🔑 계정 변경', deleteBtn: '삭제', meWord: '나', renameBtn: '이름 변경',
+      accountTitle: '🔑 계정 변경 · {name}', accountTabPin: 'PIN 초기화', accountTabId: '아이디 변경', accountCurrentId: '현재 아이디',
+      accountNewId: '새 로그인 아이디', accountNewIdPh: '예: alex', accountIdRule: '2~32자 · 영문 소문자, 숫자, . _ -',
+      accountIdHint: '근무표·요청·세션 기록까지 새 아이디로 안전하게 옮겨져요. 본인 아이디를 바꿔도 지금 로그인은 그대로 유지돼요.',
+      accountPinHint: 'PIN을 초기화하면 잠금도 함께 해제돼요.', accountIdChanged: '아이디를 바꿨어요',
+      errBadId: '영문 소문자·숫자·. _ - 로 2~32자만 가능해요.', errIdExists: '이미 쓰고 있는 아이디예요.', errIdSame: '이미 같은 아이디예요.',
       lockedBadge: '🔒 잠김',
       staffActiveSeg: '재직 중', staffFormerSeg: '퇴사자', staffFormerEmpty: '퇴사한 직원이 없어요', staffActiveEmpty: '재직 중인 직원이 없어요',
       offboardBtn: '퇴사 처리', offboardTitle: '{name} 퇴사 처리할까요?', offboardDesc: '로그인이 즉시 차단되고 퇴사자 탭으로 옮겨져요. 입사일·전화번호·메모는 그대로 보관돼요.', offboardConfirm: '퇴사 처리', offboardedToast: '{name} 퇴사 처리했어요',
@@ -894,6 +939,15 @@
       reqKindSwap: '타임 변경', reqKindCover: '긴급 커버', reqPick: '근무 선택',
       reqNoUpcoming: '신청할 수 있는 다가오는 근무가 없어요.', reqShiftPickHint: '근무를 눌러 요청을 시작하세요.', reqChangeShift: '근무 바꾸기',
       reqDeadlinePassed: '근무 시작 12시간 전이 지나 타임 변경을 신청할 수 없어요.',
+      reqDeadlineSwap: '근무 시작 12시간 전 마감', reqDeadlineDraft: '해당 주차 시작 전 일요일 정오 12:00 마감',
+      reqDeadlineCover: '마감 없음 · 근무 시작 전까지', reqDeadlineLeft: '{t} 남음', reqDeadlineAt: '{when} 마감', reqDeadlineClosed: '마감됨',
+      reqKindDraft: '1차 스케줄 수정 요청', reqSubmitDraft: '관리자에게 전송',
+      reqDraftHint: '다음 주 1차 스케줄을 관리자에게 직접 수정 요청해요. 다른 직원 동의 없이 바로 관리자 승인으로 올라가요.',
+      reqDraftWeekOnly: '1차 스케줄 수정 요청은 다음 주 근무표에만 보낼 수 있어요.',
+      reqDraftDeadlinePassed: '1차 스케줄 수정 요청은 해당 주차 시작 전 일요일 정오(12:00 PM)에 마감돼요.',
+      reqErrDraftWeek: '다음 주 근무표만 수정 요청할 수 있어요.', reqErrDraftDeadline: '1차 스케줄 수정 요청은 해당 주차 전 일요일 정오에 마감돼요.',
+      adminDraftHint: '승인해도 앱 스케줄은 바뀌지 않아요. 구글 시트를 수정하고 시트 동기화를 누르면 반영 완료로 바뀌어요.',
+      blkDraftIn: '수정요청',
       reqSwapHint: '같은 포지션의 다른 근무와 근무시간을 맞바꿔요. 후보 중 가장 먼저 수락한 1명과 매칭되고, 관리자 승인 후 시트에 반영돼요.',
       reqCandidates: '후보 근무 선택 (여러 명 가능)', reqNoCandidates: '같은 포지션에 바꿀 수 있는 상대 근무가 없어요.',
       reqReason: '사유 (필수 · 관리자만 볼 수 있어요)', reqReasonPh: '예: 병원 진료, 가족 행사…',
@@ -969,8 +1023,7 @@
     staffSub: 'active',
     staffPos: 'all',
     modal: null,
-    login: { staff: null, pin: '', error: '', busy: false, shake: false },
-    staffList: [],
+    login: { id: '', step: 'id', pin: '', error: '', busy: false, shake: false },
     bootError: ''
   };
 
@@ -1141,19 +1194,37 @@
     });
     return parts.join(' / ');
   }
-  /* staff color coding for schedule blocks (same pastel family as Cafe Schedule) */
-  var STAFF_COLORS = {
-    Taylor: '#D9EAD3', Casey: '#FFF2CC', Sam: '#FFE4F0', Quinn: '#6D9EEB',
-    Jordan: '#C9DAF8', 'Demo 11': '#E6B8AF', Alex: '#F4CCCC', Avery: '#EAD1DC',
-    Morgan: '#D9D2E9', Jamie: '#EA9999', Riley: '#FCE5CD', Manager: '#E5E7EB'
-  };
-  var STAFF_PALETTE = ['#D9EAD3', '#FFF2CC', '#FFE4F0', '#C9DAF8', '#EAD1DC', '#D9D2E9', '#F4CCCC', '#FCE5CD', '#CFE2F3', '#E6B8AF', '#D5A6BD', '#EA9999', '#6D9EEB'];
-  function staffColor(name) {
-    var n = String(name || '').trim();
-    if (STAFF_COLORS[n]) return STAFF_COLORS[n];
+  /* v23: 직원별 고정 파스텔톤 — DB 가 내려주는 staff_colors / shifts[].color 를 그대로 쓴다 (공개 코드에 실명 하드코딩 없음) */
+  var STAFF_PALETTE = ['#FFDDBE', '#FFD1DC', '#CDEBC5', '#C9E2FF', '#E0D5FF', '#FFF0B3', '#B8F0E4', '#F1CCF5', '#DCEFA9', '#C4E9F2', '#FFD1C7', '#D1D8FF'];
+  var staffColorCache = { ref: null, byId: {}, byName: {} };
+  function staffColorMaps() {
+    var data = S.data;
+    if (staffColorCache.ref === data) return staffColorCache;
+    var byId = {}, byName = {};
+    var list = (data && Array.isArray(data.staff_colors)) ? data.staff_colors : [];
+    if (!list.length && data && Array.isArray(data.staff)) list = data.staff;
+    list.forEach(function (sc) {
+      if (!sc || !sc.color) return;
+      if (sc.id) byId[sc.id] = sc.color;
+      if (sc.name) byName[String(sc.name).trim().toLowerCase()] = sc.color;
+    });
+    staffColorCache = { ref: data, byId: byId, byName: byName };
+    return staffColorCache;
+  }
+  function staffColor(nameOrId, staffId) {
+    var m = staffColorMaps();
+    if (staffId && m.byId[staffId]) return m.byId[staffId];
+    var key = String(nameOrId || '').trim();
+    var lk = key.toLowerCase();
+    if (m.byName[lk]) return m.byName[lk];
+    if (m.byId[key]) return m.byId[key];
     var h = 0;
-    for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
     return STAFF_PALETTE[h % STAFF_PALETTE.length];
+  }
+  function blockColorOf(sh) {
+    if (sh && sh.color) return sh.color;
+    return staffColor(sh && sh.name, sh && sh.staff_id);
   }
   function schedHour(k) { return (7 + k) % 24; }
   function schedHourText(k) { return pad2(schedHour(k)) + ':00'; }
@@ -1220,6 +1291,7 @@
     updateStaffPin: function (token, staffId, newPin, currentPin) { return rpc('update_staff_pin', { p_token: token, p_staff_id: staffId, p_new_pin: newPin, p_current_pin: currentPin == null ? null : currentPin }); },
     addStaff: function (token, name, role, pin, hourlyRate) { return rpc('add_staff', { p_token: token, p_name: name, p_role: role, p_pin: pin, p_hourly_rate: hourlyRate }); },
     updateStaffName: function (token, staffId, name) { return rpc('update_staff_name', { p_token: token, p_staff_id: staffId, p_name: name }); },
+    updateStaffId: function (token, oldId, newId) { return rpc('update_staff_id', { p_token: token, p_old_id: oldId, p_new_id: newId }); },
     updateStaffProfile: function (token, staffId, hireDate, phone, notes, positions, availability) { return rpc('update_staff_profile', { p_token: token, p_staff_id: staffId, p_hire_date: hireDate == null ? null : hireDate, p_phone: phone == null ? null : phone, p_notes: notes == null ? null : notes, p_positions: positions == null ? null : positions, p_availability: availability == null ? null : availability }); },
     deleteStaff: function (token, staffId) { return rpc('delete_staff', { p_token: token, p_staff_id: staffId }); },
     updateStaffRate: function (token, staffId, rate) { return rpc('update_staff_rate', { p_token: token, p_staff_id: staffId, p_hourly_rate: rate }); },
@@ -1258,6 +1330,9 @@
     },
     createCoverRequest: function (token, dayIso, pos, startIdx, endIdx, coverType, coverHours, reason, targetId) {
       return rpc('create_cover_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_cover_type: coverType, p_cover_hours: coverHours, p_reason: reason, p_target_id: targetId == null ? null : targetId });
+    },
+    createDraftAdjustmentRequest: function (token, dayIso, pos, startIdx, endIdx, reason) {
+      return rpc('create_draft_adjustment_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_reason: reason });
     },
     respondShiftRequest: function (token, id, accept) { return rpc('respond_shift_request', { p_token: token, p_id: Number(id), p_accept: !!accept }); },
     cancelShiftRequest: function (token, id) { return rpc('cancel_shift_request', { p_token: token, p_id: Number(id) }); },
@@ -1308,6 +1383,32 @@
     }
     return null;
   }
+  /* v23: 1차 스케줄 수정 요청 마감 = 대상 주차 시작 전 일요일 정오 12:00 PM (Asia/Manila) */
+  function weekMondayOfDay(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return null;
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    var off = (d.getDay() + 6) % 7;
+    var m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - off);
+    return m.getFullYear() + '-' + pad2(m.getMonth() + 1) + '-' + pad2(m.getDate());
+  }
+  function dayStartMs(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return NaN;
+    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime();
+  }
+  function draftDeadlineMs(dayIso) {
+    var ws = weekMondayOfDay(dayIso);
+    if (!ws) return NaN;
+    return dayStartMs(ws) - 12 * 3600000;
+  }
+  function draftDeadlineOk(dayIso) {
+    var today = demoManilaToday();
+    var curWk = weekMondayOfDay(today), wk = weekMondayOfDay(dayIso);
+    if (!wk || !curWk || wk <= curWk) return false;
+    var dl = draftDeadlineMs(dayIso);
+    return isFinite(dl) && Date.now() <= dl;
+  }
   function demoHoursText(h) { var v = Math.round(Number(h || 0) * 100) / 100; return String(v); }
   function demoCoverTypeLabel(type, hours) {
     var h = demoHoursText(hours);
@@ -1343,19 +1444,21 @@
   var demo = {
     fresh: function () {
       var db = {
-        demoVersion: 22,
-        staff: DEMO_SEED.staff.map(function (s) {
+        demoVersion: 23,
+        staff: DEMO_SEED.staff.map(function (s, si) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
             hire_date: s.hire_date || null, phone: s.phone || null, notes: s.notes || null,
             positions: cleanStaffPositions(s.positions),
             availability: cleanAvailability(s.availability),
+            color: s.color || STAFF_PALETTE[si % STAFF_PALETTE.length],
             is_active: true,
             failed_attempts: 0, locked_until: null,
             sort_order: s.sort_order, created_at: new Date().toISOString(),
             pin: s.role === 'admin' ? DEMO_SEED.defaultPins.admin : DEMO_SEED.defaultPins.staff
           };
         }),
+        staff_id_alias: {},
         items: DEMO_SEED.items.map(function (it) {
           var c = JSON.parse(JSON.stringify(it));
           c.qty = null; c.state = 'unknown'; c.updated_at = null; c.updated_by_name = null;
@@ -1431,6 +1534,18 @@
               if (!db.shift_request_reads || typeof db.shift_request_reads !== 'object' || Array.isArray(db.shift_request_reads)) db.shift_request_reads = {};
               if (!db.next_shift_request_id) db.next_shift_request_id = db.shift_requests.reduce(function (m, r) { return Math.max(m, Number(r.id) || 0); }, 0) + 1;
               db.demoVersion = 22;
+              this.save(db);
+            }
+            /* v23: 직원별 파스텔 컬러 · 아이디 변경 별칭 저장소 추가 */
+            if (!db.demoVersion || db.demoVersion < 23) {
+              (db.staff || []).forEach(function (s, si) {
+                if (!s.color) {
+                  var cdef = (DEMO_SEED.staff || []).filter(function (x) { return x.id === s.id; })[0];
+                  s.color = (cdef && cdef.color) || STAFF_PALETTE[si % STAFF_PALETTE.length];
+                }
+              });
+              if (!db.staff_id_alias || typeof db.staff_id_alias !== 'object' || Array.isArray(db.staff_id_alias)) db.staff_id_alias = {};
+              db.demoVersion = 23;
               this.save(db);
             }
             if (!Array.isArray(db.docs)) {
@@ -1531,14 +1646,18 @@
   }
   var demoApi = {
     listStaffPublic: function () {
-      var db = demo.load();
-      return db.staff.filter(function (s) { return s.is_active; })
-        .sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0) || a.name.localeCompare(b.name); })
-        .map(function (s) { return { id: s.id, name: s.name }; });
+      /* v23: 이름 목록 비활성 (서버 list_staff_public revoke all 와 동일) */
+      return [];
     },
     login: function (id, pin) {
       var db = demo.load();
-      var st = db.staff.filter(function (s) { return s.id === id; })[0];
+      var key = String(id == null ? '' : id).trim().toLowerCase();
+      var st = null;
+      if (key) {
+        var cands = db.staff.filter(function (s) { return s.id === key || String(s.name || '').trim().toLowerCase() === key; });
+        cands.sort(function (a, b) { return (b.id === key ? 1 : 0) - (a.id === key ? 1 : 0); });
+        st = cands[0] || null;
+      }
       if (!st) return { ok: false, error: 'invalid_credentials' };
       if (!st.is_active) return { ok: false, error: 'inactive' };
       var until = st.locked_until, nowMs = Date.now();
@@ -1559,7 +1678,7 @@
         return { ok: false, error: 'invalid_pin', failed_attempts: f, attempts_left: Math.max(0, 5 - f) };
       }
       st.failed_attempts = 0; st.locked_until = null; demo.save(db);
-      return { ok: true, token: 'demo:' + st.id, staff: { id: st.id, name: st.name, role: st.role } };
+      return { ok: true, token: 'demo:' + st.id, staff: { id: st.id, name: st.name, role: st.role, color: st.color || null } };
     },
     getAppData: function (token) {
       var db = demo.load();
@@ -1568,8 +1687,10 @@
       demoExpireShiftRequests(db);
       demo.save(db);
       var isAdmin = me.role === 'admin';
-      var nameById = {};
-      db.staff.forEach(function (s) { nameById[s.id] = s.name; });
+      var nameById = {}, colorById = {}, alias = db.staff_id_alias || {};
+      function resolveId(sid) { var seen = 0; while (sid && alias[sid] && seen++ < 20) sid = alias[sid]; return sid; }
+      db.staff.forEach(function (s) { nameById[s.id] = s.name; if (s.color) colorById[s.id] = s.color; });
+      var staffColors = db.staff.filter(function (s) { return s.color; }).map(function (s) { return { id: s.id, name: s.name, color: s.color }; });
       var weeksOut = DEMO_SEED.weeks.map(function (w) {
         return {
           week_start: w.week_start, week_label: w.week_label, week_range: w.week_range,
@@ -1577,11 +1698,12 @@
             return {
               iso: d.iso, short: d.short, md: d.md, full: d.full, off: d.off,
               shifts: (d.shifts || []).map(function (sh) {
-                if (sh.staff_id && nameById[sh.staff_id]) {
-                  return { pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: nameById[sh.staff_id], staff_id: sh.staff_id };
+                var sid = resolveId(sh.staff_id);
+                if (sid && nameById[sid]) {
+                  return { pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: nameById[sid], staff_id: sid, color: colorById[sid] || null };
                 }
-                if (sh.staff_id) {
-                  return { pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: sh.name, staff_id: null };
+                if (sid) {
+                  return { pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: sh.name, staff_id: null, color: null };
                 }
                 return sh;
               })
@@ -1591,7 +1713,8 @@
       });
       var out = {
         ok: true,
-        me: { id: me.id, name: me.name, role: me.role },
+        me: { id: me.id, name: me.name, role: me.role, color: me.color || null },
+        staff_colors: staffColors,
         weeks: weeksOut,
         suppliers: (db.suppliers && db.suppliers.length ? db.suppliers : DEMO_SEED.suppliers).map(function (s) { return { part: s.part, id: s.id, name: s.name, group: s.group == null ? null : s.group, where: s.where, sort_order: s.sort_order }; }),
         items: db.items.filter(function (i) { return i.is_active !== false; }).map(function (i) { return demoPublicItem(i, isAdmin); }),
@@ -1612,8 +1735,16 @@
         var seen = myReads[r.id];
         var unreadBase = !(seen && new Date(seen).getTime() >= new Date(r.updated_at || 0).getTime());
         var concern = false;
-        if (isAdmin) concern = ['accepted', 'applied', 'mismatch', 'confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
-        else if (r.requester_id === me.id) concern = ['accepted', 'approved_pending_sheet', 'applied', 'mismatch', 'rejected', 'confirmed', 'declined', 'cancelled', 'expired'].indexOf(r.status) !== -1;
+        if (isAdmin) {
+          concern = r.kind === 'draft_adjustment'
+            ? ['accepted', 'approved_pending_sheet', 'applied', 'rejected'].indexOf(r.status) !== -1
+            : ['accepted', 'applied', 'mismatch', 'confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
+        }
+        else if (r.requester_id === me.id) {
+          concern = r.kind === 'draft_adjustment'
+            ? ['approved_pending_sheet', 'applied', 'mismatch', 'rejected', 'cancelled'].indexOf(r.status) !== -1
+            : ['accepted', 'approved_pending_sheet', 'applied', 'mismatch', 'rejected', 'confirmed', 'declined', 'cancelled', 'expired'].indexOf(r.status) !== -1;
+        }
         else concern = (r.target_id === me.id && r.status === 'pending');
         o.unread = !!(unreadBase && concern);
         if (isAdmin || r.requester_id === me.id) o.reason = r.reason;
@@ -1622,7 +1753,7 @@
       if (isAdmin) {
         out.staff = db.staff.map(function (s) {
           var locked = !!(s.locked_until && (s.locked_until === 'infinity' || new Date(s.locked_until).getTime() > Date.now()));
-          return { id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
+          return { id: s.id, name: s.name, role: s.role, color: s.color || null, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
         });
         out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests);
         out.orders = computeOrders(out.items, out.suppliers);
@@ -1696,14 +1827,48 @@
       if (role !== 'admin' && role !== 'staff') return { ok: false, error: 'bad_role' };
       if (!/^\d{4}$/.test(String(pin || ''))) return { ok: false, error: 'pin_format' };
       if (db.staff.some(function (s) { return s.name.toLowerCase() === nm.toLowerCase(); })) return { ok: false, error: 'name_exists' };
-      var base = nm.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'staff';
+      var base = nm.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 28) || 'staff';
+      if (base.length < 2) base = 'staff' + (base ? '_' + base : '');
       var id = base, n = 1;
-      while (db.staff.some(function (s) { return s.id === id; })) { n++; id = base + '_' + n; }
+      while (db.staff.some(function (s) { return s.id === id; })) { n++; id = base.slice(0, 28) + '_' + n; }
       var maxSort = db.staff.reduce(function (m, s) { return Math.max(m, s.sort_order || 0); }, 0);
-      var st = { id: id, name: nm, role: role, hourly_rate: Number(hourlyRate || 0), positions: [], availability: cleanAvailability(), is_active: true, failed_attempts: 0, locked_until: null, sort_order: maxSort + 1, created_at: new Date().toISOString(), pin: String(pin) };
+      /* v23: 파스텔 팔레트에서 가장 적게 쓰인 색을 자동 배정 (SQL add_staff 와 동일) */
+      var color = STAFF_PALETTE.slice().sort(function (a, b) {
+        var ca = db.staff.filter(function (s) { return s.color === a; }).length, cb = db.staff.filter(function (s) { return s.color === b; }).length;
+        return ca - cb || STAFF_PALETTE.indexOf(a) - STAFF_PALETTE.indexOf(b);
+      })[0];
+      var st = { id: id, name: nm, role: role, hourly_rate: Number(hourlyRate || 0), positions: [], availability: cleanAvailability(), color: color, is_active: true, failed_attempts: 0, locked_until: null, sort_order: maxSort + 1, created_at: new Date().toISOString(), pin: String(pin) };
       db.staff.push(st);
       demo.save(db);
-      return { ok: true, staff: { id: st.id, name: st.name, role: st.role, hourly_rate: st.hourly_rate, positions: [], availability: cleanAvailability(), is_active: true, is_locked: false, failed_attempts: 0, sort_order: st.sort_order } };
+      return { ok: true, staff: { id: st.id, name: st.name, role: st.role, color: st.color, hourly_rate: st.hourly_rate, positions: [], availability: cleanAvailability(), is_active: true, is_locked: false, failed_attempts: 0, sort_order: st.sort_order } };
+    },
+    updateStaffId: function (token, oldId, newId) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var oid = String(oldId == null ? '' : oldId).trim();
+      var nid = String(newId == null ? '' : newId).trim().toLowerCase();
+      if (!/^[a-z0-9_.-]{2,32}$/.test(nid)) return { ok: false, error: 'bad_id' };
+      var oldSt = db.staff.filter(function (s) { return s.id === oid; })[0];
+      if (!oldSt) return { ok: false, error: 'not_found' };
+      var isSelf = me.id === oid;
+      if (nid === oid) return { ok: true, staff_id: nid, old_id: oid, new_id: nid, self: isSelf, unchanged: true };
+      if (db.staff.some(function (s) { return s.id === nid; })) return { ok: false, error: 'id_exists' };
+      oldSt.id = nid;
+      (db.shift_requests || []).forEach(function (r) {
+        if (r.requester_id === oid) r.requester_id = nid;
+        if (r.target_id === oid) r.target_id = nid;
+      });
+      if (db.shift_request_reads && db.shift_request_reads[oid]) { db.shift_request_reads[nid] = db.shift_request_reads[oid]; delete db.shift_request_reads[oid]; }
+      (db.docs || []).forEach(function (d) { if (d.updated_by === oid) d.updated_by = nid; });
+      (db.catalog || []).forEach(function (c) { if (c.updated_by === oid) c.updated_by = nid; });
+      if ((db.items || []).some(function (it) { return it.updated_by === oid; })) db.items.forEach(function (it) { if (it.updated_by === oid) it.updated_by = nid; });
+      /* DEMO_SEED 근무표의 staff_id 를 새 아이디로 이어준다 */
+      db.staff_id_alias = db.staff_id_alias || {};
+      db.staff_id_alias[oid] = nid;
+      Object.keys(db.staff_id_alias).forEach(function (k) { if (db.staff_id_alias[k] === oid) db.staff_id_alias[k] = nid; });
+      demo.save(db);
+      return { ok: true, staff_id: nid, old_id: oid, new_id: nid, self: isSelf, token: isSelf ? 'demo:' + nid : null };
     },
     updateStaffName: function (token, staffId, name) {
       var db = demo.load();
@@ -2045,6 +2210,28 @@
       demo.save(db);
       return { ok: true, request_id: id, target_id: tst.id, target_name: tst.name, cover_hours: h, expires_at: new Date(expires).toISOString() };
     },
+    createDraftAdjustmentRequest: function (token, dayIso, pos, startIdx, endIdx, reason) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      demoExpireShiftRequests(db);
+      var rs = String(reason == null ? '' : reason).trim();
+      if (!rs) return { ok: false, error: 'reason_required' };
+      if (rs.length > 500) return { ok: false, error: 'reason_too_long' };
+      if (['Back-Up', 'Cashier', 'Barista', 'Kitchen'].indexOf(pos) === -1) return { ok: false, error: 'bad_shift' };
+      startIdx = Number(startIdx); endIdx = Number(endIdx);
+      if (!(startIdx >= 0) || endIdx > 24 || endIdx <= startIdx) return { ok: false, error: 'bad_shift' };
+      var curWk = weekMondayOfDay(demoManilaToday()), wk = weekMondayOfDay(dayIso);
+      if (!wk || !curWk || wk <= curWk) return { ok: false, error: 'not_next_week' };
+      if (Date.now() > draftDeadlineMs(dayIso)) return { ok: false, error: 'deadline_passed' };
+      var mine = demoAllShifts().filter(function (x) { return x.day_iso === dayIso && x.pos === pos && x.start === startIdx && x.end === endIdx && x.staff_id === me.id; })[0];
+      if (!mine) return { ok: false, error: 'not_my_shift' };
+      if ((db.shift_requests || []).some(function (r) { return r.requester_id === me.id && r.kind === 'draft_adjustment' && r.day_iso === dayIso && r.pos === pos && r.start_idx === startIdx && r.end_idx === endIdx && ['accepted', 'approved_pending_sheet', 'mismatch'].indexOf(r.status) !== -1; })) return { ok: false, error: 'duplicate' };
+      var id = db.next_shift_request_id++, nowIso = new Date().toISOString();
+      db.shift_requests.push({ id: id, request_group_id: 'grp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), kind: 'draft_adjustment', cover_type: null, requester_id: me.id, requester_name: me.name, day_iso: dayIso, pos: pos, start_idx: startIdx, end_idx: endIdx, target_id: null, target_name: '', target_day_iso: null, target_start_idx: null, target_end_idx: null, cover_hours: null, reason: rs, status: 'accepted', expires_at: null, responded_at: null, approved_at: null, applied_at: null, created_at: nowIso, updated_at: nowIso });
+      demo.save(db);
+      return { ok: true, request_id: id, status: 'accepted', deadline: new Date(draftDeadlineMs(dayIso)).toISOString() };
+    },
     respondShiftRequest: function (token, id, accept) {
       var db = demo.load();
       var me = demo.me(token, db);
@@ -2052,7 +2239,8 @@
       demoExpireShiftRequests(db);
       var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
       if (!r) return { ok: false, error: 'not_found' };
-      if (r.target_id !== me.id) return { ok: false, error: 'forbidden' };
+      /* v23: 상대 직원이 없는 요청(1차 스케줄 수정)에는 응답할 수 없다 */
+      if ((r.kind !== 'shift_swap' && r.kind !== 'cover') || !r.target_id || r.target_id !== me.id) return { ok: false, error: 'forbidden' };
       if (r.status !== 'pending') return { ok: false, error: 'invalid_status', status: r.status };
       var nowIso = new Date().toISOString();
       if (r.kind === 'cover') {
@@ -2104,7 +2292,7 @@
       demoExpireShiftRequests(db);
       var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
       if (!r) return { ok: false, error: 'not_found' };
-      if (r.kind !== 'shift_swap') return { ok: false, error: 'not_approvable' };
+      if (r.kind !== 'shift_swap' && r.kind !== 'draft_adjustment') return { ok: false, error: 'not_approvable' };
       if (r.status !== 'accepted') return { ok: false, error: 'invalid_status', status: r.status };
       var nowIso = new Date().toISOString();
       r.status = approve ? 'approved_pending_sheet' : 'rejected'; r.approved_at = nowIso; r.updated_at = nowIso;
@@ -2564,15 +2752,6 @@
       return false;
     }).catch(function (e) { S.bootError = e && e.message ? e.message : ''; return false; });
   }
-  function loadStaffList() {
-    return api.listStaffPublic().then(function (list) {
-      S.staffList = Array.isArray(list) ? list : [];
-      S.bootError = '';
-    }).catch(function (e) {
-      S.staffList = [];
-      S.bootError = (e && e.message) || 'network';
-    });
-  }
   function boot() {
     S.booting = true; S.bootError = '';
     render();
@@ -2582,46 +2761,53 @@
     if (saved) {
       S.token = saved;
       chain = tryLoadData().then(function (ok) {
-        if (!ok) { S.token = null; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} return loadStaffList(); }
+        if (!ok) { S.token = null; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
       });
-    } else {
-      chain = loadStaffList();
     }
     chain.then(function () { S.booting = false; render(); }).catch(function () { S.booting = false; render(); });
   }
   function handleUnauthorized() {
     S.token = null; S.me = null; S.data = null; S.modal = null;
     S.lang = 'en';
+    S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     renderModal(); render();
-    loadStaffList().then(function () { render(); });
     toast(t('sessionExpired'));
   }
   function doLogout() {
     var tk = S.token;
     S.token = null; S.me = null; S.data = null; S.modal = null;
     S.lang = 'en';
+    S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     renderModal(); render();
-    Promise.resolve().then(function () { return tk ? api.logout(tk) : null; }).catch(function () {}).then(loadStaffList).then(function () { render(); });
+    Promise.resolve().then(function () { return tk ? api.logout(tk) : null; }).catch(function () {}).then(function () { render(); });
   }
 
-  /* ---------------------------------------------------------------- login actions */
-  function loginPick(id) {
-    var st = S.staffList.filter(function (s) { return s.id === id; })[0];
-    if (!st) return;
-    S.login = { staff: st, pin: '', error: '', busy: false, shake: false };
+  /* ---------------------------------------------------------------- login actions (v23: ID + 4자리 PIN) */
+  function loginContinue() {
+    var L = S.login;
+    if (L.busy) return;
+    var idv = String(L.id || '').trim();
+    if (!idv) { L.error = t('loginIdRequired'); render(); return; }
+    L.id = idv; L.step = 'pin'; L.pin = ''; L.error = ''; L.shake = false;
+    render();
+  }
+  function loginChangeId() {
+    var L = S.login;
+    if (L.busy) return;
+    L.step = 'id'; L.pin = ''; L.error = ''; L.shake = false;
     render();
   }
   function loginDigit(d) {
-    if (!S.login.staff || S.login.busy || S.login.pin.length >= 4) return;
+    if (S.login.step !== 'pin' || S.login.busy || S.login.pin.length >= 4) return;
     S.login.pin += String(d);
     S.login.error = '';
     render();
     if (S.login.pin.length === 4) setTimeout(submitLogin, 140);
   }
   function loginDel() {
-    if (!S.login.staff || S.login.busy) return;
+    if (S.login.step !== 'pin' || S.login.busy) return;
     S.login.pin = S.login.pin.slice(0, -1);
     S.login.error = '';
     render();
@@ -2641,14 +2827,16 @@
       if (res && res.attempts_left != null) return tfmt('wrongPinLeft', { n: res.attempts_left });
       return t('wrongPin');
     }
-    if (code === 'invalid_credentials') return t('wrongPin');
+    if (code === 'invalid_credentials') return t('loginInvalid');
     return t('errGeneric') + (code ? ' (' + code + ')' : '');
   }
   function submitLogin() {
     var L = S.login;
-    if (!L.staff || L.busy || L.pin.length !== 4) return;
+    if (L.step !== 'pin' || L.busy || L.pin.length !== 4) return;
+    var loginId = String(L.id || '').trim();
+    if (!loginId) { loginChangeId(); return; }
     L.busy = true;
-    api.login(L.staff.id, L.pin).then(function (res) {
+    api.login(loginId, L.pin).then(function (res) {
       if (!res || res.ok !== true) {
         L.busy = false; L.pin = ''; L.shake = true; L.error = loginErrorText(res && res.error, res);
         render();
@@ -2659,7 +2847,7 @@
       try { localStorage.setItem(TOKEN_KEY, res.token); } catch (e) {}
       return tryLoadData().then(function (ok) {
         if (!ok) throw new Error('load failed');
-        S.login = { staff: null, pin: '', error: '', busy: false, shake: false };
+        S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
         S.booting = false;
         render();
       });
@@ -2818,6 +3006,8 @@
       case 'pin_format': return t('errPin');
       case 'bad_rate': return t('errRate');
       case 'bad_name': return t('errName');
+      case 'bad_id': return t('errBadId');
+      case 'id_exists': return t('errIdExists');
       case 'wrong_current_pin': return t('errCurPin');
       case 'forbidden': return t('errForbidden');
       case 'last_admin': return t('errLastAdmin');
@@ -3091,7 +3281,7 @@
     });
   }
   function submitPin() {
-    var m = S.modal; if (!m || m.type !== 'pin') return;
+    var m = S.modal; if (!m || (m.type !== 'pin' && m.type !== 'account')) return;
     var newEl = $('m-newpin'), curEl = $('m-curpin'), btn = $('m-submit');
     var newPin = newEl ? newEl.value.trim() : '';
     var curPin = m.self && curEl ? curEl.value.trim() : null;
@@ -3108,6 +3298,29 @@
     }).catch(function (e) {
       if (btn) btn.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  /* v23: 🔑 계정 변경 모달 — 아이디 변경 탭 저장 (update_staff_id RPC) */
+  function submitStaffId() {
+    var m = S.modal; if (!m || m.type !== 'account') return;
+    var el = $('m-newid'), btn = $('m-submit');
+    var nid = String(el ? el.value : '').trim().toLowerCase();
+    modalFail('');
+    if (!/^[a-z0-9_.-]{2,32}$/.test(nid)) return modalFail(t('errBadId'));
+    if (nid === m.targetId) return modalFail(t('errIdSame'));
+    if (btn) btn.disabled = true;
+    api.updateStaffId(S.token, m.targetId, nid).then(function (res) {
+      if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(errorText(res && res.error)); }
+      if (res.token) { S.token = res.token; try { localStorage.setItem(TOKEN_KEY, res.token); } catch (e0) {} }
+      if (S.me && res.self) S.me.id = nid;
+      S.modal = null; renderModal();
+      toast(t('accountIdChanged'));
+      return refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { modalFail(t('errGeneric') + ' (update_staff_id)' ); return; }
       modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
     });
   }
@@ -3573,24 +3786,23 @@
 
   /* ---------------------------------------------------------------- view: login */
   function loginHtml() {
-    /* v22: 첫 로그인 화면은 영어 고정 (한/영 토글 버튼 없음) */
+    /* v22: 첫 로그인 화면은 영어 고정 (한/영 토글 버튼 없음)
+       v23: 이름 목록 버튼 그리드 제거 → ID 입력칸 + 4자리 PIN 입력 (list_staff_public 미사용) */
     var L = S.login;
     var brand = '<div class="login-brand">' +
       '<img class="login-symbol" src="assets/luke-symbol.png" alt="">' +
       '<img class="login-word" src="assets/luke-logo.png" alt="Cafe Luke">' +
       '<p class="login-sub">' + esc(t('loginSub')) + '</p></div>';
 
-    if (!L.staff) {
-      var list = S.staffList.slice(); /* 서버(sort_order, name) 순서 그대로 — role 로 정렬하거나 표시하지 않는다 */
-      var grid = list.map(function (st) {
-        return '<button class="pick" data-action="pickStaff" data-id="' + esc(st.id) + '">' +
-          '<b>' + esc(shortName(st.name)) + '</b></button>';
-      }).join('');
-      var empty = !list.length ? '<p class="login-err">' + (S.bootError ? '/ ' + esc(S.bootError) : '') + '</p>' : '';
+    if (L.step !== 'pin') {
       return '<section class="login">' + brand +
-        '<h1>' + esc(t('loginPick')) + '</h1>' +
-        '<div class="staff-grid">' + grid + '</div>' + empty +
-        (LIVE ? '' : '<div class="demo-banner">' + esc(t('demoNote')) + '<br>' + esc(t('loginDemoPins')) + '</div>') +
+        '<h1>' + esc(t('loginTitle')) + '</h1>' +
+        '<div class="login-id-wrap">' +
+          '<input id="login-id" class="login-id-input" data-login-id type="text" inputmode="text" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false" placeholder="' + esc(t('loginIdPh')) + '" value="' + esc(L.id || '') + '" aria-label="' + esc(t('loginIdLabel')) + '">' +
+          '<button type="button" class="btn primary block" data-action="loginContinue">' + esc(t('loginNext')) + '</button>' +
+        '</div>' +
+        '<div class="login-err" id="login-err">' + esc(L.error || '') + '</div>' +
+        (LIVE ? '' : '<div class="demo-banner">' + esc(t('demoNote')) + '<br>' + esc(t('loginDemoPins')) + ' · ' + esc(t('loginDemoNote')) + '</div>') +
         '</section>';
     }
 
@@ -3602,7 +3814,11 @@
     keys += '<button class="key" data-action="pinDigit" data-digit="0">0</button>';
     keys += '<button class="key fn" data-action="pinDel" aria-label="delete">⌫</button>';
     return '<section class="login">' + brand +
-      '<div class="pin-head"><button class="back-link" data-action="pinBack">‹ ' + esc(shortName(L.staff.name)) + '</button><span class="pin-name">' + esc(t('loginPin')) + '</span><span style="width:44px"></span></div>' +
+      '<h1>' + esc(t('loginTitle')) + '</h1>' +
+      '<div class="login-step">' +
+        '<span class="login-id-chip"><span>' + esc(String(L.id || '')) + '</span><button type="button" class="login-change-id" data-action="loginChangeId">' + esc(t('loginChangeId')) + '</button></span>' +
+        '<span class="login-pin-label">' + esc(t('loginPinStep')) + '</span>' +
+      '</div>' +
       '<div class="pin-dots ' + (L.shake ? 'err' : '') + '">' + dots + '</div>' +
       '<div class="login-err" id="login-err">' + esc(L.error || '') + '</div>' +
       '<div class="keypad">' + keys + '</div>' +
@@ -3663,8 +3879,8 @@
       var tap = '';
       if (mine) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
       else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
-      html += '<div class="tt-block' + (mine ? ' mine' : '') + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + (mine ? '' : ';background:' + staffColor(sh.name)) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
-        '<span class="tt-name">' + esc(sh.name) + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
+      html += '<div class="tt-block' + (mine ? ' mine' : '') + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + ';background:' + blockColorOf(sh) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
+        '<span class="tt-name"><span class="tt-name-text">' + esc(sh.name) + '</span>' + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
         '<span class="tt-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(d.iso, sh) + '</div>';
     });
     html += '</div>';
@@ -3682,8 +3898,8 @@
         var tap = '';
         if (mine) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
         else if (incomingReqFor(dd.iso, sh)) tap = ' data-action="openBell"';
-        return '<div class="wk-block' + (mine ? ' mine' : '') + '"' + (mine ? '' : ' style="background:' + staffColor(sh.name) + '"') + ' title="' + esc(aria) + '"' + tap + '>' +
-          '<span class="wk-b-name">' + esc(sh.name) + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
+        return '<div class="wk-block' + (mine ? ' mine' : '') + '" style="background:' + blockColorOf(sh) + '" title="' + esc(aria) + '"' + tap + '>' +
+          '<span class="wk-b-name"><span class="wk-b-name-text">' + esc(sh.name) + '</span>' + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
           '<span class="wk-b-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(dd.iso, sh) + '</div>';
       }).join('');
       return '<div class="wk-col"><div class="wk-col-head"><span class="pos-dot pos-' + posKey(pos) + '"></span>' + esc(pos) + '</div>' + blocks + '</div>';
@@ -4082,7 +4298,6 @@
         '<span class="doc-title">' + esc(d.title) + '</span>' +
         '<span class="doc-meta"><span class="pill ' + (isRecipe ? 'orange' : 'gray') + ' sm">' + esc(sub) + '</span>' +
           (rsub && rsub.cat ? '<span class="pill cat sm">' + esc(recipeCatLabel(rsub.cat)) + '</span>' : '') +
-          (d.updated_by_name ? '<span>' + esc(t('docBy')) + ' ' + esc(d.updated_by_name) + '</span>' : '') +
           (d.updated_at ? '<span>' + esc(fmtDocDate(d.updated_at)) + '</span>' : '') +
         '</span>' +
         (snippet ? '<span class="doc-sub">' + esc(snippet) + '</span>' : '') +
@@ -4449,13 +4664,14 @@
       /* v14 재직 중 카드: 정보 / 메모 · PIN 초기화 · 이름 변경 · 퇴사 처리 (2×2 그리드, 본인은 퇴사 처리 없음)
          v21: 잠긴 직원은 🔒 잠김 배지만 표시 — 기존 🔑 PIN 초기화(update_staff_pin)가 failed_attempts=0 · locked_until=null 로 잠금을 함께 해제한다 */
       actions = '<button class="btn ghost sm" data-action="openStaffProfile" data-id="' + esc(st.id) + '">' + esc(t('staffInfoBtn')) + '</button>' +
-        '<button class="btn ghost sm" data-action="openPin" data-id="' + esc(st.id) + '" data-self="' + (self ? '1' : '0') + '">' + esc(self ? t('changePin') : t('resetPin')) + '</button>' +
+        '<button class="btn ghost sm" data-action="openPin" data-id="' + esc(st.id) + '" data-self="' + (self ? '1' : '0') + '">' + esc(t('resetPin')) + '</button>' +
         '<button class="btn ghost sm" data-action="openRename" data-id="' + esc(st.id) + '">' + esc(t('renameBtn')) + '</button>' +
         (self ? '' : '<button class="btn danger-solid sm" data-action="toggleActive" data-active="false" data-id="' + esc(st.id) + '">' + esc(t('offboardBtn')) + '</button>');
     }
     return '<div class="staff-card ' + (active ? '' : 'inactive') + '">' +
       '<div class="staff-top">' +
-        '<div class="avatar">' + esc(initials(st.name)) + '</div>' +
+        /* v23: 동그라미 아바타 색 = 직원 고정 파스텔 색 (근무표 블록·아바타 동일) + 어두운 글씨(#1e293b) 가독성 */
+        '<div class="avatar" style="background:' + esc(st.color || staffColor(st.name, st.id)) + ';color:#1e293b">' + esc(initials(st.name)) + '</div>' +
         '<div class="staff-mid">' +
           '<div class="staff-name"><span>' + esc(st.name) + '</span>' + (locked ? '<span class="pill red sm">' + esc(t('lockedBadge')) + '</span>' : '') + (self ? '<span class="pill gray sm">' + esc(t('meWord')) + '</span>' : '') + '</div>' +
           '<div class="staff-meta">' + (active ? esc(t('active')) : esc(t('blocked'))) + ' · ' + esc(t('rateShort')) + ' ' + peso(st.hourly_rate) + '/h</div>' +
@@ -4609,6 +4825,33 @@
       '<div class="modal-actions"><button class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
       '<button class="btn primary" id="m-submit" data-action="submitPin">' + esc(t('save')) + '</button></div>';
   }
+  /* v23: 🔑 계정 변경 모달 — 탭 2개 (PIN 초기화 | 아이디 변경) · 버튼 개수는 그대로 2×2 */
+  function accountModalHtml(m) {
+    var self = !!m.self;
+    var tab = m.tab === 'id' ? 'id' : 'pin';
+    var head = '<div class="sheet-head"><h2>' + esc(tpl(t('accountTitle'), m.name || '')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="seg sm" role="tablist">' +
+        '<button type="button" class="' + (tab === 'pin' ? 'on' : '') + '" data-action="accountTab" data-tab="pin">🔑 ' + esc(t('accountTabPin')) + '</button>' +
+        '<button type="button" class="' + (tab === 'id' ? 'on' : '') + '" data-action="accountTab" data-tab="id">🪪 ' + esc(t('accountTabId')) + '</button>' +
+      '</div>';
+    if (tab === 'pin') {
+      return head +
+        (self ? '<div class="field"><span>' + esc(t('currentPin')) + '</span><input id="m-curpin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>' : '') +
+        '<div class="field"><span>' + esc(t('newPin')) + '</span><input id="m-newpin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>' +
+        '<p class="sheet-desc">' + esc(t('accountPinHint')) + '</p>' +
+        '<div class="m-error" id="m-error"></div>' +
+        '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="m-submit" data-action="submitPin">' + esc(t('save')) + '</button></div>';
+    }
+    return head +
+      '<div class="acct-cur"><span>' + esc(t('accountCurrentId')) + '</span><b>' + esc(m.targetId || '') + '</b></div>' +
+      '<div class="field"><span>' + esc(t('accountNewId')) + '</span><input id="m-newid" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="32" placeholder="' + esc(t('accountNewIdPh')) + '" value="' + esc(m.newId || '') + '"></div>' +
+      '<p class="sheet-desc">' + esc(t('accountIdRule')) + '<br>' + esc(t('accountIdHint')) + '</p>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="submitStaffId">' + esc(t('save')) + '</button></div>';
+  }
   function renameModalHtml(m) {
     return '<div class="sheet-head"><h2>' + esc(tpl(t('renameTitle'), m.name || '')) + '</h2>' +
         '<button class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
@@ -4652,7 +4895,6 @@
         '<button class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
       '<div class="doc-meta"><span class="pill ' + (isRecipe ? 'orange' : 'gray') + ' sm">' + esc((isRecipe ? '🥤 ' : '📖 ') + docCatLabel(d.sub_type)) + '</span>' +
         (rsub && rsub.cat ? '<span class="pill cat sm">' + esc(recipeCatLabel(rsub.cat)) + '</span>' : '') +
-        (d.updated_by_name ? '<span>' + esc(t('docBy')) + ' ' + esc(d.updated_by_name) + '</span>' : '') +
         (d.updated_at ? '<span>' + esc(fmtDocDate(d.updated_at)) + '</span>' : '') + '</div>' +
       (photo ? '<img class="doc-photo-full" src="' + esc(photo) + '" alt="' + esc(d.title) + '">' : '');
     if (isRecipe && ingLines.length) {
@@ -4827,6 +5069,7 @@
     else if (m.type === 'addStaff') inner = addStaffModalHtml(m);
     else if (m.type === 'staffProfile') inner = staffProfileModalHtml(m);
     else if (m.type === 'pin') inner = pinModalHtml(m);
+    else if (m.type === 'account') inner = accountModalHtml(m);
     else if (m.type === 'rename') inner = renameModalHtml(m);
     else if (m.type === 'confirmDelete') inner = confirmDeleteHtml(m);
     else if (m.type === 'confirmOffboard') inner = confirmOffboardHtml(m);
@@ -4859,6 +5102,8 @@
       }
     } else if (m.type === 'pin') {
       var c = root.querySelector('#m-curpin') || root.querySelector('#m-newpin'); if (c) c.focus();
+    } else if (m.type === 'account') {
+      var ac = root.querySelector(m.tab === 'id' ? '#m-newid' : (m.self ? '#m-curpin' : '#m-newpin')); if (ac) ac.focus();
     } else if (m.type === 'rename') {
       var rn = root.querySelector('#m-rname'); if (rn) { rn.focus(); if (rn.select) rn.select(); }
     } else if (m.type === 'docForm' && m.focusCat) {
@@ -4947,6 +5192,43 @@
     var st = shiftTsMs(dayIso, startIdx);
     return isFinite(st) && st > Date.now() && Date.now() <= st - 12 * 3600000;
   }
+  function swapDeadlineAt(dayIso, startIdx) { return shiftTsMs(dayIso, startIdx) - 12 * 3600000; }
+  /* v23: 각 기능 마감 시간 — 타임 변경 12h 전 · 커버 마감 없음 · 1차 스케줄 수정 토요일 아니라 일요일 정오 12:00 PM */
+  function fmtDurShort(ms) {
+    if (!(ms > 0)) return '0m';
+    var mins = Math.floor(ms / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+    if (d > 0) return d + 'd ' + h + 'h';
+    if (h > 0) return h + 'h ' + m + 'm';
+    return m + 'm';
+  }
+  function fmtDeadlineAt(ms) {
+    var d = new Date(ms);
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+    var h = d.getHours(), ap = h < 12 ? 'AM' : 'PM', h12 = h % 12; if (h12 === 0) h12 = 12;
+    return wd + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + h12 + ':' + pad2(d.getMinutes()) + ' ' + ap;
+  }
+  function draftIsNextWeek(dayIso) {
+    var cur = weekMondayOfDay(todayISO()), wk = weekMondayOfDay(dayIso);
+    return !!(cur && wk && wk > cur);
+  }
+  function deadlineNoteHtml(kind, sh) {
+    if (kind === 'swap') {
+      if (swapDeadlineOk(sh.day_iso, sh.start)) {
+        var dl = swapDeadlineAt(sh.day_iso, sh.start);
+        return '<span class="req-deadline">🔁 ' + esc(t('reqDeadlineSwap')) + ' · ' + esc(fmtDeadlineAt(dl)) + ' · ' + esc(tfmt('reqDeadlineLeft', { t: fmtDurShort(dl - Date.now()) })) + '</span>';
+      }
+      return '<span class="req-deadline closed">🔁 ' + esc(t('reqDeadlineClosed')) + ' · ' + esc(t('reqDeadlineSwap')) + '</span>';
+    }
+    if (kind === 'draft') {
+      if (!draftIsNextWeek(sh.day_iso)) return '<span class="req-deadline closed">📝 ' + esc(t('reqDraftWeekOnly')) + '</span>';
+      if (draftDeadlineOk(sh.day_iso)) {
+        var dd = draftDeadlineMs(sh.day_iso);
+        return '<span class="req-deadline">📝 ' + esc(t('reqDeadlineDraft')) + ' · ' + esc(fmtDeadlineAt(dd)) + ' · ' + esc(tfmt('reqDeadlineLeft', { t: fmtDurShort(dd - Date.now()) })) + '</span>';
+      }
+      return '<span class="req-deadline closed">📝 ' + esc(t('reqDeadlineClosed')) + ' · ' + esc(t('reqDeadlineDraft')) + '</span>';
+    }
+    return '<span class="req-deadline">🚑 ' + esc(t('reqDeadlineCover')) + ' · ' + esc(fmtDeadlineAt(shiftTsMs(sh.day_iso, sh.start))) + '</span>';
+  }
   function weekOfDay(iso) {
     var weeks = S.data.weeks || [];
     for (var i = 0; i < weeks.length; i++) { if (inWeek(iso, weeks[i])) return weeks[i].week_start; }
@@ -5015,10 +5297,11 @@
     if (st === 'accepted' || st === 'approved_pending_sheet') return 'orange';
     return 'gray';
   }
-  function reqErrorText(code) {
+  function reqErrorText(code, kind) {
     switch (code) {
       case 'reason_required': case 'reason_too_long': return t('reqErrReason');
-      case 'deadline_passed': return t('reqErrDeadline');
+      case 'deadline_passed': return kind === 'draft' ? t('reqErrDraftDeadline') : t('reqErrDeadline');
+      case 'not_next_week': return t('reqErrDraftWeek');
       case 'past_shift': return t('reqErrPast');
       case 'duplicate': return t('reqErrDuplicate');
       case 'no_candidates': return t('reqErrNoCand');
@@ -5055,8 +5338,10 @@
     });
     var r = list[0];
     var isCover = r.kind === 'cover';
-    var txt = (isCover ? '🚑 ' : '🔁 ') + ((r.status === 'pending' && r.target_id === S.me.id) ? (isCover ? t('blkCoverIn') : t('blkSwapIn')) : reqStatusLabel(r.status));
-    return '<span class="blk-badge ' + (isCover ? 'cover' : 'swap') + '">' + esc(txt) + '</span>';
+    var isDraft = r.kind === 'draft_adjustment';
+    var icon = isCover ? '🚑 ' : (isDraft ? '📝 ' : '🔁 ');
+    var txt = icon + ((r.status === 'pending' && r.target_id === S.me.id) ? (isCover ? t('blkCoverIn') : t('blkSwapIn')) : (isDraft ? ((r.status === 'accepted' || r.status === 'approved_pending_sheet') ? t('blkDraftIn') : reqStatusLabel(r.status)) : reqStatusLabel(r.status)));
+    return '<span class="blk-badge ' + (isCover ? 'cover' : (isDraft ? 'draft' : 'swap')) + '">' + esc(txt) + '</span>';
   }
   var ACTIVE_REQ_STATUS = { pending: 1, accepted: 1, approved_pending_sheet: 1, mismatch: 1, confirmed: 1 };
 
@@ -5127,10 +5412,12 @@
   function inBellTab(tab, r) {
     var me = S.me;
     if (!r) return false;
-    if (tab === 'incoming') return r.target_id === me.id && r.status === 'pending';
+    if (tab === 'incoming') return r.status === 'pending' && r.target_id === me.id;
     if (tab === 'mine') return r.requester_id === me.id;
     if (me.role === 'admin') {
       if (r.kind === 'shift_swap') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
+      /* v23: 1차 스케줄 수정 요청 —— 승인 대기 탭에 바로 노출 */
+      if (r.kind === 'draft_adjustment') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
       return ['confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
     }
     return false;
@@ -5149,19 +5436,29 @@
   }
   function reqWhoText(r) {
     if (r.kind === 'cover') return r.requester_name + ' → ' + r.target_name;
+    if (r.kind === 'draft_adjustment') return r.requester_name + ' → ' + (S.lang === 'ko' ? '관리자' : 'Admin');
     return r.requester_name + ' ↔ ' + r.target_name + ' · ' + reqDayLabel(r.target_day_iso) + ' ' + shiftRangeText(r.target_start_idx, r.target_end_idx);
   }
   function reqCardHtml(r, tab) {
     var isCover = r.kind === 'cover';
+    var isDraft = r.kind === 'draft_adjustment';
+    var kindCls = isCover ? 'cover' : (isDraft ? 'draft' : 'swap');
     var stCls = reqStatusCls(r);
-    var html = '<div class="req-card ' + (isCover ? 'cover' : 'swap') + '">';
-    html += '<div class="req-card-head"><span class="req-kind ' + (isCover ? 'cover' : 'swap') + '">' +
-      (isCover ? '🚑 ' : '🔁 ') + esc(isCover ? (t('reqKindCover') + ' · ' + coverTypeLabel(r.cover_type)) : t('reqKindSwap')) + '</span>' +
+    var html = '<div class="req-card ' + kindCls + '">';
+    html += '<div class="req-card-head"><span class="req-kind ' + kindCls + '">' +
+      (isCover ? '🚑 ' : (isDraft ? '📝 ' : '🔁 ')) + esc(isCover ? (t('reqKindCover') + ' · ' + coverTypeLabel(r.cover_type)) : (isDraft ? t('reqKindDraft') : t('reqKindSwap'))) + '</span>' +
       '<span class="pill sm ' + stCls + '">' + esc(reqStatusLabel(r.status)) + '</span></div>';
     html += '<div class="req-card-when"><b>' + esc(reqDayLabel(r.day_iso)) + '</b> · ' + esc(r.pos) + ' · ' + esc(shiftRangeText(r.start_idx, r.end_idx)) + '</div>';
     html += '<div class="req-card-who">' + esc(reqWhoText(r)) + (isCover && r.cover_hours ? ' · ' + esc(hourNumText(r.cover_hours)) + 'h' : '') + '</div>';
     if (r.reason != null) html += '<div class="req-card-reason"><em>' + esc(t('reqReasonLabel')) + '</em> ' + esc(r.reason) + '</div>';
-    if (r.kind === 'shift_swap') {
+    if (isDraft) {
+      if (S.me.role === 'admin' && (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch')) {
+        html += '<div class="req-note' + (r.status === 'mismatch' ? ' warn' : '') + '">' +
+          esc(r.status === 'accepted' ? t('adminDraftHint') : (r.status === 'approved_pending_sheet' ? t('adminSheetPendingHint') : t('adminMismatchHint'))) + '</div>';
+      } else if (r.status === 'applied') {
+        html += '<div class="req-note ok">' + esc(t('adminAppliedHint')) + '</div>';
+      }
+    } else if (r.kind === 'shift_swap') {
       if (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch') {
         if (S.me.role === 'admin') {
           html += '<div class="req-note' + (r.status === 'mismatch' ? ' warn' : '') + '">' +
@@ -5179,9 +5476,9 @@
     if (tab === 'incoming' && r.status === 'pending' && S.me.id === r.target_id) {
       acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="respondReq" data-id="' + r.id + '" data-accept="0">' + esc(t('actDecline')) + '</button>' +
         '<button type="button" class="btn primary sm" data-action="respondReq" data-id="' + r.id + '" data-accept="1">' + esc(t('actAccept')) + '</button></div>';
-    } else if (tab === 'mine' && r.requester_id === S.me.id && (r.status === 'pending' || (r.kind === 'shift_swap' && r.status === 'accepted'))) {
+    } else if (tab === 'mine' && r.requester_id === S.me.id && (r.status === 'pending' || ((r.kind === 'shift_swap' || isDraft) && r.status === 'accepted'))) {
       acts = '<div class="req-actions"><button type="button" class="btn ghost sm" data-action="cancelReq" data-id="' + r.id + '">' + esc(t('actCancel')) + '</button></div>';
-    } else if (tab === 'approve' && S.me.role === 'admin' && r.kind === 'shift_swap' && r.status === 'accepted') {
+    } else if (tab === 'approve' && S.me.role === 'admin' && (r.kind === 'shift_swap' || isDraft) && r.status === 'accepted') {
       acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="decideReq" data-id="' + r.id + '" data-approve="0">' + esc(t('actReject')) + '</button>' +
         '<button type="button" class="btn primary sm" data-action="decideReq" data-id="' + r.id + '" data-approve="1">' + esc(t('actApprove')) + '</button></div>';
     }
@@ -5301,6 +5598,9 @@
       if (!swapDeadlineOk(sh.day_iso, sh.start)) return false;
       return Object.keys(m.cands || {}).some(function (k) { return m.cands[k]; });
     }
+    if (m.kind === 'draft') {
+      return draftDeadlineOk(sh.day_iso);
+    }
     if (m.kind === 'cover') {
       if (!m.coverType || !m.ack) return false;
       if (m.coverType === 'late_15') return !!adjacentShiftFor(sh.day_iso, sh.pos, sh.start, sh.end, 'prev');
@@ -5317,6 +5617,7 @@
   function reqSwapFormHtml(m, sh) {
     var html = '<p class="sheet-desc">' + esc(t('reqSwapHint')) + '</p>';
     if (!swapDeadlineOk(sh.day_iso, sh.start)) return html + '<div class="req-warning-text">' + esc(t('reqDeadlinePassed')) + '</div>';
+    html += '<div class="req-deadline-list">' + deadlineNoteHtml('swap', sh) + '</div>';
     var cands = swapCandidatesFor(sh.day_iso, sh.pos, sh.start, sh.end);
     html += '<div class="req-sect">' + esc(t('reqCandidates')) + '</div>';
     if (!cands.length) {
@@ -5337,6 +5638,7 @@
   function reqCoverFormHtml(m, sh) {
     var len = sh.end - sh.start;
     var html = '<p class="sheet-desc">' + esc(t('covPickType')) + '</p>';
+    html += '<div class="req-deadline-list">' + deadlineNoteHtml('cover', sh) + '</div>';
     html += '<div class="req-ct-list">' + COVER_TYPES.map(function (ct) {
       return '<button type="button" class="req-ct' + (m.coverType === ct ? ' on' : '') + '" data-action="reqSetCoverType" data-ct="' + ct + '">' + esc(coverTypeLabel(ct)) + '</button>';
     }).join('') + '</div>';
@@ -5369,6 +5671,16 @@
     html += '<button type="button" class="req-ack' + (m.ack ? ' on' : '') + '" data-action="reqToggleAck"><span class="req-check">' + (m.ack ? '✓' : '') + '</span><span>' + esc(t('covConfirmCheck')) + '</span></button>';
     return html;
   }
+  /* v23: 1차 스케줄 수정 요청(draft_adjustment) 폼 — 다음 주 근무표 · 일요일 정오 12:00 PM 마감 */
+  function reqDraftFormHtml(m, sh) {
+    var html = '<p class="sheet-desc">' + esc(t('reqDraftHint')) + '</p>';
+    if (!draftIsNextWeek(sh.day_iso)) return html + '<div class="req-warning-text">' + esc(t('reqDraftWeekOnly')) + '</div>';
+    if (!draftDeadlineOk(sh.day_iso)) return html + '<div class="req-warning-text">' + esc(t('reqDraftDeadlinePassed')) + '</div>';
+    html += '<div class="req-deadline-list">' + deadlineNoteHtml('draft', sh) + '</div>';
+    html += '<label class="field req-reason-field"><span>' + esc(t('reqReason')) + '</span>' +
+      '<textarea class="paste-area req-reason" data-req-field="reason" placeholder="' + esc(t('reqReasonPh')) + '">' + esc(m.reason || '') + '</textarea></label>';
+    return html;
+  }
   function reqNewModalHtml(m) {
     var head = '<div class="sheet-head"><h2>' + esc(t('reqTitle')) + '</h2>' +
       '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
@@ -5382,20 +5694,26 @@
       }).join('') + '</div><div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
     }
     var sh = m.shift;
+    var swapOk = swapDeadlineOk(sh.day_iso, sh.start);
+    var draftOk = draftDeadlineOk(sh.day_iso);
     var html = head;
     html += '<div class="req-shift-box"><div>' + esc(reqDayLabel(sh.day_iso)) + ' · ' + esc(sh.pos) + '</div>' +
       '<div class="req-shift-time">' + esc(shiftRangeText(sh.start, sh.end)) + ' · ' + (sh.end - sh.start) + 'h</div>' +
       '<button type="button" class="link-btn" data-action="reqResetShift">' + esc(t('reqChangeShift')) + '</button></div>';
-    html += '<div class="seg req-kind-seg">' +
-      '<button type="button" class="' + (m.kind === 'swap' ? 'on' : '') + '" data-action="reqSetKind" data-kind="swap">🔁 ' + esc(t('reqKindSwap')) + '</button>' +
-      '<button type="button" class="' + (m.kind === 'cover' ? 'on' : '') + '" data-action="reqSetKind" data-kind="cover">🚑 ' + esc(t('reqKindCover')) + '</button></div>';
+    /* v23: 유형 버튼 3개 — 마감 지난 기능은 버튼 비활성화(disabled) + 마감 안내를 함께 표시 */
+    html += '<div class="seg sm req-kind-seg req-kind-btns">' +
+      '<button type="button" class="req-kind-btn' + (m.kind === 'swap' ? ' on' : '') + '" data-action="reqSetKind" data-kind="swap"' + (swapOk ? '' : ' disabled') + '>🔁 ' + esc(t('reqKindSwap')) + '</button>' +
+      '<button type="button" class="req-kind-btn' + (m.kind === 'cover' ? ' on' : '') + '" data-action="reqSetKind" data-kind="cover">🚑 ' + esc(t('reqKindCover')) + '</button>' +
+      '<button type="button" class="req-kind-btn' + (m.kind === 'draft' ? ' on' : '') + '" data-action="reqSetKind" data-kind="draft"' + (draftOk ? '' : ' disabled') + '>📝 ' + esc(t('reqKindDraft')) + '</button></div>';
+    html += '<div class="req-deadline-list">' + deadlineNoteHtml('swap', sh) + deadlineNoteHtml('cover', sh) + deadlineNoteHtml('draft', sh) + '</div>';
     if (m.kind === 'swap') html += reqSwapFormHtml(m, sh);
     else if (m.kind === 'cover') html += reqCoverFormHtml(m, sh);
+    else if (m.kind === 'draft') html += reqDraftFormHtml(m, sh);
     html += '<div class="m-error" id="req-error">' + esc(m.error || '') + '</div>';
-    if (m.kind === 'swap' || m.kind === 'cover') {
+    if (m.kind === 'swap' || m.kind === 'cover' || m.kind === 'draft') {
       html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
         '<button type="button" class="btn primary" id="req-submit" data-action="submitReqNew"' + (reqFormValid(m) && !m.busy ? '' : ' disabled') + '>' +
-        esc(m.busy ? '…' : (m.kind === 'swap' ? t('reqSubmitSwap') : t('reqSubmitCover'))) + '</button></div>';
+        esc(m.busy ? '…' : (m.kind === 'swap' ? t('reqSubmitSwap') : (m.kind === 'draft' ? t('reqSubmitDraft') : t('reqSubmitCover')))) + '</button></div>';
     } else {
       html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
     }
@@ -5422,6 +5740,8 @@
         if (m.cands && m.cands[key]) cands.push({ target_id: x.staff_id, day_iso: x.day_iso, start_idx: x.start, end_idx: x.end });
       });
       p = api.createShiftSwapRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, String(m.reason || '').trim(), cands);
+    } else if (m.kind === 'draft') {
+      p = api.createDraftAdjustmentRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, String(m.reason || '').trim());
     } else {
       p = api.createCoverRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, m.coverType,
         effectiveCoverHours(m, m.shift.end - m.shift.start), String(m.reason || '').trim(), m.coverType === 'late_30' ? m.targetId : null);
@@ -5435,7 +5755,7 @@
         return;
       }
       if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
-      S.modal.busy = false; S.modal.error = reqErrorText(res && res.error);
+      S.modal.busy = false; S.modal.error = reqErrorText(res && res.error, S.modal.kind);
       renderModal();
     }).catch(function (err) {
       if (!S.modal || S.modal.type !== 'reqNew') return;
@@ -5517,8 +5837,9 @@
     }
     var id = el.getAttribute('data-id');
     switch (a) {
-      case 'pickStaff': loginPick(id); break;
-      case 'pinBack': S.login = { staff: null, pin: '', error: '', busy: false, shake: false }; render(); break;
+      case 'loginContinue': loginContinue(); break;
+      case 'loginChangeId': loginChangeId(); break;
+      case 'pinBack': loginChangeId(); break;
       case 'pinDigit': loginDigit(el.getAttribute('data-digit')); break;
       case 'pinDel': loginDel(); break;
       case 'setTab': S.tab = el.getAttribute('data-tab'); render(); window.scrollTo(0, 0); break;
@@ -5552,9 +5873,20 @@
       case 'submitAddStaff': submitAddStaff(); break;
       case 'openPin': {
         var st = (S.data.staff || []).filter(function (s) { return s.id === id; })[0];
+        /* v23: 관리자는 🔑 계정 변경 모달(탭: PIN 초기화 | 아이디 변경) · 직원 본인은 PIN 변경 모달 그대로 */
+        if (S.me && S.me.role === 'admin') {
+          S.modal = { type: 'account', targetId: id, name: st ? st.name : '', self: el.getAttribute('data-self') === '1', tab: 'pin', newId: '' };
+          renderModal(); break;
+        }
         S.modal = { type: 'pin', targetId: id, name: st ? st.name : '', self: el.getAttribute('data-self') === '1' };
         renderModal(); break;
       }
+      case 'accountTab': if (S.modal && S.modal.type === 'account') {
+        var atab = el.getAttribute('data-tab') === 'id' ? 'id' : 'pin';
+        if (atab === 'id' && document.getElementById) { var ni = $('m-newid'); if (ni && ni.value != null) S.modal.newId = ni.value; }
+        S.modal.tab = atab; renderModal();
+      } break;
+      case 'submitStaffId': submitStaffId(); break;
       case 'submitPin': submitPin(); break;
       case 'openRename': {
         var rst = (S.data.staff || []).filter(function (s) { return s.id === id; })[0];
@@ -5654,7 +5986,11 @@
       case 'openReqNew': openReqNewModal(el.getAttribute('data-day'), el.getAttribute('data-pos'), el.getAttribute('data-start'), el.getAttribute('data-end')); break;
       case 'reqPickShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = { day_iso: el.getAttribute('data-day'), pos: el.getAttribute('data-pos'), start: Number(el.getAttribute('data-start')), end: Number(el.getAttribute('data-end')) }; S.modal.kind = null; S.modal.error = ''; renderModal(); } break;
       case 'reqResetShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = null; S.modal.kind = null; S.modal.cands = {}; S.modal.error = ''; renderModal(); } break;
-      case 'reqSetKind': if (S.modal && S.modal.type === 'reqNew') { S.modal.kind = el.getAttribute('data-kind') === 'cover' ? 'cover' : 'swap'; S.modal.error = ''; renderModal(); } break;
+      case 'reqSetKind': if (S.modal && S.modal.type === 'reqNew') {
+        var nk = el.getAttribute('data-kind');
+        S.modal.kind = (nk === 'cover' || nk === 'draft') ? nk : 'swap';
+        S.modal.error = ''; renderModal();
+      } break;
       case 'reqToggleCand': if (S.modal && S.modal.type === 'reqNew') { var ck = el.getAttribute('data-key'); S.modal.cands = S.modal.cands || {}; S.modal.cands[ck] = !S.modal.cands[ck]; S.modal.error = ''; renderModal(); } break;
       case 'reqSetCoverType': if (S.modal && S.modal.type === 'reqNew') { var ct = el.getAttribute('data-ct'); S.modal.coverType = ct; S.modal.hours = ct === 'late_30' ? 1 : 0.5; S.modal.error = ''; renderModal(); } break;
       case 'reqPickTarget': if (S.modal && S.modal.type === 'reqNew') { S.modal.targetId = el.getAttribute('data-id'); S.modal.error = ''; renderModal(); } break;
@@ -5691,6 +6027,11 @@
         var field = tg.getAttribute('data-doc-field');
         if (field === 'title' || field === 'ingredients' || field === 'body' || field === 'subType' || field === 'newCategory') S.modal[field] = tg.value;
       }
+    } else if (tg.matches && tg.matches('[data-login-id]')) {
+      S.login.id = tg.value;
+      if (S.login.error) { S.login.error = ''; var le = $('login-err'); if (le) le.textContent = ''; }
+    } else if (tg.matches && tg.matches('[data-acct-id]')) {
+      if (S.modal && S.modal.type === 'account') S.modal.newId = tg.value;
     } else if (tg.matches && tg.matches('[data-req-field]')) {
       if (S.modal && S.modal.type === 'reqNew' && tg.getAttribute('data-req-field') === 'reason') {
         S.modal.reason = tg.value;
@@ -5726,6 +6067,7 @@
     }
   }
   function onKeydown(e) {
+    if (e.key === 'Enter' && e.target && e.target.id === 'login-id') { e.preventDefault && e.preventDefault(); loginContinue(); return; }
     if (e.key === 'Escape' && S.modal) { S.modal = null; renderModal(); }
   }
 
