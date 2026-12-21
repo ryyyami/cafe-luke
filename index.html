@@ -1353,7 +1353,6 @@
     });
   }
   var liveApi = {
-    listStaffPublic: function () { return rpc('list_staff_public', {}); },
     login: function (id, pin) { return rpc('login_with_pin', { p_staff_id: id, p_pin: pin }); },
     getAppData: function (token) { return rpc('get_app_data', { p_token: token }); },
     updateInventory: function (token, itemId, qty, state, raw) {
@@ -1739,10 +1738,6 @@
     return { ok: true, item: { id: itemId, qty: q, state: st, updated_at: it.updated_at, updated_by_name: me.name } };
   }
   var demoApi = {
-    listStaffPublic: function () {
-      /* v23: 이름 목록 비활성 (서버 list_staff_public revoke all 와 동일) */
-      return [];
-    },
     login: function (id, pin) {
       var db = demo.load();
       var key = String(id == null ? '' : id).trim().toLowerCase();
@@ -4000,7 +3995,7 @@
   /* ---------------------------------------------------------------- view: login */
   function loginHtml() {
     /* v22: 첫 로그인 화면은 영어 고정 (한/영 토글 버튼 없음)
-       v23: 이름 목록 버튼 그리드 제거 → ID 입력칸 + 4자리 PIN 입력 (list_staff_public 미사용) */
+       v23: 이름 목록 버튼 그리드 제거 → ID 입력칸 + 4자리 PIN 입력 (v27: 이름 목록 RPC 완전 제거) */
     var L = S.login;
     var brand = '<div class="login-brand">' +
       '<img class="login-symbol" src="assets/luke-symbol.png" alt="">' +
