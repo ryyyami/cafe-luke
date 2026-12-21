@@ -75,8 +75,6 @@
   }
   .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .wordmark { height: 24px; width: auto; display: block; }
-  .role-chip { font-size: 9.5px; letter-spacing: .09em; font-weight: 800; padding: 3px 6px; border-radius: 6px; background: #111; color: #fff; }
-  .role-chip.admin { background: var(--orange); }
   .topbar-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .me-name { font-size: 13px; font-weight: 800; color: #333; max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lang-toggle { display: inline-flex; background: #E9E9EC; border-radius: 999px; padding: 2px; }
@@ -343,10 +341,8 @@
   .staff-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 14px; box-shadow: 0 1px 2px rgba(17, 17, 17, .03); }
   .staff-card.inactive { background: #F3F3F5; }
   .staff-card.inactive .avatar { background: #B9BDC4; }
-  .staff-card.inactive .avatar.admin { background: #E0A080; }
   .staff-top { display: flex; align-items: center; gap: 10px; }
   .avatar { width: 40px; height: 40px; border-radius: 12px; background: #111; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; }
-  .avatar.admin { background: var(--orange); }
   .staff-mid { flex: 1; min-width: 0; }
   .staff-name { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .badge-orange { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; background: var(--orange-soft); color: var(--orange-dark); border-radius: 5px; padding: 2px 5px; }
@@ -397,9 +393,6 @@
   .staff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
   .pick { border: 1px solid var(--line); background: #fff; border-radius: 15px; padding: 11px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; box-shadow: 0 1px 2px rgba(17, 17, 17, .03); }
   .pick b { font-size: 14px; font-weight: 800; color: #111; line-height: 1.25; }
-  .pick span { font-size: 10px; font-weight: 800; color: #9AA0A6; letter-spacing: .04em; }
-  .pick.admin { border-color: #FFD3B8; background: #FFF9F5; }
-  .pick.admin span { color: var(--orange-dark); }
   .pick:active { transform: scale(.98); }
   .pin-dots { display: flex; gap: 13px; justify-content: center; margin: 12px 0 2px; }
   .dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #C9CBD1; background: transparent; transition: all .1s; }
@@ -560,9 +553,12 @@
   /* ---------------------------------------------------------------- i18n */
   var I18N = {
     en: {
-      appName: 'Cafe Luke', loginSub: 'Staff & Admin', loginPick: 'Select your name', loginPin: 'Enter your PIN',
-      loginDemoPins: 'Demo PIN — admin 9999 · staff 5555',
-      wrongPin: 'Incorrect PIN. Try again.', locked: 'Too many tries. Try again in 5 minutes.', inactiveLogin: 'This account is deactivated.',
+      appName: 'Cafe Luke', loginSub: 'Cafe Luke team', loginPick: 'Select your name', loginPin: 'Enter your PIN',
+      loginDemoPins: 'Demo PIN — 9999 · 5555',
+      wrongPin: 'Incorrect PIN. Try again.', wrongPinLeft: 'Incorrect PIN. {n} tries left.',
+      locked: 'Locked after 5 failed tries. Ask the admin to unlock your account.',
+      lockedForever: 'Locked after 5 failed tries. Ask the admin to unlock your account.',
+      lockedRetry: 'Too many tries. Try again in {m} min {s} sec.', inactiveLogin: 'This account is deactivated.',
       demoNote: 'Demo mode · Supabase is not connected, so data is saved in this browser only.',
       logout: 'Log out', loading: 'Loading…', saved: 'Saved', saveFailed: 'Could not save', sessionExpired: 'Session ended. Please log in again.',
       close: 'Close', cancel: 'Cancel', save: 'Save',
@@ -584,8 +580,9 @@
       payrollHint: 'Enter hourly rates to calculate pay automatically. Rates are visible to admins only.', setRate: 'Set rate', staffName: 'Staff', noPayroll: 'No hours in this period.',
       copyPayBtn: '📋 Copy as text', copyPayDone: 'Copied!', copyPayFail: 'Could not copy', copyPayTotal: 'Total', copyPayAllHead: '4 Weeks Total',
       addStaff: 'Add staff', fieldName: 'Name', fieldRole: 'Role', fieldPin: 'PIN (4 digits)', fieldRate: 'Hourly rate ₱ (optional)',
-      roleStaff: 'Staff', roleAdmin: 'Admin', roleAdminTag: 'ADMIN', roleStaffTag: 'STAFF',
+      roleStaff: 'Staff', roleAdmin: 'Admin',
       active: 'Active', blocked: 'Former', activeTag: 'Active', blockedTag: 'Former', resetPin: 'Reset PIN', deleteBtn: 'Delete', meWord: 'ME', renameBtn: 'Rename',
+      lockedBadge: '🔒 Locked',
       staffActiveSeg: 'Active', staffFormerSeg: 'Former', staffFormerEmpty: 'No former staff yet.', staffActiveEmpty: 'No active staff.',
       offboardBtn: 'Deactivate', offboardTitle: 'Deactivate {name}?', offboardDesc: 'Their login is blocked right away and they move to the Former tab. Hire date, phone and notes are kept.', offboardConfirm: 'Deactivate', offboardedToast: '{name} moved to Former',
       restoreBtn: 'Restore', restoredToast: '{name} restored',
@@ -632,7 +629,7 @@
       catalogFormAdd: 'Add product', catalogFormEdit: 'Edit product',
       fieldCatalogCategory: 'Category', fieldCatalogStore: 'Store', fieldCatalogName: 'Product name',
       fieldCatalogSpec: 'Size / spec', fieldCatalogPrice: 'Price', fieldCatalogNote: 'Note',
-      catalogStorePh: 'e.g. SNR', catalogNamePh: 'e.g. Kirkland Almond Milk', catalogSpecPh: 'e.g. 1kg',
+      catalogStorePh: 'e.g. Store name', catalogNamePh: 'e.g. Almond Milk', catalogSpecPh: 'e.g. 1kg',
       catalogPricePh: 'e.g. ₱1,200.00', catalogNotePh: 'e.g. Drinks > Beans',
       catalogSaved: 'Product saved', catalogAdded: 'Product added', catalogDeleted: 'Product deleted',
       catalogDeleteTitle: 'Delete “{name}”?', catalogDeleteDesc: 'This removes the product from the catalog for everyone right away.',
@@ -668,9 +665,12 @@
       syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting'
     },
     ko: {
-      appName: 'Cafe Luke', loginSub: '직원 · 관리자', loginPick: '이름 선택', loginPin: 'PIN 입력',
-      loginDemoPins: '데모 PIN — 관리자 9999 · 직원 5555',
-      wrongPin: 'PIN이 맞지 않아요. 다시 시도해 주세요.', locked: '여러 번 틀렸어요. 5분 후 다시 시도해 주세요.', inactiveLogin: '퇴사 처리된 계정이에요.',
+      appName: 'Cafe Luke', loginSub: '카페 루크', loginPick: '이름 선택', loginPin: 'PIN 입력',
+      loginDemoPins: '데모 PIN — 9999 · 5555',
+      wrongPin: 'PIN이 맞지 않아요. 다시 시도해 주세요.', wrongPinLeft: 'PIN이 맞지 않아요. {n}번 남았어요.',
+      locked: '5회 실패로 잠겼어요. 관리자에게 잠금 해제를 요청해 주세요.',
+      lockedForever: '5회 실패로 잠겼어요. 관리자에게 잠금 해제를 요청해 주세요.',
+      lockedRetry: '여러 번 틀렸어요. {m}분 {s}초 후에 다시 시도해 주세요.', inactiveLogin: '퇴사 처리된 계정이에요.',
       demoNote: '데모 모드 · Supabase가 연결되지 않아 이 브라우저에만 저장돼요.',
       logout: '로그아웃', loading: '불러오는 중…', saved: '저장했어요', saveFailed: '저장하지 못했어요', sessionExpired: '세션이 끊겼어요. 다시 로그인해 주세요.',
       close: '닫기', cancel: '취소', save: '저장',
@@ -692,8 +692,9 @@
       payrollHint: '시급을 입력하면 주간 급여가 자동 계산돼요. 시급은 관리자만 볼 수 있어요.', setRate: '시급 입력', staffName: '직원', noPayroll: '이 기간에 근무가 없어요.',
       copyPayBtn: '📋 텍스트로 복사하기', copyPayDone: '복사됐어요!', copyPayFail: '복사하지 못했어요', copyPayTotal: '총합계', copyPayAllHead: '4주 전체',
       addStaff: '직원 추가', fieldName: '이름', fieldRole: '역할', fieldPin: 'PIN (4자리)', fieldRate: '시급 ₱ (선택)',
-      roleStaff: '직원', roleAdmin: '관리자', roleAdminTag: 'ADMIN', roleStaffTag: 'STAFF',
+      roleStaff: '직원', roleAdmin: '관리자',
       active: '재직 중', blocked: '퇴사자', activeTag: '활성', blockedTag: '퇴사', resetPin: 'PIN 초기화', deleteBtn: '삭제', meWord: '나', renameBtn: '이름 변경',
+      lockedBadge: '🔒 잠김',
       staffActiveSeg: '재직 중', staffFormerSeg: '퇴사자', staffFormerEmpty: '퇴사한 직원이 없어요', staffActiveEmpty: '재직 중인 직원이 없어요',
       offboardBtn: '퇴사 처리', offboardTitle: '{name} 퇴사 처리할까요?', offboardDesc: '로그인이 즉시 차단되고 퇴사자 탭으로 옮겨져요. 입사일·전화번호·메모는 그대로 보관돼요.', offboardConfirm: '퇴사 처리', offboardedToast: '{name} 퇴사 처리했어요',
       restoreBtn: '복직', restoredToast: '{name} 복직 처리했어요',
@@ -740,7 +741,7 @@
       catalogFormAdd: '상품 추가', catalogFormEdit: '상품 수정',
       fieldCatalogCategory: '카테고리', fieldCatalogStore: '마트/구매처', fieldCatalogName: '상품명',
       fieldCatalogSpec: '용량/규격', fieldCatalogPrice: '가격', fieldCatalogNote: '메모',
-      catalogStorePh: '예: SNR', catalogNamePh: '예: Kirkland Almond Milk', catalogSpecPh: '예: 1kg',
+      catalogStorePh: '예: 마트 이름', catalogNamePh: '예: 아몬드 밀크', catalogSpecPh: '예: 1kg',
       catalogPricePh: '예: ₱1,200.00', catalogNotePh: '예: 음료 재료 > 원두',
       catalogSaved: '상품 정보를 저장했어요', catalogAdded: '상품을 추가했어요', catalogDeleted: '상품을 삭제했어요',
       catalogDeleteTitle: '“{name}” 삭제할까요?', catalogDeleteDesc: '카탈로그에서 이 상품을 바로 지워요.',
@@ -859,15 +860,38 @@
     var digits = String(phone == null ? '' : phone).replace(/[^\d+]/g, '');
     return /\d/.test(digits) ? 'tel:' + digits : '';
   }
-  /* 구매처 표시 이름 — 라이브 DB에 예전 이름('쿠팡' / '쿠팡 (Coupang)')이 남아 있어도 Coupang 으로 통일 */
+  /* 구매처 표시 이름 — DB(S.suppliers)가 내려주는 이름을 그대로 쓴다 (공개 코드에 거래처 이름 하드코딩 없음) */
   function supName(s) {
-    var id = s && s.id != null ? String(s.id) : '';
-    var name = s && s.name != null ? String(s.name).trim() : '';
-    if (id === 'coupang' || id === 'k_coupang' || name === '쿠팡' || name === '쿠팡 (Coupang)') return 'Coupang';
-    return name;
+    return s && s.name != null ? String(s.name).trim() : '';
   }
   function supText(str) {
-    return String(str == null ? '' : str).replace(/쿠팡\s*\(\s*Coupang\s*\)/g, 'Coupang').replace(/쿠팡/g, 'Coupang');
+    return String(str == null ? '' : str);
+  }
+  /* 한국 배송(온라인) 구매처 판별 — DB 구매처의 where/where_note 또는 is_korea 필드로만 판단한다 (이름/id 하드코딩 없음) */
+  function isKoreaSupplier(s) {
+    if (!s) return false;
+    if (s.is_korea === true) return true;
+    var w = String(s.where == null ? (s.where_note == null ? '' : s.where_note) : s.where).toLowerCase();
+    return w.indexOf('한국') !== -1 || w.indexOf('korea') !== -1 || w.indexOf('online') !== -1;
+  }
+  /* 서로 다른 파트의 같은 가게 묶음 — group(익명 그룹 키) 또는 정규화한 이름 토큰 비교 (거래처 이름 하드코딩 없음).
+     같은 id 가 양쪽 파트에 있는 구매처(예: 한국 배송 구매처 · 같은 이름 대형마트)는 파트별 별도 구매처라 묶지 않는다. */
+  function normStoreTokens(name) {
+    var raw = String(name == null ? '' : name).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9가-힣]+/g, ' ').trim();
+    if (!raw) return [];
+    var stop = { and: 1, the: 1, market: 1, mall: 1, shop: 1, store: 1, supplier: 1 };
+    var toks = raw.split(/\s+/).filter(function (x) { return x && !stop[x]; });
+    toks = toks.map(function (x) { return (x.length > 3 && x.slice(-1) === 's') ? x.slice(0, -1) : x; });
+    return toks.sort();
+  }
+  function sameStore(a, b) {
+    if (!a || !b) return false;
+    if (a.id != null && b.id != null && String(a.id) === String(b.id)) return false;
+    if (a.group != null && a.group !== '' && b.group != null && String(a.group) === String(b.group)) return true;
+    var ta = normStoreTokens(a.name), tb = normStoreTokens(b.name);
+    if (!ta.length || !tb.length) return false;
+    var common = ta.filter(function (x) { return tb.indexOf(x) !== -1; }).length;
+    return common >= 1 && common >= Math.min(ta.length, tb.length);
   }
   function initials(name) {
     var base = shortName(name);
@@ -1073,6 +1097,7 @@
     getScheduleSyncAdmin: function (token, weekStart) { return rpc('get_schedule_sync_admin', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     requestScheduleSync: function (token, weekStart) { return rpc('request_schedule_sync', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     restoreScheduleVersion: function (token, versionId) { return rpc('restore_schedule_version', { p_token: token, p_version_id: versionId == null ? null : Number(versionId) }); },
+    unlockStaff: function (token, staffId) { return rpc('unlock_staff', { p_token: token, p_staff_id: staffId }); },
     logout: function (token) { return rpc('logout', { p_token: token }); }
   };
 
@@ -1086,7 +1111,7 @@
   /* v16: 데모 DB 구매처 목록 — 새 구매처를 추가·저장할 수 있게 db.suppliers 로 복사해 둔다 */
   function demoSeedSuppliers() {
     return (DEMO_SEED.suppliers || []).map(function (s) {
-      return { part: s.part, id: s.id, name: s.name, where: s.where == null ? null : s.where, sort_order: s.sort_order };
+      return { part: s.part, id: s.id, name: s.name, group: s.group == null ? null : s.group, where: s.where == null ? null : s.where, sort_order: s.sort_order };
     });
   }
   function demoRand(n) {
@@ -1097,6 +1122,7 @@
   var demo = {
     fresh: function () {
       var db = {
+        demoVersion: 21,
         staff: DEMO_SEED.staff.map(function (s) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
@@ -1104,6 +1130,7 @@
             positions: cleanStaffPositions(s.positions),
             availability: cleanAvailability(s.availability),
             is_active: true,
+            failed_attempts: 0, locked_until: null,
             sort_order: s.sort_order, created_at: new Date().toISOString(),
             pin: s.role === 'admin' ? DEMO_SEED.defaultPins.admin : DEMO_SEED.defaultPins.staff
           };
@@ -1155,6 +1182,23 @@
             /* v16: suppliers 가 생기기 전 브라우저 저장분 → 시드 구매처로 한 번 채워준다 */
             if (!Array.isArray(db.suppliers)) {
               db.suppliers = demoSeedSuppliers();
+              this.save(db);
+            }
+            /* v21: 예전 데모 저장분(실제 거래처 id·문구 포함)은 시드(가성 supplier_NN)로 한 번 맞춘다 */
+            if (!db.demoVersion || db.demoVersion < 21) {
+              db.suppliers = demoSeedSuppliers();
+              db.items.forEach(function (it) {
+                var sdef = DEMO_SEED.items.filter(function (x) { return x.id === it.id; })[0];
+                if (!sdef) return;
+                ['suppliers', 'note', 'alt_note', 'urgent_text', 'alias_note'].forEach(function (k) {
+                  it[k] = Array.isArray(sdef[k]) ? sdef[k].slice() : sdef[k];
+                });
+              });
+              db.staff.forEach(function (s) {
+                if (s.failed_attempts == null) s.failed_attempts = 0;
+                if (!Object.prototype.hasOwnProperty.call(s, 'locked_until')) s.locked_until = null;
+              });
+              db.demoVersion = 21;
               this.save(db);
             }
             if (!Array.isArray(db.docs)) {
@@ -1258,14 +1302,31 @@
       var db = demo.load();
       return db.staff.filter(function (s) { return s.is_active; })
         .sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0) || a.name.localeCompare(b.name); })
-        .map(function (s) { return { id: s.id, name: s.name, role: s.role }; });
+        .map(function (s) { return { id: s.id, name: s.name }; });
     },
     login: function (id, pin) {
       var db = demo.load();
       var st = db.staff.filter(function (s) { return s.id === id; })[0];
       if (!st) return { ok: false, error: 'invalid_credentials' };
       if (!st.is_active) return { ok: false, error: 'inactive' };
-      if (String(pin) !== String(st.pin)) return { ok: false, error: 'invalid_pin' };
+      var until = st.locked_until, nowMs = Date.now();
+      if (until && (until === 'infinity' || (new Date(until).getTime() > nowMs))) {
+        var fore = until === 'infinity';
+        return { ok: false, error: 'locked', locked_forever: fore,
+          retry_after_sec: fore ? null : Math.max(0, Math.ceil((new Date(until).getTime() - nowMs) / 1000)),
+          locked_until: fore ? null : until, failed_attempts: Number(st.failed_attempts || 0) };
+      }
+      if (String(pin) !== String(st.pin)) {
+        var f = Number(st.failed_attempts || 0) + 1;
+        st.failed_attempts = f;
+        if (f >= 5) {
+          st.locked_until = 'infinity'; demo.save(db);
+          return { ok: false, error: 'locked', locked_forever: true, retry_after_sec: null, locked_until: null, failed_attempts: f };
+        }
+        st.locked_until = null; demo.save(db);
+        return { ok: false, error: 'invalid_pin', failed_attempts: f, attempts_left: Math.max(0, 5 - f) };
+      }
+      st.failed_attempts = 0; st.locked_until = null; demo.save(db);
       return { ok: true, token: 'demo:' + st.id, staff: { id: st.id, name: st.name, role: st.role } };
     },
     getAppData: function (token) {
@@ -1298,13 +1359,14 @@
         ok: true,
         me: { id: me.id, name: me.name, role: me.role },
         weeks: weeksOut,
-        suppliers: (db.suppliers && db.suppliers.length ? db.suppliers : DEMO_SEED.suppliers).map(function (s) { return { part: s.part, id: s.id, name: s.name, where: s.where, sort_order: s.sort_order }; }),
+        suppliers: (db.suppliers && db.suppliers.length ? db.suppliers : DEMO_SEED.suppliers).map(function (s) { return { part: s.part, id: s.id, name: s.name, group: s.group == null ? null : s.group, where: s.where, sort_order: s.sort_order }; }),
         items: db.items.filter(function (i) { return i.is_active !== false; }).map(function (i) { return demoPublicItem(i, isAdmin); }),
         docs: (db.docs || []).map(function (d) { return demoPublicDoc(d); })
       };
       if (isAdmin) {
         out.staff = db.staff.map(function (s) {
-          return { id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions), availability: cleanAvailability(s.availability), is_active: s.is_active, sort_order: s.sort_order, created_at: s.created_at };
+          var locked = !!(s.locked_until && (s.locked_until === 'infinity' || new Date(s.locked_until).getTime() > Date.now()));
+          return { id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
         });
         out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff);
         out.orders = computeOrders(out.items, out.suppliers);
@@ -1353,8 +1415,21 @@
         if (String(currentPin) !== String(st.pin)) return { ok: false, error: 'wrong_current_pin' };
       }
       st.pin = String(newPin);
+      st.failed_attempts = 0;
+      st.locked_until = null;
       demo.save(db);
       return { ok: true, staff_id: staffId };
+    },
+    unlockStaff: function (token, staffId) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var st = db.staff.filter(function (s) { return s.id === staffId; })[0];
+      if (!st) return { ok: false, error: 'not_found' };
+      st.failed_attempts = 0;
+      st.locked_until = null;
+      demo.save(db);
+      return { ok: true, staff_id: staffId, is_locked: false, failed_attempts: 0 };
     },
     addStaff: function (token, name, role, pin, hourlyRate) {
       var db = demo.load();
@@ -1369,10 +1444,10 @@
       var id = base, n = 1;
       while (db.staff.some(function (s) { return s.id === id; })) { n++; id = base + '_' + n; }
       var maxSort = db.staff.reduce(function (m, s) { return Math.max(m, s.sort_order || 0); }, 0);
-      var st = { id: id, name: nm, role: role, hourly_rate: Number(hourlyRate || 0), positions: [], availability: cleanAvailability(), is_active: true, sort_order: maxSort + 1, created_at: new Date().toISOString(), pin: String(pin) };
+      var st = { id: id, name: nm, role: role, hourly_rate: Number(hourlyRate || 0), positions: [], availability: cleanAvailability(), is_active: true, failed_attempts: 0, locked_until: null, sort_order: maxSort + 1, created_at: new Date().toISOString(), pin: String(pin) };
       db.staff.push(st);
       demo.save(db);
-      return { ok: true, staff: { id: st.id, name: st.name, role: st.role, hourly_rate: st.hourly_rate, positions: [], availability: cleanAvailability(), is_active: true, sort_order: st.sort_order } };
+      return { ok: true, staff: { id: st.id, name: st.name, role: st.role, hourly_rate: st.hourly_rate, positions: [], availability: cleanAvailability(), is_active: true, is_locked: false, failed_attempts: 0, sort_order: st.sort_order } };
     },
     updateStaffName: function (token, staffId, name) {
       var db = demo.load();
@@ -1638,7 +1713,7 @@
     return false;
   }
   /* 발주 계산 (v12 확정 규칙 — schema.sql get_app_data.orders 사본과 동일):
-     · target 이 있는 품목(주방 SNR 등): 추천 = max(0, target − 현재), no back up 은 현재 0
+     · target 이 있는 품목(주방 품목 등): 추천 = max(0, target − 현재), no back up 은 현재 0
      · target 이 없는 바리스타 품목:
          - 발주 기준에 걸린 품목(needsOrder)  → 고정 order_qty (최소 주문수량, 예: Ordinary Coffee Bean 9)
          - 같은 현지 가게의 나머지 품목        → max(0, order_qty − 현재) */
@@ -1682,15 +1757,21 @@
       if (a.part !== b.part) return a.part === 'barista' ? -1 : 1;
       return (a.sort_order || 0) - (b.sort_order || 0);
     }).forEach(function (sup) {
-      /* 현지 바리스타 가게는 1품목이라도 발주 기준에 걸리면 같은 가게 전체 품목을 함께 보여준다 (Coupang 제외) */
-      var localStore = sup.part === 'barista' && sup.id !== 'coupang';
+      /* 현지(한국 배송이 아닌) 바리스타 가게는 1품목이라도 발주 기준에 걸리면 같은 가게 전체 품목을 함께 보여준다 */
+      var localStore = sup.part === 'barista' && !isKoreaSupplier(sup);
       var pool = items.filter(function (it) {
         return it.part === sup.part && (it.suppliers || []).indexOf(sup.id) !== -1;
       });
-      /* [주방] Cheese Sauce 는 주방 품목이지만 바리스타 Chef & Bakers 발주에 함께 올린다 (부족할 때만) */
-      if (sup.part === 'barista' && sup.id === 'chef_bakers') {
-        var cheese = items.filter(function (it) { return it.id === 'cheese_sauce'; })[0];
-        if (cheese && needsOrder(cheese)) pool = pool.concat([cheese]);
+      /* 다른 파트 품목 중 같은 가게(같은 id · group · 이름 토큰)가 맡는 품목은 이 발주 카드에 함께 올린다 (부족할 때만) */
+      if (sup.part === 'barista') {
+        var cross = items.filter(function (it) {
+          if (it.part === sup.part || !needsOrder(it)) return false;
+          var ids = it.suppliers || [];
+          return suppliers.some(function (ks) {
+            return ks.part === it.part && ids.indexOf(ks.id) !== -1 && sameStore(ks, sup);
+          });
+        });
+        if (cross.length) pool = pool.concat(cross);
       }
       var rows = pool.map(function (it) {
         var short = needsOrder(it);
@@ -2072,10 +2153,22 @@
     S.login.error = '';
     render();
   }
-  function loginErrorText(code) {
+  function lockedRetryText(sec) {
+    var n = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(n / 60), s = n % 60;
+    return tfmt('lockedRetry', { m: m, s: s });
+  }
+  function loginErrorText(code, res) {
     if (code === 'inactive') return t('inactiveLogin');
-    if (code === 'locked') return t('locked');
-    if (code === 'invalid_pin' || code === 'invalid_credentials') return t('wrongPin');
+    if (code === 'locked') {
+      if (res && res.locked_forever !== true && res.retry_after_sec != null) return lockedRetryText(res.retry_after_sec);
+      return t('lockedForever');
+    }
+    if (code === 'invalid_pin') {
+      if (res && res.attempts_left != null) return tfmt('wrongPinLeft', { n: res.attempts_left });
+      return t('wrongPin');
+    }
+    if (code === 'invalid_credentials') return t('wrongPin');
     return t('errGeneric') + (code ? ' (' + code + ')' : '');
   }
   function submitLogin() {
@@ -2084,7 +2177,7 @@
     L.busy = true;
     api.login(L.staff.id, L.pin).then(function (res) {
       if (!res || res.ok !== true) {
-        L.busy = false; L.pin = ''; L.shake = true; L.error = loginErrorText(res && res.error);
+        L.busy = false; L.pin = ''; L.shake = true; L.error = loginErrorText(res && res.error, res);
         render();
         setTimeout(function () { S.login.shake = false; }, 400);
         return;
@@ -2535,7 +2628,10 @@
     if (btn) btn.disabled = true;
     api.updateStaffPin(S.token, m.targetId, newPin, curPin).then(function (res) {
       if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(errorText(res && res.error)); }
-      S.modal = null; renderModal(); toast(t('pinChanged'));
+      /* v21: PIN 초기화/변경은 잠금도 함께 해제한다 (서버 update_staff_pin 과 동일) */
+      var pst = (S.data.staff || []).filter(function (s) { return s.id === m.targetId; })[0];
+      if (pst) { pst.is_locked = false; pst.failed_attempts = 0; }
+      S.modal = null; renderModal(); if (S.me) render(); toast(t('pinChanged'));
     }).catch(function (e) {
       if (btn) btn.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
@@ -2609,6 +2705,7 @@
       toast(t('errGeneric'));
     });
   }
+  /* v21: 잠금 해제는 별도 버튼 없이 기존 PIN 초기화(update_staff_pin)가 함께 처리한다 (submitPin 성공 시 is_locked=false) */
   function saveRate(staffId, rate) {
     api.updateStaffRate(S.token, staffId, rate).then(function (res) {
       if (!res || res.ok !== true) { toast(errorText(res && res.error)); scheduleRender(200); return; }
@@ -3014,11 +3111,10 @@
       '<p class="login-sub">' + esc(t('loginSub')) + '</p></div>';
 
     if (!L.staff) {
-      var list = S.staffList.slice().sort(function (a, b) { return (a.role === 'admin' ? 0 : 1) - (b.role === 'admin' ? 0 : 1); });
+      var list = S.staffList.slice(); /* 서버(sort_order, name) 순서 그대로 — role 로 정렬하거나 표시하지 않는다 */
       var grid = list.map(function (st) {
-        return '<button class="pick ' + (st.role === 'admin' ? 'admin' : '') + '" data-action="pickStaff" data-id="' + esc(st.id) + '">' +
-          '<b>' + esc(shortName(st.name)) + '</b>' +
-          '<span>' + esc(st.role === 'admin' ? (isKo ? '관리자' : 'ADMIN') : (isKo ? '직원' : 'STAFF')) + '</span></button>';
+        return '<button class="pick" data-action="pickStaff" data-id="' + esc(st.id) + '">' +
+          '<b>' + esc(shortName(st.name)) + '</b></button>';
       }).join('');
       var empty = !list.length ? '<p class="login-err">' + (S.bootError ? '/ ' + esc(S.bootError) : '') + '</p>' : '';
       return '<section class="login">' + topbar + brand +
@@ -3840,8 +3936,8 @@
   /* ---------------------------------------------------------------- view: staff */
   function staffCardHtml(st, meId, former) {
     var self = st.id === meId;
-    var admin = st.role === 'admin';
     var active = st.is_active !== false;
+    var locked = st.is_locked === true;
     var tel = telHref(st.phone);
     var hr = '';
     if (st.hire_date || st.phone) {
@@ -3863,7 +3959,8 @@
         '<button class="btn primary sm" data-action="toggleActive" data-active="true" data-id="' + esc(st.id) + '">' + esc(t('restoreBtn')) + '</button>' +
         (self ? '' : '<button class="btn danger-solid sm span2" data-action="askDelete" data-id="' + esc(st.id) + '">' + esc(t('deleteForeverBtn')) + '</button>');
     } else {
-      /* v14 재직 중 카드: 정보 / 메모 · PIN 초기화 · 이름 변경 · 퇴사 처리 (2×2 그리드, 본인은 퇴사 처리 없음) */
+      /* v14 재직 중 카드: 정보 / 메모 · PIN 초기화 · 이름 변경 · 퇴사 처리 (2×2 그리드, 본인은 퇴사 처리 없음)
+         v21: 잠긴 직원은 🔒 잠김 배지만 표시 — 기존 🔑 PIN 초기화(update_staff_pin)가 failed_attempts=0 · locked_until=null 로 잠금을 함께 해제한다 */
       actions = '<button class="btn ghost sm" data-action="openStaffProfile" data-id="' + esc(st.id) + '">' + esc(t('staffInfoBtn')) + '</button>' +
         '<button class="btn ghost sm" data-action="openPin" data-id="' + esc(st.id) + '" data-self="' + (self ? '1' : '0') + '">' + esc(self ? t('changePin') : t('resetPin')) + '</button>' +
         '<button class="btn ghost sm" data-action="openRename" data-id="' + esc(st.id) + '">' + esc(t('renameBtn')) + '</button>' +
@@ -3871,9 +3968,9 @@
     }
     return '<div class="staff-card ' + (active ? '' : 'inactive') + '">' +
       '<div class="staff-top">' +
-        '<div class="avatar ' + (admin ? 'admin' : '') + '">' + esc(initials(st.name)) + '</div>' +
+        '<div class="avatar">' + esc(initials(st.name)) + '</div>' +
         '<div class="staff-mid">' +
-          '<div class="staff-name"><span>' + esc(st.name) + '</span>' + (admin ? '<span class="badge-orange">ADMIN</span>' : '') + (self ? '<span class="pill gray sm">' + esc(t('meWord')) + '</span>' : '') + '</div>' +
+          '<div class="staff-name"><span>' + esc(st.name) + '</span>' + (locked ? '<span class="pill red sm">' + esc(t('lockedBadge')) + '</span>' : '') + (self ? '<span class="pill gray sm">' + esc(t('meWord')) + '</span>' : '') + '</div>' +
           '<div class="staff-meta">' + (active ? esc(t('active')) : esc(t('blocked'))) + ' · ' + esc(t('rateShort')) + ' ' + peso(st.hourly_rate) + '/h</div>' +
         '</div>' +
         '<span class="pill ' + (active ? 'green' : 'red') + '">' + (active ? esc(t('activeTag')) : esc(t('blockedTag'))) + '</span>' +
@@ -3973,7 +4070,7 @@
         '<button class="' + (m.part === 'barista' ? 'on' : '') + '" data-action="pastePart" data-part="barista">' + esc(t('stockPartBarista')) + '</button>' +
         '<button class="' + (m.part === 'kitchen' ? 'on' : '') + '" data-action="pastePart" data-part="kitchen">' + esc(t('stockPartKitchen')) + '</button>' +
       '</div>' +
-      '<textarea class="paste-area" data-paste-text rows="6" placeholder="Hershey syrup - 0&#10;Coffee beans - 4&#10;Vanilla powder - no back up">' + esc(m.text || '') + '</textarea>' +
+      '<textarea class="paste-area" data-paste-text rows="6" placeholder="Choco syrup - 0&#10;Coffee beans - 4&#10;Vanilla powder - no back up">' + esc(m.text || '') + '</textarea>' +
       '<div id="paste-preview" class="paste-preview"></div>' +
       '<button class="btn primary block" data-action="applyPaste" id="paste-apply" disabled>' + esc(t('pasteApply')) + '</button>';
   }
@@ -4325,8 +4422,7 @@
   function headerHtml() {
     var isAdmin = S.me.role === 'admin';
     return '<header class="topbar">' +
-      '<div class="topbar-left"><img class="wordmark" src="assets/luke-logo.png" alt="Cafe Luke">' +
-        '<span class="role-chip ' + (isAdmin ? 'admin' : '') + '">' + esc(isAdmin ? t('roleAdminTag') : t('roleStaffTag')) + '</span></div>' +
+      '<div class="topbar-left"><img class="wordmark" src="assets/luke-logo.png" alt="Cafe Luke"></div>' +
       '<div class="topbar-right">' +
         (isAdmin ? '<div class="lang-toggle" role="group" aria-label="Language">' +
           '<button class="' + (S.lang === 'ko' ? 'on' : '') + '" data-action="setLang" data-lang="ko">한</button>' +
