@@ -77,9 +77,6 @@
   .wordmark { height: 24px; width: auto; display: block; }
   .topbar-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .me-name { font-size: 13px; font-weight: 800; color: #333; max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lang-toggle { display: inline-flex; background: #E9E9EC; border-radius: 999px; padding: 2px; }
-  .lang-toggle button { border: 0; background: transparent; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; color: #666; cursor: pointer; line-height: 1.2; }
-  .lang-toggle button.on { background: #111; color: #fff; }
   .icon-btn { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; background: transparent; border: 0; color: #333; font-size: 15px; cursor: pointer; flex: 0 0 auto; }
   .icon-btn:active { background: #E9E9EC; }
   .icon-btn svg { width: 19px; height: 19px; display: block; }
@@ -507,6 +504,83 @@
   .sync-box-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #333; }
   .sync-box-line span { color: var(--muted); font-weight: 600; }
 
+  /* ---------- v22 shift requests · cover · bell ---------- */
+  .bell-btn { position: relative; font-size: 17px; line-height: 1; }
+  .bell-badge { position: absolute; top: 1px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: #DC2626; color: #fff; font-size: 9.5px; font-weight: 800; display: inline-grid; place-items: center; line-height: 1; box-shadow: 0 0 0 2px var(--bg); }
+  .sched-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sched-toolbar .mode-seg { width: 148px; align-self: center; flex: 0 0 auto; }
+  .sched-req-btn { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tt-block[data-action], .wk-block[data-action] { cursor: pointer; }
+  .blk-badge { display: block; margin-top: 2px; font-size: 8.5px; font-weight: 800; line-height: 1.25; padding: 1px 4px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .blk-badge.cover { background: #FDE7E1; color: #B42318; }
+  .blk-badge.swap { background: #E3EDFB; color: #1D4ED8; }
+  .tt-block.mine .blk-badge { background: rgba(255, 255, 255, .92); }
+  .bell-tabs button { font-size: 12px; }
+  .bell-tab-n { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; margin-left: 3px; border-radius: 999px; background: #DC2626; color: #fff; font-size: 9px; font-weight: 800; }
+  .req-list { display: flex; flex-direction: column; gap: 8px; }
+  .req-card { border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #9AA0A6; background: var(--bg); }
+  .req-card.cover { background: #FFF5F0; border-left-color: #E11D48; }
+  .req-card.swap { background: #F2F6FC; border-left-color: #3B82F6; }
+  .req-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .req-kind { font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
+  .req-kind.cover { background: #FDE7E1; color: #B42318; }
+  .req-kind.swap { background: #E3EDFB; color: #1D4ED8; }
+  .req-card-when { font-size: 13px; font-weight: 800; color: #111; }
+  .req-card-who { font-size: 12px; font-weight: 700; color: #333; }
+  .req-card-reason { font-size: 12px; color: #444; font-weight: 600; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .req-card-reason em { font-style: normal; color: var(--muted); font-weight: 800; margin-right: 2px; }
+  .req-note { font-size: 11.5px; font-weight: 700; color: #555; line-height: 1.45; }
+  .req-note.ok { color: #15803D; }
+  .req-note.warn { color: #B42318; }
+  .req-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 3px; }
+  .req-actions .btn { min-height: 34px; font-size: 12px; padding: 0 12px; }
+  .req-pick-list { display: flex; flex-direction: column; gap: 6px; }
+  .req-pick-item { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+  .req-pick-item b { font-size: 13.5px; font-weight: 800; color: #111; }
+  .req-pick-item span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .req-shift-box { display: flex; flex-direction: column; gap: 2px; background: var(--bg); border-radius: 12px; padding: 9px 11px; font-size: 13px; font-weight: 700; }
+  .req-shift-box > div:first-child { font-size: 14px; font-weight: 800; }
+  .req-shift-time { font-size: 12px; color: var(--muted); }
+  .req-shift-box .link-btn { align-self: flex-start; padding: 2px 0; }
+  .req-kind-seg button { font-size: 12.5px; }
+  .req-sect { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .req-cand-list { display: flex; flex-direction: column; gap: 5px; }
+  .req-cand { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .req-cand.on { border-color: var(--orange); background: var(--orange-soft); }
+  .req-check { width: 18px; height: 18px; flex: 0 0 auto; border-radius: 5px; border: 1.5px solid #C9CBD1; display: inline-grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; background: #fff; }
+  .req-cand.on .req-check, .req-ack.on .req-check, .req-ct.on .req-check { background: var(--orange); border-color: var(--orange); }
+  .req-cand-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .req-cand-main b { font-size: 13px; font-weight: 800; color: #111; }
+  .req-cand-main span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .req-ct-list { display: flex; flex-direction: column; gap: 5px; }
+  .req-ct { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 11px; font-size: 13px; font-weight: 800; color: #222; cursor: pointer; }
+  .req-ct.on { border-color: #E11D48; background: #FFF1EC; color: #B42318; }
+  .req-info { font-size: 12px; font-weight: 700; color: #333; line-height: 1.45; background: var(--bg); border-radius: 10px; padding: 7px 9px; }
+  .req-info.warn { background: #FFF4E0; color: var(--amber); }
+  .req-peer-list, .req-hours-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .req-peer, .req-hour { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 800; color: #333; cursor: pointer; }
+  .req-peer.on, .req-hour.on { background: #111; color: #fff; border-color: #111; }
+  .req-warning-text { font-size: 12px; font-weight: 700; color: #9A1C1C; background: #FEF2F2; border: 1px solid #FBCACA; border-radius: 12px; padding: 9px 11px; line-height: 1.5; }
+  .req-ack { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; color: #222; cursor: pointer; }
+  .req-ack.on { border-color: #E11D48; background: #FFF1EC; }
+  .req-reason { min-height: 76px; font-family: var(--font); }
+  .cmp-box { border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+  .cmp-box.warn { border-color: #FBCACA; background: #FEF2F2; color: #9A1C1C; }
+  .cmp-title { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .cmp-day { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; border-top: 1px dashed var(--line); }
+  .cmp-day:first-of-type { border-top: 0; padding-top: 0; }
+  .cmp-day-h { font-weight: 800; color: #111; font-size: 12px; }
+  .cmp-line { display: flex; justify-content: space-between; gap: 8px; }
+  .cmp-line span { color: var(--muted); font-weight: 700; font-size: 11px; }
+  .cmp-line b { font-weight: 800; color: #222; font-size: 11.5px; text-align: right; }
+  .cmp-line b.ok { color: #15803D; }
+  .cmp-line b.gap { color: #C81E1E; }
+  .pay-cover { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #EEEEF1; color: #6B7078; white-space: nowrap; }
+  .pay-cover em { font-style: normal; font-weight: 700; opacity: .85; }
+  .pay-cover.plus { background: #E9F7EE; color: #15803D; }
+  .pay-cover.minus { background: #FDECEC; color: #C81E1E; }
+  .pay-totalh { font-size: 12px; font-weight: 800; color: #111; white-space: nowrap; }
+
   @media (min-width: 600px) {
     body { padding: 0; }
     #root { box-shadow: 0 0 0 1px var(--line); }
@@ -548,7 +622,6 @@
   var DEMO_SEED = window.CAFE_LUKE_DEMO || { suppliers: [], items: [], staff: [], weeks: [], demoStock: {}, defaultPins: { admin: '9999', staff: '5555' } };
   var TOKEN_KEY = 'cafe_luke_token';
   var DEMO_KEY = 'cafe_luke_demo_v1';
-  var LANG_KEY = 'cafe_luke_admin_lang';
 
   /* ---------------------------------------------------------------- i18n */
   var I18N = {
@@ -662,7 +735,48 @@
       syncTriggerSheetAuto: 'Sheet auto', syncTriggerSheetMenu: 'Sheet menu', syncTriggerAppRequest: 'App request', syncTriggerAdminRetry: 'Admin retry', syncTriggerRestore: 'Restore',
       syncWindow: 'Sync window', syncDisabled: 'Sheet sync is disabled in the DB config.', syncOutOfWindow: 'Outside the sync window.', syncBadWeek: 'Not a Monday week.', errNotFound: 'Not found',
       syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncReload: 'Reload',
-      syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting'
+      syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting',
+      bellTitle: 'Notifications', bellTabIncoming: 'Received', bellTabMine: 'My requests', bellTabApprove: 'Waiting approval',
+      bellEmpty: 'No notifications.', reqBtn: '📝 Request Change / Cover', reqTitle: 'Request shift change / cover',
+      reqKindSwap: 'Shift change', reqKindCover: 'Emergency cover', reqPick: 'Pick your shift',
+      reqNoUpcoming: 'No upcoming shifts you can request.', reqShiftPickHint: 'Tap your shift to start a request.', reqChangeShift: 'Change shift',
+      reqDeadlinePassed: 'Shift-change requests close 12 hours before your shift starts.',
+      reqSwapHint: 'Swap your shift time with another same-position shift. The first candidate to accept is matched, then the admin approves it.',
+      reqCandidates: 'Candidate shifts (choose one or more)', reqNoCandidates: 'No same-position shifts to swap with.',
+      reqReason: 'Reason (required · visible to admin only)', reqReasonPh: 'e.g. Clinic appointment, family event…',
+      reqSubmitSwap: 'Send change request', reqSubmitCover: 'Send cover request',
+      covLate15: '15+ min late → 30 min extension', covLate30: '30+ min late → 1 hour or more', covEarly: 'Leaving early',
+      covPickType: 'What is happening?', covPrevStaff: 'A 30-minute extension request goes to {name} before your shift ({time}).',
+      covNextStaff: 'An early-start request goes to {name} after your shift ({time}).',
+      covNoPrev: 'No same-position staff right before your shift — this type is not available.',
+      covNoNext: 'No same-position staff right after your shift — this type is not available.',
+      covPickCoverer: 'Choose a same-position staff to cover', covNoPeers: 'No same-position staff to ask.',
+      covHours: 'Cover hours', covHoursHint: 'Pay: you −{h}h / coverer +{h}h',
+      covWarning: '⚠️ Cover requests are for genuine emergencies only. Using this without a valid reason may result in a formal notice. If the staff before/after your shift cannot cover for you, you are responsible for working your original shift.',
+      covConfirmCheck: 'I understand the above.', reqSent: 'Request sent',
+      reqErrReason: 'Please enter a reason (up to 500 characters).', reqErrDeadline: 'Requests close 12 hours before the shift starts.',
+      reqErrPast: 'This shift has already started.', reqErrDuplicate: 'You already have a pending request for this shift.',
+      reqErrNoCand: 'Choose at least one candidate shift.', reqErrBadCand: 'One of the candidate shifts is no longer valid.',
+      reqErrNoAdj: 'No same-position staff before/after your shift.', reqErrNeedTarget: 'Choose a staff member to cover.',
+      reqErrHours: 'Cover hours must be in 0.5 steps (30+ min late needs 1 hour or more).', reqErrShiftChanged: 'The schedule has changed. Please refresh.',
+      reqErrSuperseded: 'Another candidate already accepted this change.', reqErrForbidden: 'You cannot do that.', reqErrNotFound: 'Request not found.',
+      reqErrInvalid: 'This request can no longer be changed.', reqErrMissing: 'Request DB setup (SQL) is needed — run the Cafe Luke v22 SQL file once in the Supabase SQL Editor.',
+      reqAcceptedToast: 'Accepted', reqDeclinedToast: 'Declined', reqApprovedToast: 'Approved · waiting for sheet',
+      reqRejectedToast: 'Rejected', reqCancelledToast: 'Request cancelled',
+      blkCoverIn: 'Cover', blkSwapIn: 'Change',
+      reqSt_pending: 'Waiting', reqSt_accepted: 'Waiting for admin approval', reqSt_approved_pending_sheet: 'Approved · waiting for sheet',
+      reqSt_applied: 'Applied to sheet', reqSt_mismatch: 'Sheet mismatch warning', reqSt_rejected: 'Rejected', reqSt_declined: 'Declined',
+      reqSt_cancelled: 'Cancelled', reqSt_superseded: 'Matched to another candidate', reqSt_confirmed: 'Confirmed', reqSt_expired: 'Expired',
+      actAccept: 'Accept', actDecline: 'Decline', actCancel: 'Cancel request', actApprove: 'Approve', actReject: 'Reject',
+      reqReasonLabel: 'Reason',
+      adminApproveHint: 'Approving does not change the app schedule. Edit the Google Sheet, then run sheet sync — if it matches it becomes Applied, otherwise a mismatch warning shows.',
+      adminSheetPendingHint: 'Approved · waiting for sheet sync. Update the Google Sheet and run sync.',
+      adminMismatchHint: '⚠️ The synced sheet does not match the approved change. Check the sheet and sync again.',
+      adminAppliedHint: '✓ Applied to the schedule.', adminCoverConfirmed: 'Cover confirmed', adminCoverWarning: 'Cover ended without cover',
+      coverConfirmSummary: 'coverer +{h}h / requester −{h}h',
+      cmpTitle: 'Before / after comparison', cmpOpen: 'Open 07:00', cmpClose: 'Close 06:00', cmpGap: 'GAP', cmpHourly: 'Staff by hour', cmpSame: 'Same',
+      cmpHoursPay: 'Total hours & pay', cmpTotal: 'Total', cmpShiftGone: 'The two shifts in this request are no longer in the schedule.',
+      coverCol: 'Cover (+/-)', payCopyCover: 'cover'
     },
     ko: {
       appName: 'Cafe Luke', loginSub: '카페 루크', loginPick: '이름 선택', loginPin: 'PIN 입력',
@@ -774,7 +888,48 @@
       syncTriggerSheetAuto: '시트 자동', syncTriggerSheetMenu: '시트 메뉴', syncTriggerAppRequest: '앱 요청', syncTriggerAdminRetry: '관리자 재시도', syncTriggerRestore: '복원',
       syncWindow: '동기화 창', syncDisabled: 'DB 설정에서 시트 동기화가 꺼져 있어요.', syncOutOfWindow: '동기화 허용 주차 밖이에요.', syncBadWeek: '월요일 주차가 아니에요.', errNotFound: '찾을 수 없어요',
       syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncReload: '다시 불러오기',
-      syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요'
+      syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요',
+      bellTitle: '알림', bellTabIncoming: '받은 요청', bellTabMine: '내 신청', bellTabApprove: '승인 대기',
+      bellEmpty: '알림이 없어요.', reqBtn: '📝 Request Change / Cover', reqTitle: '근무 변경 · 긴급 커버 요청',
+      reqKindSwap: '타임 변경', reqKindCover: '긴급 커버', reqPick: '근무 선택',
+      reqNoUpcoming: '신청할 수 있는 다가오는 근무가 없어요.', reqShiftPickHint: '근무를 눌러 요청을 시작하세요.', reqChangeShift: '근무 바꾸기',
+      reqDeadlinePassed: '근무 시작 12시간 전이 지나 타임 변경을 신청할 수 없어요.',
+      reqSwapHint: '같은 포지션의 다른 근무와 근무시간을 맞바꿔요. 후보 중 가장 먼저 수락한 1명과 매칭되고, 관리자 승인 후 시트에 반영돼요.',
+      reqCandidates: '후보 근무 선택 (여러 명 가능)', reqNoCandidates: '같은 포지션에 바꿀 수 있는 상대 근무가 없어요.',
+      reqReason: '사유 (필수 · 관리자만 볼 수 있어요)', reqReasonPh: '예: 병원 진료, 가족 행사…',
+      reqSubmitSwap: '변경 요청 보내기', reqSubmitCover: '커버 요청 보내기',
+      covLate15: '15분 이상 지각 → 30분 연장', covLate30: '30분 이상 지각 → 1시간 이상', covEarly: '조기 퇴근',
+      covPickType: '어떤 상황인가요?', covPrevStaff: '{name}님(직전 근무 {time})에게 30분 연장 요청이 자동 발송돼요.',
+      covNextStaff: '{name}님(다음 근무 {time})에게 조기 출근 요청이 자동 발송돼요.',
+      covNoPrev: '같은 포지션의 직전 근무자가 없어 이 유형은 신청할 수 없어요.',
+      covNoNext: '같은 포지션의 다음 근무자가 없어 이 유형은 신청할 수 없어요.',
+      covPickCoverer: '커버해 줄 같은 포지션 근무자 선택', covNoPeers: '같은 포지션에 커버를 부탁할 근무자가 없어요.',
+      covHours: '커버 시간', covHoursHint: '급여: 신청자 −{h}h / 커버자 +{h}h',
+      covWarning: '⚠️ 커버 요청은 정말 긴급한 경우에만 사용하세요. 타당한 이유 없이 사용할 경우 formal notice가 발급될 수 있습니다. 앞/뒤 타임 근무자가 커버할 수 없는 경우, 본인이 책임지고 원래 근무시간을 지켜야 합니다.',
+      covConfirmCheck: '위 내용을 확인했어요.', reqSent: '요청을 보냈어요',
+      reqErrReason: '사유를 입력해 주세요 (500자 이하).', reqErrDeadline: '근무 시작 12시간 전이 지나 신청할 수 없어요.',
+      reqErrPast: '이미 시작한 근무예요.', reqErrDuplicate: '이 근무에 이미 대기 중인 요청이 있어요.',
+      reqErrNoCand: '후보 근무를 1개 이상 선택해 주세요.', reqErrBadCand: '후보 근무 중 하나가 더 이상 유효하지 않아요.',
+      reqErrNoAdj: '같은 포지션의 앞/뒤 근무자가 없어요.', reqErrNeedTarget: '커버해 줄 근무자를 선택해 주세요.',
+      reqErrHours: '커버 시간이 올바르지 않아요 (0.5시간 단위 · 지각 30분은 1시간 이상).', reqErrShiftChanged: '근무표가 바뀌었어요. 새로고침해 주세요.',
+      reqErrSuperseded: '다른 후보가 먼저 수락했어요.', reqErrForbidden: '권한이 없어요.', reqErrNotFound: '요청을 찾을 수 없어요.',
+      reqErrInvalid: '지금은 바꿀 수 없는 요청이에요.', reqErrMissing: '요청 DB 설정(SQL)이 필요해요 — Supabase SQL Editor에서 Cafe Luke v22 SQL 파일을 한 번 실행해 주세요.',
+      reqAcceptedToast: '수락했어요', reqDeclinedToast: '거절했어요', reqApprovedToast: '승인됨 · 시트 반영 대기',
+      reqRejectedToast: '반려했어요', reqCancelledToast: '요청을 취소했어요',
+      blkCoverIn: '커버', blkSwapIn: '변경',
+      reqSt_pending: '대기 중', reqSt_accepted: '관리자 승인 대기', reqSt_approved_pending_sheet: '승인됨 · 시트 반영 대기',
+      reqSt_applied: '반영 완료', reqSt_mismatch: '시트 불일치 경고', reqSt_rejected: '반려됨', reqSt_declined: '거절됨',
+      reqSt_cancelled: '취소됨', reqSt_superseded: '다른 후보 매칭 · 자동 취소', reqSt_confirmed: '확정', reqSt_expired: '만료됨',
+      actAccept: '수락', actDecline: '거절', actCancel: '신청 취소', actApprove: '승인', actReject: '반려',
+      reqReasonLabel: '사유',
+      adminApproveHint: '승인해도 앱 스케줄은 바뀌지 않아요. 구글 시트에 반영한 뒤 시트 동기화를 누르면, 일치하면 반영 완료로 바뀌고 다르면 불일치 경고가 떠요.',
+      adminSheetPendingHint: '승인됨 · 시트 반영 대기 중이에요. 구글 시트를 수정하고 동기화해 주세요.',
+      adminMismatchHint: '⚠️ 시트에 반영된 스케줄이 승인 내용과 달라요. 시트를 확인하고 다시 동기화해 주세요.',
+      adminAppliedHint: '✓ 시트에 반영 완료됐어요.', adminCoverConfirmed: '커버 확정', adminCoverWarning: '커버 미확정 종료',
+      coverConfirmSummary: '커버자 +{h}h / 신청자 −{h}h',
+      cmpTitle: '변경 전 / 후 비교', cmpOpen: '오픈 07:00', cmpClose: '마감 06:00', cmpGap: '공백', cmpHourly: '시간대별 근무 인원', cmpSame: '동일',
+      cmpHoursPay: '총 근무시간 · 급여', cmpTotal: '합계', cmpShiftGone: '이 요청의 두 근무가 지금 스케줄에 없어요.',
+      coverCol: '커버 조정 (Cover +/-)', payCopyCover: '커버'
     }
   };
   function t(key) {
@@ -1098,6 +1253,16 @@
     requestScheduleSync: function (token, weekStart) { return rpc('request_schedule_sync', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     restoreScheduleVersion: function (token, versionId) { return rpc('restore_schedule_version', { p_token: token, p_version_id: versionId == null ? null : Number(versionId) }); },
     unlockStaff: function (token, staffId) { return rpc('unlock_staff', { p_token: token, p_staff_id: staffId }); },
+    createShiftSwapRequest: function (token, dayIso, pos, startIdx, endIdx, reason, candidates) {
+      return rpc('create_shift_swap_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_reason: reason, p_candidates: candidates || [] });
+    },
+    createCoverRequest: function (token, dayIso, pos, startIdx, endIdx, coverType, coverHours, reason, targetId) {
+      return rpc('create_cover_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_cover_type: coverType, p_cover_hours: coverHours, p_reason: reason, p_target_id: targetId == null ? null : targetId });
+    },
+    respondShiftRequest: function (token, id, accept) { return rpc('respond_shift_request', { p_token: token, p_id: Number(id), p_accept: !!accept }); },
+    cancelShiftRequest: function (token, id) { return rpc('cancel_shift_request', { p_token: token, p_id: Number(id) }); },
+    adminDecideShiftRequest: function (token, id, approve) { return rpc('admin_decide_shift_request', { p_token: token, p_id: Number(id), p_approve: !!approve }); },
+    markShiftRequestsRead: function (token, ids) { return rpc('mark_shift_requests_read', { p_token: token, p_ids: ids == null ? null : ids }); },
     logout: function (token) { return rpc('logout', { p_token: token }); }
   };
 
@@ -1119,10 +1284,66 @@
     while (s.length < n) s += Math.random().toString(36).slice(2);
     return s.slice(0, n);
   }
+  /* ---------------------------------------------------------------- v22 demo shift-request helpers */
+  function demoShiftTs(dayIso, idx) {
+    var p = String(dayIso || '').split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime() + (7 + Number(idx)) * 3600000;
+  }
+  function demoManilaToday() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function demoAllShifts() {
+    var out = [];
+    (DEMO_SEED.weeks || []).forEach(function (w) {
+      (w.days || []).forEach(function (d) {
+        (d.shifts || []).forEach(function (sh) {
+          out.push({ week_start: w.week_start, day_iso: d.iso, pos: sh.pos, start: sh.start, end: sh.end, staff_id: sh.staff_id || null, name: sh.name });
+        });
+      });
+    });
+    return out;
+  }
+  function demoWeekOf(dayIso) {
+    var weeks = DEMO_SEED.weeks || [];
+    for (var i = 0; i < weeks.length; i++) {
+      if (dayIso >= weeks[i].week_start && dayIso <= addDays(weeks[i].week_start, 6)) return weeks[i].week_start;
+    }
+    return null;
+  }
+  function demoHoursText(h) { var v = Math.round(Number(h || 0) * 100) / 100; return String(v); }
+  function demoCoverTypeLabel(type, hours) {
+    var h = demoHoursText(hours);
+    if (type === 'late_15') return '15분+ 지각 → 30분 연장';
+    if (type === 'late_30') return '30분+ 지각 → ' + demoHoursText(hours == null ? 1 : hours) + '시간 커버';
+    if (type === 'early_leave') return '조기 퇴근 → ' + demoHoursText(hours == null ? 0.5 : hours) + '시간 조기 출근';
+    return String(type || '');
+  }
+  function demoCoverNoteLine(r, result) {
+    return '[' + r.day_iso + '] 긴급 커버 #' + r.id + ' · ' + demoCoverTypeLabel(r.cover_type, r.cover_hours) + ' · ' +
+      String(r.reason || '').replace(/[\r\n]+/g, ' ') + ' · ' + result;
+  }
+  function demoAppendStaffNote(db, staffId, line) {
+    var st = db.staff.filter(function (s) { return s.id === staffId; })[0];
+    if (!st) return;
+    var notes = String(st.notes || '');
+    if (notes.length > 3000) notes = notes.slice(-3000);
+    st.notes = btrimDemo(notes) === '' ? line : notes + '\n' + line;
+  }
+  function btrimDemo(s) { return String(s == null ? '' : s).trim(); }
+  function demoExpireShiftRequests(db) {
+    var now = Date.now(), n = 0, nowIso = new Date().toISOString();
+    (db.shift_requests || []).forEach(function (r) {
+      if (r.status !== 'pending' || !r.expires_at) return;
+      if (new Date(r.expires_at).getTime() <= now) {
+        r.status = 'expired'; r.updated_at = nowIso;
+        if (r.kind === 'cover') demoAppendStaffNote(db, r.requester_id, demoCoverNoteLine(r, '만료 (응답 없음 · 원래 근무시간 근무)'));
+        n++;
+      }
+    });
+    return n;
+  }
   var demo = {
     fresh: function () {
       var db = {
-        demoVersion: 21,
+        demoVersion: 22,
         staff: DEMO_SEED.staff.map(function (s) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
@@ -1148,7 +1369,10 @@
             spec: c.spec == null ? '' : c.spec, price: c.price == null ? '' : c.price, note: c.note == null ? '' : c.note,
             updated_by: null, updated_by_name: null, updated_at: null
           };
-        })
+        }),
+        shift_requests: [],
+        shift_request_reads: {},
+        next_shift_request_id: 1
       };
       var stock = DEMO_SEED.demoStock || {};
       Object.keys(stock).forEach(function (id) {
@@ -1199,6 +1423,14 @@
                 if (!Object.prototype.hasOwnProperty.call(s, 'locked_until')) s.locked_until = null;
               });
               db.demoVersion = 21;
+              this.save(db);
+            }
+            /* v22: 타임 변경 · 긴급 커버 요청 저장소 추가 */
+            if (!db.demoVersion || db.demoVersion < 22) {
+              if (!Array.isArray(db.shift_requests)) db.shift_requests = [];
+              if (!db.shift_request_reads || typeof db.shift_request_reads !== 'object' || Array.isArray(db.shift_request_reads)) db.shift_request_reads = {};
+              if (!db.next_shift_request_id) db.next_shift_request_id = db.shift_requests.reduce(function (m, r) { return Math.max(m, Number(r.id) || 0); }, 0) + 1;
+              db.demoVersion = 22;
               this.save(db);
             }
             if (!Array.isArray(db.docs)) {
@@ -1333,6 +1565,8 @@
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me) return { ok: false, error: 'unauthorized' };
+      demoExpireShiftRequests(db);
+      demo.save(db);
       var isAdmin = me.role === 'admin';
       var nameById = {};
       db.staff.forEach(function (s) { nameById[s.id] = s.name; });
@@ -1363,12 +1597,34 @@
         items: db.items.filter(function (i) { return i.is_active !== false; }).map(function (i) { return demoPublicItem(i, isAdmin); }),
         docs: (db.docs || []).map(function (d) { return demoPublicDoc(d); })
       };
+      var myReads = (db.shift_request_reads && db.shift_request_reads[me.id]) || {};
+      out.shift_requests = (db.shift_requests || []).slice().sort(function (a, b) {
+        return String(b.created_at || '').localeCompare(String(a.created_at || '')) || (b.id - a.id);
+      }).filter(function (r) {
+        return isAdmin || r.requester_id === me.id || r.target_id === me.id;
+      }).map(function (r) {
+        var o = { id: r.id, group_id: r.request_group_id, kind: r.kind, cover_type: r.cover_type,
+          requester_id: r.requester_id, requester_name: r.requester_name, day_iso: r.day_iso, pos: r.pos,
+          start_idx: r.start_idx, end_idx: r.end_idx, target_id: r.target_id, target_name: r.target_name,
+          target_day_iso: r.target_day_iso, target_start_idx: r.target_start_idx, target_end_idx: r.target_end_idx,
+          cover_hours: r.cover_hours, status: r.status, expires_at: r.expires_at, responded_at: r.responded_at,
+          approved_at: r.approved_at, applied_at: r.applied_at, created_at: r.created_at, updated_at: r.updated_at };
+        var seen = myReads[r.id];
+        var unreadBase = !(seen && new Date(seen).getTime() >= new Date(r.updated_at || 0).getTime());
+        var concern = false;
+        if (isAdmin) concern = ['accepted', 'applied', 'mismatch', 'confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
+        else if (r.requester_id === me.id) concern = ['accepted', 'approved_pending_sheet', 'applied', 'mismatch', 'rejected', 'confirmed', 'declined', 'cancelled', 'expired'].indexOf(r.status) !== -1;
+        else concern = (r.target_id === me.id && r.status === 'pending');
+        o.unread = !!(unreadBase && concern);
+        if (isAdmin || r.requester_id === me.id) o.reason = r.reason;
+        return o;
+      });
       if (isAdmin) {
         out.staff = db.staff.map(function (s) {
           var locked = !!(s.locked_until && (s.locked_until === 'infinity' || new Date(s.locked_until).getTime() > Date.now()));
           return { id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
         });
-        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff);
+        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests);
         out.orders = computeOrders(out.items, out.suppliers);
         out.catalog = (db.catalog || []).map(catalogPublicItem);
       }
@@ -1691,6 +1947,186 @@
       demo.save(db);
       return { ok: true, id: id };
     },
+    /* v22: 타임 변경(다중 후보) · 긴급 커버 · 응답/취소/승인 · 알림 읽음 (SQL RPC 와 같은 규칙) */
+    createShiftSwapRequest: function (token, dayIso, pos, startIdx, endIdx, reason, candidates) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      demoExpireShiftRequests(db);
+      var rs = String(reason == null ? '' : reason).trim();
+      if (!rs) return { ok: false, error: 'reason_required' };
+      if (rs.length > 500) return { ok: false, error: 'reason_too_long' };
+      if (['Back-Up', 'Cashier', 'Barista', 'Kitchen'].indexOf(pos) === -1) return { ok: false, error: 'bad_shift' };
+      startIdx = Number(startIdx); endIdx = Number(endIdx);
+      var mine = demoAllShifts().filter(function (x) { return x.day_iso === dayIso && x.pos === pos && x.start === startIdx && x.end === endIdx && x.staff_id === me.id; })[0];
+      if (!mine) return { ok: false, error: 'not_my_shift' };
+      var startTs = demoShiftTs(dayIso, startIdx);
+      var today = demoManilaToday();
+      if (dayIso < today || startTs <= Date.now()) return { ok: false, error: 'past_shift' };
+      if (Date.now() > startTs - 12 * 3600000) return { ok: false, error: 'deadline_passed' };
+      if ((db.shift_requests || []).some(function (r) { return r.requester_id === me.id && r.kind === 'shift_swap' && r.day_iso === dayIso && r.pos === pos && r.start_idx === startIdx && r.end_idx === endIdx && ['pending', 'accepted', 'approved_pending_sheet'].indexOf(r.status) !== -1; })) return { ok: false, error: 'duplicate' };
+      if (!Array.isArray(candidates) || !candidates.length) return { ok: false, error: 'no_candidates' };
+      if (candidates.length > 10) return { ok: false, error: 'too_many_candidates' };
+      var wk = demoWeekOf(dayIso), seen = {}, list = [];
+      for (var i = 0; i < candidates.length; i++) {
+        var c = candidates[i] || {};
+        var sid = String(c.target_id || '').trim();
+        if (!sid || sid === me.id || seen[sid]) return { ok: false, error: 'bad_candidate' };
+        seen[sid] = 1;
+        var cday = String(c.day_iso || ''), cs = Number(c.start_idx), ce = Number(c.end_idx);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(cday) || !(cs >= 0) || ce > 24 || ce <= cs) return { ok: false, error: 'bad_candidate' };
+        if (demoWeekOf(cday) !== wk) return { ok: false, error: 'bad_candidate' };
+        if (cday === dayIso && cs === startIdx && ce === endIdx) return { ok: false, error: 'bad_candidate' };
+        var cshift = demoAllShifts().filter(function (x) { return x.day_iso === cday && x.pos === pos && x.start === cs && x.end === ce && x.staff_id === sid; })[0];
+        if (!cshift) return { ok: false, error: 'bad_candidate' };
+        if (cday < today || demoShiftTs(cday, cs) <= Date.now()) return { ok: false, error: 'bad_candidate' };
+        var tst = db.staff.filter(function (s) { return s.id === sid && s.is_active; })[0];
+        if (!tst) return { ok: false, error: 'bad_candidate' };
+        list.push({ sid: sid, name: tst.name, cday: cday, cs: cs, ce: ce });
+      }
+      var gid = 'grp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ids = [], nowIso = new Date().toISOString();
+      list.forEach(function (c) {
+        var id = db.next_shift_request_id++;
+        db.shift_requests.push({ id: id, request_group_id: gid, kind: 'shift_swap', cover_type: null, requester_id: me.id, requester_name: me.name, day_iso: dayIso, pos: pos, start_idx: startIdx, end_idx: endIdx, target_id: c.sid, target_name: c.name, target_day_iso: c.cday, target_start_idx: c.cs, target_end_idx: c.ce, cover_hours: null, reason: rs, status: 'pending', expires_at: new Date(startTs).toISOString(), responded_at: null, approved_at: null, applied_at: null, created_at: nowIso, updated_at: nowIso });
+        ids.push(id);
+      });
+      demo.save(db);
+      return { ok: true, group_id: gid, request_ids: ids, count: ids.length };
+    },
+    createCoverRequest: function (token, dayIso, pos, startIdx, endIdx, coverType, coverHours, reason, targetId) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      demoExpireShiftRequests(db);
+      var rs = String(reason == null ? '' : reason).trim();
+      if (!rs) return { ok: false, error: 'reason_required' };
+      if (rs.length > 500) return { ok: false, error: 'reason_too_long' };
+      if (['late_15', 'late_30', 'early_leave'].indexOf(coverType) === -1) return { ok: false, error: 'bad_cover_type' };
+      if (['Back-Up', 'Cashier', 'Barista', 'Kitchen'].indexOf(pos) === -1) return { ok: false, error: 'bad_shift' };
+      startIdx = Number(startIdx); endIdx = Number(endIdx);
+      var mine = demoAllShifts().filter(function (x) { return x.day_iso === dayIso && x.pos === pos && x.start === startIdx && x.end === endIdx && x.staff_id === me.id; })[0];
+      if (!mine) return { ok: false, error: 'not_my_shift' };
+      var startTs = demoShiftTs(dayIso, startIdx), endTs = demoShiftTs(dayIso, endIdx);
+      var today = demoManilaToday();
+      if (dayIso < today || startTs <= Date.now()) return { ok: false, error: 'past_shift' };
+      var len = endIdx - startIdx, h;
+      if (coverType === 'late_15') h = 0.5;
+      else if (coverType === 'late_30') {
+        h = Number(coverHours == null ? 1 : coverHours);
+        if (!(h >= 1) || h > 4 || h > len || Math.round(h * 2) !== h * 2) return { ok: false, error: 'bad_cover_hours' };
+      } else {
+        h = Number(coverHours == null ? 0.5 : coverHours);
+        if (!(h >= 0.5) || h > 4 || h > len || Math.round(h * 2) !== h * 2) return { ok: false, error: 'bad_cover_hours' };
+      }
+      var expires = coverType === 'early_leave' ? endTs - h * 3600000 : startTs;
+      if (expires <= Date.now()) return { ok: false, error: 'past_shift' };
+      if ((db.shift_requests || []).some(function (r) { return r.requester_id === me.id && r.kind === 'cover' && r.day_iso === dayIso && r.pos === pos && r.start_idx === startIdx && r.end_idx === endIdx && ['pending', 'confirmed'].indexOf(r.status) !== -1; })) return { ok: false, error: 'duplicate' };
+      var all = demoAllShifts(), target = null, tday = null, ts = null, te = null;
+      if (coverType === 'late_15') {
+        target = all.filter(function (x) { return x.day_iso === dayIso && x.pos === pos && x.end === startIdx && x.staff_id && x.staff_id !== me.id; }).sort(function (a, b) { return b.start - a.start; })[0];
+        if (!target && startIdx === 0) target = all.filter(function (x) { return x.day_iso === addDays(dayIso, -1) && x.pos === pos && x.end === 24 && x.staff_id && x.staff_id !== me.id; }).sort(function (a, b) { return b.start - a.start; })[0];
+        if (!target) return { ok: false, error: 'no_adjacent_staff' };
+        tday = target.day_iso; ts = target.start; te = target.end;
+      } else if (coverType === 'early_leave') {
+        target = all.filter(function (x) { return x.day_iso === dayIso && x.pos === pos && x.start === endIdx && x.staff_id && x.staff_id !== me.id; }).sort(function (a, b) { return a.end - b.end; })[0];
+        if (!target && endIdx === 24) target = all.filter(function (x) { return x.day_iso === addDays(dayIso, 1) && x.pos === pos && x.start === 0 && x.staff_id && x.staff_id !== me.id; }).sort(function (a, b) { return a.end - b.end; })[0];
+        if (!target) return { ok: false, error: 'no_adjacent_staff' };
+        tday = target.day_iso; ts = target.start; te = target.end;
+      } else {
+        var sid = String(targetId == null ? '' : targetId).trim();
+        if (!sid || sid === me.id) return { ok: false, error: 'need_target' };
+        if (!all.some(function (x) { return x.staff_id === sid && x.pos === pos; })) return { ok: false, error: 'bad_target' };
+        target = { staff_id: sid };
+      }
+      var tst = db.staff.filter(function (s) { return s.id === target.staff_id && s.is_active; })[0];
+      if (!tst) return { ok: false, error: 'bad_target' };
+      var id = db.next_shift_request_id++, nowIso = new Date().toISOString();
+      db.shift_requests.push({ id: id, request_group_id: 'grp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), kind: 'cover', cover_type: coverType, requester_id: me.id, requester_name: me.name, day_iso: dayIso, pos: pos, start_idx: startIdx, end_idx: endIdx, target_id: tst.id, target_name: tst.name, target_day_iso: tday, target_start_idx: ts, target_end_idx: te, cover_hours: h, reason: rs, status: 'pending', expires_at: new Date(expires).toISOString(), responded_at: null, approved_at: null, applied_at: null, created_at: nowIso, updated_at: nowIso });
+      demo.save(db);
+      return { ok: true, request_id: id, target_id: tst.id, target_name: tst.name, cover_hours: h, expires_at: new Date(expires).toISOString() };
+    },
+    respondShiftRequest: function (token, id, accept) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      demoExpireShiftRequests(db);
+      var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!r) return { ok: false, error: 'not_found' };
+      if (r.target_id !== me.id) return { ok: false, error: 'forbidden' };
+      if (r.status !== 'pending') return { ok: false, error: 'invalid_status', status: r.status };
+      var nowIso = new Date().toISOString();
+      if (r.kind === 'cover') {
+        if (accept) {
+          r.status = 'confirmed'; r.responded_at = nowIso; r.updated_at = nowIso;
+          demoAppendStaffNote(db, r.requester_id, demoCoverNoteLine(r, '확정 (커버: ' + r.target_name + ' +' + demoHoursText(r.cover_hours) + 'h / 신청자 -' + demoHoursText(r.cover_hours) + 'h)'));
+        } else {
+          r.status = 'declined'; r.responded_at = nowIso; r.updated_at = nowIso;
+          demoAppendStaffNote(db, r.requester_id, demoCoverNoteLine(r, '거절됨 (커버자 ' + r.target_name + ' 거절 · 원래 근무시간 근무)'));
+        }
+        demo.save(db);
+        return { ok: true, id: r.id, status: r.status, kind: 'cover' };
+      }
+      if (accept) {
+        var matched = (db.shift_requests || []).some(function (x) { return x.request_group_id === r.request_group_id && String(x.id) !== String(id) && ['accepted', 'approved_pending_sheet', 'applied', 'mismatch'].indexOf(x.status) !== -1; });
+        if (matched) { r.status = 'superseded'; r.updated_at = nowIso; demo.save(db); return { ok: false, error: 'superseded', status: 'superseded' }; }
+        r.status = 'accepted'; r.responded_at = nowIso; r.updated_at = nowIso;
+        (db.shift_requests || []).forEach(function (x) { if (x.request_group_id === r.request_group_id && String(x.id) !== String(id) && x.status === 'pending') { x.status = 'superseded'; x.updated_at = nowIso; } });
+        demo.save(db);
+        return { ok: true, id: r.id, status: 'accepted', kind: 'shift_swap' };
+      }
+      r.status = 'declined'; r.responded_at = nowIso; r.updated_at = nowIso;
+      demo.save(db);
+      return { ok: true, id: r.id, status: 'declined', kind: 'shift_swap' };
+    },
+    cancelShiftRequest: function (token, id) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      demoExpireShiftRequests(db);
+      var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!r) return { ok: false, error: 'not_found' };
+      if (r.requester_id !== me.id) return { ok: false, error: 'forbidden' };
+      var nowIso = new Date().toISOString(), n = 0;
+      if (r.kind === 'cover') {
+        if (r.status !== 'pending') return { ok: false, error: 'invalid_status', status: r.status };
+        r.status = 'cancelled'; r.updated_at = nowIso; n = 1;
+      } else {
+        if (['pending', 'accepted'].indexOf(r.status) === -1) return { ok: false, error: 'invalid_status', status: r.status };
+        (db.shift_requests || []).forEach(function (x) { if (x.request_group_id === r.request_group_id && x.requester_id === me.id && ['pending', 'accepted'].indexOf(x.status) !== -1) { x.status = 'cancelled'; x.updated_at = nowIso; n++; } });
+      }
+      demo.save(db);
+      return { ok: true, cancelled: n };
+    },
+    adminDecideShiftRequest: function (token, id, approve) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      demoExpireShiftRequests(db);
+      var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!r) return { ok: false, error: 'not_found' };
+      if (r.kind !== 'shift_swap') return { ok: false, error: 'not_approvable' };
+      if (r.status !== 'accepted') return { ok: false, error: 'invalid_status', status: r.status };
+      var nowIso = new Date().toISOString();
+      r.status = approve ? 'approved_pending_sheet' : 'rejected'; r.approved_at = nowIso; r.updated_at = nowIso;
+      demo.save(db);
+      return { ok: true, id: r.id, status: r.status };
+    },
+    markShiftRequestsRead: function (token, ids) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      db.shift_request_reads = db.shift_request_reads || {};
+      var mine = db.shift_request_reads[me.id] = db.shift_request_reads[me.id] || {};
+      var nowIso = new Date().toISOString(), n = 0;
+      (db.shift_requests || []).forEach(function (r) {
+        var vis = me.role === 'admin' || r.requester_id === me.id || r.target_id === me.id;
+        if (!vis) return;
+        if (ids != null && ids.indexOf(r.id) === -1 && ids.indexOf(String(r.id)) === -1) return;
+        mine[r.id] = nowIso; n++;
+      });
+      demo.save(db);
+      return { ok: true, marked: n };
+    },
     logout: function () { return { ok: true }; }
   };
   // 데모 API 도 라이브 API 처럼 항상 Promise 를 돌려준다 (호출부는 .then 사용)
@@ -1799,7 +2235,21 @@
     });
     return out;
   }
-  function computeServerPayroll(weeks, staffList) {
+  function coverAdjustMap(reqs, weeks) {
+    var coverBy = {};
+    (reqs || []).forEach(function (r) {
+      if (!r || r.kind !== 'cover' || r.status !== 'confirmed' || !r.cover_hours) return;
+      var ws = null;
+      for (var i = 0; i < weeks.length; i++) { if (r.day_iso >= weeks[i].week_start && r.day_iso <= addDays(weeks[i].week_start, 6)) { ws = weeks[i].week_start; break; } }
+      if (!ws) return;
+      var h = Number(r.cover_hours);
+      coverBy[ws + '|' + r.requester_id] = (coverBy[ws + '|' + r.requester_id] || 0) - h;
+      coverBy[ws + '|' + r.target_id] = (coverBy[ws + '|' + r.target_id] || 0) + h;
+    });
+    return coverBy;
+  }
+  function computeServerPayroll(weeks, staffList, reqs) {
+    var coverBy = coverAdjustMap(reqs, weeks);
     var out = [];
     weeks.forEach(function (w) {
       var hm = {};
@@ -1809,20 +2259,29 @@
           hm[sh.staff_id] = (hm[sh.staff_id] || 0) + (sh.end - sh.start);
         });
       });
-      Object.keys(hm).forEach(function (sid) {
+      var ids = {};
+      Object.keys(hm).forEach(function (k) { ids[k] = 1; });
+      Object.keys(coverBy).forEach(function (k) {
+        if (k.indexOf(w.week_start + '|') === 0 && coverBy[k]) ids[k.slice(w.week_start.length + 1)] = 1;
+      });
+      Object.keys(ids).forEach(function (sid) {
         var st = staffList.filter(function (s) { return s.id === sid; })[0];
         if (!st) return;
+        var hrs = hm[sid] || 0;
+        var cov = Math.round((coverBy[w.week_start + '|' + sid] || 0) * 100) / 100;
+        var fin = Math.round((hrs + cov) * 100) / 100;
         out.push({
           week_start: w.week_start, week_label: w.week_label, staff_id: sid, name: st.name,
-          sort_order: st.sort_order, hours: hm[sid], hourly_rate: Number(st.hourly_rate || 0),
-          pay: Math.round(hm[sid] * Number(st.hourly_rate || 0) * 100) / 100
+          sort_order: st.sort_order, hours: hrs, cover_hours: cov, final_hours: fin, hourly_rate: Number(st.hourly_rate || 0),
+          pay: Math.round(fin * Number(st.hourly_rate || 0) * 100) / 100
         });
       });
     });
     return out;
   }
   function computePayroll(period) {
-    var weeks = (S.data.weeks || []).filter(function (w) { return period === 'all' || w.week_start === period; });
+    var allWeeks = S.data.weeks || [];
+    var weeks = allWeeks.filter(function (w) { return period === 'all' || w.week_start === period; });
     var staffList = S.data.staff || [];
     var hm = {};
     weeks.forEach(function (w) {
@@ -1833,14 +2292,25 @@
         });
       });
     });
+    /* v22: 확정된 긴급 커버의 가감 시간(신청자 −, 커버자 +)을 '커버 조정' 열로 합산 */
+    var coverBy = coverAdjustMap(allShiftRequests(), allWeeks);
+    var ids = {};
+    Object.keys(hm).forEach(function (sid) { ids[sid] = 1; });
+    Object.keys(coverBy).forEach(function (k) { var sid = k.split('|')[1]; if (coverBy[k]) ids[sid] = 1; });
     var rows = [];
-    Object.keys(hm).forEach(function (sid) {
+    Object.keys(ids).forEach(function (sid) {
       var st = staffList.filter(function (s) { return s.id === sid; })[0];
       if (!st) return;
+      var hours = hm[sid] || 0;
+      var cover = 0;
+      weeks.forEach(function (w) { cover += (coverBy[w.week_start + '|' + sid] || 0); });
+      cover = Math.round(cover * 100) / 100;
+      if (hours <= 0 && !cover) return;
+      var finalH = Math.round((hours + cover) * 100) / 100;
       var rate = Number(st.hourly_rate || 0);
-      rows.push({ staff_id: sid, name: st.name, hours: hm[sid], hourly_rate: rate, is_active: st.is_active, pay: Math.round(hm[sid] * rate * 100) / 100 });
+      rows.push({ staff_id: sid, name: st.name, hours: hours, cover_hours: cover, final_hours: finalH, hourly_rate: rate, is_active: st.is_active, pay: Math.round(finalH * rate * 100) / 100 });
     });
-    rows.sort(function (a, b) { return b.hours - a.hours || a.name.localeCompare(b.name); });
+    rows.sort(function (a, b) { return b.final_hours - a.final_hours || a.name.localeCompare(b.name); });
     return rows;
   }
   function weekByStart(ws) {
@@ -2060,7 +2530,8 @@
   function applySession(res) {
     S.data = res;
     S.me = res.me;
-    S.lang = res.me.role === 'admin' ? (localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ko') : 'en';
+    /* v22: 언어 고정 — 관리자 한국어 / 직원 영어 (한/영 토글 없음) */
+    S.lang = res.me.role === 'admin' ? 'ko' : 'en';
     S.tab = 'schedule';
     S.stockPart = 'barista';
     S.stockOpen = {};
@@ -2120,6 +2591,7 @@
   }
   function handleUnauthorized() {
     S.token = null; S.me = null; S.data = null; S.modal = null;
+    S.lang = 'en';
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     renderModal(); render();
     loadStaffList().then(function () { render(); });
@@ -2128,6 +2600,7 @@
   function doLogout() {
     var tk = S.token;
     S.token = null; S.me = null; S.data = null; S.modal = null;
+    S.lang = 'en';
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     renderModal(); render();
     Promise.resolve().then(function () { return tk ? api.logout(tk) : null; }).catch(function () {}).then(loadStaffList).then(function () { render(); });
@@ -3100,11 +3573,8 @@
 
   /* ---------------------------------------------------------------- view: login */
   function loginHtml() {
-    var isKo = S.lang === 'ko';
+    /* v22: 첫 로그인 화면은 영어 고정 (한/영 토글 버튼 없음) */
     var L = S.login;
-    var topbar = '<div class="login-topbar"><div class="lang-toggle" role="group" aria-label="Language">' +
-      '<button class="' + (isKo ? 'on' : '') + '" data-action="setLang" data-lang="ko">한</button>' +
-      '<button class="' + (!isKo ? 'on' : '') + '" data-action="setLang" data-lang="en">EN</button></div></div>';
     var brand = '<div class="login-brand">' +
       '<img class="login-symbol" src="assets/luke-symbol.png" alt="">' +
       '<img class="login-word" src="assets/luke-logo.png" alt="Cafe Luke">' +
@@ -3117,7 +3587,7 @@
           '<b>' + esc(shortName(st.name)) + '</b></button>';
       }).join('');
       var empty = !list.length ? '<p class="login-err">' + (S.bootError ? '/ ' + esc(S.bootError) : '') + '</p>' : '';
-      return '<section class="login">' + topbar + brand +
+      return '<section class="login">' + brand +
         '<h1>' + esc(t('loginPick')) + '</h1>' +
         '<div class="staff-grid">' + grid + '</div>' + empty +
         (LIVE ? '' : '<div class="demo-banner">' + esc(t('demoNote')) + '<br>' + esc(t('loginDemoPins')) + '</div>') +
@@ -3128,10 +3598,10 @@
     for (var i = 0; i < 4; i++) dots += '<span class="dot ' + (i < L.pin.length ? 'on' : '') + (L.error ? ' err' : '') + '"></span>';
     var keys = '';
     for (var d = 1; d <= 9; d++) keys += '<button class="key" data-action="pinDigit" data-digit="' + d + '">' + d + '</button>';
-    keys += '<button class="key fn" data-action="pinBack">‹ ' + (isKo ? '뒤' : 'Back') + '</button>';
+    keys += '<button class="key fn" data-action="pinBack">‹ Back</button>';
     keys += '<button class="key" data-action="pinDigit" data-digit="0">0</button>';
     keys += '<button class="key fn" data-action="pinDel" aria-label="delete">⌫</button>';
-    return '<section class="login">' + topbar + brand +
+    return '<section class="login">' + brand +
       '<div class="pin-head"><button class="back-link" data-action="pinBack">‹ ' + esc(shortName(L.staff.name)) + '</button><span class="pin-name">' + esc(t('loginPin')) + '</span><span style="width:44px"></span></div>' +
       '<div class="pin-dots ' + (L.shake ? 'err' : '') + '">' + dots + '</div>' +
       '<div class="login-err" id="login-err">' + esc(L.error || '') + '</div>' +
@@ -3190,9 +3660,12 @@
     shifts.forEach(function (sh) {
       var mine = isMine(sh);
       var aria = sh.pos + ' · ' + sh.name + ', ' + schedHourText(sh.start) + '–' + schedHourText(sh.end) + ' (' + (sh.end - sh.start) + 'h)';
-      html += '<div class="tt-block' + (mine ? ' mine' : '') + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + (mine ? '' : ';background:' + staffColor(sh.name)) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '">' +
+      var tap = '';
+      if (mine) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
+      else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
+      html += '<div class="tt-block' + (mine ? ' mine' : '') + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + (mine ? '' : ';background:' + staffColor(sh.name)) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
         '<span class="tt-name">' + esc(sh.name) + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
-        '<span class="tt-meta">' + esc(shiftMetaText(sh)) + '</span></div>';
+        '<span class="tt-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(d.iso, sh) + '</div>';
     });
     html += '</div>';
     return html;
@@ -3206,9 +3679,12 @@
       var blocks = list.map(function (sh) {
         var mine = isMine(sh);
         var aria = sh.pos + ' · ' + sh.name + ', ' + fmtTime(sh.time) + ' (' + (sh.end - sh.start) + 'h)';
-        return '<div class="wk-block' + (mine ? ' mine' : '') + '"' + (mine ? '' : ' style="background:' + staffColor(sh.name) + '"') + ' title="' + esc(aria) + '">' +
+        var tap = '';
+        if (mine) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
+        else if (incomingReqFor(dd.iso, sh)) tap = ' data-action="openBell"';
+        return '<div class="wk-block' + (mine ? ' mine' : '') + '"' + (mine ? '' : ' style="background:' + staffColor(sh.name) + '"') + ' title="' + esc(aria) + '"' + tap + '>' +
           '<span class="wk-b-name">' + esc(sh.name) + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
-          '<span class="wk-b-meta">' + esc(shiftMetaText(sh)) + '</span></div>';
+          '<span class="wk-b-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(dd.iso, sh) + '</div>';
       }).join('');
       return '<div class="wk-col"><div class="wk-col-head"><span class="pos-dot pos-' + posKey(pos) + '"></span>' + esc(pos) + '</div>' + blocks + '</div>';
     }).join('');
@@ -3462,6 +3938,11 @@
     var modeSeg = '<div class="seg sm mode-seg" role="tablist">' +
       '<button class="' + (S.scheduleMode !== 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="day">' + esc(t('viewDay')) + '</button>' +
       '<button class="' + (S.scheduleMode === 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="week">' + esc(t('viewWeek')) + '</button></div>';
+    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼 */
+    var schedRightBtn = S.me.role === 'admin'
+      ? '<button class="btn ghost sm sched-req-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button>'
+      : '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>';
+    var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
 
     var zone;
     if (S.scheduleMode === 'week') {
@@ -3488,7 +3969,7 @@
 
     return (syncAdminAvailable() ? syncBarHtml() : '') +
       '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
-      myCard + modeSeg + zone + weekHours + pinLink;
+      myCard + schedToolbar + zone + weekHours + pinLink;
   }
 
   /* ---------------------------------------------------------------- view: stock */
@@ -3670,16 +4151,19 @@
         '<span>' + esc(wk.week_label) + '</span></button>';
     }).join('') + '<button class="wchip ' + (period === 'all' ? 'on' : '') + '" data-action="setPayWeek" data-week="all"><span>' + esc(t('payrollAll')) + '</span></button>';
     var rows = computePayroll(period);
-    var totalHours = rows.reduce(function (n, r) { return n + r.hours; }, 0);
+    var totalHours = rows.reduce(function (n, r) { return n + r.final_hours; }, 0);
     var totalPay = rows.reduce(function (n, r) { return n + r.pay; }, 0);
     var body = rows.length ? rows.map(function (r) {
       var badges = '';
       if (!r.is_active) badges += '<span class="pill red sm">' + esc(t('blockedTag')) + '</span>';
       if (!r.hourly_rate) badges += '<span class="pill orange sm">' + esc(t('setRate')) + '</span>';
+      var covCls = r.cover_hours ? (r.cover_hours > 0 ? ' plus' : ' minus') : '';
       return '<div class="pay-row">' +
         '<div class="pay-who"><span>' + esc(r.name) + '</span>' + badges + '</div>' +
         '<div class="pay-amt">' + peso(r.pay) + '</div>' +
-        '<div class="pay-sub"><span class="pay-hrs">' + r.hours + 'h ×</span>' +
+        '<div class="pay-sub"><span class="pay-hrs">' + r.hours + 'h</span>' +
+          '<span class="pay-cover' + covCls + '"><em>' + esc(t('coverCol')) + '</em> <b>' + esc(coverText(r.cover_hours)) + '</b></span>' +
+          (r.cover_hours ? '<span class="pay-totalh">= ' + r.final_hours + 'h</span>' : '') +
           '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label>' +
           '<span>/h</span></div>' +
       '</div>';
@@ -3698,12 +4182,15 @@
     var p = period || 'all';
     if (p !== 'all' && !weeks.some(function (w) { return w.week_start === p; })) p = 'all';
     var wk = p === 'all' ? null : weekByStart(p);
-    var rows = computePayroll(p).filter(function (r) { return r.hours > 0; });
+    var rows = computePayroll(p).filter(function (r) { return r.hours > 0 || r.final_hours > 0; });
     var lines = ['[' + (wk ? wk.week_label : t('copyPayAllHead')) + ']'];
     var total = 0;
     rows.forEach(function (r) {
       total += Number(r.pay || 0);
-      lines.push(r.name + '(' + hourNumText(r.hours) + 'h) ' + cleanPeso(r.pay));
+      /* v22: 확정 커버가 있으면 최종 시간과 커버 조정을 함께 표기 */
+      var hrs = r.final_hours != null ? r.final_hours : r.hours;
+      var covTag = r.cover_hours ? ' · ' + t('payCopyCover') + ' ' + hourNumSigned(r.cover_hours) : '';
+      lines.push(r.name + '(' + hourNumText(hrs) + 'h' + covTag + ') ' + cleanPeso(r.pay));
     });
     lines.push(t('copyPayTotal') + ' ' + cleanPeso(total));
     return lines.join('\n');
@@ -4352,6 +4839,8 @@
     else if (m.type === 'confirmInventoryDelete') inner = confirmInventoryDeleteHtml(m);
     else if (m.type === 'sync') inner = syncModalHtml(m);
     else if (m.type === 'confirmRestore') inner = confirmRestoreHtml(m);
+    else if (m.type === 'bell') inner = bellModalHtml(m);
+    else if (m.type === 'reqNew') inner = reqNewModalHtml(m);
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
     var sheet = root.querySelector ? root.querySelector('.modal-sheet') : null;
     if (sheet && keepScroll) { try { sheet.scrollTop = keepScroll; } catch (e4) {} }
@@ -4415,18 +4904,559 @@
     }
   }
 
+  /* ---------------------------------------------------------------- v22 shift requests UI */
+  var COVER_TYPES = ['late_15', 'late_30', 'early_leave'];
+  function shiftReqReady() { return !!(S.data && Array.isArray(S.data.shift_requests)); }
+  function allShiftRequests() { return (S.data && Array.isArray(S.data.shift_requests)) ? S.data.shift_requests : []; }
+  function myUnreadReqs() { return allShiftRequests().filter(function (r) { return r && r.unread; }); }
+  function shiftTsMs(dayIso, idx) {
+    var p = String(dayIso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return NaN;
+    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime() + (7 + Number(idx)) * 3600000;
+  }
+  function shiftRangeText(start, end) { return schedHourText(start) + '–' + schedHourText(end); }
+  function reqDayLabel(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return String(iso || '');
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(p[0], p[1] - 1, p[2]).getDay()];
+    return p[1] + '/' + p[2] + ' ' + wd;
+  }
+  function hourNumSigned(h) { var v = Math.round(Number(h || 0) * 100) / 100; return (v > 0 ? '+' : '') + hourNumText(v) + 'h'; }
+  function coverText(h) { var v = Math.round(Number(h || 0) * 100) / 100; if (!v) return '0'; return (v > 0 ? '+' : '') + hourNumText(v) + 'h'; }
+  function isMyShift(sh) {
+    if (sh.staff_id) return sh.staff_id === S.me.id;
+    return String(sh.name || '').toLowerCase() === String(S.me.name || '').toLowerCase();
+  }
+  function allShiftsFlat() {
+    var out = [];
+    (S.data.weeks || []).forEach(function (w) {
+      (w.days || []).forEach(function (d) {
+        (d.shifts || []).forEach(function (sh) {
+          out.push({ week_start: w.week_start, day_iso: d.iso, pos: sh.pos, start: sh.start, end: sh.end, time: sh.time, name: sh.name, staff_id: sh.staff_id || null });
+        });
+      });
+    });
+    return out;
+  }
+  function myUpcomingShifts() {
+    var now = Date.now();
+    return allShiftsFlat().filter(function (x) { return isMyShift(x) && shiftTsMs(x.day_iso, x.start) > now; })
+      .sort(function (a, b) { return shiftTsMs(a.day_iso, a.start) - shiftTsMs(b.day_iso, b.start); });
+  }
+  function swapDeadlineOk(dayIso, startIdx) {
+    var st = shiftTsMs(dayIso, startIdx);
+    return isFinite(st) && st > Date.now() && Date.now() <= st - 12 * 3600000;
+  }
+  function weekOfDay(iso) {
+    var weeks = S.data.weeks || [];
+    for (var i = 0; i < weeks.length; i++) { if (inWeek(iso, weeks[i])) return weeks[i].week_start; }
+    return null;
+  }
+  function swapCandidatesFor(dayIso, pos, start, end) {
+    var now = Date.now();
+    var wk = weekOfDay(dayIso);
+    if (!wk) return [];
+    return allShiftsFlat().filter(function (x) {
+      if (x.pos !== pos) return false;
+      if (x.day_iso < wk || x.day_iso > addDays(wk, 6)) return false;
+      if (x.day_iso === dayIso && x.start === start && x.end === end) return false;
+      if (!x.staff_id || x.staff_id === S.me.id || isMyShift(x)) return false;
+      if (shiftTsMs(x.day_iso, x.start) <= now) return false;
+      return true;
+    }).sort(function (a, b) { return shiftTsMs(a.day_iso, a.start) - shiftTsMs(b.day_iso, b.start); });
+  }
+  function adjacentShiftFor(dayIso, pos, start, end, dir) {
+    var list = allShiftsFlat();
+    var me = S.me.id;
+    function pick(day, fn) {
+      var cands = list.filter(function (x) { return x.day_iso === day && x.pos === pos && x.staff_id && x.staff_id !== me && !isMyShift(x) && fn(x); });
+      cands.sort(function (a, b) { return dir === 'prev' ? (b.end - a.end) : (a.start - b.start); });
+      return cands[0] || null;
+    }
+    if (dir === 'prev') {
+      var p = pick(dayIso, function (x) { return x.end === start; });
+      if (!p && start === 0) p = pick(addDays(dayIso, -1), function (x) { return x.end === 24; });
+      return p;
+    }
+    var n = pick(dayIso, function (x) { return x.start === end; });
+    if (!n && end === 24) n = pick(addDays(dayIso, 1), function (x) { return x.start === 0; });
+    return n;
+  }
+  function coverPeersFor(dayIso, pos) {
+    var wk = weekOfDay(dayIso);
+    var seen = {}, out = [];
+    allShiftsFlat().forEach(function (x) {
+      if (x.pos !== pos || !x.staff_id || x.staff_id === S.me.id) return;
+      if (!wk || x.day_iso < wk || x.day_iso > addDays(wk, 6)) return;
+      if (seen[x.staff_id]) return;
+      seen[x.staff_id] = 1;
+      out.push({ id: x.staff_id, name: x.name });
+    });
+    out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    return out;
+  }
+  function coverTypeLabel(ct) {
+    if (ct === 'late_15') return t('covLate15');
+    if (ct === 'late_30') return t('covLate30');
+    if (ct === 'early_leave') return t('covEarly');
+    return String(ct || '');
+  }
+  function reqStatusLabel(st) {
+    var k = 'reqSt_' + st;
+    var v = t(k);
+    return v === k ? String(st || '') : v;
+  }
+  function reqStatusCls(r) {
+    var st = r.status;
+    if (st === 'confirmed') return 'red';
+    if (st === 'mismatch' || st === 'expired' || st === 'declined' || st === 'rejected') return 'red';
+    if (st === 'applied') return 'green';
+    if (st === 'pending') return r.kind === 'cover' ? 'red' : 'amber';
+    if (st === 'accepted' || st === 'approved_pending_sheet') return 'orange';
+    return 'gray';
+  }
+  function reqErrorText(code) {
+    switch (code) {
+      case 'reason_required': case 'reason_too_long': return t('reqErrReason');
+      case 'deadline_passed': return t('reqErrDeadline');
+      case 'past_shift': return t('reqErrPast');
+      case 'duplicate': return t('reqErrDuplicate');
+      case 'no_candidates': return t('reqErrNoCand');
+      case 'bad_candidate': case 'too_many_candidates': return t('reqErrBadCand');
+      case 'no_adjacent_staff': return t('reqErrNoAdj');
+      case 'need_target': case 'bad_target': return t('reqErrNeedTarget');
+      case 'bad_cover_hours': return t('reqErrHours');
+      case 'shift_changed': return t('reqErrShiftChanged');
+      case 'superseded': return t('reqErrSuperseded');
+      case 'forbidden': return t('reqErrForbidden');
+      case 'not_found': return t('reqErrNotFound');
+      case 'invalid_status': case 'not_approvable': return t('reqErrInvalid');
+      case 'unauthorized': return t('sessionExpired');
+      default: return t('errGeneric') + (code ? ' (' + code + ')' : '');
+    }
+  }
+  function incomingReqFor(dayIso, sh) {
+    return allShiftRequests().filter(function (r) {
+      return r && r.status === 'pending' && r.target_id === S.me.id && r.target_day_iso === dayIso && r.pos === sh.pos
+        && r.target_start_idx === sh.start && r.target_end_idx === sh.end;
+    })[0] || null;
+  }
+  function blockReqBadgeHtml(dayIso, sh) {
+    var list = allShiftRequests().filter(function (r) {
+      if (!r || !ACTIVE_REQ_STATUS[r.status]) return false;
+      var onReq = r.day_iso === dayIso && r.pos === sh.pos && r.start_idx === sh.start && r.end_idx === sh.end;
+      var onTgt = r.target_day_iso === dayIso && r.pos === sh.pos && r.target_start_idx === sh.start && r.target_end_idx === sh.end;
+      return onReq || onTgt;
+    });
+    if (!list.length) return '';
+    list.sort(function (a, b) {
+      function sc(r) { if (r.status === 'pending' && r.target_id === S.me.id) return 0; if (r.requester_id === S.me.id) return 1; return 2; }
+      return sc(a) - sc(b);
+    });
+    var r = list[0];
+    var isCover = r.kind === 'cover';
+    var txt = (isCover ? '🚑 ' : '🔁 ') + ((r.status === 'pending' && r.target_id === S.me.id) ? (isCover ? t('blkCoverIn') : t('blkSwapIn')) : reqStatusLabel(r.status));
+    return '<span class="blk-badge ' + (isCover ? 'cover' : 'swap') + '">' + esc(txt) + '</span>';
+  }
+  var ACTIVE_REQ_STATUS = { pending: 1, accepted: 1, approved_pending_sheet: 1, mismatch: 1, confirmed: 1 };
+
+  /* ----- 관리자 승인 전/후 비교 (시간대별 인원 · 오픈/마감 공백 · 총 근무시간/급여 변화) ----- */
+  function shiftCounts(shifts, dayIso, pos) {
+    var arr = [];
+    for (var i = 0; i < 24; i++) arr.push(0);
+    shifts.forEach(function (x) {
+      if (x.day_iso !== dayIso || x.pos !== pos) return;
+      for (var k = x.start; k < x.end; k++) { if (k >= 0 && k < 24) arr[k]++; }
+    });
+    return arr;
+  }
+  function staffWeekHours(shifts, staffId, weekStart) {
+    var h = 0;
+    shifts.forEach(function (x) { if (x.staff_id === staffId && x.week_start === weekStart) h += (x.end - x.start); });
+    return h;
+  }
+  function rateOfStaff(staffId) {
+    var st = (S.data.staff || []).filter(function (s) { return s.id === staffId; })[0];
+    return st ? Number(st.hourly_rate || 0) : 0;
+  }
+  function signedPeso(n) { var v = Number(n || 0); if (!v) return peso(0); return (v > 0 ? '+' : '') + peso(v); }
+  function covFlagText(b, a) {
+    if (b === a) return a ? 'OK' : t('cmpGap');
+    return (b ? 'OK' : t('cmpGap')) + ' → ' + (a ? 'OK' : t('cmpGap'));
+  }
+  function swapCompareHtml(r) {
+    var wk = weekOfDay(r.day_iso);
+    var before = allShiftsFlat().filter(function (x) { return x.week_start === wk; });
+    var after = before.map(function (x) { return { week_start: x.week_start, day_iso: x.day_iso, pos: x.pos, start: x.start, end: x.end, staff_id: x.staff_id, name: x.name }; });
+    var a = null, b = null;
+    after.forEach(function (x) {
+      if (!a && x.day_iso === r.day_iso && x.pos === r.pos && x.start === r.start_idx && x.end === r.end_idx && x.staff_id === r.requester_id) a = x;
+      if (!b && x.day_iso === r.target_day_iso && x.pos === r.pos && x.start === r.target_start_idx && x.end === r.target_end_idx && x.staff_id === r.target_id) b = x;
+    });
+    if (!a || !b) return '<div class="cmp-box warn">' + esc(t('cmpShiftGone')) + '</div>';
+    a.staff_id = r.target_id; a.name = r.target_name;
+    b.staff_id = r.requester_id; b.name = r.requester_name;
+    var days = [r.day_iso];
+    if (r.target_day_iso !== r.day_iso) days.push(r.target_day_iso);
+    var dayHtml = days.map(function (d) {
+      var cb = shiftCounts(before, d, r.pos), ca = shiftCounts(after, d, r.pos);
+      var diffs = [];
+      for (var k = 0; k < 24; k++) { if (cb[k] !== ca[k]) diffs.push(schedHourText(k) + ' ' + cb[k] + '→' + ca[k]); }
+      var openB = cb[0] > 0, openA = ca[0] > 0, closeB = cb[23] > 0, closeA = ca[23] > 0;
+      return '<div class="cmp-day"><div class="cmp-day-h">' + esc(reqDayLabel(d)) + ' · ' + esc(r.pos) + '</div>' +
+        '<div class="cmp-line"><span>' + esc(t('cmpOpen')) + '</span><b class="' + (openA ? 'ok' : 'gap') + '">' + esc(covFlagText(openB, openA)) + '</b></div>' +
+        '<div class="cmp-line"><span>' + esc(t('cmpClose')) + '</span><b class="' + (closeA ? 'ok' : 'gap') + '">' + esc(covFlagText(closeB, closeA)) + '</b></div>' +
+        '<div class="cmp-line"><span>' + esc(t('cmpHourly')) + '</span><b>' + esc(diffs.length ? diffs.join(', ') : t('cmpSame')) + '</b></div></div>';
+    }).join('');
+    var parts = [r.requester_id, r.target_id].map(function (sid) {
+      var nm = sid === r.requester_id ? r.requester_name : r.target_name;
+      var hb = staffWeekHours(before, sid, wk), ha = staffWeekHours(after, sid, wk);
+      var dh = ha - hb, rate = rateOfStaff(sid);
+      return { name: nm, hb: hb, ha: ha, dh: dh, dp: Math.round(dh * rate * 100) / 100 };
+    });
+    var totalDh = parts[0].dh + parts[1].dh, totalDp = Math.round((parts[0].dp + parts[1].dp) * 100) / 100;
+    var staffHtml = parts.map(function (p) {
+      return '<div class="cmp-line"><span>' + esc(p.name) + ' ' + p.hb + 'h → ' + p.ha + 'h</span><b>' + esc(hourNumSigned(p.dh)) + ' · ' + esc(signedPeso(p.dp)) + '</b></div>';
+    }).join('');
+    var totalHtml = '<div class="cmp-line"><span>' + esc(t('cmpTotal')) + '</span><b>' + esc(hourNumSigned(totalDh)) + ' · ' + esc(signedPeso(totalDp)) + '</b></div>';
+    return '<div class="cmp-box"><div class="cmp-title">' + esc(t('cmpTitle')) + '</div>' + dayHtml +
+      '<div class="cmp-title" style="margin-top:4px">' + esc(t('cmpHoursPay')) + '</div>' + staffHtml + totalHtml + '</div>';
+  }
+
+  /* ----- 🔔 알림 모달 ----- */
+  function inBellTab(tab, r) {
+    var me = S.me;
+    if (!r) return false;
+    if (tab === 'incoming') return r.target_id === me.id && r.status === 'pending';
+    if (tab === 'mine') return r.requester_id === me.id;
+    if (me.role === 'admin') {
+      if (r.kind === 'shift_swap') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
+      return ['confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
+    }
+    return false;
+  }
+  function bellItems(tab) {
+    var arr = allShiftRequests().filter(function (r) { return inBellTab(tab, r); });
+    arr.sort(function (a, b) {
+      if (tab === 'approve') {
+        var rank = { accepted: 0, mismatch: 1, approved_pending_sheet: 2, confirmed: 3, declined: 4, expired: 4, applied: 5, rejected: 6 };
+        var ra = rank[a.status] == null ? 9 : rank[a.status], rb = rank[b.status] == null ? 9 : rank[b.status];
+        if (ra !== rb) return ra - rb;
+      }
+      return String(b.created_at || '').localeCompare(String(a.created_at || '')) || (b.id - a.id);
+    });
+    return arr;
+  }
+  function reqWhoText(r) {
+    if (r.kind === 'cover') return r.requester_name + ' → ' + r.target_name;
+    return r.requester_name + ' ↔ ' + r.target_name + ' · ' + reqDayLabel(r.target_day_iso) + ' ' + shiftRangeText(r.target_start_idx, r.target_end_idx);
+  }
+  function reqCardHtml(r, tab) {
+    var isCover = r.kind === 'cover';
+    var stCls = reqStatusCls(r);
+    var html = '<div class="req-card ' + (isCover ? 'cover' : 'swap') + '">';
+    html += '<div class="req-card-head"><span class="req-kind ' + (isCover ? 'cover' : 'swap') + '">' +
+      (isCover ? '🚑 ' : '🔁 ') + esc(isCover ? (t('reqKindCover') + ' · ' + coverTypeLabel(r.cover_type)) : t('reqKindSwap')) + '</span>' +
+      '<span class="pill sm ' + stCls + '">' + esc(reqStatusLabel(r.status)) + '</span></div>';
+    html += '<div class="req-card-when"><b>' + esc(reqDayLabel(r.day_iso)) + '</b> · ' + esc(r.pos) + ' · ' + esc(shiftRangeText(r.start_idx, r.end_idx)) + '</div>';
+    html += '<div class="req-card-who">' + esc(reqWhoText(r)) + (isCover && r.cover_hours ? ' · ' + esc(hourNumText(r.cover_hours)) + 'h' : '') + '</div>';
+    if (r.reason != null) html += '<div class="req-card-reason"><em>' + esc(t('reqReasonLabel')) + '</em> ' + esc(r.reason) + '</div>';
+    if (r.kind === 'shift_swap') {
+      if (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch') {
+        if (S.me.role === 'admin') {
+          html += '<div class="req-note' + (r.status === 'mismatch' ? ' warn' : '') + '">' +
+            esc(r.status === 'accepted' ? t('adminApproveHint') : (r.status === 'approved_pending_sheet' ? t('adminSheetPendingHint') : t('adminMismatchHint'))) + '</div>';
+        }
+        html += swapCompareHtml(r);
+      } else if (r.status === 'applied') {
+        html += '<div class="req-note ok">' + esc(t('adminAppliedHint')) + '</div>';
+      }
+    } else if (r.kind === 'cover') {
+      if (r.status === 'confirmed') html += '<div class="req-note ok">' + esc(t('adminCoverConfirmed')) + ' · ' + esc(tfmt('coverConfirmSummary', { h: hourNumText(r.cover_hours) })) + '</div>';
+      else if (r.status === 'declined' || r.status === 'expired') html += '<div class="req-note warn">' + esc(t('adminCoverWarning')) + '</div>';
+    }
+    var acts = '';
+    if (tab === 'incoming' && r.status === 'pending' && S.me.id === r.target_id) {
+      acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="respondReq" data-id="' + r.id + '" data-accept="0">' + esc(t('actDecline')) + '</button>' +
+        '<button type="button" class="btn primary sm" data-action="respondReq" data-id="' + r.id + '" data-accept="1">' + esc(t('actAccept')) + '</button></div>';
+    } else if (tab === 'mine' && r.requester_id === S.me.id && (r.status === 'pending' || (r.kind === 'shift_swap' && r.status === 'accepted'))) {
+      acts = '<div class="req-actions"><button type="button" class="btn ghost sm" data-action="cancelReq" data-id="' + r.id + '">' + esc(t('actCancel')) + '</button></div>';
+    } else if (tab === 'approve' && S.me.role === 'admin' && r.kind === 'shift_swap' && r.status === 'accepted') {
+      acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="decideReq" data-id="' + r.id + '" data-approve="0">' + esc(t('actReject')) + '</button>' +
+        '<button type="button" class="btn primary sm" data-action="decideReq" data-id="' + r.id + '" data-approve="1">' + esc(t('actApprove')) + '</button></div>';
+    }
+    html += acts + '</div>';
+    return html;
+  }
+  function bellModalHtml(m) {
+    var defs = S.me.role === 'admin'
+      ? [['approve', 'bellTabApprove'], ['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']]
+      : [['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']];
+    var tab = m.tab || defs[0][0];
+    if (!defs.some(function (x) { return x[0] === tab; })) tab = defs[0][0];
+    m.tab = tab;
+    var head = '<div class="sheet-head"><h2>🔔 ' + esc(t('bellTitle')) + '</h2>' +
+      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    var tabs = '<div class="seg sm bell-tabs" role="tablist">' + defs.map(function (d) {
+      var n = allShiftRequests().filter(function (r) { return r && r.unread && inBellTab(d[0], r); }).length;
+      return '<button type="button" class="' + (d[0] === tab ? 'on' : '') + '" data-action="setBellTab" data-tab="' + d[0] + '">' + esc(t(d[1])) +
+        (n ? '<span class="bell-tab-n">' + n + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+    var items = bellItems(tab);
+    var body = items.length ? '<div class="req-list">' + items.map(function (r) { return reqCardHtml(r, tab); }).join('') + '</div>'
+      : '<p class="muted small" style="margin:0">' + esc(t('bellEmpty')) + '</p>';
+    var missing = m.missing ? '<p class="muted small">' + esc(t('reqErrMissing')) + '</p>' : '';
+    return head + tabs + body + missing + '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+  }
+  function openBell() {
+    if (!S.me) return;
+    var isAdmin = S.me.role === 'admin';
+    S.modal = { type: 'bell', tab: isAdmin ? 'approve' : 'incoming' };
+    if (!shiftReqReady()) { S.modal.missing = true; renderModal(); return; }
+    renderModal();
+    Promise.resolve().then(function () { return api.markShiftRequestsRead(S.token, null); }).then(function (res) {
+      if (res && res.ok) {
+        allShiftRequests().forEach(function (r) { r.unread = false; });
+        if (S.modal && S.modal.type === 'bell') renderModal();
+        render();
+      }
+    }).catch(function () {});
+  }
+  function refreshDataQuiet() {
+    if (!S.token) return Promise.resolve();
+    return api.getAppData(S.token).then(function (res) {
+      if (res && res.ok) {
+        S.data = res; S.me = res.me;
+        S.lang = res.me.role === 'admin' ? 'ko' : 'en';
+        render(); renderModal();
+      } else if (res && res.error === 'unauthorized') { handleUnauthorized(); }
+    }).catch(function (err) { if (err && err.message === 'unauthorized') handleUnauthorized(); });
+  }
+  function respondReq(id, accept) {
+    if (!id || S._reqBusy) return;
+    S._reqBusy = true;
+    Promise.resolve().then(function () { return api.respondShiftRequest(S.token, Number(id), !!accept); }).then(function (res) {
+      S._reqBusy = false;
+      if (res && res.ok) toast(t(accept ? 'reqAcceptedToast' : 'reqDeclinedToast'));
+      else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      else toast(reqErrorText(res && res.error));
+      return refreshDataQuiet();
+    }).catch(function (err) {
+      S._reqBusy = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      toast(t('errGeneric')); renderModal();
+    });
+  }
+  function cancelReq(id) {
+    if (!id || S._reqBusy) return;
+    S._reqBusy = true;
+    Promise.resolve().then(function () { return api.cancelShiftRequest(S.token, Number(id)); }).then(function (res) {
+      S._reqBusy = false;
+      if (res && res.ok) toast(t('reqCancelledToast'));
+      else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      else toast(reqErrorText(res && res.error));
+      return refreshDataQuiet();
+    }).catch(function (err) {
+      S._reqBusy = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      toast(t('errGeneric')); renderModal();
+    });
+  }
+  function decideReq(id, approve) {
+    if (!id || S._reqBusy) return;
+    S._reqBusy = true;
+    Promise.resolve().then(function () { return api.adminDecideShiftRequest(S.token, Number(id), !!approve); }).then(function (res) {
+      S._reqBusy = false;
+      if (res && res.ok) toast(t(approve ? 'reqApprovedToast' : 'reqRejectedToast'));
+      else if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      else toast(reqErrorText(res && res.error));
+      return refreshDataQuiet();
+    }).catch(function (err) {
+      S._reqBusy = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      toast(t('errGeneric')); renderModal();
+    });
+  }
+
+  /* ----- 요청 작성 모달 (타임 변경 · 긴급 커버) ----- */
+  function coverHoursOptions(type, len) {
+    if (type === 'late_15') return [0.5];
+    var max = Math.min(4, len), arr = [];
+    var start = type === 'late_30' ? 1 : 0.5;
+    for (var h = start; h <= max + 0.001; h += 0.5) arr.push(Math.round(h * 10) / 10);
+    return arr;
+  }
+  function effectiveCoverHours(m, len) {
+    if (m.coverType === 'late_15') return 0.5;
+    var opts = coverHoursOptions(m.coverType, len);
+    var h = Number(m.hours);
+    if (!isFinite(h) || opts.indexOf(h) === -1) return opts.length ? opts[0] : 0.5;
+    return h;
+  }
+  function reqFormValid(m) {
+    if (!m || m.type !== 'reqNew' || !m.shift) return false;
+    if (!String(m.reason || '').trim()) return false;
+    var sh = m.shift;
+    if (m.kind === 'swap') {
+      if (!swapDeadlineOk(sh.day_iso, sh.start)) return false;
+      return Object.keys(m.cands || {}).some(function (k) { return m.cands[k]; });
+    }
+    if (m.kind === 'cover') {
+      if (!m.coverType || !m.ack) return false;
+      if (m.coverType === 'late_15') return !!adjacentShiftFor(sh.day_iso, sh.pos, sh.start, sh.end, 'prev');
+      if (m.coverType === 'early_leave') return !!adjacentShiftFor(sh.day_iso, sh.pos, sh.start, sh.end, 'next');
+      return !!m.targetId;
+    }
+    return false;
+  }
+  function refreshReqSubmit() {
+    var b = $('req-submit');
+    if (!b) return;
+    b.disabled = !reqFormValid(S.modal);
+  }
+  function reqSwapFormHtml(m, sh) {
+    var html = '<p class="sheet-desc">' + esc(t('reqSwapHint')) + '</p>';
+    if (!swapDeadlineOk(sh.day_iso, sh.start)) return html + '<div class="req-warning-text">' + esc(t('reqDeadlinePassed')) + '</div>';
+    var cands = swapCandidatesFor(sh.day_iso, sh.pos, sh.start, sh.end);
+    html += '<div class="req-sect">' + esc(t('reqCandidates')) + '</div>';
+    if (!cands.length) {
+      html += '<p class="muted small" style="margin:0">' + esc(t('reqNoCandidates')) + '</p>';
+    } else {
+      html += '<div class="req-cand-list">' + cands.map(function (x) {
+        var key = x.staff_id + '|' + x.day_iso + '|' + x.start + '|' + x.end;
+        var on = !!(m.cands && m.cands[key]);
+        return '<button type="button" class="req-cand' + (on ? ' on' : '') + '" data-action="reqToggleCand" data-key="' + esc(key) + '">' +
+          '<span class="req-check">' + (on ? '✓' : '') + '</span>' +
+          '<span class="req-cand-main"><b>' + esc(x.name) + '</b><span>' + esc(reqDayLabel(x.day_iso)) + ' · ' + esc(shiftRangeText(x.start, x.end)) + '</span></span></button>';
+      }).join('') + '</div>';
+    }
+    html += '<label class="field req-reason-field"><span>' + esc(t('reqReason')) + '</span>' +
+      '<textarea class="paste-area req-reason" data-req-field="reason" placeholder="' + esc(t('reqReasonPh')) + '">' + esc(m.reason || '') + '</textarea></label>';
+    return html;
+  }
+  function reqCoverFormHtml(m, sh) {
+    var len = sh.end - sh.start;
+    var html = '<p class="sheet-desc">' + esc(t('covPickType')) + '</p>';
+    html += '<div class="req-ct-list">' + COVER_TYPES.map(function (ct) {
+      return '<button type="button" class="req-ct' + (m.coverType === ct ? ' on' : '') + '" data-action="reqSetCoverType" data-ct="' + ct + '">' + esc(coverTypeLabel(ct)) + '</button>';
+    }).join('') + '</div>';
+    if (m.coverType) {
+      if (m.coverType === 'late_15') {
+        var prev = adjacentShiftFor(sh.day_iso, sh.pos, sh.start, sh.end, 'prev');
+        html += '<div class="req-info' + (prev ? '' : ' warn') + '">' + (prev ? esc(tfmt('covPrevStaff', { name: prev.name, time: shiftRangeText(prev.start, prev.end) })) : esc(t('covNoPrev'))) + '</div>';
+      } else if (m.coverType === 'early_leave') {
+        var next = adjacentShiftFor(sh.day_iso, sh.pos, sh.start, sh.end, 'next');
+        html += '<div class="req-info' + (next ? '' : ' warn') + '">' + (next ? esc(tfmt('covNextStaff', { name: next.name, time: shiftRangeText(next.start, next.end) })) : esc(t('covNoNext'))) + '</div>';
+      } else {
+        var peers = coverPeersFor(sh.day_iso, sh.pos);
+        html += '<div class="req-sect">' + esc(t('covPickCoverer')) + '</div>';
+        html += peers.length ? '<div class="req-peer-list">' + peers.map(function (p) {
+          return '<button type="button" class="req-peer' + (m.targetId === p.id ? ' on' : '') + '" data-action="reqPickTarget" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button>';
+        }).join('') + '</div>' : '<p class="muted small" style="margin:0">' + esc(t('covNoPeers')) + '</p>';
+      }
+      var hrs = coverHoursOptions(m.coverType, len);
+      if (hrs.length > 1) {
+        var hNow0 = effectiveCoverHours(m, len);
+        html += '<div class="req-sect">' + esc(t('covHours')) + '</div><div class="req-hours-row">' + hrs.map(function (h) {
+          return '<button type="button" class="req-hour' + (Number(hNow0) === h ? ' on' : '') + '" data-action="reqSetHours" data-h="' + h + '">' + esc(hourNumText(h)) + 'h</button>';
+        }).join('') + '</div>';
+      }
+      html += '<div class="req-info">' + esc(tfmt('covHoursHint', { h: hourNumText(effectiveCoverHours(m, len)) })) + '</div>';
+    }
+    html += '<label class="field req-reason-field"><span>' + esc(t('reqReason')) + '</span>' +
+      '<textarea class="paste-area req-reason" data-req-field="reason" placeholder="' + esc(t('reqReasonPh')) + '">' + esc(m.reason || '') + '</textarea></label>';
+    html += '<div class="req-warning-text">' + esc(t('covWarning')) + '</div>';
+    html += '<button type="button" class="req-ack' + (m.ack ? ' on' : '') + '" data-action="reqToggleAck"><span class="req-check">' + (m.ack ? '✓' : '') + '</span><span>' + esc(t('covConfirmCheck')) + '</span></button>';
+    return html;
+  }
+  function reqNewModalHtml(m) {
+    var head = '<div class="sheet-head"><h2>' + esc(t('reqTitle')) + '</h2>' +
+      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    if (!m.shift) {
+      var list = myUpcomingShifts();
+      if (!list.length) return head + '<p class="muted small" style="margin:0">' + esc(t('reqNoUpcoming')) + '</p>' +
+        '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+      return head + '<p class="sheet-desc">' + esc(t('reqShiftPickHint')) + '</p><div class="req-pick-list">' + list.map(function (x) {
+        return '<button type="button" class="req-pick-item" data-action="reqPickShift" data-day="' + esc(x.day_iso) + '" data-pos="' + esc(x.pos) + '" data-start="' + x.start + '" data-end="' + x.end + '">' +
+          '<b>' + esc(reqDayLabel(x.day_iso)) + '</b><span>' + esc(x.pos) + ' · ' + esc(shiftRangeText(x.start, x.end)) + ' (' + (x.end - x.start) + 'h)</span></button>';
+      }).join('') + '</div><div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    }
+    var sh = m.shift;
+    var html = head;
+    html += '<div class="req-shift-box"><div>' + esc(reqDayLabel(sh.day_iso)) + ' · ' + esc(sh.pos) + '</div>' +
+      '<div class="req-shift-time">' + esc(shiftRangeText(sh.start, sh.end)) + ' · ' + (sh.end - sh.start) + 'h</div>' +
+      '<button type="button" class="link-btn" data-action="reqResetShift">' + esc(t('reqChangeShift')) + '</button></div>';
+    html += '<div class="seg req-kind-seg">' +
+      '<button type="button" class="' + (m.kind === 'swap' ? 'on' : '') + '" data-action="reqSetKind" data-kind="swap">🔁 ' + esc(t('reqKindSwap')) + '</button>' +
+      '<button type="button" class="' + (m.kind === 'cover' ? 'on' : '') + '" data-action="reqSetKind" data-kind="cover">🚑 ' + esc(t('reqKindCover')) + '</button></div>';
+    if (m.kind === 'swap') html += reqSwapFormHtml(m, sh);
+    else if (m.kind === 'cover') html += reqCoverFormHtml(m, sh);
+    html += '<div class="m-error" id="req-error">' + esc(m.error || '') + '</div>';
+    if (m.kind === 'swap' || m.kind === 'cover') {
+      html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="req-submit" data-action="submitReqNew"' + (reqFormValid(m) && !m.busy ? '' : ' disabled') + '>' +
+        esc(m.busy ? '…' : (m.kind === 'swap' ? t('reqSubmitSwap') : t('reqSubmitCover'))) + '</button></div>';
+    } else {
+      html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    }
+    return html;
+  }
+  function openReqNewModal(dayIso, pos, start, end) {
+    if (!S.me || !shiftReqReady()) { openBell(); return; }
+    var sh = null;
+    if (dayIso && pos != null && start != null && end != null) {
+      sh = { day_iso: dayIso, pos: pos, start: Number(start), end: Number(end) };
+    }
+    S.modal = { type: 'reqNew', shift: sh, kind: null, cands: {}, coverType: null, targetId: null, hours: null, reason: '', ack: false, busy: false, error: '' };
+    renderModal();
+  }
+  function submitReqNew() {
+    var m = S.modal;
+    if (!m || m.type !== 'reqNew' || m.busy || !reqFormValid(m)) return;
+    m.busy = true; m.error = ''; renderModal();
+    var p;
+    if (m.kind === 'swap') {
+      var cands = [];
+      swapCandidatesFor(m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end).forEach(function (x) {
+        var key = x.staff_id + '|' + x.day_iso + '|' + x.start + '|' + x.end;
+        if (m.cands && m.cands[key]) cands.push({ target_id: x.staff_id, day_iso: x.day_iso, start_idx: x.start, end_idx: x.end });
+      });
+      p = api.createShiftSwapRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, String(m.reason || '').trim(), cands);
+    } else {
+      p = api.createCoverRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, m.coverType,
+        effectiveCoverHours(m, m.shift.end - m.shift.start), String(m.reason || '').trim(), m.coverType === 'late_30' ? m.targetId : null);
+    }
+    Promise.resolve(p).then(function (res) {
+      if (!S.modal || S.modal.type !== 'reqNew') return;
+      if (res && res.ok) {
+        toast(t('reqSent'));
+        S.modal = null; renderModal();
+        refreshDataQuiet();
+        return;
+      }
+      if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      S.modal.busy = false; S.modal.error = reqErrorText(res && res.error);
+      renderModal();
+    }).catch(function (err) {
+      if (!S.modal || S.modal.type !== 'reqNew') return;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      S.modal.busy = false;
+      S.modal.error = isMissingFnError(err && err.message) ? t('reqErrMissing') : t('errGeneric');
+      renderModal();
+    });
+  }
+
   /* ---------------------------------------------------------------- shell render */
   var TABS_STAFF = [['schedule', '📅', 'tabSchedule'], ['stock', '📦', 'tabStock'], ['manual', '📖', 'tabManual'], ['recipe', '🥤', 'tabRecipe']];
   var TABS_ADMIN = [['schedule', '📅', 'tabSchedule'], ['payroll', '💸', 'tabPayroll'], ['stock', '📦', 'tabStock'], ['orders', '🛒', 'tabOrders'], ['manual', '📖', 'tabManual'], ['recipe', '🥤', 'tabRecipe'], ['staff', '👥', 'tabStaff']];
 
   function headerHtml() {
-    var isAdmin = S.me.role === 'admin';
+    var unread = myUnreadReqs().length;
     return '<header class="topbar">' +
       '<div class="topbar-left"><img class="wordmark" src="assets/luke-logo.png" alt="Cafe Luke"></div>' +
       '<div class="topbar-right">' +
-        (isAdmin ? '<div class="lang-toggle" role="group" aria-label="Language">' +
-          '<button class="' + (S.lang === 'ko' ? 'on' : '') + '" data-action="setLang" data-lang="ko">한</button>' +
-          '<button class="' + (S.lang === 'en' ? 'on' : '') + '" data-action="setLang" data-lang="en">EN</button></div>' : '') +
+        '<button class="icon-btn bell-btn" data-action="openBell" aria-label="' + esc(t('bellTitle')) + '" title="' + esc(t('bellTitle')) + '">🔔' +
+          (unread > 0 ? '<span class="bell-badge">' + (unread > 99 ? '99+' : unread) + '</span>' : '') + '</button>' +
         '<span class="me-name">' + esc(shortName(S.me.name)) + '</span>' +
         '<button class="icon-btn" data-action="logout" aria-label="' + esc(t('logout')) + '" title="' + esc(t('logout')) + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
@@ -4500,11 +5530,6 @@
       }
       case 'setDay': S.dayIso = el.getAttribute('data-day'); render(); break;
       case 'setSchedMode': S.scheduleMode = el.getAttribute('data-mode') === 'week' ? 'week' : 'day'; render(); break;
-      case 'setLang': {
-        S.lang = el.getAttribute('data-lang') === 'ko' ? 'ko' : 'en';
-        if (S.me && S.me.role === 'admin') { try { localStorage.setItem(LANG_KEY, S.lang); } catch (err) {} }
-        render(); break;
-      }
       case 'logout': doLogout(); break;
       case 'setStockPart': S.stockPart = el.getAttribute('data-part'); render(); break;
       case 'toggleSup': {
@@ -4619,6 +5644,23 @@
       case 'askRestore': askRestoreVersion(id); break;
       case 'doRestore': doRestoreVersion(id); break;
       case 'cancelRestore': cancelRestoreModal(); break;
+      /* v22: 근무 변경 · 긴급 커버 · 🔔 알림 */
+      case 'openBell': openBell(); break;
+      case 'setBellTab': if (S.modal && S.modal.type === 'bell') { S.modal.tab = el.getAttribute('data-tab'); renderModal(); } break;
+      case 'respondReq': respondReq(id, el.getAttribute('data-accept') === '1'); break;
+      case 'cancelReq': cancelReq(id); break;
+      case 'decideReq': decideReq(id, el.getAttribute('data-approve') === '1'); break;
+      case 'openReqStart': openReqNewModal(); break;
+      case 'openReqNew': openReqNewModal(el.getAttribute('data-day'), el.getAttribute('data-pos'), el.getAttribute('data-start'), el.getAttribute('data-end')); break;
+      case 'reqPickShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = { day_iso: el.getAttribute('data-day'), pos: el.getAttribute('data-pos'), start: Number(el.getAttribute('data-start')), end: Number(el.getAttribute('data-end')) }; S.modal.kind = null; S.modal.error = ''; renderModal(); } break;
+      case 'reqResetShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = null; S.modal.kind = null; S.modal.cands = {}; S.modal.error = ''; renderModal(); } break;
+      case 'reqSetKind': if (S.modal && S.modal.type === 'reqNew') { S.modal.kind = el.getAttribute('data-kind') === 'cover' ? 'cover' : 'swap'; S.modal.error = ''; renderModal(); } break;
+      case 'reqToggleCand': if (S.modal && S.modal.type === 'reqNew') { var ck = el.getAttribute('data-key'); S.modal.cands = S.modal.cands || {}; S.modal.cands[ck] = !S.modal.cands[ck]; S.modal.error = ''; renderModal(); } break;
+      case 'reqSetCoverType': if (S.modal && S.modal.type === 'reqNew') { var ct = el.getAttribute('data-ct'); S.modal.coverType = ct; S.modal.hours = ct === 'late_30' ? 1 : 0.5; S.modal.error = ''; renderModal(); } break;
+      case 'reqPickTarget': if (S.modal && S.modal.type === 'reqNew') { S.modal.targetId = el.getAttribute('data-id'); S.modal.error = ''; renderModal(); } break;
+      case 'reqSetHours': if (S.modal && S.modal.type === 'reqNew') { S.modal.hours = Number(el.getAttribute('data-h')); renderModal(); } break;
+      case 'reqToggleAck': if (S.modal && S.modal.type === 'reqNew') { S.modal.ack = !S.modal.ack; renderModal(); } break;
+      case 'submitReqNew': submitReqNew(); break;
       default: break;
     }
   }
@@ -4648,6 +5690,11 @@
       if (S.modal && S.modal.type === 'docForm') {
         var field = tg.getAttribute('data-doc-field');
         if (field === 'title' || field === 'ingredients' || field === 'body' || field === 'subType' || field === 'newCategory') S.modal[field] = tg.value;
+      }
+    } else if (tg.matches && tg.matches('[data-req-field]')) {
+      if (S.modal && S.modal.type === 'reqNew' && tg.getAttribute('data-req-field') === 'reason') {
+        S.modal.reason = tg.value;
+        refreshReqSubmit();
       }
     }
   }
@@ -4712,6 +5759,9 @@
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
   }
+
+  /* v22: 읽기 전용 i18n 사전 (문자열 확인용 · 언어 전환 기능 아님 — 언어는 역할로 고정) */
+  window.CAFE_LUKE_I18N = I18N;
 
   boot();
 })();

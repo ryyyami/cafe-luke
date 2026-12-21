@@ -1,5 +1,5 @@
 /* Cafe Luke — service worker (app shell cache) */
-var CACHE = 'cafe-luke-v21';
+var CACHE = 'cafe-luke-v22';
 var SHELL = [
   './',
   './index.html',
