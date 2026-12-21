@@ -98,14 +98,15 @@
     overflow-x: auto; scrollbar-width: none;
   }
   .tabbar::-webkit-scrollbar { display: none; }
-  .tab { flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 6px; border-radius: 13px; color: #8A8F96; font-size: 10.5px; font-weight: 800; cursor: pointer; min-width: 0; }
-  .tab .ic { font-size: 19px; line-height: 1; }
-  .tab .lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tab { flex: 1; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px 6px; border-radius: 13px; color: #8A8F96; font-size: 10.5px; font-weight: 800; cursor: pointer; min-width: 0; min-height: 46px; }
+  .tab .ic { font-size: 22px; line-height: 1; }
+  /* v24: 하단 탭은 아이콘만 표시 (텍스트 라벨은 숨기고 aria-label·title 로 접근성 유지) */
+  .tab .lb { display: none; }
   .tab.on { color: var(--orange-dark); background: var(--orange-soft); }
   /* 관리자 7탭: 390px 폭에서도 한 줄에 들어가게 컴팩트하게, 좁으면 가로 스크롤 */
   .tabbar.many { gap: 1px; padding-left: 4px; padding-right: 4px; }
   .tabbar.many .tab { flex: 1 0 auto; min-width: 44px; padding: 6px 4px 6px; font-size: 9.8px; }
-  .tabbar.many .tab .ic { font-size: 17px; }
+  .tabbar.many .tab .ic { font-size: 20px; }
 
   /* ---------- Buttons / pills / chips ---------- */
   .btn { border: 0; border-radius: 14px; padding: 0 14px; min-height: 44px; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -260,21 +261,30 @@
   .chev { font-size: 19px; line-height: 1; color: #9AA0A6; transition: transform .15s ease; display: inline-block; }
   .chev.up { transform: rotate(90deg); }
   .sup-body { border-top: 1px solid var(--line); padding: 0 14px 6px; }
-  .item-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  /* v24: 품목 카드 2단 — 헷더 행(품목명 왼쪽 · ✏️ 수정 오른쪽 끝 = 스테퍼 오른쪽 끝선과 정렬) + 아래 행(상태/메모/퀵칩 · 수량 스테퍼) */
+  .item-row { display: flex; flex-direction: column; gap: 6px; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .item-row:last-child { border-bottom: 0; }
+  .item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .item-body { display: flex; align-items: center; gap: 10px; width: 100%; }
   .item-info { flex: 1; min-width: 0; }
-  .item-name { font-size: 14px; font-weight: 700; color: #111; }
+  .item-name { font-size: 14px; font-weight: 700; color: #111; flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .item-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .item-edit { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: #555; border-radius: 8px; padding: 3px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; line-height: 1.2; }
+  .item-edit { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: #555; border-radius: 8px; padding: 3px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; line-height: 1.2; margin-left: auto; }
   .item-edit:active { background: #EFEFF1; }
   .item-row.is-out .item-name { color: #B91C1C; }
-  .item-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+  .item-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
   .item-rule { font-size: 11px; color: #8A8F96; font-weight: 600; }
   .item-note { font-size: 11px; color: #8A8F96; margin-top: 3px; line-height: 1.4; }
-  .item-quick { display: flex; gap: 5px; margin-top: 5px; }
+  .item-quick { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
   .qchip { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; font-size: 10.5px; font-weight: 700; padding: 4px 8px; cursor: pointer; }
   .qchip.on { background: #111; color: #fff; border-color: #111; }
   .stepper { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .stepper.ro { margin-left: auto; }
+  .qty-ro { min-width: 48px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 16px; font-weight: 800; color: #111; padding: 0 8px; }
+  /* v24: 재고 상단 '채팅 붙여넣기' + '품목 추가' 두 버튼을 한 줄에 50:50 으로 슬림하게 (1개만 보이면 자동 전체폭) */
+  .stock-actions { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+  .stock-actions.two { grid-template-columns: 1fr 1fr; }
+  .stock-act { width: 100%; min-height: 38px; font-size: 13px; padding: 0 8px; white-space: nowrap; }
   .step { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 18px; font-weight: 700; color: #111; cursor: pointer; display: grid; place-items: center; line-height: 1; padding: 0; }
   .step:active { background: #E9E9EC; }
   .qty { width: 48px; height: 34px; border-radius: 10px; border: 1px solid #D9DADF; background: #fff; text-align: center; font-size: 16px; font-weight: 800; color: #111; padding: 0 2px; -moz-appearance: textfield; appearance: textfield; }
@@ -293,8 +303,12 @@
   .pay-row:last-child { border-bottom: 0; }
   .pay-who { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
   .pay-amt { font-size: 15px; font-weight: 800; text-align: right; color: #111; white-space: nowrap; }
-  .pay-sub { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .pay-sub { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; min-width: 0; }
   .pay-hrs { font-weight: 700; }
+  .pay-delta { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .pay-delta.plus { background: #E9F7EE; color: #15803D; }
+  .pay-delta.minus { background: #FDECEC; color: #C81E1E; }
+  .pay-rate-ro { display: inline-flex; align-items: center; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 0 9px; height: 30px; font-size: 14px; font-weight: 800; color: #111; white-space: nowrap; }
   .pay-rate { display: inline-flex; align-items: center; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 0 6px; height: 30px; font-size: 12px; color: var(--muted); }
   .pay-rate input { width: 64px; border: 0; background: transparent; text-align: right; font-weight: 800; font-size: 16px; outline: none; color: #111; }
   .pay-rate input:focus { outline: none; }
@@ -419,7 +433,7 @@
 
   /* ---------- Modal / sheet ---------- */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 17, 17, .48); z-index: 60; animation: fade .15s ease; }
-  .modal-sheet { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); z-index: 61; display: flex; flex-direction: column; gap: 12px; animation: rise .2s ease; }
+  .modal-sheet { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: min(560px, 100%); max-height: 88vh; overflow-y: auto; overflow-x: hidden; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); z-index: 61; display: flex; flex-direction: column; gap: 12px; animation: rise .2s ease; }
   .modal-sheet:focus { outline: none; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes rise { from { transform: translate(-50%, 24px); opacity: .6; } to { transform: translate(-50%, 0); opacity: 1; } }
@@ -436,13 +450,15 @@
   .field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: left; }
   .field input, .field select { height: 46px; border: 1px solid #D9DADF; border-radius: 13px; padding: 0 12px; font-size: 16px; font-weight: 600; background: #fff; color: #111; outline: none; width: 100%; }
   /* v13: iOS Safari 에서 input[type=date] 가 모달 오른쪽 밖으로 삐져나오지 않게 고정폭 */
-  .field input[type="date"] { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; display: block; text-align: left; }
-  .field input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+  /* v24: iOS Safari 날짜 칸 글씨가 위로 쏠리는 문제 — 전화번호 칸과 똑같이 세로 정중앙 정렬 */
+  .field input[type="date"] { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; display: flex; align-items: center; text-align: left; line-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .field input[type="date"]::-webkit-date-and-time-value { display: flex; align-items: center; text-align: left; margin: 0; min-height: 44px; line-height: 44px; }
+  .field input[type="date"]::-webkit-datetime-edit { display: flex; align-items: center; height: 44px; padding: 0; line-height: 44px; }
   .field input:focus, .field select:focus { border-color: var(--orange); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .m-error { color: #C81E1E; font-size: 12px; font-weight: 700; min-height: 16px; }
-  .modal-actions { display: flex; gap: 8px; }
-  .modal-actions .btn { flex: 1; }
+  .modal-actions { display: flex; gap: 8px; max-width: 100%; }
+  .modal-actions .btn { flex: 1; min-width: 0; white-space: normal; }
   .confirm-body { display: flex; flex-direction: column; gap: 6px; }
   .confirm-body p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 
@@ -526,22 +542,30 @@
   .tt-block.mine .blk-badge { background: rgba(255, 255, 255, .92); }
   .bell-tabs button { font-size: 12px; }
   .bell-tab-n { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; margin-left: 3px; border-radius: 999px; background: #DC2626; color: #fff; font-size: 9px; font-weight: 800; }
-  .req-list { display: flex; flex-direction: column; gap: 8px; }
-  .req-card { border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #9AA0A6; background: var(--bg); }
+  .req-list { display: flex; flex-direction: column; gap: 8px; max-width: 100%; overflow-x: hidden; }
+  .req-card { border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #9AA0A6; background: var(--bg); max-width: 100%; overflow-x: hidden; overflow-wrap: anywhere; }
   .req-card.cover { background: #FFF5F0; border-left-color: #E11D48; }
   .req-card.swap { background: #F2F6FC; border-left-color: #3B82F6; }
   /* v23: 1차 스케줄 수정 요청(draft_adjustment) 카드 */
   .req-card.draft { background: #F5F2FC; border-left-color: #7C3AED; }
   .req-kind.draft { background: #E9E1FB; color: #5B21B6; }
   .blk-badge.draft { background: #E9E1FB; color: #5B21B6; }
+  /* v24: 데이오프 변경(day_off_swap) 카드 */
+  .req-card.dayoff { background: #F2F9F3; border-left-color: #16A34A; }
+  .req-kind.dayoff { background: #DCF3E3; color: #166534; }
+  .blk-badge.dayoff { background: #DCF3E3; color: #166534; }
   .acct-cur { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
   .acct-cur b { font-family: var(--mono); font-weight: 800; color: #111; font-size: 14px; overflow-wrap: anywhere; }
-  .req-deadline { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #EEF2FF; color: #3730A3; white-space: nowrap; }
+  /* v24: deadline 안내 칩은 모바일 폭에서 자연스럽게 줄바꿈 (가로 스크롤·화면 밀림 방지) */
+  .req-deadline { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 8px; background: #EEF2FF; color: #3730A3; white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; box-sizing: border-box; line-height: 1.4; }
   .req-deadline.soon { background: #FFF4E0; color: var(--amber); }
   .req-deadline.closed { background: #FDECEC; color: #C81E1E; }
-  .req-deadline-list { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .req-deadline-list { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 100%; }
   .req-kind-btn:disabled { opacity: .4; cursor: not-allowed; }
-  .req-kind-btns button { font-size: 11.5px; padding: 0 4px; }
+  .req-kind-btns button { font-size: 11.5px; padding: 0 4px; min-width: 0; }
+  /* v24: 요청 유형 4개 버튼은 2×2 그리드로 (한 줄에 찌그러지지 않게) */
+  .req-kind-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 100%; }
+  .req-kind-btns button { width: 100%; min-height: 40px; padding: 4px 6px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
   .req-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .req-kind { font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
   .req-kind.cover { background: #FDE7E1; color: #B42318; }
@@ -558,7 +582,7 @@
   .req-pick-item { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
   .req-pick-item b { font-size: 13.5px; font-weight: 800; color: #111; }
   .req-pick-item span { font-size: 12px; color: var(--muted); font-weight: 700; }
-  .req-shift-box { display: flex; flex-direction: column; gap: 2px; background: var(--bg); border-radius: 12px; padding: 9px 11px; font-size: 13px; font-weight: 700; }
+  .req-shift-box { display: flex; flex-direction: column; gap: 2px; background: var(--bg); border-radius: 12px; padding: 9px 11px; font-size: 13px; font-weight: 700; max-width: 100%; overflow-x: hidden; overflow-wrap: anywhere; }
   .req-shift-box > div:first-child { font-size: 14px; font-weight: 800; }
   .req-shift-time { font-size: 12px; color: var(--muted); }
   .req-shift-box .link-btn { align-self: flex-start; padding: 2px 0; }
@@ -584,7 +608,7 @@
   .req-ack { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; color: #222; cursor: pointer; }
   .req-ack.on { border-color: #E11D48; background: #FFF1EC; }
   .req-reason { min-height: 76px; font-family: var(--font); }
-  .cmp-box { border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+  .cmp-box { border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; min-width: 0; max-width: 100%; overflow-x: hidden; overflow-wrap: anywhere; }
   .cmp-box.warn { border-color: #FBCACA; background: #FEF2F2; color: #9A1C1C; }
   .cmp-title { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
   .cmp-day { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; border-top: 1px dashed var(--line); }
@@ -649,8 +673,8 @@
       appName: 'Cafe Luke', loginSub: 'Cafe Luke team', loginPick: 'Select your name', loginPin: 'Enter your PIN',
       loginTitle: 'Sign in with your ID', loginIdLabel: 'Staff ID', loginIdPh: 'Enter your ID', loginNext: 'Next',
       loginChangeId: 'Change ID', loginIdRequired: 'Enter your ID.', loginPinStep: 'Enter your 4-digit PIN',
-      loginInvalid: 'Incorrect ID or PIN. Try again.', loginDemoNote: 'Demo ID — admin_demo · demo_1, PIN 9999 · 5555',
-      loginDemoPins: 'Demo PIN — 9999 · 5555',
+      loginInvalid: 'Incorrect ID or PIN. Try again.', loginDemoNote: 'Demo ID — admin_demo · viewer_demo · demo_1, PIN 9999 · 7777 · 5555',
+      loginDemoPins: 'Demo PIN — 9999 · 7777 · 5555',
       wrongPin: 'Incorrect PIN. Try again.', wrongPinLeft: 'Incorrect PIN. {n} tries left.',
       locked: 'Locked after 5 failed tries. Ask the admin to unlock your account.',
       lockedForever: 'Locked after 5 failed tries. Ask the admin to unlock your account.',
@@ -772,6 +796,13 @@
       reqDeadlineSwap: 'Closes 12 hours before the shift starts', reqDeadlineDraft: 'Closes Sunday 12:00 PM (noon) before the week starts',
       reqDeadlineCover: 'No deadline — until the shift starts', reqDeadlineLeft: 'in {t}', reqDeadlineAt: '{when}', reqDeadlineClosed: 'Closed',
       reqKindDraft: '1st draft fix', reqSubmitDraft: 'Send to admin',
+      reqKindDayOff: 'Day-off swap', reqSubmitDayOff: 'Send day-off swap request',
+      reqDeadlineDayOff: 'Closes 12 hours before the shift starts',
+      reqDayOffHint: 'Swap your working day with another same-position staff member\'s working day in the same week. You work their day and time, and they work yours — each takes the other\'s day off. The first candidate to accept is matched, then the admin approves it.',
+      reqDayOffCandidates: 'Candidate staff (choose one or more)', reqDayOffNoCandidates: 'No same-position staff with a free day to swap with this week.',
+      reqErrDiffDayPos: 'Shift changes can only be made with another shift on the same day and same position.',
+      reqErrNotDayOff: 'Day-off swaps only work when both of you are off on the other\'s day.',
+      cmpDayOff: 'Day off', blkDayOffIn: 'Day off',
       reqDraftHint: 'Ask the admin directly to adjust your shift in next week\'s first-draft schedule. No other staff approval is needed.',
       reqDraftWeekOnly: '1st draft fixes only apply to next week\'s schedule.',
       reqDraftDeadlinePassed: '1st draft fixes close Sunday 12:00 PM (noon) before the week starts.',
@@ -819,8 +850,8 @@
       appName: 'Cafe Luke', loginSub: '카페 루크', loginPick: '이름 선택', loginPin: 'PIN 입력',
       loginTitle: '아이디로 로그인', loginIdLabel: '직원 아이디', loginIdPh: 'Enter your ID', loginNext: '다음',
       loginChangeId: '아이디 변경', loginIdRequired: '아이디를 입력해 주세요.', loginPinStep: '4자리 PIN을 입력하세요',
-      loginInvalid: '아이디 또는 PIN이 맞지 않아요. 다시 시도해 주세요.', loginDemoNote: '데모 아이디 — admin_demo · demo_1, PIN 9999 · 5555',
-      loginDemoPins: '데모 PIN — 9999 · 5555',
+      loginInvalid: '아이디 또는 PIN이 맞지 않아요. 다시 시도해 주세요.', loginDemoNote: '데모 아이디 — admin_demo · viewer_demo · demo_1, PIN 9999 · 7777 · 5555',
+      loginDemoPins: '데모 PIN — 9999 · 7777 · 5555',
       wrongPin: 'PIN이 맞지 않아요. 다시 시도해 주세요.', wrongPinLeft: 'PIN이 맞지 않아요. {n}번 남았어요.',
       locked: '5회 실패로 잠겼어요. 관리자에게 잠금 해제를 요청해 주세요.',
       lockedForever: '5회 실패로 잠겼어요. 관리자에게 잠금 해제를 요청해 주세요.',
@@ -942,6 +973,13 @@
       reqDeadlineSwap: '근무 시작 12시간 전 마감', reqDeadlineDraft: '해당 주차 시작 전 일요일 정오 12:00 마감',
       reqDeadlineCover: '마감 없음 · 근무 시작 전까지', reqDeadlineLeft: '{t} 남음', reqDeadlineAt: '{when} 마감', reqDeadlineClosed: '마감됨',
       reqKindDraft: '1차 스케줄 수정 요청', reqSubmitDraft: '관리자에게 전송',
+      reqKindDayOff: '데이오프 변경', reqSubmitDayOff: '데이오프 변경 요청 보내기',
+      reqDeadlineDayOff: '근무 시작 12시간 전 마감',
+      reqDayOffHint: '같은 주차·같은 포지션 안에서 서로의 근무일을 맞바꿔요. 상대의 날·시간 그대로 내가 근무하고, 상대는 내 날·시간 그대로 근무해요(서로 그날은 데이오프). 후보 중 가장 먼저 수락한 1명과 매칭되고, 관리자 승인 후 시트에 반영돼요.',
+      reqDayOffCandidates: '후보 직원 선택 (여러 명 가능)', reqDayOffNoCandidates: '이번 주에 서로 근무일을 바꿀 수 있는 같은 포지션 직원이 없어요.',
+      reqErrDiffDayPos: '타임 변경은 같은 날·같은 포지션 근무끼리만 가능해요.',
+      reqErrNotDayOff: '데이오프 변경은 서로 상대 날짜에 근무가 없는(Day Off) 경우에만 가능해요.',
+      cmpDayOff: '데이오프', blkDayOffIn: '데이오프',
       reqDraftHint: '다음 주 1차 스케줄을 관리자에게 직접 수정 요청해요. 다른 직원 동의 없이 바로 관리자 승인으로 올라가요.',
       reqDraftWeekOnly: '1차 스케줄 수정 요청은 다음 주 근무표에만 보낼 수 있어요.',
       reqDraftDeadlinePassed: '1차 스케줄 수정 요청은 해당 주차 시작 전 일요일 정오(12:00 PM)에 마감돼요.',
@@ -1328,6 +1366,9 @@
     createShiftSwapRequest: function (token, dayIso, pos, startIdx, endIdx, reason, candidates) {
       return rpc('create_shift_swap_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_reason: reason, p_candidates: candidates || [] });
     },
+    createDayOffSwapRequest: function (token, dayIso, pos, startIdx, endIdx, reason, candidates) {
+      return rpc('create_day_off_swap_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_reason: reason, p_candidates: candidates || [] });
+    },
     createCoverRequest: function (token, dayIso, pos, startIdx, endIdx, coverType, coverHours, reason, targetId) {
       return rpc('create_cover_request', { p_token: token, p_day_iso: dayIso, p_pos: pos, p_start_idx: startIdx, p_end_idx: endIdx, p_cover_type: coverType, p_cover_hours: coverHours, p_reason: reason, p_target_id: targetId == null ? null : targetId });
     },
@@ -1444,7 +1485,7 @@
   var demo = {
     fresh: function () {
       var db = {
-        demoVersion: 23,
+        demoVersion: 24,
         staff: DEMO_SEED.staff.map(function (s, si) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
@@ -1455,7 +1496,7 @@
             is_active: true,
             failed_attempts: 0, locked_until: null,
             sort_order: s.sort_order, created_at: new Date().toISOString(),
-            pin: s.role === 'admin' ? DEMO_SEED.defaultPins.admin : DEMO_SEED.defaultPins.staff
+            pin: s.pin || (s.role === 'admin' ? DEMO_SEED.defaultPins.admin : DEMO_SEED.defaultPins.staff)
           };
         }),
         staff_id_alias: {},
@@ -1548,6 +1589,17 @@
               db.demoVersion = 23;
               this.save(db);
             }
+            /* v24: 읽기 전용 관리자 데모 계정(viewer_demo) 추가 */
+            if (!db.demoVersion || db.demoVersion < 24) {
+              var vdef = (DEMO_SEED.staff || []).filter(function (x) { return x.role === 'admin_readonly'; })[0];
+              if (vdef && !db.staff.some(function (s) { return s.id === vdef.id; })) {
+                db.staff.push({ id: vdef.id, name: vdef.name, role: vdef.role, hourly_rate: 0, hire_date: null, phone: null, notes: null,
+                  positions: [], availability: {}, color: vdef.color || '#E4E1EA', is_active: true, failed_attempts: 0, locked_until: null,
+                  sort_order: vdef.sort_order, created_at: new Date().toISOString(), pin: vdef.pin || '7777' });
+              }
+              db.demoVersion = 24;
+              this.save(db);
+            }
             if (!Array.isArray(db.docs)) {
               db.docs = (DEMO_SEED.docs || []).map(function (d) { return JSON.parse(JSON.stringify(d)); });
               this.save(db);
@@ -1627,6 +1679,7 @@
     var db = demo.load();
     var me = demo.me(token, db);
     if (!me) return { ok: false, error: 'unauthorized' };
+    if (me.role === 'admin_readonly') return { ok: false, error: 'forbidden' };
     var it = db.items.filter(function (x) { return x.id === itemId; })[0];
     if (!it) return { ok: false, error: 'not_found' };
     var q = qty, st;
@@ -1686,7 +1739,7 @@
       if (!me) return { ok: false, error: 'unauthorized' };
       demoExpireShiftRequests(db);
       demo.save(db);
-      var isAdmin = me.role === 'admin';
+      var isAdmin = isAdminViewUser(me);
       var nameById = {}, colorById = {}, alias = db.staff_id_alias || {};
       function resolveId(sid) { var seen = 0; while (sid && alias[sid] && seen++ < 20) sid = alias[sid]; return sid; }
       db.staff.forEach(function (s) { nameById[s.id] = s.name; if (s.color) colorById[s.id] = s.color; });
@@ -1713,7 +1766,7 @@
       });
       var out = {
         ok: true,
-        me: { id: me.id, name: me.name, role: me.role, color: me.color || null },
+        me: { id: me.id, name: me.name, role: me.role, color: me.color || null, can_edit: me.role === 'admin' },
         staff_colors: staffColors,
         weeks: weeksOut,
         suppliers: (db.suppliers && db.suppliers.length ? db.suppliers : DEMO_SEED.suppliers).map(function (s) { return { part: s.part, id: s.id, name: s.name, group: s.group == null ? null : s.group, where: s.where, sort_order: s.sort_order }; }),
@@ -2117,6 +2170,7 @@
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me) return { ok: false, error: 'unauthorized' };
+      if (me.role === 'admin_readonly') return { ok: false, error: 'forbidden' };
       demoExpireShiftRequests(db);
       var rs = String(reason == null ? '' : reason).trim();
       if (!rs) return { ok: false, error: 'reason_required' };
@@ -2140,10 +2194,16 @@
         seen[sid] = 1;
         var cday = String(c.day_iso || ''), cs = Number(c.start_idx), ce = Number(c.end_idx);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(cday) || !(cs >= 0) || ce > 24 || ce <= cs) return { ok: false, error: 'bad_candidate' };
+        /* v24: 타임 변경 후보는 반드시 같은 날 + 그날 실제 배정된 같은 포지션만 */
         if (demoWeekOf(cday) !== wk) return { ok: false, error: 'bad_candidate' };
+        if (cday !== dayIso) return { ok: false, error: 'different_day_or_pos' };
+        if (c.pos != null && c.pos !== '' && c.pos !== pos) return { ok: false, error: 'different_day_or_pos' };
         if (cday === dayIso && cs === startIdx && ce === endIdx) return { ok: false, error: 'bad_candidate' };
         var cshift = demoAllShifts().filter(function (x) { return x.day_iso === cday && x.pos === pos && x.start === cs && x.end === ce && x.staff_id === sid; })[0];
-        if (!cshift) return { ok: false, error: 'bad_candidate' };
+        if (!cshift) {
+          var otherPos = demoAllShifts().some(function (x) { return x.day_iso === cday && x.pos !== pos && x.start === cs && x.end === ce && x.staff_id === sid; });
+          return { ok: false, error: otherPos ? 'different_day_or_pos' : 'bad_candidate' };
+        }
         if (cday < today || demoShiftTs(cday, cs) <= Date.now()) return { ok: false, error: 'bad_candidate' };
         var tst = db.staff.filter(function (s) { return s.id === sid && s.is_active; })[0];
         if (!tst) return { ok: false, error: 'bad_candidate' };
@@ -2210,6 +2270,62 @@
       demo.save(db);
       return { ok: true, request_id: id, target_id: tst.id, target_name: tst.name, cover_hours: h, expires_at: new Date(expires).toISOString() };
     },
+    /* v24: 데이오프 변경(day_off_swap) — 같은 주차·다른 날짜·같은 포지션·서로 상대 날짜에 근무 없음(Day Off) (SQL create_day_off_swap_request 와 같은 규칙) */
+    createDayOffSwapRequest: function (token, dayIso, pos, startIdx, endIdx, reason, candidates) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      if (me.role === 'admin_readonly') return { ok: false, error: 'forbidden' };
+      demoExpireShiftRequests(db);
+      var rs = String(reason == null ? '' : reason).trim();
+      if (!rs) return { ok: false, error: 'reason_required' };
+      if (rs.length > 500) return { ok: false, error: 'reason_too_long' };
+      if (['Back-Up', 'Cashier', 'Barista', 'Kitchen'].indexOf(pos) === -1) return { ok: false, error: 'bad_shift' };
+      startIdx = Number(startIdx); endIdx = Number(endIdx);
+      if (!(startIdx >= 0) || endIdx > 24 || endIdx <= startIdx) return { ok: false, error: 'bad_shift' };
+      var all = demoAllShifts();
+      var mine = all.filter(function (x) { return x.day_iso === dayIso && x.pos === pos && x.start === startIdx && x.end === endIdx && x.staff_id === me.id; })[0];
+      if (!mine) return { ok: false, error: 'not_my_shift' };
+      var startTs = demoShiftTs(dayIso, startIdx);
+      var today = demoManilaToday();
+      if (dayIso < today || startTs <= Date.now()) return { ok: false, error: 'past_shift' };
+      if (Date.now() > startTs - 12 * 3600000) return { ok: false, error: 'deadline_passed' };
+      if ((db.shift_requests || []).some(function (r) { return r.requester_id === me.id && r.kind === 'day_off_swap' && r.day_iso === dayIso && r.pos === pos && r.start_idx === startIdx && r.end_idx === endIdx && ['pending', 'accepted', 'approved_pending_sheet'].indexOf(r.status) !== -1; })) return { ok: false, error: 'duplicate' };
+      if (!Array.isArray(candidates) || !candidates.length) return { ok: false, error: 'no_candidates' };
+      if (candidates.length > 10) return { ok: false, error: 'too_many_candidates' };
+      var wk = demoWeekOf(dayIso), seen = {}, list = [];
+      function worksOn(sid, day) { return !!sid && all.some(function (x) { return x.staff_id === sid && x.day_iso === day; }); }
+      for (var i = 0; i < candidates.length; i++) {
+        var c = candidates[i] || {};
+        var sid = String(c.target_id || '').trim();
+        if (!sid || sid === me.id || seen[sid]) return { ok: false, error: 'bad_candidate' };
+        seen[sid] = 1;
+        var cday = String(c.day_iso || ''), cs = Number(c.start_idx), ce = Number(c.end_idx);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(cday) || !(cs >= 0) || ce > 24 || ce <= cs) return { ok: false, error: 'bad_candidate' };
+        if (demoWeekOf(cday) !== wk) return { ok: false, error: 'bad_candidate' };
+        if (cday === dayIso) return { ok: false, error: 'different_day_or_pos' };
+        if (c.pos != null && c.pos !== '' && c.pos !== pos) return { ok: false, error: 'different_day_or_pos' };
+        var cshift = all.filter(function (x) { return x.day_iso === cday && x.pos === pos && x.start === cs && x.end === ce && x.staff_id === sid; })[0];
+        if (!cshift) {
+          var otherPos = all.some(function (x) { return x.day_iso === cday && x.pos !== pos && x.start === cs && x.end === ce && x.staff_id === sid; });
+          return { ok: false, error: otherPos ? 'different_day_or_pos' : 'bad_candidate' };
+        }
+        if (cday < today || demoShiftTs(cday, cs) <= Date.now()) return { ok: false, error: 'bad_candidate' };
+        if (worksOn(me.id, cday)) return { ok: false, error: 'not_day_off' };
+        if (worksOn(sid, dayIso)) return { ok: false, error: 'not_day_off' };
+        var tst = db.staff.filter(function (s) { return s.id === sid && s.is_active; })[0];
+        if (!tst) return { ok: false, error: 'bad_candidate' };
+        list.push({ sid: sid, name: tst.name, cday: cday, cs: cs, ce: ce });
+      }
+      var gid = 'grp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ids = [], nowIso = new Date().toISOString();
+      list.forEach(function (c) {
+        var id = db.next_shift_request_id++;
+        db.shift_requests.push({ id: id, request_group_id: gid, kind: 'day_off_swap', cover_type: null, requester_id: me.id, requester_name: me.name, day_iso: dayIso, pos: pos, start_idx: startIdx, end_idx: endIdx, target_id: c.sid, target_name: c.name, target_day_iso: c.cday, target_start_idx: c.cs, target_end_idx: c.ce, cover_hours: null, reason: rs, status: 'pending', expires_at: new Date(startTs).toISOString(), responded_at: null, approved_at: null, applied_at: null, created_at: nowIso, updated_at: nowIso });
+        ids.push(id);
+      });
+      demo.save(db);
+      return { ok: true, group_id: gid, request_ids: ids, count: ids.length };
+    },
     createDraftAdjustmentRequest: function (token, dayIso, pos, startIdx, endIdx, reason) {
       var db = demo.load();
       var me = demo.me(token, db);
@@ -2236,11 +2352,13 @@
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me) return { ok: false, error: 'unauthorized' };
+      /* v24: 읽기 전용 관리자(admin_readonly)는 응답 불가 */
+      if (me.role === 'admin_readonly') return { ok: false, error: 'forbidden' };
       demoExpireShiftRequests(db);
       var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
       if (!r) return { ok: false, error: 'not_found' };
-      /* v23: 상대 직원이 없는 요청(1차 스케줄 수정)에는 응답할 수 없다 */
-      if ((r.kind !== 'shift_swap' && r.kind !== 'cover') || !r.target_id || r.target_id !== me.id) return { ok: false, error: 'forbidden' };
+      /* v23: 상대 직원이 없는 요청(1차 스케줄 수정)에는 응답할 수 없다 · v24: day_off_swap 도 같은 흐름 */
+      if ((r.kind !== 'shift_swap' && r.kind !== 'cover' && r.kind !== 'day_off_swap') || !r.target_id || r.target_id !== me.id) return { ok: false, error: 'forbidden' };
       if (r.status !== 'pending') return { ok: false, error: 'invalid_status', status: r.status };
       var nowIso = new Date().toISOString();
       if (r.kind === 'cover') {
@@ -2260,16 +2378,17 @@
         r.status = 'accepted'; r.responded_at = nowIso; r.updated_at = nowIso;
         (db.shift_requests || []).forEach(function (x) { if (x.request_group_id === r.request_group_id && String(x.id) !== String(id) && x.status === 'pending') { x.status = 'superseded'; x.updated_at = nowIso; } });
         demo.save(db);
-        return { ok: true, id: r.id, status: 'accepted', kind: 'shift_swap' };
+        return { ok: true, id: r.id, status: 'accepted', kind: r.kind };
       }
       r.status = 'declined'; r.responded_at = nowIso; r.updated_at = nowIso;
       demo.save(db);
-      return { ok: true, id: r.id, status: 'declined', kind: 'shift_swap' };
+      return { ok: true, id: r.id, status: 'declined', kind: r.kind };
     },
     cancelShiftRequest: function (token, id) {
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me) return { ok: false, error: 'unauthorized' };
+      if (me.role === 'admin_readonly') return { ok: false, error: 'forbidden' };
       demoExpireShiftRequests(db);
       var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
       if (!r) return { ok: false, error: 'not_found' };
@@ -2292,7 +2411,7 @@
       demoExpireShiftRequests(db);
       var r = (db.shift_requests || []).filter(function (x) { return String(x.id) === String(id); })[0];
       if (!r) return { ok: false, error: 'not_found' };
-      if (r.kind !== 'shift_swap' && r.kind !== 'draft_adjustment') return { ok: false, error: 'not_approvable' };
+      if (r.kind !== 'shift_swap' && r.kind !== 'draft_adjustment' && r.kind !== 'day_off_swap') return { ok: false, error: 'not_approvable' };
       if (r.status !== 'accepted') return { ok: false, error: 'invalid_status', status: r.status };
       var nowIso = new Date().toISOString();
       r.status = approve ? 'approved_pending_sheet' : 'rejected'; r.approved_at = nowIso; r.updated_at = nowIso;
@@ -2307,7 +2426,7 @@
       var mine = db.shift_request_reads[me.id] = db.shift_request_reads[me.id] || {};
       var nowIso = new Date().toISOString(), n = 0;
       (db.shift_requests || []).forEach(function (r) {
-        var vis = me.role === 'admin' || r.requester_id === me.id || r.target_id === me.id;
+        var vis = isAdminViewUser(me) || r.requester_id === me.id || r.target_id === me.id;
         if (!vis) return;
         if (ids != null && ids.indexOf(r.id) === -1 && ids.indexOf(String(r.id)) === -1) return;
         mine[r.id] = nowIso; n++;
@@ -2715,11 +2834,20 @@
   }
 
   /* ---------------------------------------------------------------- boot / session */
+  /* ---------------------------------------------------------------- v24 역할 헬퍼
+     · admin          : 전체 조회 + 전체 편집 (can_edit = true)
+     · admin_readonly : admin 과 같은 전체 조회 화면·한국어 고정, 편집만 불가 (can_edit = false · 서버도 모든 쓰기 RPC forbidden)
+     · staff          : 본인 근무표·재고 보고·매뉴얼/레시피 조회 + 요청 */
+  function isReadonlyUser(u) { return !!(u && u.role === 'admin_readonly'); }
+  function isReadonly() { return isReadonlyUser(S.me); }
+  function isAdminViewUser(u) { return !!(u && (u.role === 'admin' || u.role === 'admin_readonly')); }
+  function isAdminView() { return isAdminViewUser(S.me); }
+  function canEditNow() { return !!(S.me && (S.me.can_edit != null ? S.me.can_edit === true : S.me.role === 'admin')); }
   function applySession(res) {
     S.data = res;
     S.me = res.me;
-    /* v22: 언어 고정 — 관리자 한국어 / 직원 영어 (한/영 토글 없음) */
-    S.lang = res.me.role === 'admin' ? 'ko' : 'en';
+    /* v22: 언어 고정 — 관리자(admin · admin_readonly) 한국어 / 직원 영어 (한/영 토글 없음) */
+    S.lang = isAdminViewUser(res.me) ? 'ko' : 'en';
     S.tab = 'schedule';
     S.stockPart = 'barista';
     S.stockOpen = {};
@@ -2936,7 +3064,7 @@
   }
   function requestSyncNow() {
     var m = S.modal;
-    if (!m || m.type !== 'sync' || m.busy) return;
+    if (!m || m.type !== 'sync' || m.busy || !canEditNow()) return;
     m.busy = true; renderModal();
     api.requestScheduleSync(S.token, null).then(function (res) {
       if (!S.modal || S.modal.type !== 'sync') return;
@@ -2953,7 +3081,7 @@
     });
   }
   function askRestoreVersion(id) {
-    if (!S.modal || S.modal.type !== 'sync' || !S.modal.data) return;
+    if (!S.modal || S.modal.type !== 'sync' || !S.modal.data || !canEditNow()) return;
     var list = S.modal.data.versions || [];
     var v = null;
     for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) { v = list[i]; break; } }
@@ -2980,7 +3108,7 @@
   }
   function doRestoreVersion(id) {
     var m = S.modal;
-    if (!m || m.type !== 'confirmRestore' || m.restoring) return;
+    if (!m || m.type !== 'confirmRestore' || m.restoring || !canEditNow()) return;
     m.restoring = true; renderModal();
     api.restoreScheduleVersion(S.token, id).then(function (res) {
       if (res && res.ok) {
@@ -3450,6 +3578,7 @@
     if (idx === -1) docs.push(doc); else docs[idx] = doc;
   }
   function openDocForm(docType, id) {
+    if (!canEditNow()) return;
     var type = docType === 'recipe' ? 'recipe' : 'manual';
     var existing = id ? docById(id) : null;
     if (existing) {
@@ -3557,6 +3686,7 @@
 
   /* ---------------------------------------------------------------- catalog actions */
   function openCatalogForm(id) {
+    if (!canEditNow()) return;
     if (!catalogReady()) { toast(t('catalogSetupToast')); return; }
     var existing = id ? catalogById(id) : null;
     if (id && !existing) return;
@@ -3877,7 +4007,7 @@
       var mine = isMine(sh);
       var aria = sh.pos + ' · ' + sh.name + ', ' + schedHourText(sh.start) + '–' + schedHourText(sh.end) + ' (' + (sh.end - sh.start) + 'h)';
       var tap = '';
-      if (mine) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
+      if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
       else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
       html += '<div class="tt-block' + (mine ? ' mine' : '') + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + ';background:' + blockColorOf(sh) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
         '<span class="tt-name"><span class="tt-name-text">' + esc(sh.name) + '</span>' + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
@@ -3896,7 +4026,7 @@
         var mine = isMine(sh);
         var aria = sh.pos + ' · ' + sh.name + ', ' + fmtTime(sh.time) + ' (' + (sh.end - sh.start) + 'h)';
         var tap = '';
-        if (mine) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
+        if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
         else if (incomingReqFor(dd.iso, sh)) tap = ' data-action="openBell"';
         return '<div class="wk-block' + (mine ? ' mine' : '') + '" style="background:' + blockColorOf(sh) + '" title="' + esc(aria) + '"' + tap + '>' +
           '<span class="wk-b-name"><span class="wk-b-name-text">' + esc(sh.name) + '</span>' + (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</span>' +
@@ -3908,7 +4038,8 @@
   }
 
   /* ---------------------------------------------------------------- v20 sheet sync (admin · LIVE only) */
-  function syncAdminAvailable() { return !!(LIVE && S.me && S.me.role === 'admin'); }
+  /* v24: admin_readonly 도 동기화 상태·이력 조회는 가능 (버튼은 viewSchedule 툴바 한 곳만 유지) */
+  function syncAdminAvailable() { return !!(LIVE && isAdminView()); }
   function syncSummary() { return (S.data && S.data.schedule_sync) ? S.data.schedule_sync : null; }
   function syncStatusMeta(status) {
     if (status === 'ok') return { cls: 'green', label: t('syncStatusOk') };
@@ -3949,11 +4080,11 @@
   }
   function syncBarHtml() {
     var sum = syncSummary();
+    /* v24: 상태 바 안의 '시트 동기화 / 이력' 버튼 제거 (아래 일간/주간 툴바 오른쪽 버튼만 유지) — 상태 텍스트만 표시 */
     if (!sum) {
       return '<div class="sync-bar">' +
         '<div class="sync-main"><div class="sync-line"><span class="sync-dot gray"></span><b class="sync-title">' + esc(t('syncBadgeTitle')) + '</b></div>' +
-        '<span class="sync-sub">' + esc(t('syncSetupNeeded')) + '</span></div>' +
-        '<button class="btn ghost sm sync-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button></div>';
+        '<span class="sync-sub">' + esc(t('syncSetupNeeded')) + '</span></div></div>';
     }
     var last = sum.last || null;
     var meta = syncStatusMeta(last ? last.status : null);
@@ -3967,8 +4098,7 @@
     if (sum.pending_count) subBits.push(esc(tfmt('syncPendingN', { n: sum.pending_count })));
     return '<div class="sync-bar' + warnCls + '">' +
       '<div class="sync-main"><div class="sync-line"><span class="sync-dot ' + meta.cls + '"></span><b class="sync-title">' + esc(t('syncBadgeTitle')) + '</b></div>' +
-      '<span class="sync-sub">' + subBits.join(' · ') + '</span></div>' +
-      '<button class="btn ghost sm sync-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button></div>';
+      '<span class="sync-sub">' + subBits.join(' · ') + '</span></div></div>';
   }
   function syncWeekWarnFlag(ws) {
     var sum = syncSummary();
@@ -4030,7 +4160,7 @@
       '<div class="sync-row-head"><span class="sync-row-title">' + esc(v.week_start) + ' · v' + esc(v.version_no) + ' · ' + esc(syncKindLabel(v.kind)) + '</span>' +
         '<span class="pill gray sm">' + esc(tfmt('syncRows', { n: v.row_count || 0 })) + '</span></div>' +
       '<div class="sync-row-meta">' + bits.join(' · ') + (diffTxt ? ' · ' + esc(diffTxt) : '') + '</div>' +
-      '<div class="sync-row-actions"><button type="button" class="btn ghost sm" data-action="askRestore" data-id="' + esc(v.id) + '">' + esc(t('syncRestoreBtn')) + '</button></div>' +
+      (canEditNow() ? '<div class="sync-row-actions"><button type="button" class="btn ghost sm" data-action="askRestore" data-id="' + esc(v.id) + '">' + esc(t('syncRestoreBtn')) + '</button></div>' : '') +
       '</div>';
   }
   function syncModalHtml(m) {
@@ -4060,8 +4190,8 @@
       '<div class="sync-box-line"><span>' + esc(t('syncStatusPending')) + '</span><b>' + (pending.length ? esc(tfmt('syncPendingN', { n: pending.length })) : esc(t('syncNoPending'))) + '</b></div>' +
       (cfg.enabled === false ? '<div class="sync-issue">' + esc(t('syncDisabled')) + '</div>' : '') +
       '</div>';
-    html += '<button type="button" class="btn primary block" data-action="requestSync"' + (m.busy ? ' disabled' : '') + '>' +
-      esc(m.busy ? t('syncNowBusy') : t('syncNowBtn')) + '</button>';
+    html += (canEditNow() ? '<button type="button" class="btn primary block" data-action="requestSync"' + (m.busy ? ' disabled' : '') + '>' +
+      esc(m.busy ? t('syncNowBusy') : t('syncNowBtn')) + '</button>' : '');
     if (pending.length) {
       html += '<div class="sync-list">' + pending.map(function (p) {
         return '<div class="sync-row"><div class="sync-row-head"><span class="sync-row-title">' + esc(t('syncRequestLine')) + (p.week_start ? ' · ' + esc(p.week_start) : '') + '</span>' +
@@ -4137,7 +4267,7 @@
     }).join('');
 
     var weekHours = '';
-    if (S.me.role === 'admin') {
+    if (isAdminView()) {
       var hm = {};
       (w.days || []).forEach(function (dd) {
         (dd.shifts || []).forEach(function (sh) { hm[sh.name] = (hm[sh.name] || 0) + (sh.end - sh.start); });
@@ -4147,7 +4277,7 @@
       weekHours = '<details class="card week-hours" open><summary><span>' + esc(t('weeklyHours')) + '</span><b>' + total + 'h</b></summary>' +
         '<div class="wh-list">' + arr.map(function (x) { return '<div class="wh-row"><span class="wh-name"><span class="wh-dot" style="background:' + staffColor(x[0]) + '"></span>' + esc(x[0]) + '</span><b>' + x[1] + 'h</b></div>'; }).join('') + '</div></details>';
     }
-    var pinLink = S.me.role === 'staff'
+    var pinLink = (S.me.role === 'staff' || S.me.role === 'admin_readonly')
       ? '<div class="view-foot"><button class="link-btn" data-action="openPin" data-id="' + esc(S.me.id) + '" data-self="1">' + esc(t('changePin')) + '</button></div>'
       : '';
 
@@ -4155,7 +4285,7 @@
       '<button class="' + (S.scheduleMode !== 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="day">' + esc(t('viewDay')) + '</button>' +
       '<button class="' + (S.scheduleMode === 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="week">' + esc(t('viewWeek')) + '</button></div>';
     /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼 */
-    var schedRightBtn = S.me.role === 'admin'
+    var schedRightBtn = isAdminView()
       ? '<button class="btn ghost sm sched-req-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button>'
       : '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>';
     var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
@@ -4183,9 +4313,11 @@
         '</section>';
     }
 
+    /* v24: 근무표 상단 줄 순서 — (상태 바 텍스트만) → 1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
     return (syncAdminAvailable() ? syncBarHtml() : '') +
+      schedToolbar +
       '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
-      myCard + schedToolbar + zone + weekHours + pinLink;
+      zone + myCard + weekHours + pinLink;
   }
 
   /* ---------------------------------------------------------------- view: stock */
@@ -4203,33 +4335,40 @@
     return bits.join(' · ');
   }
   function itemRowHtml(it) {
-    var isAdmin = S.me && S.me.role === 'admin';
+    var mayEdit = canEditNow();
     var st = it.state || 'unknown';
     var qtyVal = it.qty == null ? '' : String(it.qty);
     var bits = [];
     if (it.alt_note) bits.push(esc(supText(it.alt_note)));
     if (it.urgent_text && it.qty != null && it.qty <= Number(it.urgent_max)) bits.push('<b class="warn-text">' + esc(supText(it.urgent_text)) + '</b>');
     if (it.updated_by_name) bits.push(esc(t('by')) + ' ' + esc(it.updated_by_name));
-    return '<div class="item-row ' + ((st === 'zero' || st === 'noback') ? 'is-out' : '') + '">' +
-      '<div class="item-info">' +
-        '<div class="item-name-row"><div class="item-name">' + esc(it.name) + '</div>' +
-          (isAdmin ? '<button type="button" class="item-edit" data-action="openInventoryForm" data-id="' + esc(it.id) + '">✏️ ' + esc(t('invEditBtn')) + '</button>' : '') +
-        '</div>' +
-        '<div class="item-status"><span class="pill ' + STATE_CLASS[st] + '">' + esc(stateLabel(st)) + '</span><span class="item-rule">' + esc(ruleText(it)) + '</span></div>' +
-        (bits.length ? '<div class="item-note">' + bits.join(' · ') + '</div>' : '') +
-        '<div class="item-quick">' +
+    /* v24: 헷더 행 = 품목명(왼쪽) · ✏️ 수정(오른쪽 끝 = 수량 스테퍼 오른쪽 끝선과 정렬) / 아래 행 = 상태·메모·퀵칩 + 스테퍼
+       읽기 전용 Admin(admin_readonly)에게는 수정·퀵칩·스테퍼 없이 수량만 보여준다 */
+    var editBtn = mayEdit ? '<button type="button" class="item-edit" data-action="openInventoryForm" data-id="' + esc(it.id) + '">✏️ ' + esc(t('invEditBtn')) + '</button>' : '';
+    var quick = mayEdit ? '<div class="item-quick">' +
           '<button class="qchip ' + (st === 'noback' ? 'on' : '') + '" data-action="setState" data-id="' + esc(it.id) + '" data-state="noback">No back-up</button>' +
           '<button class="qchip ' + (st === 'only' ? 'on' : '') + '" data-action="setState" data-id="' + esc(it.id) + '" data-state="only">Only back-up</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="stepper">' +
+        '</div>' : '';
+    var qtyBox = mayEdit
+      ? '<div class="stepper">' +
         '<button class="step" data-action="step" data-id="' + esc(it.id) + '" data-delta="-1" aria-label="minus">−</button>' +
         '<input class="qty" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" value="' + esc(qtyVal) + '" placeholder="–" data-qty-input data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + '">' +
         '<button class="step" data-action="step" data-id="' + esc(it.id) + '" data-delta="1" aria-label="plus">+</button>' +
+      '</div>'
+      : '<div class="stepper ro"><span class="qty-ro" aria-label="' + esc(it.name) + ' qty">' + (it.qty == null ? '–' : esc(qtyVal)) + '</span></div>';
+    return '<div class="item-row ' + ((st === 'zero' || st === 'noback') ? 'is-out' : '') + '">' +
+      '<div class="item-head"><div class="item-name">' + esc(it.name) + '</div>' + editBtn + '</div>' +
+      '<div class="item-body">' +
+        '<div class="item-info">' +
+          '<div class="item-status"><span class="pill ' + STATE_CLASS[st] + '">' + esc(stateLabel(st)) + '</span><span class="item-rule">' + esc(ruleText(it)) + '</span></div>' +
+          (bits.length ? '<div class="item-note">' + bits.join(' · ') + '</div>' : '') +
+          quick +
+        '</div>' +
+        qtyBox +
       '</div></div>';
   }
   function viewStock() {
-    var isAdmin = S.me && S.me.role === 'admin';
+    var mayEdit = canEditNow();
     var itemsAll = S.data.items || [];
     var part = S.stockPart;
     var items = itemsAll.filter(function (i) { return i.part === part; });
@@ -4273,8 +4412,10 @@
           '<span class="chip ' + (counts.low ? 'amber' : '') + '">' + esc(t('lowLabel')) + ' <b>' + counts.low + '</b></span>' +
           '<span class="chip ' + (counts.only ? 'amber' : '') + '">' + esc(t('onlyLabel')) + ' <b>' + counts.only + '</b></span>' +
         '</div>' +
-        '<button class="btn primary block" data-action="openPaste">📋 ' + esc(t('pasteBtn')) + '</button>' +
-        (isAdmin ? '<button class="btn primary block" data-action="openInventoryForm">＋ ' + esc(t('invAddBtn')) + '</button>' : '') +
+        (isReadonly() ? '' : '<div class="stock-actions' + (mayEdit ? ' two' : '') + '">' +
+          '<button class="btn primary stock-act" data-action="openPaste">📋 ' + esc(t('pasteBtn')) + '</button>' +
+          (mayEdit ? '<button class="btn primary stock-act" data-action="openInventoryForm">＋ ' + esc(t('invAddBtn')) + '</button>' : '') +
+        '</div>') +
       '</section>' +
       (cards || '<div class="card empty-box"><p class="muted">' + esc(t('noItems')) + '</p></div>');
   }
@@ -4318,7 +4459,7 @@
   }
   function viewManual() {
     if (!docsReady()) return docsSetupNoticeHtml();
-    var isAdmin = S.me.role === 'admin';
+    var mayEdit = canEditNow();
     var q = S.docQuery.manual || '';
     if (MANUAL_CATS.indexOf(S.manualCat) === -1) S.manualCat = 'general';
     var chips = MANUAL_CATS.map(function (c) {
@@ -4327,12 +4468,12 @@
     return '<div class="search-box"><span class="search-ic" aria-hidden="true">🔍</span>' +
         '<input type="search" data-doc-search="manual" value="' + esc(q) + '" placeholder="' + esc(t('manualSearch')) + '" autocomplete="off" aria-label="' + esc(t('manualSearch')) + '"></div>' +
       '<div class="fchip-row" role="tablist">' + chips + '</div>' +
-      (isAdmin ? '<button class="btn primary block" data-action="openDocForm" data-doc-type="manual">＋ ' + esc(t('addManual')) + '</button>' : '') +
+      (mayEdit ? '<button class="btn primary block" data-action="openDocForm" data-doc-type="manual">＋ ' + esc(t('addManual')) + '</button>' : '') +
       '<div id="doc-list">' + docListHtml('manual') + '</div>';
   }
   function viewRecipe() {
     if (!docsReady()) return docsSetupNoticeHtml();
-    var isAdmin = S.me.role === 'admin';
+    var mayEdit = canEditNow();
     var q = S.docQuery.recipe || '';
     var part = S.recipePart === 'kitchen' ? 'kitchen' : 'barista';
     var cats = recipeCategories(part);
@@ -4352,7 +4493,7 @@
       catChips +
       '<div class="search-box"><span class="search-ic" aria-hidden="true">🔍</span>' +
         '<input type="search" data-doc-search="recipe" value="' + esc(q) + '" placeholder="' + esc(t('recipeSearch')) + '" autocomplete="off" aria-label="' + esc(t('recipeSearch')) + '"></div>' +
-      (isAdmin ? '<button class="btn primary block" data-action="openDocForm" data-doc-type="recipe">＋ ' + esc(t('addRecipe')) + '</button>' : '') +
+      (mayEdit ? '<button class="btn primary block" data-action="openDocForm" data-doc-type="recipe">＋ ' + esc(t('addRecipe')) + '</button>' : '') +
       '<div id="doc-list">' + docListHtml('recipe') + '</div>';
   }
 
@@ -4366,6 +4507,7 @@
         '<span>' + esc(wk.week_label) + '</span></button>';
     }).join('') + '<button class="wchip ' + (period === 'all' ? 'on' : '') + '" data-action="setPayWeek" data-week="all"><span>' + esc(t('payrollAll')) + '</span></button>';
     var rows = computePayroll(period);
+    var mayEdit = canEditNow();
     var totalHours = rows.reduce(function (n, r) { return n + r.final_hours; }, 0);
     var totalPay = rows.reduce(function (n, r) { return n + r.pay; }, 0);
     var body = rows.length ? rows.map(function (r) {
@@ -4373,14 +4515,18 @@
       if (!r.is_active) badges += '<span class="pill red sm">' + esc(t('blockedTag')) + '</span>';
       if (!r.hourly_rate) badges += '<span class="pill orange sm">' + esc(t('setRate')) + '</span>';
       var covCls = r.cover_hours ? (r.cover_hours > 0 ? ' plus' : ' minus') : '';
+      /* v24: 긴 '커버 조정 (Cover +/-)' 라벨 제거 — 2줄 레이아웃
+         윗줄: 이름 ··· 총급여 / 아랫줄: 근무시간 · 시급 입력(₱ XX /h) · ±숫자(0 이면 숨김) */
+      var deltaHtml = r.cover_hours ? '<span class="pay-delta' + covCls + '">' + esc(hourNumSigned(r.cover_hours)) + '</span>' : '';
+      var rateHtml = mayEdit
+        ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
+        : '<span class="pay-rate-ro">₱ ' + esc(hourNumText(r.hourly_rate || 0)) + ' /h</span>';
       return '<div class="pay-row">' +
         '<div class="pay-who"><span>' + esc(r.name) + '</span>' + badges + '</div>' +
         '<div class="pay-amt">' + peso(r.pay) + '</div>' +
         '<div class="pay-sub"><span class="pay-hrs">' + r.hours + 'h</span>' +
-          '<span class="pay-cover' + covCls + '"><em>' + esc(t('coverCol')) + '</em> <b>' + esc(coverText(r.cover_hours)) + '</b></span>' +
-          (r.cover_hours ? '<span class="pay-totalh">= ' + r.final_hours + 'h</span>' : '') +
-          '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label>' +
-          '<span>/h</span></div>' +
+          rateHtml + deltaHtml +
+        '</div>' +
       '</div>';
     }).join('') : '<p class="muted small" style="padding:12px 0">' + esc(t('noPayroll')) + '</p>';
     return '<div class="week-strip">' + chips + '</div>' +
@@ -4585,8 +4731,9 @@
         (it.note ? '<div class="cat-note">' + esc(it.note) + '</div>' : '') +
       '</div>' +
       '<div class="cat-actions">' +
-        '<button class="btn ghost sm" data-action="openCatalogForm" data-id="' + esc(it.id) + '">' + esc(t('catalogEdit')) + '</button>' +
-        '<button class="btn danger-ghost sm" data-action="askDeleteCatalog" data-id="' + esc(it.id) + '">' + esc(t('catalogDelete')) + '</button>' +
+        (canEditNow() ?
+          '<button class="btn ghost sm" data-action="openCatalogForm" data-id="' + esc(it.id) + '">' + esc(t('catalogEdit')) + '</button>' +
+          '<button class="btn danger-ghost sm" data-action="askDeleteCatalog" data-id="' + esc(it.id) + '">' + esc(t('catalogDelete')) + '</button>' : '') +
       '</div></div>';
   }
   function catalogListHtml() {
@@ -4614,7 +4761,7 @@
   }
   function viewCatalog() {
     if (!catalogReady()) return catalogSetupNoticeHtml();
-    var isAdmin = S.me.role === 'admin';
+    var mayEdit = canEditNow();
     if (S.catalogCat !== 'all' && CATALOG_CATS.indexOf(S.catalogCat) === -1) S.catalogCat = 'all';
     var chips = '<button class="fchip ' + (S.catalogCat === 'all' ? 'on' : '') + '" data-action="setCatalogCat" data-cat="all">' + esc(t('catalogAll')) + '</button>' +
       CATALOG_CATS.map(function (c) {
@@ -4623,7 +4770,7 @@
     return '<div class="search-box"><span class="search-ic" aria-hidden="true">🔍</span>' +
         '<input type="search" data-catalog-search value="' + esc(S.catalogQuery || '') + '" placeholder="' + esc(t('catalogSearch')) + '" autocomplete="off" aria-label="' + esc(t('catalogSearch')) + '"></div>' +
       '<div class="fchip-row" role="tablist">' + chips + '</div>' +
-      (isAdmin ? '<button class="btn primary block" data-action="openCatalogForm">＋ ' + esc(t('catalogAdd')) + '</button>' : '') +
+      (mayEdit ? '<button class="btn primary block" data-action="openCatalogForm">＋ ' + esc(t('catalogAdd')) + '</button>' : '') +
       '<div id="catalog-list">' + catalogListHtml() + '</div>';
   }
   function viewOrders() {
@@ -4654,8 +4801,10 @@
     var posHtml = posList.length ? '<div class="staff-pos">' + posList.map(function (p) {
       return '<span class="pill pos" data-pos="' + p + '">' + esc(staffPosBadge(p)) + '</span>';
     }).join('') + '</div>' : '';
-    var actions;
-    if (former) {
+    var actions = '';
+    if (!canEditNow()) {
+      /* v24: 읽기 전용 Admin — 카드 조회만, 편집(정보 수정·PIN 초기화·이름 변경·퇴사 처리) 버튼 숨김 */
+    } else if (former) {
       /* v14 퇴사자 카드: 정보 / 메모 · 복직 · 완전 삭제(한 줄 전체) */
       actions = '<button class="btn ghost sm" data-action="openStaffProfile" data-id="' + esc(st.id) + '">' + esc(t('staffInfoBtn')) + '</button>' +
         '<button class="btn primary sm" data-action="toggleActive" data-active="true" data-id="' + esc(st.id) + '">' + esc(t('restoreBtn')) + '</button>' +
@@ -4705,7 +4854,7 @@
       ? '<div class="staff-list">' + cards + '</div>'
       : '<div class="card empty-box"><p class="muted small" style="margin:0">' + esc(emptyMsg) + '</p></div>';
     return seg + chips +
-      (sub === 'active' ? '<button class="btn primary block" data-action="openAddStaff">＋ ' + esc(t('addStaff')) + '</button>' : '') +
+      (sub === 'active' && canEditNow() ? '<button class="btn primary block" data-action="openAddStaff">＋ ' + esc(t('addStaff')) + '</button>' : '') +
       body +
       '<p class="hint">' + esc(t(sub === 'former' ? 'staffFormerHint' : 'staffHint')) + '</p>';
   }
@@ -4886,7 +5035,7 @@
       return '<div class="sheet-head"><h2>' + esc(t('docEmpty')) + '</h2>' +
         '<button class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
     }
-    var isAdmin = S.me.role === 'admin';
+    var isAdmin = canEditNow();
     var isRecipe = d.doc_type === 'recipe';
     var rsub = isRecipe ? parseRecipeSub(d.sub_type) : null;
     var photo = docPhoto(d);
@@ -5212,12 +5361,14 @@
     return !!(cur && wk && wk > cur);
   }
   function deadlineNoteHtml(kind, sh) {
-    if (kind === 'swap') {
+    if (kind === 'swap' || kind === 'dayoff') {
+      var ic = kind === 'dayoff' ? '📆 ' : '🔁 ';
+      var lbl = kind === 'dayoff' ? t('reqDeadlineDayOff') : t('reqDeadlineSwap');
       if (swapDeadlineOk(sh.day_iso, sh.start)) {
         var dl = swapDeadlineAt(sh.day_iso, sh.start);
-        return '<span class="req-deadline">🔁 ' + esc(t('reqDeadlineSwap')) + ' · ' + esc(fmtDeadlineAt(dl)) + ' · ' + esc(tfmt('reqDeadlineLeft', { t: fmtDurShort(dl - Date.now()) })) + '</span>';
+        return '<span class="req-deadline">' + ic + esc(lbl) + ' · ' + esc(fmtDeadlineAt(dl)) + ' · ' + esc(tfmt('reqDeadlineLeft', { t: fmtDurShort(dl - Date.now()) })) + '</span>';
       }
-      return '<span class="req-deadline closed">🔁 ' + esc(t('reqDeadlineClosed')) + ' · ' + esc(t('reqDeadlineSwap')) + '</span>';
+      return '<span class="req-deadline closed">' + ic + esc(t('reqDeadlineClosed')) + ' · ' + esc(lbl) + '</span>';
     }
     if (kind === 'draft') {
       if (!draftIsNextWeek(sh.day_iso)) return '<span class="req-deadline closed">📝 ' + esc(t('reqDraftWeekOnly')) + '</span>';
@@ -5234,16 +5385,32 @@
     for (var i = 0; i < weeks.length; i++) { if (inWeek(iso, weeks[i])) return weeks[i].week_start; }
     return null;
   }
+  /* v24: 타임 변경 후보 — 반드시 같은 날(day_iso) + 그날 실제 배정된 같은 포지션(pos) 근무만 */
   function swapCandidatesFor(dayIso, pos, start, end) {
+    var now = Date.now();
+    if (!weekOfDay(dayIso)) return [];
+    return allShiftsFlat().filter(function (x) {
+      if (x.day_iso !== dayIso || x.pos !== pos) return false;
+      if (x.start === start && x.end === end) return false;
+      if (!x.staff_id || x.staff_id === S.me.id || isMyShift(x)) return false;
+      if (shiftTsMs(x.day_iso, x.start) <= now) return false;
+      return true;
+    }).sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+  }
+  /* v24: 데이오프 변경 후보 — 같은 주차 · 다른 날짜 · 같은 포지션 · 서로 상대 날짜에 근무 없음(Day Off) */
+  function dayOffCandidatesFor(dayIso, pos) {
     var now = Date.now();
     var wk = weekOfDay(dayIso);
     if (!wk) return [];
-    return allShiftsFlat().filter(function (x) {
-      if (x.pos !== pos) return false;
+    var list = allShiftsFlat();
+    function worksOn(sid, day) { return list.some(function (x) { return !!sid && x.staff_id === sid && x.day_iso === day; }); }
+    return list.filter(function (x) {
+      if (x.pos !== pos || x.day_iso === dayIso) return false;
       if (x.day_iso < wk || x.day_iso > addDays(wk, 6)) return false;
-      if (x.day_iso === dayIso && x.start === start && x.end === end) return false;
       if (!x.staff_id || x.staff_id === S.me.id || isMyShift(x)) return false;
       if (shiftTsMs(x.day_iso, x.start) <= now) return false;
+      if (worksOn(S.me.id, x.day_iso)) return false;
+      if (worksOn(x.staff_id, dayIso)) return false;
       return true;
     }).sort(function (a, b) { return shiftTsMs(a.day_iso, a.start) - shiftTsMs(b.day_iso, b.start); });
   }
@@ -5306,6 +5473,8 @@
       case 'duplicate': return t('reqErrDuplicate');
       case 'no_candidates': return t('reqErrNoCand');
       case 'bad_candidate': case 'too_many_candidates': return t('reqErrBadCand');
+      case 'different_day_or_pos': return t('reqErrDiffDayPos');
+      case 'not_day_off': return t('reqErrNotDayOff');
       case 'no_adjacent_staff': return t('reqErrNoAdj');
       case 'need_target': case 'bad_target': return t('reqErrNeedTarget');
       case 'bad_cover_hours': return t('reqErrHours');
@@ -5339,9 +5508,12 @@
     var r = list[0];
     var isCover = r.kind === 'cover';
     var isDraft = r.kind === 'draft_adjustment';
-    var icon = isCover ? '🚑 ' : (isDraft ? '📝 ' : '🔁 ');
-    var txt = icon + ((r.status === 'pending' && r.target_id === S.me.id) ? (isCover ? t('blkCoverIn') : t('blkSwapIn')) : (isDraft ? ((r.status === 'accepted' || r.status === 'approved_pending_sheet') ? t('blkDraftIn') : reqStatusLabel(r.status)) : reqStatusLabel(r.status)));
-    return '<span class="blk-badge ' + (isCover ? 'cover' : (isDraft ? 'draft' : 'swap')) + '">' + esc(txt) + '</span>';
+    var isDayOff = r.kind === 'day_off_swap';
+    var icon = isCover ? '🚑 ' : (isDraft ? '📝 ' : (isDayOff ? '📆 ' : '🔁 '));
+    var incoming = r.status === 'pending' && r.target_id === S.me.id;
+    var txt = icon + (incoming ? (isCover ? t('blkCoverIn') : (isDayOff ? t('blkDayOffIn') : t('blkSwapIn')))
+      : (isDraft ? ((r.status === 'accepted' || r.status === 'approved_pending_sheet') ? t('blkDraftIn') : reqStatusLabel(r.status)) : reqStatusLabel(r.status)));
+    return '<span class="blk-badge ' + (isCover ? 'cover' : (isDraft ? 'draft' : (isDayOff ? 'dayoff' : 'swap'))) + '">' + esc(txt) + '</span>';
   }
   var ACTIVE_REQ_STATUS = { pending: 1, accepted: 1, approved_pending_sheet: 1, mismatch: 1, confirmed: 1 };
 
@@ -5383,6 +5555,15 @@
     b.staff_id = r.requester_id; b.name = r.requester_name;
     var days = [r.day_iso];
     if (r.target_day_iso !== r.day_iso) days.push(r.target_day_iso);
+    var dayOffHtml = '';
+    if (r.kind === 'day_off_swap') {
+      dayOffHtml = '<div class="cmp-day"><div class="cmp-day-h">' + esc(reqDayLabel(r.day_iso)) + ' · ' + esc(r.pos) + '</div>' +
+        '<div class="cmp-line"><span>' + esc(r.requester_name) + '</span><b>' + esc(shiftRangeText(r.start_idx, r.end_idx)) + ' → ' + esc(t('cmpDayOff')) + '</b></div>' +
+        '<div class="cmp-line"><span>' + esc(r.target_name) + '</span><b>' + esc(t('cmpDayOff')) + ' → ' + esc(shiftRangeText(r.start_idx, r.end_idx)) + '</b></div></div>' +
+        '<div class="cmp-day"><div class="cmp-day-h">' + esc(reqDayLabel(r.target_day_iso)) + ' · ' + esc(r.pos) + '</div>' +
+        '<div class="cmp-line"><span>' + esc(r.target_name) + '</span><b>' + esc(shiftRangeText(r.target_start_idx, r.target_end_idx)) + ' → ' + esc(t('cmpDayOff')) + '</b></div>' +
+        '<div class="cmp-line"><span>' + esc(r.requester_name) + '</span><b>' + esc(t('cmpDayOff')) + ' → ' + esc(shiftRangeText(r.target_start_idx, r.target_end_idx)) + '</b></div></div>';
+    }
     var dayHtml = days.map(function (d) {
       var cb = shiftCounts(before, d, r.pos), ca = shiftCounts(after, d, r.pos);
       var diffs = [];
@@ -5404,7 +5585,7 @@
       return '<div class="cmp-line"><span>' + esc(p.name) + ' ' + p.hb + 'h → ' + p.ha + 'h</span><b>' + esc(hourNumSigned(p.dh)) + ' · ' + esc(signedPeso(p.dp)) + '</b></div>';
     }).join('');
     var totalHtml = '<div class="cmp-line"><span>' + esc(t('cmpTotal')) + '</span><b>' + esc(hourNumSigned(totalDh)) + ' · ' + esc(signedPeso(totalDp)) + '</b></div>';
-    return '<div class="cmp-box"><div class="cmp-title">' + esc(t('cmpTitle')) + '</div>' + dayHtml +
+    return '<div class="cmp-box"><div class="cmp-title">' + esc(t('cmpTitle')) + '</div>' + dayOffHtml + dayHtml +
       '<div class="cmp-title" style="margin-top:4px">' + esc(t('cmpHoursPay')) + '</div>' + staffHtml + totalHtml + '</div>';
   }
 
@@ -5414,8 +5595,8 @@
     if (!r) return false;
     if (tab === 'incoming') return r.status === 'pending' && r.target_id === me.id;
     if (tab === 'mine') return r.requester_id === me.id;
-    if (me.role === 'admin') {
-      if (r.kind === 'shift_swap') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
+    if (isAdminViewUser(me)) {
+      if (r.kind === 'shift_swap' || r.kind === 'day_off_swap') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
       /* v23: 1차 스케줄 수정 요청 —— 승인 대기 탭에 바로 노출 */
       if (r.kind === 'draft_adjustment') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
       return ['confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
@@ -5437,30 +5618,34 @@
   function reqWhoText(r) {
     if (r.kind === 'cover') return r.requester_name + ' → ' + r.target_name;
     if (r.kind === 'draft_adjustment') return r.requester_name + ' → ' + (S.lang === 'ko' ? '관리자' : 'Admin');
+    if (r.kind === 'day_off_swap') return r.requester_name + ' ↔ ' + r.target_name + ' · ' + reqDayLabel(r.day_iso) + ' ⇄ ' + reqDayLabel(r.target_day_iso);
     return r.requester_name + ' ↔ ' + r.target_name + ' · ' + reqDayLabel(r.target_day_iso) + ' ' + shiftRangeText(r.target_start_idx, r.target_end_idx);
   }
   function reqCardHtml(r, tab) {
     var isCover = r.kind === 'cover';
     var isDraft = r.kind === 'draft_adjustment';
-    var kindCls = isCover ? 'cover' : (isDraft ? 'draft' : 'swap');
+    var isDayOff = r.kind === 'day_off_swap';
+    var kindCls = isCover ? 'cover' : (isDraft ? 'draft' : (isDayOff ? 'dayoff' : 'swap'));
+    var kindIcon = isCover ? '🚑 ' : (isDraft ? '📝 ' : (isDayOff ? '📆 ' : '🔁 '));
+    var kindLbl = isCover ? (t('reqKindCover') + ' · ' + coverTypeLabel(r.cover_type)) : (isDraft ? t('reqKindDraft') : (isDayOff ? t('reqKindDayOff') : t('reqKindSwap')));
     var stCls = reqStatusCls(r);
     var html = '<div class="req-card ' + kindCls + '">';
     html += '<div class="req-card-head"><span class="req-kind ' + kindCls + '">' +
-      (isCover ? '🚑 ' : (isDraft ? '📝 ' : '🔁 ')) + esc(isCover ? (t('reqKindCover') + ' · ' + coverTypeLabel(r.cover_type)) : (isDraft ? t('reqKindDraft') : t('reqKindSwap'))) + '</span>' +
+      kindIcon + esc(kindLbl) + '</span>' +
       '<span class="pill sm ' + stCls + '">' + esc(reqStatusLabel(r.status)) + '</span></div>';
     html += '<div class="req-card-when"><b>' + esc(reqDayLabel(r.day_iso)) + '</b> · ' + esc(r.pos) + ' · ' + esc(shiftRangeText(r.start_idx, r.end_idx)) + '</div>';
     html += '<div class="req-card-who">' + esc(reqWhoText(r)) + (isCover && r.cover_hours ? ' · ' + esc(hourNumText(r.cover_hours)) + 'h' : '') + '</div>';
     if (r.reason != null) html += '<div class="req-card-reason"><em>' + esc(t('reqReasonLabel')) + '</em> ' + esc(r.reason) + '</div>';
     if (isDraft) {
-      if (S.me.role === 'admin' && (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch')) {
+      if (isAdminView() && (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch')) {
         html += '<div class="req-note' + (r.status === 'mismatch' ? ' warn' : '') + '">' +
           esc(r.status === 'accepted' ? t('adminDraftHint') : (r.status === 'approved_pending_sheet' ? t('adminSheetPendingHint') : t('adminMismatchHint'))) + '</div>';
       } else if (r.status === 'applied') {
         html += '<div class="req-note ok">' + esc(t('adminAppliedHint')) + '</div>';
       }
-    } else if (r.kind === 'shift_swap') {
+    } else if (r.kind === 'shift_swap' || isDayOff) {
       if (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch') {
-        if (S.me.role === 'admin') {
+        if (isAdminView()) {
           html += '<div class="req-note' + (r.status === 'mismatch' ? ' warn' : '') + '">' +
             esc(r.status === 'accepted' ? t('adminApproveHint') : (r.status === 'approved_pending_sheet' ? t('adminSheetPendingHint') : t('adminMismatchHint'))) + '</div>';
         }
@@ -5476,9 +5661,9 @@
     if (tab === 'incoming' && r.status === 'pending' && S.me.id === r.target_id) {
       acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="respondReq" data-id="' + r.id + '" data-accept="0">' + esc(t('actDecline')) + '</button>' +
         '<button type="button" class="btn primary sm" data-action="respondReq" data-id="' + r.id + '" data-accept="1">' + esc(t('actAccept')) + '</button></div>';
-    } else if (tab === 'mine' && r.requester_id === S.me.id && (r.status === 'pending' || ((r.kind === 'shift_swap' || isDraft) && r.status === 'accepted'))) {
+    } else if (tab === 'mine' && r.requester_id === S.me.id && (r.status === 'pending' || ((r.kind === 'shift_swap' || isDayOff || isDraft) && r.status === 'accepted'))) {
       acts = '<div class="req-actions"><button type="button" class="btn ghost sm" data-action="cancelReq" data-id="' + r.id + '">' + esc(t('actCancel')) + '</button></div>';
-    } else if (tab === 'approve' && S.me.role === 'admin' && (r.kind === 'shift_swap' || isDraft) && r.status === 'accepted') {
+    } else if (tab === 'approve' && canEditNow() && (r.kind === 'shift_swap' || isDayOff || isDraft) && r.status === 'accepted') {
       acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="decideReq" data-id="' + r.id + '" data-approve="0">' + esc(t('actReject')) + '</button>' +
         '<button type="button" class="btn primary sm" data-action="decideReq" data-id="' + r.id + '" data-approve="1">' + esc(t('actApprove')) + '</button></div>';
     }
@@ -5486,7 +5671,7 @@
     return html;
   }
   function bellModalHtml(m) {
-    var defs = S.me.role === 'admin'
+    var defs = isAdminView()
       ? [['approve', 'bellTabApprove'], ['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']]
       : [['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']];
     var tab = m.tab || defs[0][0];
@@ -5507,7 +5692,7 @@
   }
   function openBell() {
     if (!S.me) return;
-    var isAdmin = S.me.role === 'admin';
+    var isAdmin = isAdminView();
     S.modal = { type: 'bell', tab: isAdmin ? 'approve' : 'incoming' };
     if (!shiftReqReady()) { S.modal.missing = true; renderModal(); return; }
     renderModal();
@@ -5524,7 +5709,7 @@
     return api.getAppData(S.token).then(function (res) {
       if (res && res.ok) {
         S.data = res; S.me = res.me;
-        S.lang = res.me.role === 'admin' ? 'ko' : 'en';
+        S.lang = isAdminViewUser(res.me) ? 'ko' : 'en';
         render(); renderModal();
       } else if (res && res.error === 'unauthorized') { handleUnauthorized(); }
     }).catch(function (err) { if (err && err.message === 'unauthorized') handleUnauthorized(); });
@@ -5594,7 +5779,7 @@
     if (!m || m.type !== 'reqNew' || !m.shift) return false;
     if (!String(m.reason || '').trim()) return false;
     var sh = m.shift;
-    if (m.kind === 'swap') {
+    if (m.kind === 'swap' || m.kind === 'dayoff') {
       if (!swapDeadlineOk(sh.day_iso, sh.start)) return false;
       return Object.keys(m.cands || {}).some(function (k) { return m.cands[k]; });
     }
@@ -5622,6 +5807,28 @@
     html += '<div class="req-sect">' + esc(t('reqCandidates')) + '</div>';
     if (!cands.length) {
       html += '<p class="muted small" style="margin:0">' + esc(t('reqNoCandidates')) + '</p>';
+    } else {
+      html += '<div class="req-cand-list">' + cands.map(function (x) {
+        var key = x.staff_id + '|' + x.day_iso + '|' + x.start + '|' + x.end;
+        var on = !!(m.cands && m.cands[key]);
+        return '<button type="button" class="req-cand' + (on ? ' on' : '') + '" data-action="reqToggleCand" data-key="' + esc(key) + '">' +
+          '<span class="req-check">' + (on ? '✓' : '') + '</span>' +
+          '<span class="req-cand-main"><b>' + esc(x.name) + '</b><span>' + esc(reqDayLabel(x.day_iso)) + ' · ' + esc(shiftRangeText(x.start, x.end)) + '</span></span></button>';
+      }).join('') + '</div>';
+    }
+    html += '<label class="field req-reason-field"><span>' + esc(t('reqReason')) + '</span>' +
+      '<textarea class="paste-area req-reason" data-req-field="reason" placeholder="' + esc(t('reqReasonPh')) + '">' + esc(m.reason || '') + '</textarea></label>';
+    return html;
+  }
+  /* v24: 데이오프 변경(day_off_swap) 폼 — 같은 주차·같은 포지션 안에서 서로의 근무일을 맞바꿈 */
+  function reqDayOffFormHtml(m, sh) {
+    var html = '<p class="sheet-desc">' + esc(t('reqDayOffHint')) + '</p>';
+    if (!swapDeadlineOk(sh.day_iso, sh.start)) return html + '<div class="req-warning-text">' + esc(t('reqDeadlinePassed')) + '</div>';
+    html += '<div class="req-deadline-list">' + deadlineNoteHtml('dayoff', sh) + '</div>';
+    var cands = dayOffCandidatesFor(sh.day_iso, sh.pos);
+    html += '<div class="req-sect">' + esc(t('reqDayOffCandidates')) + '</div>';
+    if (!cands.length) {
+      html += '<p class="muted small" style="margin:0">' + esc(t('reqDayOffNoCandidates')) + '</p>';
     } else {
       html += '<div class="req-cand-list">' + cands.map(function (x) {
         var key = x.staff_id + '|' + x.day_iso + '|' + x.start + '|' + x.end;
@@ -5695,31 +5902,36 @@
     }
     var sh = m.shift;
     var swapOk = swapDeadlineOk(sh.day_iso, sh.start);
+    var dayoffOk = swapOk;
     var draftOk = draftDeadlineOk(sh.day_iso);
     var html = head;
     html += '<div class="req-shift-box"><div>' + esc(reqDayLabel(sh.day_iso)) + ' · ' + esc(sh.pos) + '</div>' +
       '<div class="req-shift-time">' + esc(shiftRangeText(sh.start, sh.end)) + ' · ' + (sh.end - sh.start) + 'h</div>' +
       '<button type="button" class="link-btn" data-action="reqResetShift">' + esc(t('reqChangeShift')) + '</button></div>';
-    /* v23: 유형 버튼 3개 — 마감 지난 기능은 버튼 비활성화(disabled) + 마감 안내를 함께 표시 */
+    /* v24: 요청 유형 버튼 4개를 2×2 그리드로 — 타임 변경 · 데이오프 변경 · 긴급 커버 · 1차 스케줄 수정 요청 (마감 지난 기능은 disabled) */
     html += '<div class="seg sm req-kind-seg req-kind-btns">' +
       '<button type="button" class="req-kind-btn' + (m.kind === 'swap' ? ' on' : '') + '" data-action="reqSetKind" data-kind="swap"' + (swapOk ? '' : ' disabled') + '>🔁 ' + esc(t('reqKindSwap')) + '</button>' +
+      '<button type="button" class="req-kind-btn' + (m.kind === 'dayoff' ? ' on' : '') + '" data-action="reqSetKind" data-kind="dayoff"' + (dayoffOk ? '' : ' disabled') + '>📆 ' + esc(t('reqKindDayOff')) + '</button>' +
       '<button type="button" class="req-kind-btn' + (m.kind === 'cover' ? ' on' : '') + '" data-action="reqSetKind" data-kind="cover">🚑 ' + esc(t('reqKindCover')) + '</button>' +
       '<button type="button" class="req-kind-btn' + (m.kind === 'draft' ? ' on' : '') + '" data-action="reqSetKind" data-kind="draft"' + (draftOk ? '' : ' disabled') + '>📝 ' + esc(t('reqKindDraft')) + '</button></div>';
-    html += '<div class="req-deadline-list">' + deadlineNoteHtml('swap', sh) + deadlineNoteHtml('cover', sh) + deadlineNoteHtml('draft', sh) + '</div>';
+    html += '<div class="req-deadline-list">' + deadlineNoteHtml('swap', sh) + deadlineNoteHtml('dayoff', sh) + deadlineNoteHtml('cover', sh) + deadlineNoteHtml('draft', sh) + '</div>';
     if (m.kind === 'swap') html += reqSwapFormHtml(m, sh);
+    else if (m.kind === 'dayoff') html += reqDayOffFormHtml(m, sh);
     else if (m.kind === 'cover') html += reqCoverFormHtml(m, sh);
     else if (m.kind === 'draft') html += reqDraftFormHtml(m, sh);
     html += '<div class="m-error" id="req-error">' + esc(m.error || '') + '</div>';
-    if (m.kind === 'swap' || m.kind === 'cover' || m.kind === 'draft') {
+    if (m.kind === 'swap' || m.kind === 'dayoff' || m.kind === 'cover' || m.kind === 'draft') {
+      var subLbl = m.kind === 'swap' ? t('reqSubmitSwap') : (m.kind === 'dayoff' ? t('reqSubmitDayOff') : (m.kind === 'draft' ? t('reqSubmitDraft') : t('reqSubmitCover')));
       html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
         '<button type="button" class="btn primary" id="req-submit" data-action="submitReqNew"' + (reqFormValid(m) && !m.busy ? '' : ' disabled') + '>' +
-        esc(m.busy ? '…' : (m.kind === 'swap' ? t('reqSubmitSwap') : (m.kind === 'draft' ? t('reqSubmitDraft') : t('reqSubmitCover')))) + '</button></div>';
+        esc(m.busy ? '…' : subLbl) + '</button></div>';
     } else {
       html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
     }
     return html;
   }
   function openReqNewModal(dayIso, pos, start, end) {
+    if (isReadonly()) return;
     if (!S.me || !shiftReqReady()) { openBell(); return; }
     var sh = null;
     if (dayIso && pos != null && start != null && end != null) {
@@ -5737,9 +5949,16 @@
       var cands = [];
       swapCandidatesFor(m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end).forEach(function (x) {
         var key = x.staff_id + '|' + x.day_iso + '|' + x.start + '|' + x.end;
-        if (m.cands && m.cands[key]) cands.push({ target_id: x.staff_id, day_iso: x.day_iso, start_idx: x.start, end_idx: x.end });
+        if (m.cands && m.cands[key]) cands.push({ target_id: x.staff_id, day_iso: x.day_iso, start_idx: x.start, end_idx: x.end, pos: x.pos });
       });
       p = api.createShiftSwapRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, String(m.reason || '').trim(), cands);
+    } else if (m.kind === 'dayoff') {
+      var dcands = [];
+      dayOffCandidatesFor(m.shift.day_iso, m.shift.pos).forEach(function (x) {
+        var key = x.staff_id + '|' + x.day_iso + '|' + x.start + '|' + x.end;
+        if (m.cands && m.cands[key]) dcands.push({ target_id: x.staff_id, day_iso: x.day_iso, start_idx: x.start, end_idx: x.end, pos: x.pos });
+      });
+      p = api.createDayOffSwapRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, String(m.reason || '').trim(), dcands);
     } else if (m.kind === 'draft') {
       p = api.createDraftAdjustmentRequest(S.token, m.shift.day_iso, m.shift.pos, m.shift.start, m.shift.end, String(m.reason || '').trim());
     } else {
@@ -5786,12 +6005,14 @@
   function tabbarHtml(tabs) {
     return '<nav class="tabbar' + (tabs.length > 5 ? ' many' : '') + '" aria-label="Main">' + tabs.map(function (x) {
       var on = S.tab === x[0];
-      return '<button class="tab ' + (on ? 'on' : '') + '" data-action="setTab" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '">' +
-        '<span class="ic" aria-hidden="true">' + x[1] + '</span><span class="lb">' + esc(t(x[2])) + '</span></button>';
+      var lb = t(x[2]);
+      /* v24: 하단 탭은 아이콘만 표시 — 라벨은 aria-label·title 로 접근성만 유지 (.lb 는 CSS 로 숨김) */
+      return '<button class="tab ' + (on ? 'on' : '') + '" data-action="setTab" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '" aria-label="' + esc(lb) + '" title="' + esc(lb) + '">' +
+        '<span class="ic" aria-hidden="true">' + x[1] + '</span><span class="lb">' + esc(lb) + '</span></button>';
     }).join('') + '</nav>';
   }
   function appHtml() {
-    var isAdmin = S.me.role === 'admin';
+    var isAdmin = isAdminView();
     var tabs = isAdmin ? TABS_ADMIN : TABS_STAFF;
     if (!tabs.some(function (x) { return x[0] === S.tab; })) S.tab = 'schedule';
     var view = '';
@@ -5862,14 +6083,14 @@
       }
       case 'step': stepItem(id, parseInt(el.getAttribute('data-delta'), 10)); break;
       case 'setState': setItemState(id, el.getAttribute('data-state')); break;
-      case 'openPaste': S.modal = { type: 'paste', part: S.stockPart, text: '' }; renderModal(); break;
+      case 'openPaste': if (isReadonly()) break; S.modal = { type: 'paste', part: S.stockPart, text: '' }; renderModal(); break;
       case 'pastePart': if (S.modal) { S.modal.part = el.getAttribute('data-part'); renderModal(); } break;
       case 'applyPaste': applyPaste(); break;
       case 'closeModal': S.modal = null; renderModal(); break;
       case 'setPayWeek': S.payWeek = el.getAttribute('data-week'); render(); break;
       case 'copyPay': copyPayroll(); break;
       case 'copyOrder': copyOrder(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
-      case 'openAddStaff': S.modal = { type: 'addStaff', positions: [], availability: cleanAvailability() }; renderModal(); break;
+      case 'openAddStaff': if (!canEditNow()) break; S.modal = { type: 'addStaff', positions: [], availability: cleanAvailability() }; renderModal(); break;
       case 'submitAddStaff': submitAddStaff(); break;
       case 'openPin': {
         var st = (S.data.staff || []).filter(function (s) { return s.id === id; })[0];
@@ -5889,12 +6110,13 @@
       case 'submitStaffId': submitStaffId(); break;
       case 'submitPin': submitPin(); break;
       case 'openRename': {
+        if (!canEditNow()) break;
         var rst = (S.data.staff || []).filter(function (s) { return s.id === id; })[0];
         S.modal = { type: 'rename', targetId: id, name: rst ? rst.name : '' };
         renderModal(); break;
       }
       case 'submitRename': submitRename(); break;
-      case 'askDelete': S.modal = { type: 'confirmDelete', targetId: id }; renderModal(); break;
+      case 'askDelete': if (!canEditNow()) break; S.modal = { type: 'confirmDelete', targetId: id }; renderModal(); break;
       case 'doDelete': doDeleteStaff(id); break;
       case 'setStaffSub': S.staffSub = el.getAttribute('data-sub') === 'former' ? 'former' : 'active'; render(); break;
       case 'setStaffPos': {
@@ -5923,6 +6145,7 @@
       }
       case 'doToggleActive': setStaffActive(id, el.getAttribute('data-active') !== 'false'); break;
       case 'openStaffProfile': {
+        if (!canEditNow()) break;
         var spst = (S.data.staff || []).filter(function (s) { return s.id === id; })[0];
         S.modal = { type: 'staffProfile', targetId: id, name: spst ? spst.name : '', positions: spst ? cleanStaffPositions(spst.positions) : [], availability: spst ? cleanAvailability(spst.availability) : cleanAvailability() };
         renderModal(); break;
@@ -5942,7 +6165,7 @@
       case 'docFormCatNew': if (S.modal && S.modal.type === 'docForm') { S.modal.catNew = true; S.modal.category = ''; S.modal.focusCat = true; renderModal(); } break;
       case 'docPhotoClear': if (S.modal && S.modal.type === 'docForm') { S.modal.photoData = null; renderModal(); } break;
       case 'submitDocForm': submitDocForm(); break;
-      case 'askDeleteDoc': if (docById(id)) { S.modal = { type: 'confirmDocDelete', id: id }; renderModal(); } break;
+      case 'askDeleteDoc': if (!canEditNow()) break; if (docById(id)) { S.modal = { type: 'confirmDocDelete', id: id }; renderModal(); } break;
       case 'doDeleteDoc': doDeleteDoc(id); break;
       case 'setOrdersSeg': S.ordersSeg = el.getAttribute('data-seg') === 'catalog' ? 'catalog' : 'orders'; render(); break;
       case 'setCatalogCat': {
@@ -5957,7 +6180,7 @@
       }
       case 'openCatalogForm': openCatalogForm(id || null); break;
       case 'submitCatalogForm': submitCatalogForm(); break;
-      case 'askDeleteCatalog': askDeleteCatalog(id); break;
+      case 'askDeleteCatalog': if (!canEditNow()) break; askDeleteCatalog(id); break;
       case 'doDeleteCatalog': doDeleteCatalog(id); break;
       case 'openInventoryForm': openInventoryForm(id || null); break;
       case 'invFormPart': {
@@ -5968,7 +6191,7 @@
         break;
       }
       case 'submitInventoryForm': submitInventoryForm(); break;
-      case 'askDeleteInventory': askDeleteInventory(id); break;
+      case 'askDeleteInventory': if (!canEditNow()) break; askDeleteInventory(id); break;
       case 'doDeleteInventory': doDeleteInventory(id); break;
       case 'openSync': openSyncModal(); break;
       case 'reloadSync': if (S.modal && S.modal.type === 'sync') { S.modal.loading = true; S.modal.err = ''; renderModal(); loadSyncAdmin(); } break;
@@ -5984,11 +6207,13 @@
       case 'decideReq': decideReq(id, el.getAttribute('data-approve') === '1'); break;
       case 'openReqStart': openReqNewModal(); break;
       case 'openReqNew': openReqNewModal(el.getAttribute('data-day'), el.getAttribute('data-pos'), el.getAttribute('data-start'), el.getAttribute('data-end')); break;
-      case 'reqPickShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = { day_iso: el.getAttribute('data-day'), pos: el.getAttribute('data-pos'), start: Number(el.getAttribute('data-start')), end: Number(el.getAttribute('data-end')) }; S.modal.kind = null; S.modal.error = ''; renderModal(); } break;
+      case 'reqPickShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = { day_iso: el.getAttribute('data-day'), pos: el.getAttribute('data-pos'), start: Number(el.getAttribute('data-start')), end: Number(el.getAttribute('data-end')) }; S.modal.kind = null; S.modal.cands = {}; S.modal.error = ''; renderModal(); } break;
       case 'reqResetShift': if (S.modal && S.modal.type === 'reqNew') { S.modal.shift = null; S.modal.kind = null; S.modal.cands = {}; S.modal.error = ''; renderModal(); } break;
       case 'reqSetKind': if (S.modal && S.modal.type === 'reqNew') {
         var nk = el.getAttribute('data-kind');
-        S.modal.kind = (nk === 'cover' || nk === 'draft') ? nk : 'swap';
+        var useK = (nk === 'cover' || nk === 'draft' || nk === 'dayoff') ? nk : 'swap';
+        if (S.modal.kind !== useK) S.modal.cands = {};
+        S.modal.kind = useK;
         S.modal.error = ''; renderModal();
       } break;
       case 'reqToggleCand': if (S.modal && S.modal.type === 'reqNew') { var ck = el.getAttribute('data-key'); S.modal.cands = S.modal.cands || {}; S.modal.cands[ck] = !S.modal.cands[ck]; S.modal.error = ''; renderModal(); } break;
