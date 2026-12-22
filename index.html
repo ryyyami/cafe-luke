@@ -2334,7 +2334,7 @@
     if (!it) return { ok: false, error: 'not_found' };
     var q = qty, st;
     if (state === 'noback') { st = 'noback'; q = q == null ? 0 : q; }
-    else if (state === 'only') { st = 'only'; q = q == null ? 1 : q; }
+    else if (state === 'only') { st = 'only'; q = q == null ? 0 : q; }  /* v38: Only back-up = 미개봉 0 */
     else if (state === 'unknown' || (q == null && !state)) { st = 'unknown'; q = null; }
     else {
       if (q == null || q < 0) return { ok: false, error: 'bad_qty' };
@@ -3853,7 +3853,7 @@
     var onlyback = /only[\s_-]*back[\s_-]*up|onlybackup|only\s*backup/i.test(v);
     var m = stripUnitTail(v).match(/\d+/);
     if (noback) return { qty: m ? parseInt(m[0], 10) : 0, noback: true };
-    if (onlyback) return { qty: m ? parseInt(m[0], 10) : 1, onlybackup: true };
+    if (onlyback) return { qty: m ? parseInt(m[0], 10) : 0, onlybackup: true };  /* v38: Only back-up = 0 */
     if (m) return { qty: parseInt(m[0], 10), noback: false };
     return null;
   }
@@ -4105,12 +4105,13 @@
   function setItemState(id, st) {
     var it = findItem(id); if (!it) return;
     if (it.state === st) {
-      var base = it.qty == null ? (st === 'only' ? 1 : 0) : it.qty;
+      /* v38: Only back-up 도 수량 0 — 토글 해제 시 qty 가 없으면 0 기준으로 상태 재계산 */
+      var base = it.qty == null ? 0 : it.qty;
       it.state = stateFromQty(it, base);
     } else if (st === 'noback') {
       it.qty = 0; it.state = 'noback';
     } else if (st === 'only') {
-      it.qty = 1; it.state = 'only';
+      it.qty = 0; it.state = 'only';  /* v38: 미개봉 기준 재고 — Only back-up 은 수량 0 */
     }
     flushSave(it);
     render();
@@ -4639,7 +4640,7 @@
     oks.forEach(function (r) {
       byId[r.item.id] = {
         item_id: r.item.id,
-        qty: r.qty.onlybackup ? (r.qty.qty == null ? 1 : r.qty.qty) : (r.qty.noback ? (r.qty.qty == null ? 0 : r.qty.qty) : r.qty.qty),
+        qty: r.qty.onlybackup ? (r.qty.qty == null ? 0 : r.qty.qty) : (r.qty.noback ? (r.qty.qty == null ? 0 : r.qty.qty) : r.qty.qty),
         state: r.qty.onlybackup ? 'only' : (r.qty.noback ? 'noback' : null),
         raw: r.raw
       };
