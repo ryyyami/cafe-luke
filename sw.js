@@ -1,5 +1,5 @@
-/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button · v27 remove list-staff RPC · v28 admin monthly calendar) */
-var CACHE = 'cafe-luke-v28';
+/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button · v27 remove list-staff RPC · v28 admin monthly calendar · v29 hand-drawn custom icons + app icon badge) */
+var CACHE = 'cafe-luke-v29';
 var SHELL = [
   './',
   './index.html',
@@ -10,7 +10,15 @@ var SHELL = [
   './assets/luke-symbol.png',
   './assets/icon-180.png',
   './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-512.png',
+  './assets/icons/bell.png',
+  './assets/icons/schedule.png',
+  './assets/icons/payroll.png',
+  './assets/icons/inventory.png',
+  './assets/icons/orders.png',
+  './assets/icons/manuals.png',
+  './assets/icons/recipes.png',
+  './assets/icons/staff.png'
 ];
 
 self.addEventListener('install', function (event) {
@@ -92,7 +100,16 @@ self.addEventListener('push', function (event) {
     tag: data.tag || undefined,
     data: { url: data.url || './' }
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  var tasks = [self.registration.showNotification(title, options)];
+  /* v29: Badging API — 푸시 수신 시 앱 아이콘 배지 (data.badge 숫자면 그 값 · 없으면 점 배지) */
+  try {
+    if (self.registration && typeof self.registration.setAppBadge === 'function') {
+      var n = data.badge;
+      var p = (typeof n === 'number' && isFinite(n)) ? self.registration.setAppBadge(n) : self.registration.setAppBadge();
+      tasks.push(Promise.resolve(p).catch(function () {}));
+    }
+  } catch (e) {}
+  event.waitUntil(Promise.all(tasks));
 });
 
 self.addEventListener('notificationclick', function (event) {
