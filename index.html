@@ -657,6 +657,40 @@
   .pay-cover.minus { background: #FDECEC; color: #C81E1E; }
   .pay-totalh { font-size: 12px; font-weight: 800; color: #111; white-space: nowrap; }
 
+  /* ---------- v31 🔔 알림창 공지사항 탭 · 공지 발송 모달 (관리자 전용) ---------- */
+  .bell-main-tabs { margin-top: 2px; }
+  .bell-tab-n.ann { background: #F97316; }
+  .ann-top { display: flex; justify-content: flex-end; }
+  .ann-list { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
+  .ann-card { border-radius: 13px; padding: 11px 12px; background: #FFF8F1; border: 1px solid #FFE2C8; border-left: 4px solid #F97316; display: flex; flex-direction: column; gap: 5px; max-width: 100%; overflow-wrap: anywhere; }
+  .ann-card.unread { background: #FFF1E3; border-color: #FDBA74; }
+  .ann-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ann-title { margin: 0; font-size: 14px; font-weight: 800; color: #111; line-height: 1.35; min-width: 0; flex: 1 1 auto; }
+  .ann-new-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #F97316; margin-right: 5px; vertical-align: middle; }
+  .ann-del { flex: 0 0 auto; min-height: 30px; font-size: 11.5px; padding: 0 10px; }
+  .ann-body { margin: 0; font-size: 13px; font-weight: 600; color: #333; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  .ann-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: #8A8F96; }
+  .ann-groups { display: flex; gap: 4px; flex-wrap: wrap; }
+  .ann-gtag { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; background: #FFE8D2; color: #9A3412; }
+  .ann-gtag.ind { background: #E9E1FB; color: #5B21B6; }
+  .ann-rcount { font-size: 11px; font-weight: 800; color: #9A3412; }
+  .ann-setup { border: 1px solid #FDE3B0; background: #FFFBF0; border-radius: 13px; padding: 10px 11px; font-size: 12px; font-weight: 700; color: #78350F; line-height: 1.45; text-align: left; }
+  .ann-groups-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ann-gchip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; color: #333; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .ann-gchip.on { border-color: var(--orange); background: var(--orange-soft); color: #9A3412; }
+  .ann-gchip .req-check { width: 16px; height: 16px; font-size: 11px; }
+  .ann-gchip.on .req-check { background: var(--orange); border-color: var(--orange); }
+  .ann-staff-box { max-height: 200px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 4px; display: flex; flex-direction: column; gap: 3px; -webkit-overflow-scrolling: touch; }
+  .ann-staff-row { width: 100%; text-align: left; border: 0; background: transparent; border-radius: 9px; padding: 7px 8px; display: flex; align-items: center; gap: 8px; cursor: pointer; font: inherit; }
+  .ann-staff-row.on { background: var(--orange-soft); }
+  .ann-staff-row.on .req-check { background: var(--orange); border-color: var(--orange); }
+  .ann-staff-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ann-staff-main b { font-size: 13px; font-weight: 800; color: #111; }
+  .ann-staff-main span { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .ann-count { font-size: 12.5px; font-weight: 800; color: #9A3412; background: #FFF3E6; border-radius: 10px; padding: 8px 10px; }
+  .ann-confirm-line { font-size: 12px; font-weight: 700; color: #78350F; background: #FFFBF0; border: 1px solid #FDE3B0; border-radius: 12px; padding: 9px 11px; line-height: 1.45; }
+  .ann-body-area { min-height: 110px; font-family: var(--font); }
+
   /* ---------- v28 admin monthly calendar (관리자 전용 월간 달력 · 카테고리 · 일정) ---------- */
   .sched-toolbar .mode-seg.three { width: 186px; }
   .cal-nav { display: flex; align-items: center; gap: 6px; padding: 2px 2px 0; }
@@ -876,7 +910,7 @@
       syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncReload: 'Reload',
       syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting',
       bellTitle: 'Notifications', bellTabIncoming: 'Received', bellTabMine: 'My requests', bellTabApprove: 'Waiting approval',
-      bellEmpty: 'No notifications.', reqBtn: '📝 Change/Cover Request', reqTitle: 'Request shift change / cover',
+      bellEmpty: 'No notifications.', reqBtn: 'Change/Cover Request', reqTitle: 'Request shift change / cover',
       pushTitle: 'OS push notifications', pushDescOff: 'Get a notification on this device when a shift request or cover arrives, even when the app is closed.', pushDescOn: 'OS push notifications are on for this device.',
       pushEnable: 'Turn on notifications', pushDisable: 'Turn off', pushBusy: 'Setting up…', pushOnToast: 'Push notifications turned on', pushOffToast: 'Push notifications turned off',
       pushIosHint: "On iPhone, tap Share → 'Add to Home Screen', then open the app from the home screen to turn on notifications.",
@@ -957,7 +991,25 @@
       errCalDate: 'Please enter a date.', errCalTitle: 'Please enter a title.', errCalMemo: 'Memo is too long.',
       errCalCategory: 'Pick a valid category.',
       calSetupToast: 'Calendar DB setup (SQL) is needed',
-      calSetupDesc: 'Run the Cafe Luke v28 SQL file once in the Supabase SQL Editor and the monthly calendar will work. Every other screen keeps working normally.'
+      calSetupDesc: 'Run the Cafe Luke v28 SQL file once in the Supabase SQL Editor and the monthly calendar will work. Every other screen keeps working normally.',
+      /* v31: 공지사항 — 🔔 알림창 공지사항 탭 · 관리자 전용 공지 발송 */
+      bellMainNotif: 'Notifications', bellMainAnn: 'Announcements',
+      annEmpty: 'No announcements yet.', annSendBtn: '+ Send announcement', annSendTitle: 'Send announcement',
+      annFieldTitle: 'Title', annTitlePh: 'e.g. Schedule update, Stock notice',
+      annFieldBody: 'Message', annBodyPh: 'Write what to share with staff…',
+      annTargets: 'Recipients (choose one or more)',
+      annGroupAll: 'All staff', annGroupBarista: 'Barista', annGroupKitchen: 'Kitchen', annGroupCashier: 'Cashier', annGroupIndividual: 'Specific staff',
+      annPickStaff: 'Pick staff (select one or more)', annNoStaff: 'No active staff.',
+      annRecipientsN: 'Will send to: {n}', annRecipientCount: '{n} recipients',
+      annPushNote: 'When you send, recipients with notifications on also get an OS push.',
+      annSendGo: 'Send', annSending: 'Sending…', annConfirmSend: 'Send this announcement to {n} people? An OS push notification also goes out.', annConfirmBtn: 'Send now',
+      annSentToast: '{n} people received the announcement', annDeletedToast: 'Announcement deleted',
+      annDeleteBtn: 'Delete', annDeleteTitle: 'Delete this announcement?', annDeleteDesc: 'This removes the announcement for everyone right away.',
+      annErrTitle: 'Please enter a title (up to 120 characters).', annErrBody: 'Please enter a message (up to 2000 characters).',
+      annErrRecipients: 'Choose at least one recipient.', annErrForbidden: 'Only an admin can send or delete announcements.',
+      annErrMissing: 'Announcement DB setup (SQL) is needed — run the Cafe Luke v31 SQL file once in the Supabase SQL Editor.',
+      annSetupToast: 'Announcement DB setup (SQL) is needed',
+      annSetupDesc: 'Run the Cafe Luke v31 SQL file once in the Supabase SQL Editor and announcements will work. Every other screen keeps working normally.'
     },
     ko: {
       appName: 'Cafe Luke', loginSub: '카페 루크', loginPick: '이름 선택', loginPin: 'PIN 입력',
@@ -1080,7 +1132,7 @@
       syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncReload: '다시 불러오기',
       syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요',
       bellTitle: '알림', bellTabIncoming: '받은 요청', bellTabMine: '내 신청', bellTabApprove: '승인 대기',
-      bellEmpty: '알림이 없어요.', reqBtn: '📝 Change/Cover Request', reqTitle: '근무 변경 · 긴급 커버 요청',
+      bellEmpty: '알림이 없어요.', reqBtn: 'Change/Cover Request', reqTitle: '근무 변경 · 긴급 커버 요청',
       pushTitle: 'OS 푸시 알림', pushDescOff: '앱을 닫아 두어도 근무 변경·커버 요청이 오면 이 기기로 알림이 와요.', pushDescOn: '이 기기에서 OS 푸시 알림이 켜져 있어요.',
       pushEnable: '알림 켜기', pushDisable: '알림 끄기', pushBusy: '설정 중…', pushOnToast: 'OS 푸시 알림을 켰어요', pushOffToast: 'OS 푸시 알림을 껐어요',
       pushIosHint: "아이폰은 공유 → '홈 화면에 추가' 후 앱을 열면 알림을 켤 수 있어요",
@@ -1161,7 +1213,25 @@
       errCalDate: '날짜를 입력해 주세요.', errCalTitle: '제목을 입력해 주세요.', errCalMemo: '메모가 너무 길어요.',
       errCalCategory: '올바른 카테고리를 선택해 주세요.',
       calSetupToast: '달력 DB 설정(SQL)이 필요해요',
-      calSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v28 SQL 파일을 한 번 실행하면 월간 달력을 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.'
+      calSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v28 SQL 파일을 한 번 실행하면 월간 달력을 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.',
+      /* v31: 공지사항 — 🔔 알림창 공지사항 탭 · 관리자 전용 공지 발송 */
+      bellMainNotif: '알림', bellMainAnn: '공지사항',
+      annEmpty: '아직 공지사항이 없어요.', annSendBtn: '+ 공지 발송', annSendTitle: '공지 발송',
+      annFieldTitle: '제목', annTitlePh: '예: 근무표 변경 안내, 재고 공지',
+      annFieldBody: '내용', annBodyPh: '직원들과 나눌 내용을 적어 주세요…',
+      annTargets: '수신 그룹 (중복 선택 가능)',
+      annGroupAll: '전체 직원', annGroupBarista: '바리스타', annGroupKitchen: '키친', annGroupCashier: '캐셔', annGroupIndividual: '개별 직원',
+      annPickStaff: '개별 직원 선택 (중복 가능)', annNoStaff: '재직 중인 직원이 없어요.',
+      annRecipientsN: '수신 예정: {n}명', annRecipientCount: '수신 {n}명',
+      annPushNote: '발송하면 알림을 켜 둔 수신자에게 OS 푸시 알림도 함께 가요.',
+      annSendGo: '발송하기', annSending: '발송 중…', annConfirmSend: '{n}명에게 공지를 발송할까요? OS 푸시 알림도 함께 나가요.', annConfirmBtn: '확인 발송',
+      annSentToast: '{n}명에게 공지를 발송했어요', annDeletedToast: '공지를 삭제했어요',
+      annDeleteBtn: '삭제', annDeleteTitle: '이 공지를 삭제할까요?', annDeleteDesc: '모든 직원의 목록에서 바로 사라져요.',
+      annErrTitle: '제목을 입력해 주세요 (120자 이하).', annErrBody: '내용을 입력해 주세요 (2000자 이하).',
+      annErrRecipients: '수신자를 1명 이상 선택해 주세요.', annErrForbidden: '공지 발송·삭제는 관리자 계정만 할 수 있어요.',
+      annErrMissing: '공지사항 DB 설정(SQL)이 필요해요 — Supabase SQL Editor에서 Cafe Luke v31 SQL 파일을 한 번 실행해 주세요.',
+      annSetupToast: '공지사항 DB 설정(SQL)이 필요해요',
+      annSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v31 SQL 파일을 한 번 실행하면 공지사항을 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.'
     }
   };
   function t(key) {
@@ -1206,6 +1276,7 @@
     modal: null,
     login: { id: '', step: 'id', pin: '', error: '', busy: false, shake: false },
     pushOn: false, _pushBusy: false,
+    unreadAnnouncements: null,
     bootError: ''
   };
 
@@ -1541,6 +1612,12 @@
     },
     removePushSubscription: function (token, endpoint) { return rpc('remove_push_subscription', { p_token: token, p_endpoint: endpoint }); },
     getPushStatus: function (token) { return rpc('get_push_status', { p_token: token }); },
+    /* v31: 공지사항 — 발송(admin 전용) · 읽음 · 삭제(admin 전용) */
+    sendAnnouncement: function (token, title, body, targetGroups, targetStaffIds) {
+      return rpc('send_announcement', { p_token: token, p_title: title, p_body: body, p_target_groups: targetGroups || [], p_target_staff_ids: targetStaffIds || [] });
+    },
+    markAnnouncementsRead: function (token, ids) { return rpc('mark_announcements_read', { p_token: token, p_ids: ids == null ? null : ids }); },
+    deleteAnnouncement: function (token, id) { return rpc('delete_announcement', { p_token: token, p_id: id }); },
     logout: function (token) { return rpc('logout', { p_token: token }); }
   };
 
@@ -1685,6 +1762,9 @@
         /* v28: 관리자 전용 월간 달력 저장소 — 기본 카테고리 3개 시드 · 일정 빈 배열(0건) */
         calendar_categories: demoSeedCalendarCategories(),
         calendar_events: [],
+        /* v31: 공지사항 저장소 */
+        announcements: [],
+        announcement_reads: {},
         shift_requests: [],
         shift_request_reads: {},
         next_shift_request_id: 1
@@ -1792,6 +1872,15 @@
             }
             if (!Array.isArray(db.calendar_events)) {
               db.calendar_events = [];
+              this.save(db);
+            }
+            /* v31: 공지사항 저장소 (이전 데모 저장분 보정) */
+            if (!Array.isArray(db.announcements)) {
+              db.announcements = [];
+              this.save(db);
+            }
+            if (!db.announcement_reads || typeof db.announcement_reads !== 'object' || Array.isArray(db.announcement_reads)) {
+              db.announcement_reads = {};
               this.save(db);
             }
             /* v15: positions 컬럼이 생기기 전 브라우저 저장분 → DEMO_SEED 기준으로 한 번 채워준다 */
@@ -1975,6 +2064,27 @@
           || String(a.created_at || '').localeCompare(String(b.created_at || ''))
           || String(a.id || '').localeCompare(String(b.id || ''));
       }).map(calendarPublicEvent) : [];
+      /* v31: 공지사항 — 최신순 최대 50건 · admin/admin_readonly 전체(+target_groups·recipient_count) / staff 본인 수신만 */
+      var annReads = (db.announcement_reads && db.announcement_reads[me.id]) || {};
+      var annAll = (db.announcements || []).filter(function (a) { return !!a; }).slice().sort(function (a, b) {
+        return String(b.created_at || '').localeCompare(String(a.created_at || '')) || String(b.id || '').localeCompare(String(a.id || ''));
+      });
+      var annVisible = annAll.filter(function (a) {
+        return isAdmin || (Array.isArray(a.recipient_staff_ids) && a.recipient_staff_ids.indexOf(me.id) !== -1);
+      });
+      out.unread_announcements = annVisible.filter(function (a) { return !annReads[a.id]; }).length;
+      out.announcements = annVisible.slice(0, 50).map(function (a) {
+        var o = {
+          id: a.id, title: a.title, body: a.body,
+          created_by_name: nameById[a.created_by] || '',
+          created_at: a.created_at, read_by_me: !!annReads[a.id]
+        };
+        if (isAdmin) {
+          o.target_groups = Array.isArray(a.target_groups) ? a.target_groups.slice() : [];
+          o.recipient_count = Array.isArray(a.recipient_staff_ids) ? a.recipient_staff_ids.length : 0;
+        }
+        return o;
+      });
       var myReads = (db.shift_request_reads && db.shift_request_reads[me.id]) || {};
       /* v25: 읽기 전용 관리자(admin_readonly)에게는 스케줄 요청을 내려주지 않는다 (SQL get_app_data 와 동일) */
       out.shift_requests = me.role === 'admin_readonly' ? [] : (db.shift_requests || []).slice().sort(function (a, b) {
@@ -2116,6 +2226,15 @@
         if (r.target_id === oid) r.target_id = nid;
       });
       if (db.shift_request_reads && db.shift_request_reads[oid]) { db.shift_request_reads[nid] = db.shift_request_reads[oid]; delete db.shift_request_reads[oid]; }
+      /* v31: 공지사항 읽음 · 작성자 · 대상/수신 직원 배열도 새 아이디로 */
+      if (db.announcement_reads && db.announcement_reads[oid]) { db.announcement_reads[nid] = db.announcement_reads[oid]; delete db.announcement_reads[oid]; }
+      (db.announcements || []).forEach(function (a) {
+        if (!a) return;
+        if (a.created_by === oid) a.created_by = nid;
+        ['target_staff_ids', 'recipient_staff_ids'].forEach(function (k) {
+          if (Array.isArray(a[k])) a[k] = a[k].map(function (x) { return x === oid ? nid : x; });
+        });
+      });
       (db.docs || []).forEach(function (d) { if (d.updated_by === oid) d.updated_by = nid; });
       (db.catalog || []).forEach(function (c) { if (c.updated_by === oid) c.updated_by = nid; });
       if ((db.items || []).some(function (it) { return it.updated_by === oid; })) db.items.forEach(function (it) { if (it.updated_by === oid) it.updated_by = nid; });
@@ -2736,6 +2855,80 @@
       demo.save(db);
       return { ok: true, removed: n };
     },
+    /* v31: 공지사항 — 발송(admin 전용 · 수신 그룹 합집합 중복 제거) · 읽음 · 삭제(admin 전용) */
+    sendAnnouncement: function (token, title, body, targetGroups, targetStaffIds) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var ttl = String(title == null ? '' : title).trim();
+      var bd = String(body == null ? '' : body).trim();
+      if (ttl.length < 1 || ttl.length > 120) return { ok: false, error: 'bad_title' };
+      if (bd.length < 1 || bd.length > 2000) return { ok: false, error: 'bad_body' };
+      var allowed = ['all', 'barista', 'kitchen', 'cashier', 'individual'];
+      var groups = [];
+      (Array.isArray(targetGroups) ? targetGroups : []).forEach(function (g) {
+        if (allowed.indexOf(g) !== -1 && groups.indexOf(g) === -1) groups.push(g);
+      });
+      groups.sort();
+      if (!groups.length) return { ok: false, error: 'no_targets' };
+      var ids = [];
+      (Array.isArray(targetStaffIds) ? targetStaffIds : []).forEach(function (sid) {
+        var v = String(sid == null ? '' : sid).trim();
+        if (v && ids.indexOf(v) === -1) ids.push(v);
+      });
+      ids.sort();
+      var recips = db.staff.filter(function (st) {
+        if (!st || !st.is_active) return false;
+        var pos = Array.isArray(st.positions) ? st.positions : [];
+        return groups.indexOf('all') !== -1
+          || (groups.indexOf('barista') !== -1 && pos.indexOf('barista') !== -1)
+          || (groups.indexOf('kitchen') !== -1 && pos.indexOf('kitchen') !== -1)
+          || (groups.indexOf('cashier') !== -1 && pos.indexOf('cashier') !== -1)
+          || (groups.indexOf('individual') !== -1 && ids.indexOf(st.id) !== -1);
+      }).map(function (st) { return st.id; });
+      if (!recips.length) return { ok: false, error: 'no_recipients' };
+      db.announcements = db.announcements || [];
+      db.announcement_reads = db.announcement_reads || {};
+      var id = 'ann_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      db.announcements.push({
+        id: id, title: ttl, body: bd, target_groups: groups,
+        target_staff_ids: groups.indexOf('individual') !== -1 ? ids : [],
+        recipient_staff_ids: recips, created_by: me.id, created_at: new Date().toISOString()
+      });
+      demo.save(db);
+      return { ok: true, id: id, recipient_count: recips.length, recipient_staff_ids: recips };
+    },
+    markAnnouncementsRead: function (token, ids) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      var viewAll = isAdminViewUser(me);
+      db.announcement_reads = db.announcement_reads || {};
+      var mine = db.announcement_reads[me.id] = db.announcement_reads[me.id] || {};
+      var nowIso = new Date().toISOString(), n = 0;
+      (db.announcements || []).forEach(function (a) {
+        if (!a) return;
+        var vis = viewAll || (Array.isArray(a.recipient_staff_ids) && a.recipient_staff_ids.indexOf(me.id) !== -1);
+        if (!vis) return;
+        if (ids != null && ids.indexOf(a.id) === -1) return;
+        if (!mine[a.id]) n++;
+        mine[a.id] = nowIso;
+      });
+      demo.save(db);
+      return { ok: true, marked: n };
+    },
+    deleteAnnouncement: function (token, id) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var list = db.announcements || [];
+      var next = list.filter(function (a) { return a && a.id !== id; });
+      if (next.length === list.length) return { ok: false, error: 'not_found' };
+      db.announcements = next;
+      Object.keys(db.announcement_reads || {}).forEach(function (sid) { if (db.announcement_reads[sid]) delete db.announcement_reads[sid][id]; });
+      demo.save(db);
+      return { ok: true, id: id };
+    },
     markShiftRequestsRead: function (token, ids) {
       var db = demo.load();
       var me = demo.me(token, db);
@@ -3164,6 +3357,8 @@
   function applySession(res) {
     S.data = res;
     S.me = res.me;
+    /* v31: 안 읽은 공지 수 (get_app_data.unread_announcements — 없으면 목록에서 계산) */
+    S.unreadAnnouncements = (res && typeof res.unread_announcements === 'number') ? Math.max(0, Math.floor(res.unread_announcements)) : null;
     /* v22: 언어 고정 — 관리자(admin · admin_readonly) 한국어 / 직원 영어 (한/영 토글 없음) */
     S.lang = isAdminViewUser(res.me) ? 'ko' : 'en';
     S.tab = 'schedule';
@@ -5984,6 +6179,8 @@
     else if (m.type === 'sync') inner = syncModalHtml(m);
     else if (m.type === 'confirmRestore') inner = confirmRestoreHtml(m);
     else if (m.type === 'bell') inner = bellModalHtml(m);
+    else if (m.type === 'annNew') inner = annNewModalHtml(m);
+    else if (m.type === 'confirmAnnDelete') inner = confirmAnnDeleteHtml(m);
     else if (m.type === 'reqNew') inner = reqNewModalHtml(m);
     else if (m.type === 'calCats') inner = calCatFormModalHtml(m);
     else if (m.type === 'confirmCalCatDelete') inner = confirmCalCatDeleteHtml(m);
@@ -6098,7 +6295,7 @@
     });
     return n;
   }
-  function bellUnreadTotal() { return myUnreadReqs().length + syncAlertUnreadCount(); }
+  function bellUnreadTotal() { return myUnreadReqs().length + syncAlertUnreadCount() + announcementUnreadCount(); }
   /* v29: Badging API — 홈 화면 앱 아이콘 빨간 배지(헤더 🔔 안 읽은 개수와 동기화 · 미지원/오류는 조용히 무시) */
   function syncAppBadge(count) {
     try {
@@ -6623,6 +6820,252 @@
       '<span class="sync-alert-go" aria-hidden="true">›</span></button></div>';
   }
 
+  /* ----- v31 📢 공지사항 (🔔 알림창 '공지사항' 탭 · 관리자 전용 발송 · Web Push) ----- */
+  var ANN_GROUPS = ['all', 'barista', 'kitchen', 'cashier', 'individual'];
+  function announcementsReady() { return !!(S.data && Array.isArray(S.data.announcements)); }
+  function allAnnouncements() { return (S.data && Array.isArray(S.data.announcements)) ? S.data.announcements : []; }
+  function announcementUnreadCount() {
+    if (!announcementsReady()) return 0;
+    if (typeof S.unreadAnnouncements === 'number' && S.unreadAnnouncements >= 0) return S.unreadAnnouncements;
+    return allAnnouncements().filter(function (a) { return a && !a.read_by_me; }).length;
+  }
+  function annGroupKey(key) {
+    return { all: 'annGroupAll', barista: 'annGroupBarista', kitchen: 'annGroupKitchen', cashier: 'annGroupCashier', individual: 'annGroupIndividual' }[key] || '';
+  }
+  function annGroupLabel(key) { var k = annGroupKey(key); return k ? t(k) : String(key || ''); }
+  function annGroupTagHtml(g) {
+    return '<span class="ann-gtag' + (g === 'individual' ? ' ind' : '') + '">' + esc(annGroupLabel(g)) + '</span>';
+  }
+  function fmtAnnWhen(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace('T', ' ');
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function annActiveStaff() {
+    var list = (S.data && Array.isArray(S.data.staff)) ? S.data.staff : [];
+    return list.filter(function (s) { return s && s.is_active !== false; }).slice().sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0) || String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  }
+  function annStaffPosText(s) {
+    var pos = (s && Array.isArray(s.positions)) ? s.positions : [];
+    return pos.map(function (p) {
+      var key = 'staffPos' + p.charAt(0).toUpperCase() + p.slice(1);
+      var v = t(key);
+      return v === key ? p : v;
+    }).join(' · ');
+  }
+  /* 서버 send_announcement 와 같은 규칙: 재직 직원 중 수신 그룹 합집합(중복 제거) */
+  function annRecipientIds(m) {
+    var g = (m && m.groups) || {}, sel = (m && m.staffIds) || {};
+    var out = [];
+    annActiveStaff().forEach(function (s) {
+      var pos = Array.isArray(s.positions) ? s.positions : [];
+      var hit = !!g.all
+        || (!!g.barista && pos.indexOf('barista') !== -1)
+        || (!!g.kitchen && pos.indexOf('kitchen') !== -1)
+        || (!!g.cashier && pos.indexOf('cashier') !== -1)
+        || (!!g.individual && !!sel[s.id]);
+      if (hit) out.push(s.id);
+    });
+    return out;
+  }
+  function annCardHtml(a) {
+    var adminView = isAdminView();
+    var html = '<article class="ann-card' + (a && a.read_by_me ? '' : ' unread') + '">';
+    html += '<div class="ann-card-head"><h3 class="ann-title">' + (a && a.read_by_me ? '' : '<span class="ann-new-dot" aria-hidden="true"></span>') + esc(a && a.title || '') + '</h3>';
+    if (canEditNow()) html += '<button type="button" class="btn ghost sm ann-del" data-action="askAnnDelete" data-id="' + esc(a && a.id) + '">' + esc(t('annDeleteBtn')) + '</button>';
+    html += '</div>';
+    html += '<p class="ann-body">' + esc(a && a.body || '') + '</p>';
+    html += '<div class="ann-meta"><span>' + esc(fmtAnnWhen(a && a.created_at)) + '</span>';
+    if (adminView && a && Array.isArray(a.target_groups) && a.target_groups.length) {
+      html += '<span class="ann-groups">' + a.target_groups.map(annGroupTagHtml).join('') + '</span>';
+      html += '<span class="ann-rcount">' + esc(tfmt('annRecipientCount', { n: Number(a.recipient_count) || 0 })) + '</span>';
+    }
+    html += '</div></article>';
+    return html;
+  }
+  function announcementsPanelHtml() {
+    if (!announcementsReady()) {
+      return '<div class="ann-setup">' + esc(t('annSetupDesc')) + '</div>';
+    }
+    var list = allAnnouncements().filter(function (a) { return !!a; }).slice().sort(function (a, b) {
+      return String(b.created_at || '').localeCompare(String(a.created_at || '')) || String(b.id || '').localeCompare(String(a.id || ''));
+    });
+    var top = canEditNow()
+      ? '<div class="ann-top"><button type="button" class="btn primary sm" data-action="openAnnNew">' + esc(t('annSendBtn')) + '</button></div>'
+      : '';
+    var body = list.length
+      ? '<div class="ann-list">' + list.map(annCardHtml).join('') + '</div>'
+      : '<p class="muted small" style="margin:0">' + esc(t('annEmpty')) + '</p>';
+    return top + body;
+  }
+  function annNewModalHtml(m) {
+    var head = '<div class="sheet-head"><h2>📢 ' + esc(t('annSendTitle')) + '</h2>' +
+      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    var g = m.groups || {}, sel = m.staffIds || {};
+    var staffList = annActiveStaff();
+    var recips = annRecipientIds(m);
+    var groupBtns = ANN_GROUPS.map(function (key) {
+      var on = !!g[key];
+      return '<button type="button" class="ann-gchip' + (on ? ' on' : '') + '" data-action="annToggleGroup" data-group="' + key + '">' +
+        '<span class="req-check">' + (on ? '✓' : '') + '</span>' + esc(annGroupLabel(key)) + '</button>';
+    }).join('');
+    var staffBox = '';
+    if (g.individual) {
+      staffBox = '<div class="req-sect">' + esc(t('annPickStaff')) + '</div>' +
+        (staffList.length
+          ? '<div class="ann-staff-box">' + staffList.map(function (st) {
+              var on = !!sel[st.id];
+              var posTxt = annStaffPosText(st);
+              return '<button type="button" class="ann-staff-row' + (on ? ' on' : '') + '" data-action="annToggleStaff" data-id="' + esc(st.id) + '">' +
+                '<span class="req-check">' + (on ? '✓' : '') + '</span>' +
+                '<span class="ann-staff-main"><b>' + esc(shortName(st.name || st.id)) + '</b>' +
+                (posTxt ? '<span>' + esc(posTxt) + '</span>' : '') + '</span></button>';
+            }).join('') + '</div>'
+          : '<p class="muted small" style="margin:0">' + esc(t('annNoStaff')) + '</p>');
+    }
+    var html = head;
+    html += '<label class="field"><span>' + esc(t('annFieldTitle')) + '</span>' +
+      '<input id="ann-title" type="text" maxlength="120" value="' + esc(m.title || '') + '" data-ann-field="title" placeholder="' + esc(t('annTitlePh')) + '"></label>';
+    html += '<label class="field"><span>' + esc(t('annFieldBody')) + '</span>' +
+      '<textarea id="ann-body" class="paste-area ann-body-area" maxlength="2000" data-ann-field="body" placeholder="' + esc(t('annBodyPh')) + '">' + esc(m.body || '') + '</textarea></label>';
+    html += '<div class="req-sect">' + esc(t('annTargets')) + '</div><div class="ann-groups-pick">' + groupBtns + '</div>';
+    html += staffBox;
+    html += '<div class="ann-count">' + esc(tfmt('annRecipientsN', { n: recips.length })) + '</div>';
+    html += '<div class="req-info">' + esc(t('annPushNote')) + '</div>';
+    html += '<div class="m-error" id="m-error">' + esc(m.error || '') + '</div>';
+    if (m.confirm) {
+      html += '<div class="ann-confirm-line">' + esc(tfmt('annConfirmSend', { n: recips.length })) + '</div>';
+      html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="annCancelConfirm">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="ann-submit" data-action="submitAnnNew"' + (m.busy ? ' disabled' : '') + '>' + esc(m.busy ? t('annSending') : t('annConfirmBtn')) + '</button></div>';
+    } else {
+      html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="ann-submit" data-action="annAskSend">' + esc(t('annSendGo')) + '</button></div>';
+    }
+    return html;
+  }
+  function confirmAnnDeleteHtml(m) {
+    return '<div class="confirm-body">' +
+        '<h2>' + esc(t('annDeleteTitle')) + '</h2>' +
+        '<p>' + esc(t('annDeleteDesc')) + '</p>' +
+        (m.annTitle ? '<p><b>' + esc(m.annTitle) + '</b></p>' : '') + '</div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn danger-solid" data-action="doAnnDelete" data-id="' + esc(m.id) + '">' + esc(t('deleteBtn')) + '</button></div>';
+  }
+  function openAnnNewModal() {
+    if (!canEditNow()) return;
+    if (!announcementsReady()) { toast(t('annSetupToast')); return; }
+    S.modal = { type: 'annNew', title: '', body: '', groups: {}, staffIds: {}, confirm: false, busy: false, error: '' };
+    renderModal();
+  }
+  function captureAnnNewDraft() {
+    if (!S.modal || S.modal.type !== 'annNew') return;
+    var tEl = $('ann-title'); if (tEl && tEl.value != null) S.modal.title = String(tEl.value);
+    var bEl = $('ann-body'); if (bEl && bEl.value != null) S.modal.body = String(bEl.value);
+  }
+  function annNewValid(m) {
+    if (!m || m.type !== 'annNew') return false;
+    var ttl = String(m.title || '').trim(), bd = String(m.body || '').trim();
+    if (!ttl || ttl.length > 120) return false;
+    if (!bd || bd.length > 2000) return false;
+    return annRecipientIds(m).length > 0;
+  }
+  function askAnnSend() {
+    var m = S.modal; if (!m || m.type !== 'annNew' || m.busy) return;
+    captureAnnNewDraft();
+    var ttl = String(m.title || '').trim(), bd = String(m.body || '').trim();
+    var msg = '';
+    if (!ttl || ttl.length > 120) msg = t('annErrTitle');
+    else if (!bd || bd.length > 2000) msg = t('annErrBody');
+    else if (!annRecipientIds(m).length) msg = t('annErrRecipients');
+    if (msg) { m.error = msg; m.confirm = false; renderModal(); modalFail(msg); return; }
+    m.error = ''; m.confirm = true; renderModal();
+  }
+  function submitAnnNew() {
+    var m = S.modal; if (!m || m.type !== 'annNew' || m.busy) return;
+    captureAnnNewDraft();
+    if (!m.confirm) { askAnnSend(); return; }
+    var recips = annRecipientIds(m);
+    if (!annNewValid(m) || !recips.length) {
+      var ttl = String(m.title || '').trim(), bd = String(m.body || '').trim();
+      var eMsg = (!ttl || ttl.length > 120) ? t('annErrTitle') : ((!bd || bd.length > 2000) ? t('annErrBody') : t('annErrRecipients'));
+      m.confirm = false; m.error = eMsg; renderModal(); modalFail(eMsg); return;
+    }
+    m.busy = true; m.error = ''; renderModal();
+    var groups = ANN_GROUPS.filter(function (k) { return !!(m.groups && m.groups[k]); });
+    var ids = Object.keys(m.staffIds || {}).filter(function (k) { return !!m.staffIds[k]; });
+    Promise.resolve().then(function () {
+      return api.sendAnnouncement(S.token, String(m.title || '').trim(), String(m.body || '').trim(), groups, ids);
+    }).then(function (res) {
+      if (!res || res.ok !== true) {
+        if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+        m.busy = false; m.confirm = false;
+        var em;
+        if (res && res.error === 'no_recipients') em = t('annErrRecipients');
+        else if (res && res.error === 'bad_title') em = t('annErrTitle');
+        else if (res && res.error === 'bad_body') em = t('annErrBody');
+        else if (res && res.error === 'forbidden') em = t('annErrForbidden');
+        else em = errorText(res && res.error) || t('errGeneric');
+        m.error = em; renderModal(); modalFail(em);
+        return;
+      }
+      var n = Number(res.recipient_count) || recips.length;
+      toast(tfmt('annSentToast', { n: n }));
+      S.modal = null; renderModal();
+      refreshDataQuiet().then(function () { openBellAt('announcements'); });
+    }).catch(function (err) {
+      m.busy = false; m.confirm = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      var msg = isMissingFnError(err && err.message) ? t('annErrMissing') : t('errGeneric');
+      m.error = msg; renderModal(); modalFail(msg);
+    });
+  }
+  function askAnnDelete(id) {
+    if (!canEditNow()) return;
+    var a = allAnnouncements().filter(function (x) { return x && x.id === id; })[0];
+    if (!a) return;
+    S.modal = { type: 'confirmAnnDelete', id: a.id, annTitle: a.title || '' };
+    renderModal();
+  }
+  function doAnnDelete(id) {
+    if (!canEditNow()) return;
+    Promise.resolve().then(function () { return api.deleteAnnouncement(S.token, id); }).then(function (res) {
+      if (res && res.ok) {
+        var before = allAnnouncements();
+        var removed = before.filter(function (a) { return a && a.id === id; })[0] || null;
+        S.data.announcements = before.filter(function (a) { return a && a.id !== id; });
+        if (removed && !removed.read_by_me && typeof S.unreadAnnouncements === 'number') S.unreadAnnouncements = Math.max(0, S.unreadAnnouncements - 1);
+        toast(t('annDeletedToast'));
+        render();
+        openBellAt('announcements');
+        return;
+      }
+      if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      if (res && res.error === 'forbidden') { toast(t('annErrForbidden')); return; }
+      toast(res && res.error === 'not_found' ? t('reqErrNotFound') : t('errGeneric'));
+    }).catch(function (err) {
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      toast(isMissingFnError(err && err.message) ? t('annSetupToast') : t('errGeneric'));
+    });
+  }
+  function markAnnouncementsReadVisible() {
+    if (!announcementsReady()) return;
+    var unread = allAnnouncements().filter(function (a) { return a && !a.read_by_me && a.id; });
+    if (!unread.length) return;
+    var ids = unread.map(function (a) { return a.id; });
+    var before = announcementUnreadCount();
+    Promise.resolve().then(function () { return api.markAnnouncementsRead(S.token, ids); }).then(function (res) {
+      if (res && res.ok) {
+        unread.forEach(function (a) { a.read_by_me = true; });
+        S.unreadAnnouncements = Math.max(0, before - ids.length);
+        if (S.modal && S.modal.type === 'bell') renderModal();
+        render();
+      } else if (res && res.error === 'unauthorized') { handleUnauthorized(); }
+    }).catch(function () {});
+  }
+
   /* ----- 🔔 알림 모달 ----- */
   function inBellTab(tab, r) {
     var me = S.me;
@@ -6708,6 +7151,19 @@
     var head = '<div class="sheet-head"><h2>🔔 ' + esc(t('bellTitle')) + '</h2>' +
       '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
     var foot = '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+    /* v31: 상단 세그먼트 탭 — 알림 | 공지사항 (안 읽은 공지가 있으면 공지사항 탭에 주황 배지) */
+    var mainTab = m.mainTab === 'announcements' ? 'announcements' : 'notifications';
+    m.mainTab = mainTab;
+    var unreadAnn = announcementUnreadCount();
+    var mainTabs = '<div class="seg sm bell-main-tabs" role="tablist">' +
+      '<button type="button" class="' + (mainTab === 'notifications' ? 'on' : '') + '" data-action="setBellMainTab" data-tab="notifications">' + esc(t('bellMainNotif')) + '</button>' +
+      '<button type="button" class="' + (mainTab === 'announcements' ? 'on' : '') + '" data-action="setBellMainTab" data-tab="announcements">' + esc(t('bellMainAnn')) +
+        (unreadAnn > 0 ? '<span class="bell-tab-n ann">' + (unreadAnn > 99 ? '99+' : unreadAnn) + '</span>' : '') + '</button>' +
+      '</div>';
+    head = head + mainTabs;
+    if (mainTab === 'announcements') {
+      return head + announcementsPanelHtml() + foot;
+    }
     /* v25: 읽기 전용 관리자(admin_readonly)는 스케줄 요청 탭 없이 재고 부족 · 시트 동기화 오류 알림만 본다 */
     if (S.me && S.me.role === 'admin_readonly') {
       var alertsOnly = syncAlertsHtml() + stockAlertHtml();
@@ -6731,14 +7187,17 @@
     /* v25: 시트 동기화 차단/오류·승인 건 불일치 + 발주 필요 요약 카드 + OS 푸시 알림 토글 */
     return head + syncAlertsHtml() + stockAlertHtml() + pushBannerHtml() + tabs + body + missing + foot;
   }
-  function openBell() {
+  function openBell() { openBellAt('notifications'); }
+  function openBellAt(mainTab) {
     if (!S.me) return;
     var isAdmin = isAdminView();
-    S.modal = { type: 'bell', tab: isAdmin ? 'approve' : 'incoming' };
+    var mtab = mainTab === 'announcements' ? 'announcements' : 'notifications';
+    S.modal = { type: 'bell', tab: isAdmin ? 'approve' : 'incoming', mainTab: mtab };
     syncAppBadge(bellUnreadTotal());
     if (!shiftReqReady()) { S.modal.missing = true; renderModal(); return; }
     renderModal();
     refreshPushState();
+    if (mtab === 'announcements') markAnnouncementsReadVisible();
     /* v25: admin_readonly 에게는 스케줄 요청이 내려오지 않으므로 읽음 처리 호출 없음 */
     if (S.me.role === 'admin_readonly') return;
     Promise.resolve().then(function () { return api.markShiftRequestsRead(S.token, null); }).then(function (res) {
@@ -6755,6 +7214,7 @@
       if (res && res.ok) {
         S.data = res; S.me = res.me;
         S.lang = isAdminViewUser(res.me) ? 'ko' : 'en';
+        S.unreadAnnouncements = (typeof res.unread_announcements === 'number') ? Math.max(0, Math.floor(res.unread_announcements)) : null;  /* v31 */
         render(); renderModal();
       } else if (res && res.error === 'unauthorized') { handleUnauthorized(); }
     }).catch(function (err) { if (err && err.message === 'unauthorized') handleUnauthorized(); });
@@ -7285,6 +7745,43 @@
         renderModal(); render();
         break;
       case 'setBellTab': if (S.modal && S.modal.type === 'bell') { S.modal.tab = el.getAttribute('data-tab'); renderModal(); } break;
+      case 'setBellMainTab': {
+        if (!S.modal || S.modal.type !== 'bell') break;
+        var bmt = el.getAttribute('data-tab') === 'announcements' ? 'announcements' : 'notifications';
+        S.modal.mainTab = bmt;
+        renderModal();
+        if (bmt === 'announcements') markAnnouncementsReadVisible();
+        break;
+      }
+      /* v31: 공지사항 — 관리자 전용 발송 · 그룹/개별 직원 중복 선택 · 삭제 */
+      case 'openAnnNew': openAnnNewModal(); break;
+      case 'annToggleGroup': {
+        if (!S.modal || S.modal.type !== 'annNew' || S.modal.busy) break;
+        var ag = el.getAttribute('data-group');
+        if (ANN_GROUPS.indexOf(ag) === -1) break;
+        captureAnnNewDraft();
+        S.modal.groups = S.modal.groups || {};
+        S.modal.groups[ag] = !S.modal.groups[ag];
+        S.modal.confirm = false; S.modal.error = '';
+        renderModal();
+        break;
+      }
+      case 'annToggleStaff': {
+        if (!S.modal || S.modal.type !== 'annNew' || S.modal.busy) break;
+        var asid = el.getAttribute('data-id');
+        if (!asid) break;
+        captureAnnNewDraft();
+        S.modal.staffIds = S.modal.staffIds || {};
+        S.modal.staffIds[asid] = !S.modal.staffIds[asid];
+        S.modal.confirm = false; S.modal.error = '';
+        renderModal();
+        break;
+      }
+      case 'annAskSend': askAnnSend(); break;
+      case 'annCancelConfirm': if (S.modal && S.modal.type === 'annNew') { S.modal.confirm = false; S.modal.error = ''; renderModal(); } break;
+      case 'submitAnnNew': submitAnnNew(); break;
+      case 'askAnnDelete': askAnnDelete(id); break;
+      case 'doAnnDelete': doAnnDelete(id); break;
       case 'respondReq': respondReq(id, el.getAttribute('data-accept') === '1'); break;
       case 'cancelReq': cancelReq(id); break;
       case 'decideReq': decideReq(id, el.getAttribute('data-approve') === '1'); break;
@@ -7381,6 +7878,12 @@
       if (S.modal && S.modal.type === 'reqNew' && tg.getAttribute('data-req-field') === 'reason') {
         S.modal.reason = tg.value;
         refreshReqSubmit();
+      }
+    } else if (tg.matches && tg.matches('[data-ann-field]')) {
+      /* v31: 공지 발송 모달 — 입력 중에는 다시 그리지 않고 초안만 갱신 (포커스 유지) */
+      if (S.modal && S.modal.type === 'annNew') {
+        var af = tg.getAttribute('data-ann-field');
+        if (af === 'title' || af === 'body') S.modal[af] = tg.value;
       }
     }
   }
