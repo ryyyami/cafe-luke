@@ -1,5 +1,5 @@
-/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button · v27 remove list-staff RPC · v28 admin monthly calendar · v29 hand-drawn custom icons + app icon badge) */
-var CACHE = 'cafe-luke-v29';
+/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button · v27 remove list-staff RPC · v28 admin monthly calendar · v29 hand-drawn custom icons + app icon badge · v30 iOS setAppBadge default 1) */
+var CACHE = 'cafe-luke-v30';
 var SHELL = [
   './',
   './index.html',
@@ -101,11 +101,14 @@ self.addEventListener('push', function (event) {
     data: { url: data.url || './' }
   };
   var tasks = [self.registration.showNotification(title, options)];
-  /* v29: Badging API — 푸시 수신 시 앱 아이콘 배지 (data.badge 숫자면 그 값 · 없으면 점 배지) */
+  /* v30: Badging API — 푸시 수신 시 앱 아이콘 배지
+     iOS 16.4+ PWA 는 숫자 없는 setAppBadge() 로는 홈 화면 빨간 배지가 안 뜨므로
+     data.badge 가 양의 정수면 그 값, 아니면 기본 1 을 넘긴다 */
   try {
     if (self.registration && typeof self.registration.setAppBadge === 'function') {
       var n = data.badge;
-      var p = (typeof n === 'number' && isFinite(n)) ? self.registration.setAppBadge(n) : self.registration.setAppBadge();
+      var badgeCount = (typeof n === 'number' && isFinite(n) && n > 0 && Math.floor(n) === n) ? n : 1;
+      var p = self.registration.setAppBadge(badgeCount);
       tasks.push(Promise.resolve(p).catch(function () {}));
     }
   } catch (e) {}
