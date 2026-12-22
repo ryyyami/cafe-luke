@@ -549,6 +549,14 @@
   .sync-row-actions { display: flex; justify-content: flex-end; margin-top: 3px; }
   .sync-issue { font-size: 11px; color: #9A3412; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
   .sync-issue.warn { color: #8A6A12; }
+  /* v36: 경고(warn) 상세 — '경고 N건' 헤더 아래 앰버색 줄로 각 항목 펼쳐 표시 */
+  .sync-warn-box { margin-top: 2px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 6px 8px 7px; display: flex; flex-direction: column; gap: 3px; }
+  .sync-warn-head { font-size: 11px; font-weight: 800; color: #B45309; line-height: 1.4; letter-spacing: -.01em; }
+  .sync-warn-item { font-size: 11px; font-weight: 600; color: #92400E; line-height: 1.45; overflow-wrap: anywhere; padding: 3px 6px 3px 7px; border-left: 2px solid #F59E0B; background: rgba(245, 158, 11, .08); border-radius: 0 6px 6px 0; }
+  .sync-warn-code { font-weight: 800; color: #B45309; }
+  .sync-warn-day, .sync-warn-pos { font-weight: 800; color: #78350F; }
+  .sync-warn-cell { font-weight: 700; color: #A16207; }
+  .sync-warn-more { font-size: 10.5px; font-weight: 700; color: #A16207; line-height: 1.4; padding-left: 2px; }
   .sync-box { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; background: #fff; }
   .sync-box-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #333; }
   .sync-box-line span { color: var(--muted); font-weight: 600; }
@@ -1017,7 +1025,7 @@
       syncKindBaseline: 'Baseline', syncKindSync: 'Sheet sync', syncKindRestore: 'Restore', syncKindPreExternal: 'External snapshot',
       syncTriggerSheetAuto: 'Sheet auto', syncTriggerSheetMenu: 'Sheet menu', syncTriggerAppRequest: 'App request', syncTriggerAdminRetry: 'Admin retry', syncTriggerRestore: 'Restore',
       syncWindow: 'Sync window', syncDisabled: 'Sheet sync is disabled in the DB config.', syncOutOfWindow: 'Outside the sync window.', syncBadWeek: 'Not a Monday week.', errNotFound: 'Not found',
-      syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncReload: 'Reload',
+      syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncWarnMore: '{n} more', syncReload: 'Reload',
       syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting',
       bellTitle: 'Notifications', bellTabIncoming: 'Received', bellTabMine: 'My requests', bellTabApprove: 'Waiting approval',
       bellEmpty: 'No notifications.', reqBtn: 'Change/Cover Request', reqTitle: 'Request shift change / cover',
@@ -1266,7 +1274,7 @@
       syncKindBaseline: '기준', syncKindSync: '시트 동기화', syncKindRestore: '복원', syncKindPreExternal: '외부 변경 보관',
       syncTriggerSheetAuto: '시트 자동', syncTriggerSheetMenu: '시트 메뉴', syncTriggerAppRequest: '앱 요청', syncTriggerAdminRetry: '관리자 재시도', syncTriggerRestore: '복원',
       syncWindow: '동기화 창', syncDisabled: 'DB 설정에서 시트 동기화가 꺼져 있어요.', syncOutOfWindow: '동기화 허용 주차 밖이에요.', syncBadWeek: '월요일 주차가 아니에요.', errNotFound: '찾을 수 없어요',
-      syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncReload: '다시 불러오기',
+      syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncWarnMore: '외 {n}건', syncReload: '다시 불러오기',
       syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요',
       bellTitle: '알림', bellTabIncoming: '받은 요청', bellTabMine: '내 신청', bellTabApprove: '승인 대기',
       bellEmpty: '알림이 없어요.', reqBtn: 'Change/Cover Request', reqTitle: '근무 변경 · 긴급 커버 요청',
@@ -5229,11 +5237,25 @@
       }).join('');
       if (errs.length > lim.length) out += '<div class="sync-issue">… ' + (errs.length - lim.length) + '</div>';
     }
-    if (warns.length) {
-      if (blocked) out += '<div class="sync-issue warn">⚠ ' + esc(tfmt('syncWarnings', { n: warns.length })) + '</div>';
-      else out += '<div class="sync-row-meta">' + esc(tfmt('syncWarnings', { n: warns.length })) + '</div>';
-    }
+    if (warns.length) out += syncWarnListHtml(warns);  /* v36: 경고도 상세 항목을 항상 펼쳐 표시 */
     return out;
+  }
+  /* v36: 경고(warn) 상세 목록 — '⚠ 경고 N건' 헤더 아래 각 항목의 [code] · 날짜 · 포지션 · 메시지를
+     앰버색 줄로 모두 표시(최대 12건, 초과 시 '외 N건'). 접기 없이 기본으로 바로 펼쳐 보인다. */
+  function syncWarnListHtml(warns) {
+    var list = warns || [];
+    var lim = list.slice(0, 12);
+    var out = '<div class="sync-warn-box">' +
+      '<div class="sync-warn-head">⚠ ' + esc(tfmt('syncWarnings', { n: list.length })) + '</div>' +
+      lim.map(function (it) {
+        var head = '<span class="sync-warn-code">[' + esc(it.code || '') + ']</span>';
+        if (it.day_iso) head += ' <span class="sync-warn-day">' + esc(String(it.day_iso).slice(5)) + '</span>';
+        if (it.pos) head += ' <span class="sync-warn-pos">' + esc(it.pos) + '</span>';
+        if (it.cell) head += ' <span class="sync-warn-cell">@' + esc(it.cell) + '</span>';
+        return '<div class="sync-warn-item">' + head + (it.message ? ' — ' + esc(it.message) : '') + '</div>';
+      }).join('');
+    if (list.length > lim.length) out += '<div class="sync-warn-more">' + esc(tfmt('syncWarnMore', { n: list.length - lim.length })) + '</div>';
+    return out + '</div>';
   }
   function syncLogRowHtml(l) {
     var meta = syncStatusMeta(l.status);
@@ -5247,8 +5269,8 @@
     var issuesHtml = '';
     if (l.status === 'blocked' || l.status === 'error') issuesHtml = syncIssueBlockHtml(l.issues, true);
     else if (l.issues && l.issues.length) {
-      var wn = l.issues.filter(function (it) { return it && it.severity === 'warn'; }).length;
-      if (wn) issuesHtml = '<div class="sync-row-meta">' + esc(tfmt('syncWarnings', { n: wn })) + '</div>';
+      var wn = l.issues.filter(function (it) { return it && it.severity === 'warn'; });
+      if (wn.length) issuesHtml = syncWarnListHtml(wn);  /* v36: 성공(ok/no_change) 로그의 경고 상세 표시 */
     }
     return '<div class="sync-row">' +
       '<div class="sync-row-head"><span class="sync-row-title">' + esc(l.week_start || '—') + ' · ' + esc(l.tab_name || '') + '</span>' +
