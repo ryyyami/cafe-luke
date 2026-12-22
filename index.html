@@ -229,6 +229,15 @@
   /* 1시간짜리 짧은 블록: YOU 배지와 이름이 겹치지 않게 이름 영역을 배지 폭만큼 줄이고 메타는 숨김 */
   .tt-block.mine.tt-1h { padding-right: 26px; }
   .tt-block.mine.tt-1h .tt-meta { display: none; }
+  /* ---------- v35: 관리자 전용 일간 근무표 실시간 현재 시간 줄 (Live Time Line) ----------
+     얇은 오렌지 2px 가로선(4개 포지션 열 전체) + 왼쪽 시간 열 점 · HH:MM 마이크로 배지
+     z-index 3 = 근무 블록(1) · 시간 라벨(2) 위, sticky 헤더(20) · 모달(60) 아래 */
+  .tt-now { position: absolute; left: 0; right: 0; height: 0; z-index: 3; pointer-events: none; will-change: top; }
+  .tt-now-line { position: absolute; left: 40px; right: 0; top: -1px; height: 2px; background: #F97316; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
+  .tt-now-dot { position: absolute; left: 36px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #F97316; box-shadow: 0 0 0 2px #fff; }
+  .tt-now-badge { position: absolute; left: 0; top: -8px; width: 36px; text-align: center; font-size: 8px; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; color: #fff; background: #F97316; border-radius: 4px; padding: 1px 0; }
+  .tt-block[data-now] { box-shadow: inset 0 0 0 2px #F97316, 0 1px 4px rgba(249, 115, 22, .35); }
+  .tt-block[data-now]::after { content: 'NOW'; position: absolute; top: 4px; right: 4px; z-index: 2; font-size: 7px; line-height: 1.25; font-weight: 800; letter-spacing: .04em; color: #fff; background: #F97316; padding: 1px 4px; border-radius: 999px; pointer-events: none; }
   .tt-grid:not([data-cols="4"]) .tt-block { padding: 4px 5px; }
   .tt-grid:not([data-cols="4"]) .tt-name { font-size: 10.5px; }
   .tt-grid:not([data-cols="4"]) .tt-meta { font-size: 8.5px; }
@@ -842,6 +851,9 @@
   @media (max-width: 350px) {
     .tt-card { padding-left: 8px; padding-right: 8px; }
     .tt-grid { grid-template-columns: 38px repeat(var(--cols), minmax(0, 1fr)); }
+    .tt-now-line { left: 38px; }
+    .tt-now-dot { left: 34px; }
+    .tt-now-badge { width: 34px; }
     .tt-head { font-size: 9px; }
     .tt-head.split .head-role { font-size: 8.5px; }
     .tt-name { font-size: 10.5px; }
@@ -1584,7 +1596,7 @@
   /* v32: 마닐라(Asia/Manila = UTC+8, DST 없음) 기준 시각 헬퍼 */
   function manilaParts(ms) {
     var d = new Date((ms == null ? Date.now() : ms) + 8 * 3600000);
-    return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+    return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() };
   }
   function manilaTodayISO() { var p = manilaParts(); return p.y + '-' + pad2(p.mo) + '-' + pad2(p.d); }
   function manilaHHMM(iso) {
@@ -1711,6 +1723,88 @@
   }
   function schedHour(k) { return (7 + k) % 24; }
   function schedHourText(k) { return pad2(schedHour(k)) + ':00'; }
+  /* ---------- v35: 관리자 전용 일간 근무표 실시간 현재 시간 줄 (Live Time Line) ----------
+     타임테이블은 07:00(맨 위 k=0) → 다음날 07:00(k=24) 축이고 00:00~06:59 는 그날 일간표 하단(k=17~24)이다.
+     · 마닐라 시각 07:00~23:59 → 오늘 날짜 일간표
+     · 마닐라 시각 00:00~06:59 → 전날(영업일) 날짜 일간표 하단 (야간 근무 블록과 일치)
+     · 관리자(admin · admin_readonly) 일간 보기에서만 그리고, staff 에게는 절대 그리지 않는다. */
+  var LIVE_TICK_MS = 30000;
+  var TT_HEAD_PX = 28;   /* .tt-grid 첫 행(헤더) 높이 */
+  var TT_HOUR_PX = 26;   /* .tt-grid --hour (1시간 행 높이) */
+  function liveLineDateISO(ms) {
+    var t = ms == null ? Date.now() : ms;
+    if (manilaParts(t).h < 7) t -= 24 * 3600000;
+    var q = manilaParts(t);
+    return q.y + '-' + pad2(q.mo) + '-' + pad2(q.d);
+  }
+  function liveLineHourK(ms) {
+    var p = manilaParts(ms == null ? Date.now() : ms);
+    var mins = p.h * 60 + p.mi + (p.s || 0) / 60 - 7 * 60;
+    if (mins < 0) mins += 1440;
+    return mins / 60;
+  }
+  function liveLineTopPx(k) { return TT_HEAD_PX + k * TT_HOUR_PX; }
+  function liveLineHHMM(ms) {
+    var p = manilaParts(ms == null ? Date.now() : ms);
+    return pad2(p.h) + ':' + pad2(p.mi);
+  }
+  function liveLineForDay(d) {
+    if (!isAdminView() || !d || S.tab !== 'schedule' || S.scheduleMode !== 'day') return null;
+    var ms = Date.now();
+    if (d.iso !== liveLineDateISO(ms)) return null;
+    var k = liveLineHourK(ms);
+    return { k: k, top: liveLineTopPx(k), hhmm: liveLineHHMM(ms), iso: d.iso };
+  }
+  function liveNowEl() {
+    return (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('tt-now') : null;
+  }
+  var liveTimer = null;
+  function stopLiveTimer() {
+    if (liveTimer != null && typeof clearInterval === 'function') { try { clearInterval(liveTimer); } catch (e) {} }
+    liveTimer = null;
+  }
+  function syncLiveNowBlocks(k) {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var blocks = document.querySelectorAll('.tt-block[data-s]');
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      var s = parseFloat(b.getAttribute('data-s')), e = parseFloat(b.getAttribute('data-e'));
+      var on = (s <= k && k < e);
+      if (on) { if (b.getAttribute('data-now') !== '1') b.setAttribute('data-now', '1'); }
+      else if (b.getAttribute('data-now') != null) b.removeAttribute('data-now');
+    }
+  }
+  /* 30초마다 DOM 의 top · HH:MM 배지 · 근무중 블록 표시만 가볍게 갱신 (전체 리렌더 없음).
+     날짜(영업일)가 넘어가는 07:00 경계에서만 render() 로 오늘 일간표로 넘긴다. */
+  var liveAutoRenderIso = null;
+  function updateLiveLine() {
+    if (!S.me || !isAdminView() || S.tab !== 'schedule' || S.scheduleMode !== 'day') { stopLiveTimer(); return false; }
+    var el = liveNowEl();
+    var ms = Date.now();
+    var iso = liveLineDateISO(ms);
+    if (!el) {
+      /* 지금 보는 날짜에 줄이 새로 생겨야 할 때(07:00 경계)만 1회 리렌더 — 근무 없는 날 무한 리렌더 방지 */
+      if (S.dayIso === iso && liveAutoRenderIso !== iso) { liveAutoRenderIso = iso; render(); }
+      return false;
+    }
+    liveAutoRenderIso = null;
+    if (el.getAttribute('data-date') !== iso) { render(); return true; }
+    var k = liveLineHourK(ms);
+    if (el.style) el.style.top = liveLineTopPx(k).toFixed(1) + 'px';
+    var badge = document.getElementById ? document.getElementById('tt-now-badge') : null;
+    if (badge) badge.textContent = liveLineHHMM(ms);
+    syncLiveNowBlocks(k);
+    return true;
+  }
+  function startLiveTimer() {
+    stopLiveTimer();
+    if (typeof setInterval !== 'function') return;
+    liveTimer = setInterval(updateLiveLine, LIVE_TICK_MS);
+  }
+  function startLiveTimerForView() {
+    if (S.me && isAdminView() && S.tab === 'schedule' && S.scheduleMode === 'day') startLiveTimer();
+    else stopLiveTimer();
+  }
   function shiftMetaText(sh) { return schedHour(sh.start) + '–' + schedHour(sh.end) + ' · ' + (sh.end - sh.start) + 'h'; }
   function offNamesOf(d) { return String(d.off || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
   function assignTracks(list) {
@@ -4991,6 +5085,7 @@
   function timetableHtml(d, isMine) {
     var shifts = (d.shifts || []).slice();
     if (!shifts.length) return '';
+    var live = liveLineForDay(d);
     var positions = schedPositions(d);
     var layouts = {}, columns = [];
     positions.forEach(function (pos) {
@@ -5030,11 +5125,18 @@
       else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
       /* v25: YOU 배지를 이름 줄에서 빼고 블록 우측 하단으로 (이름이 전체 폭 사용 · 1시간 블록은 tt-1h) */
       var shortCls = (mine && (sh.end - sh.start) <= 1) ? ' tt-1h' : '';
-      html += '<div class="tt-block' + (mine ? ' mine' : '') + shortCls + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + ';background:' + blockColorOf(sh) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + '>' +
+      /* v35: 실시간 시간 줄이 있을 때만 블록에 start/end(시간 축 k) + 지금 근무중(data-now) 표시 */
+      var liveAttr = live ? (' data-s="' + sh.start + '" data-e="' + sh.end + '"' + ((sh.start <= live.k && live.k < sh.end) ? ' data-now="1"' : '')) : '';
+      html += '<div class="tt-block' + (mine ? ' mine' : '') + shortCls + '" style="grid-column:' + colOf(sh) + ';grid-row:' + (sh.start + 2) + ' / span ' + (sh.end - sh.start) + ';background:' + blockColorOf(sh) + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '"' + tap + liveAttr + '>' +
         '<span class="tt-name"><span class="tt-name-text">' + esc(sh.name) + '</span></span>' +
         '<span class="tt-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(d.iso, sh) +
         (mine ? '<span class="you">' + esc(t('you')) + '</span>' : '') + '</div>';
     });
+    if (live) {
+      html += '<div class="tt-now" id="tt-now" data-date="' + esc(live.iso) + '" style="top:' + live.top.toFixed(1) + 'px" aria-hidden="true">' +
+        '<span class="tt-now-badge" id="tt-now-badge">' + esc(live.hhmm) + '</span>' +
+        '<span class="tt-now-line"></span><span class="tt-now-dot"></span></div>';
+    }
     html += '</div>';
     return html;
   }
@@ -8419,10 +8521,12 @@
   function render() {
     var root = $('root'); if (!root) return;
     if (S.booting) {
+      stopLiveTimer();  /* v35: 부팅/로그인 화면엔 실시간 시간 줄 없음 */
       root.innerHTML = '<div class="splash"><img src="assets/luke-symbol.png" alt=""><span>' + esc(t('loading')) + '</span></div>';
       return;
     }
     if (!S.me) {
+      stopLiveTimer();  /* v35: 로그아웃 · 세션 만료 시 타이머 정리 */
       root.innerHTML = loginHtml();
       return;
     }
@@ -8432,6 +8536,7 @@
     var prevCatScroll = prevCats ? (prevCats.scrollLeft || 0) : 0;
     root.innerHTML = appHtml();
     syncAppBadge(bellUnreadTotal());  /* v29: 앱 데이터 로드/갱신·모달 닫힘까지 헤더 🔔 배지와 앱 아이콘 배지 동기화 */
+    startLiveTimerForView();  /* v35: 관리자 일간표에서만 30초 타이머 시작, 탭 이동 · 주/월간 · 직원 화면 · 로그아웃 시 정리 */
     var nextCats = (root.querySelector ? root.querySelector('#recipe-cats') : null);
     if (nextCats) {
       try { nextCats.scrollLeft = prevCatScroll; } catch (e4) {}
@@ -8895,6 +9000,7 @@
   var lastHidden = 0;
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') { lastHidden = Date.now(); return; }
+    if (S.me && isAdminView() && S.tab === 'schedule' && S.scheduleMode === 'day') updateLiveLine();  /* v35: 화면으로 돌아오면 현재 시간 줄을 바로 맞춘다 */
     if (S.me && S.token && !S.modal && Date.now() - lastHidden > 6e4) {
       api.getAppData(S.token).then(function (res) {
         if (res && res.ok) { applySession(res); render(); }
