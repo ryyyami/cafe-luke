@@ -3344,6 +3344,8 @@
   }
   /* v33: 완제품 → 원재료 발주 연동 — order_as_name(발주 원재료명) 이 있으면 연동 품목 */
   function isLinkedItem(it) { return !!(it && String(it.order_as_name == null ? '' : it.order_as_name).trim()); }
+  /* v34: 카드 안 품목이 전부 연동(완제품 · order_as_name 있음) 품목뿐인 그룹 — 재고 탭 정렬에서 항상 최상단(우선순위 0)에 고정 */
+  function isLinkedOnlyGroup(rows) { return !!(rows && rows.length) && rows.every(isLinkedItem); }
   function linkedOrderName(it) { return String(it.order_as_name == null ? '' : it.order_as_name).trim(); }
   function linkedVendorName(it) { return String(it.order_as_vendor == null ? '' : it.order_as_vendor).trim(); }
   function normVendorKey(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
@@ -5801,14 +5803,19 @@
     var mode = sortMode();
     var items = itemsAll.filter(function (i) { return i.part === part; });
     var sups = (S.data.suppliers || []).filter(function (s) { return s.part === part; });
+    /* v34: 카드 안 품목이 전부 연동(완제품) 품목인 그룹은 A–Z · 기본 순 · 부족 순 어느 모드에서도 항상 최상단(우선순위 0)에 고정한다 */
+    var isPinnedSup = function (sup) {
+      return isLinkedOnlyGroup(items.filter(function (it) { return (it.suppliers || []).indexOf(sup.id) !== -1; }));
+    };
+    var pinRank = function (sup) { return isPinnedSup(sup) ? 0 : 1; };
     /* v33: 기본 A–Z 정렬 — 업체 카드 · 카드 안 품목 모두 (대소문자 무관). 정렬 버튼으로 A–Z → 기본 순 → 부족 순 */
     if (mode === 'az') {
-      sups = sups.slice().sort(function (a, b) { return cmpAlphabet(supName(a), supName(b)) || ((Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)); });
+      sups = sups.slice().sort(function (a, b) { return (pinRank(a) - pinRank(b)) || cmpAlphabet(supName(a), supName(b)) || ((Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)); });
     } else if (mode === 'need') {
       var supShortN = function (id) { return items.filter(function (it) { return (it.suppliers || []).indexOf(id) !== -1 && needsOrder(it); }).length; };
-      sups = sups.slice().sort(function (a, b) { return (supShortN(b.id) - supShortN(a.id)) || cmpAlphabet(supName(a), supName(b)); });
+      sups = sups.slice().sort(function (a, b) { return (pinRank(a) - pinRank(b)) || (supShortN(b.id) - supShortN(a.id)) || cmpAlphabet(supName(a), supName(b)); });
     } else {
-      sups = sups.slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
+      sups = sups.slice().sort(function (a, b) { return (pinRank(a) - pinRank(b)) || ((Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)); });
     }
     var nBarista = itemsAll.filter(function (i) { return i.part === 'barista'; }).length;
     var nKitchen = itemsAll.filter(function (i) { return i.part === 'kitchen'; }).length;
@@ -5823,6 +5830,7 @@
       var rows = items.filter(function (it) { return (it.suppliers || []).indexOf(sup.id) !== -1; });
       if (!rows.length) return '';
       if (mode === 'az') rows = rows.slice().sort(function (a, b) { return cmpAlphabet(a.name, b.name); });
+      else if (pinRank(sup) === 0) rows = rows.slice().sort(function (a, b) { return cmpAlphabet(a.name, b.name); });  /* v34: 최상단 고정 그룹은 카드 안도 항상 A→Z */
       else if (mode === 'need') rows = rows.slice().sort(function (a, b) { return ((needsOrder(b) ? 1 : 0) - (needsOrder(a) ? 1 : 0)) || cmpAlphabet(a.name, b.name); });
       var shorts = rows.filter(needsOrder).length;
       var unknown = rows.filter(function (it) { return it.state === 'unknown'; }).length;
