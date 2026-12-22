@@ -1,5 +1,5 @@
-/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button · v27 remove list-staff RPC · v28 admin monthly calendar · v29 hand-drawn custom icons + app icon badge · v30 iOS setAppBadge default 1 · v31 announcements tab + Web Push) */
-var CACHE = 'cafe-luke-v31';
+/* Cafe Luke — service worker (app shell cache + v25 Web Push · v26 Viber open button · v27 remove list-staff RPC · v28 admin monthly calendar · v29 hand-drawn custom icons + app icon badge · v30 iOS setAppBadge default 1 · v31 announcements tab + Web Push · v32 cashier daily checklist + carry-over + admin report push) */
+var CACHE = 'cafe-luke-v32';
 var SHELL = [
   './',
   './index.html',
