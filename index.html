@@ -113,7 +113,7 @@
   .tab .icm { width: 24px; height: 24px; }
   .tabbar.many .tab .icm { width: 21px; height: 21px; }
   .tab.on .icm { background-color: #F97316; } /* 활성 탭 = Cafe Luke 시그니처 오렌지 */
-  /* v33: 캐셔 전용 Checklist 탭 — 인라인 SVG 메모장 아이콘 (v29 색 규칙 그대로: 비활성 #6B7280 · 활성 #F97316) */
+  /* v33: Checklist 탭 — 인라인 SVG 메모장 아이콘 (v29 색 규칙 그대로: 비활성 #6B7280 · 활성 #F97316) · v37: 모든 재직 직원 */
   .tab .tab-ic-svg { display: inline-flex; align-items: center; justify-content: center; font-size: 0; line-height: 0; }
   .ic-svg { display: block; width: 24px; height: 24px; flex: 0 0 auto; color: #6B7280; }
   .tab.on .ic-svg { color: #F97316; }
@@ -1138,7 +1138,7 @@
       dcSubmittedToast: '{slot} report submitted', dcSubmittedAt: 'Submitted {time}', dcTodaySubmitted: 'Today',
       dcCarryTitle: 'Pending from {slot}', dcCarryTag: 'from {slot}',
       dcErrMissing: 'Cashier report DB setup (SQL) is needed — run the Cafe Luke v32 SQL file once in the Supabase SQL Editor.',
-      dcErrForbidden: 'Only cashier staff can submit the Daily Checklist.',
+      dcErrForbidden: 'Only staff can submit the Daily Checklist. If you are staff, run the Cafe Luke v37 SQL file once in the Supabase SQL Editor.',
       dcErrNote: 'Special notes must be 1000 characters or less.', dcErrDuty: 'Staff name must be 80 characters or less.',
       crSectionTitle: '✅ Cashier daily reports', crEmpty: 'No cashier reports yet.',
       crCardTitle: 'Cashier daily report', crDuty: 'Staff', crDoneLabel: 'Checked', crChecked: 'Done {done}/{total}',
@@ -1387,7 +1387,7 @@
       dcSubmittedToast: '{slot} 보고서 제출 완료', dcSubmittedAt: '제출 완료 {time}', dcTodaySubmitted: '오늘',
       dcCarryTitle: '이전 타임 인계 ({slot})', dcCarryTag: '{slot} 인계',
       dcErrMissing: '캐셔 일일 보고 DB 설정(SQL)이 필요해요 — Supabase SQL Editor에서 Cafe Luke v32 SQL 파일을 한 번 실행해 주세요.',
-      dcErrForbidden: '캐셔 직원만 Daily Checklist를 제출할 수 있어요.',
+      dcErrForbidden: '재직 직원만 Daily Checklist를 제출할 수 있어요. 직원이라면 Supabase SQL Editor에서 Cafe Luke v37 SQL 파일을 한 번 실행해 주세요.',
       dcErrNote: '특이사항은 1000자 이하로 입력해 주세요.', dcErrDuty: '담당자 이름은 80자 이하로 입력해 주세요.',
       crSectionTitle: '✅ 캐셔 일일 보고', crEmpty: '아직 캐셔 일일 보고가 없어요.',
       crCardTitle: '캐셔 일일 보고', crDuty: '담당자', crDoneLabel: '완료', crChecked: '완료 {done}/{total}',
@@ -1599,8 +1599,8 @@
     var arr = (u && Array.isArray(u.positions)) ? u.positions : [];
     return arr.map(function (p) { return String(p == null ? '' : p).trim().toLowerCase(); });
   }
-  /* v32: 재직 중 캐셔 직원 조건 — role = 'staff' AND 'cashier' = any(positions) (대소문자 무관 · 서버 검증과 동일) */
-  function isCashierStaff(u) { return !!(u && u.role === 'staff' && (u.is_cashier === true || cashierPositionsOf(u).indexOf('cashier') !== -1)); }
+  /* v37: 재직 중 직원이면 누구나 Daily Checklist 사용 — role = 'staff' (관리자 admin · admin_readonly 비노출 · 서버 검증과 동일) */
+  function isCashierStaff(u) { return !!(u && u.role === 'staff'); }
   /* v32: 마닐라(Asia/Manila = UTC+8, DST 없음) 기준 시각 헬퍼 */
   function manilaParts(ms) {
     var d = new Date((ms == null ? Date.now() : ms) + 8 * 3600000);
@@ -2412,7 +2412,7 @@
       });
       var out = {
         ok: true,
-        me: { id: me.id, name: me.name, role: me.role, color: me.color || null, can_edit: me.role === 'admin', is_cashier: me.role === 'staff' && cleanStaffPositions(me.positions).indexOf('cashier') !== -1 },
+        me: { id: me.id, name: me.name, role: me.role, color: me.color || null, can_edit: me.role === 'admin', is_cashier: me.role === 'staff' },  /* v37: 재직 직원이면 true (SQL _cashier_extra 와 동일) */
         staff_colors: staffColors,
         weeks: weeksOut,
         suppliers: (db.suppliers && db.suppliers.length ? db.suppliers : DEMO_SEED.suppliers).map(function (s) { return { part: s.part, id: s.id, name: s.name, group: s.group == null ? null : s.group, where: s.where, sort_order: s.sort_order }; }),
@@ -2481,7 +2481,7 @@
           return { shift_slot: sl, submitted_at: r.created_at, checked_count: r.checked_count, total_count: r.total_count, staff_on_duty: r.staff_on_duty == null ? '' : r.staff_on_duty };
         });
         var carry = [];
-        if (cashierPositionsOf(me).indexOf('cashier') !== -1 && crAll.length) {
+        if (crAll.length) {  /* v37: 모든 재직 직원이 인계 목록을 받는다 (SQL _cashier_extra 와 동일) */
           var lr = crAll[0];
           (Array.isArray(lr.items) ? lr.items : []).forEach(function (it) {
             if (!it || typeof it !== 'object' || it.done === true) return;
@@ -3357,7 +3357,7 @@
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me) return { ok: false, error: 'unauthorized' };
-      if (me.role !== 'staff' || cashierPositionsOf(me).indexOf('cashier') === -1) return { ok: false, error: 'forbidden' };
+      if (me.role !== 'staff') return { ok: false, error: 'forbidden' };  /* v37: 재직 직원 누구나 제출 가능 (admin · admin_readonly forbidden) */
       var sl = String(slot == null ? '' : slot).trim().toLowerCase();
       if (CASHIER_SLOTS.indexOf(sl) === -1) return { ok: false, error: 'bad_shift' };
       var nt = String(note == null ? '' : note).trim();
@@ -5828,7 +5828,7 @@
       : (S.me.role === 'staff'
         ? '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>'
         : '');
-    /* v33: 스케줄 상단 검정 Daily Checklist 버튼 카드 제거 → 캐셔 직원은 하단 Checklist 탭(전용 페이지)에서 연다 */
+    /* v33: 스케줄 상단 검정 Daily Checklist 버튼 카드 제거 → 하단 Checklist 탭(전용 페이지)에서 연다 (v37: 모든 재직 직원) */
     var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
 
     /* v28: 월간 달력 — 주간 선택 칩 · 요일 스트립 대신 월별 달력 화면만 렌더 */
@@ -7880,7 +7880,7 @@
     }).catch(function () {});
   }
 
-  /* ----- v32/v33 📋 Daily Checklist (캐셔 직원 전용 · 하단 Checklist 탭 전용 페이지 · 직원 화면 영어 고정) ----- */
+  /* ----- v32/v33 📋 Daily Checklist (v37: 모든 재직 직원 · 하단 Checklist 탭 전용 페이지 · 직원 화면 영어 고정) ----- */
   function dcState(m) {
     if (!m.slots) m.slots = {};
     if (!m.slots[m.slot]) m.slots[m.slot] = { base: {}, carry: {}, note: '' };
@@ -8479,7 +8479,7 @@
   /* ---------------------------------------------------------------- shell render */
   /* v29: 하단 탭 아이콘 = 기량님 손그림 커스텀 아이콘(assets/icons/*.png, CSS mask 착색) */
   var TABS_STAFF = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe']];
-  /* v33: 캐셔 직원(role staff + is_cashier) 전용 5탭 — 3번째 자리 Checklist (Schedule · Inventory · Checklist · Manual · Recipe) */
+  /* v33: 5탭 — 3번째 자리 Checklist (Schedule · Inventory · Checklist · Manual · Recipe) · v37: 모든 재직 직원(role staff)에게 노출 */
   var TABS_STAFF_CASHIER = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['checklist', 'checklist', 'tabChecklist'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe']];
   var TABS_ADMIN = [['schedule', 'schedule', 'tabSchedule'], ['payroll', 'payroll', 'tabPayroll'], ['stock', 'inventory', 'tabStock'], ['orders', 'orders', 'tabOrders'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe'], ['staff', 'staff', 'tabStaff']];
   /* v29: 시트 동기화 버튼 아이콘 — 손그림 아이콘과 같은 둥글고 도톰한 블랙 실루엣 원형 화살표 인라인 SVG */
@@ -8522,7 +8522,7 @@
   }
   function appHtml() {
     var isAdmin = isAdminView();
-    /* v33: 캐셔 직원(role staff + is_cashier)만 5번째 Checklist 탭 — 관리자 · admin_readonly · 비캐셔 직원은 기존 탭 그대로 */
+    /* v33: Checklist 탭은 3번째 자리 — v37: 모든 재직 직원(role staff)에게 노출 · 관리자(admin · admin_readonly)만 기존 탭 그대로 */
     var tabs = isAdmin ? TABS_ADMIN : (isCashierStaff(S.me) ? TABS_STAFF_CASHIER : TABS_STAFF);
     if (!tabs.some(function (x) { return x[0] === S.tab; })) S.tab = 'schedule';
     var view = '';
@@ -8593,7 +8593,7 @@
       case 'setTab': {
         var nt = el.getAttribute('data-tab');
         if (nt === 'checklist') {
-          /* v33: Checklist 는 캐셔 직원 전용 탭 — 아니면 무시, 탭에 새로 들어올 때 페이지 상태 새로 시작 */
+          /* v37: Checklist 는 재직 직원(role staff) 탭 — 관리자 · admin_readonly 는 무시, 탭에 새로 들어올 때 페이지 상태 새로 시작 */
           if (!isCashierStaff(S.me)) nt = 'schedule';
           else if (S.tab !== 'checklist') S.dc = null;
         }
