@@ -113,6 +113,10 @@
   .tab .icm { width: 24px; height: 24px; }
   .tabbar.many .tab .icm { width: 21px; height: 21px; }
   .tab.on .icm { background-color: #F97316; } /* 활성 탭 = Cafe Luke 시그니처 오렌지 */
+  /* v33: 캐셔 전용 Checklist 탭 — 인라인 SVG 메모장 아이콘 (v29 색 규칙 그대로: 비활성 #6B7280 · 활성 #F97316) */
+  .tab .tab-ic-svg { display: inline-flex; align-items: center; justify-content: center; font-size: 0; line-height: 0; }
+  .ic-svg { display: block; width: 24px; height: 24px; flex: 0 0 auto; color: #6B7280; }
+  .tab.on .ic-svg { color: #F97316; }
   .icm-bell { background-color: #111827; -webkit-mask-image: url("assets/icons/bell.png"); mask-image: url("assets/icons/bell.png"); }
   .icm-schedule { -webkit-mask-image: url("assets/icons/schedule.png"); mask-image: url("assets/icons/schedule.png"); }
   .icm-payroll { -webkit-mask-image: url("assets/icons/payroll.png"); mask-image: url("assets/icons/payroll.png"); }
@@ -746,14 +750,14 @@
   .cal-setup { border: 1px solid #FDE3B0; background: #FFFBF0; border-radius: 13px; padding: 10px 11px; font-size: 12px; font-weight: 700; color: #78350F; line-height: 1.45; }
 
   /* ---------- v32 📋 캐셔 일일 체크리스트 (Daily Checklist) + 관리자 알림 카드/상세 ---------- */
-  .dc-bar { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-  .dc-open-btn { min-height: 44px; font-size: 14.5px; font-weight: 800; }
-  .dc-bar-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center; }
-  .dc-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
-  .dc-tabs { flex: 1 1 200px; min-width: 0; }
-  .dc-tabs button { font-size: 11.5px; padding: 0 2px; white-space: nowrap; }
+  /* v33: 스케줄 상단 검정 버튼 카드 제거 → 하단 Checklist 탭 전용 페이지 (dc-page) */
+  .dc-page { display: flex; flex-direction: column; gap: 12px; }
+  /* v33: Staff on duty 입력칸은 별도 한 줄(100%) · 4탭 바(Morning|Afternoon|Evening|Night)는 100% 풀폭 4등분 그리드 */
+  .dc-top { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .dc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; flex: none; }
+  .dc-tabs button { flex: none; min-width: 0; font-size: 12.5px; line-height: 1.1; padding: 0 2px; white-space: nowrap; text-align: center; overflow: hidden; text-overflow: ellipsis; }
   .dc-tabs button.done { color: #15803D; }
-  .dc-staff-field { flex: 1 1 110px; min-width: 0; margin: 0; }
+  .dc-staff-field { flex: none; width: 100%; min-width: 0; margin: 0; }
   .dc-staff-field input { padding: 0 9px; font-size: 14px; }
   .dc-submitted { font-size: 12px; font-weight: 800; color: #15803D; background: #F2F9F3; border: 1px solid #BFE3C8; border-radius: 11px; padding: 7px 10px; }
   .dc-carry { border: 1px solid #FDE3B0; background: #FFFBF0; border-radius: 13px; padding: 9px 10px; display: flex; flex-direction: column; gap: 5px; }
@@ -812,6 +816,24 @@
   .cr-detail-inc { font-size: 12px; font-weight: 800; color: #B45309; background: #FFFBF0; border: 1px solid #FDE3B0; border-radius: 11px; padding: 8px 10px; line-height: 1.45; }
   .cr-detail-carry { font-size: 12px; font-weight: 800; color: #15803D; background: #F4FAF6; border: 1px solid #D7EDDD; border-radius: 11px; padding: 8px 10px; line-height: 1.45; }
   .cr-detail-note p { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: #333; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* ---------- v33 정렬 토글 (재고 요약 칩 옆 · 발주 탭 상단) ---------- */
+  .stock-chips-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .stock-chips-row .chips { flex: 1; min-width: 0; }
+  .sort-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid #E5E6EA; background: #fff; border-radius: 999px; color: #333; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .sort-btn:active { background: #F3F4F6; }
+  .sort-ic { font-size: 12px; line-height: 1; color: var(--orange-dark); }
+  .orders-tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: -4px; }
+
+  /* ---------- v33 완제품 → 원재료 발주 연동 (발주 카드 행 · 재고 수정 모달 섹션) ---------- */
+  .order-row.linked { background: #FFFBF6; }
+  .order-row.linked .order-name { font-weight: 800; }
+  .order-meta.order-reason { color: #92400E; font-weight: 700; }
+  .order-badge.kg { background: var(--orange); color: #fff; }
+  .order-badge.need-kg { background: #FFF3E6; color: #B45309; border: 1px solid #FCD9B6; font-size: 12px; font-weight: 800; }
+  .inv-link-sec { border: 1px dashed #E2DFDA; background: #FFFCF8; border-radius: 14px; padding: 11px 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .inv-link-title { font-size: 12.5px; font-weight: 800; color: #92400E; }
+  .inv-link-hint { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
 
   @media (min-width: 600px) {
     body { padding: 0; }
@@ -882,6 +904,8 @@
       by: 'by', target: 'Target', viewDay: 'Day', viewWeek: 'Week',
       ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', recommend: 'Order', kitchenTag: 'Kitchen',
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
+      orderKgNeeded: 'kg needed', orderVendorUnset: 'Vendor not set',
+      sortLabel: 'Sort', sortAz: 'A–Z', sortDefault: 'Default', sortNeed: 'Low first',
       copyOrderBtn: '📋 Copy order', copyOrderDone: 'Order message copied!', copyOrderNone: 'Nothing to copy — no items to order.',
       copyOrderViberBtn: '💬 Copy & Open Viber', copyOrderViberToast: 'Copied! Paste it in your Viber group chat',
       ordersEmptyTitle: 'Nothing to order right now', ordersEmptyDesc: 'Items reported at or below their threshold will show up here.',
@@ -922,7 +946,7 @@
       errName: 'Please enter a name.', errPin: 'PIN must be 4 digits.', errRate: 'Enter a valid hourly rate.', errCurPin: 'Current PIN is incorrect.',
       errGeneric: 'Something went wrong.', errNameExists: 'That name already exists.', errForbidden: 'Admins only.', errLastAdmin: 'The last active admin cannot be blocked or deleted.', errCannotDeleteSelf: 'You cannot delete your own account.', errCannotBlockSelf: 'You cannot deactivate your own account.',
       parseNoFormat: "Read it as 'item - quantity'", parseNoQty: 'Could not read the quantity', parseNoItem: 'Item not found',
-      tabManual: 'Manual', tabRecipe: 'Recipe',
+      tabManual: 'Manual', tabRecipe: 'Recipe', tabChecklist: 'Checklist',
       manualAll: 'All', manualGeneral: 'General', manualKitchen: 'Kitchen', manualBarista: 'Barista', manualCashier: 'Cashier',
       manualSearch: 'Search manuals', recipeSearch: 'Search recipes', recipeBarista: '☕ Barista', recipeKitchen: '🍳 Kitchen',
       addManual: 'New manual', addRecipe: 'New recipe', docEmpty: 'Nothing here yet.', docNoMatch: 'No results found.',
@@ -956,6 +980,11 @@
       fieldInvSupplier: 'Supplier', fieldInvName: 'Item name', fieldInvUnit: 'Unit',
       fieldInvThreshold: 'Minimum (order point) qty', fieldInvOrderQty: 'Fixed order qty', fieldInvTarget: 'Weekly target qty',
       fieldInvAliases: 'Aliases (comma separated)',
+      fieldInvLinkTitle: 'Raw material order link (optional)',
+      fieldInvOrderAsName: 'Order as (raw item)', fieldInvOrderAsVendor: 'Order vendor',
+      fieldInvMinQty: 'Order below qty (less than)', fieldInvOrderKg: 'Suggested order (kg)',
+      invLinkHint: 'When this item is below the order qty, the raw item is added to that vendor order card. Leave blank to turn off.',
+      invOrderAsNamePh: 'e.g. Raw item', invOrderAsVendorPh: 'Pick or type a vendor',
       invSupplierPh: 'Pick or type a new supplier', invNamePh: 'e.g. Choco Powder', invUnitPh: 'e.g. pcs, pack, box, kg',
       invAliasesPh: 'e.g. choco, choc powder',
       invSaved: 'Item saved', invAdded: 'Item added', invDeleted: 'Item deleted',
@@ -963,6 +992,7 @@
       invSetupToast: 'Stock management DB setup (SQL) is needed',
       errInvPart: 'Pick a part.', errInvName: 'Please enter an item name.', errInvSupplier: 'Please enter a supplier.',
       errInvUnit: 'Unit is too long.', errInvThreshold: 'Enter a valid minimum qty.', errInvOrderQty: 'Enter a valid order qty.', errInvTarget: 'Enter a valid target qty.', errInvAliases: 'An alias is too long.',
+      errInvOrderAsName: 'Raw item name is too long.', errInvOrderAsVendor: 'Vendor name is too long.', errInvOrderKg: 'Enter a valid order qty (kg).',
       syncTitle: 'Sheet sync / History', syncBadge: 'Sheet sync', syncBadgeTitle: 'Sheet sync', syncSetupTitle: 'Sheet sync DB setup (SQL) is needed',
       syncLast: 'Last', syncNone: 'No sync yet', syncStatusOk: 'Synced', syncStatusNoChange: 'No change', syncStatusBlocked: 'Blocked', syncStatusError: 'Error',
       syncStatusPending: 'Sync requested', syncIssueCount: '{n} issues', syncSetupNeeded: 'Sheet sync DB setup (SQL) is needed',
@@ -1123,6 +1153,8 @@
       by: '입력', target: '목표', viewDay: '일간', viewWeek: '주간',
       ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', recommend: '추천', kitchenTag: '주방',
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
+      orderKgNeeded: 'kg 입력 필요', orderVendorUnset: '업체 미지정',
+      sortLabel: '정렬', sortAz: 'A–Z', sortDefault: '기본 순', sortNeed: '부족 순',
       copyOrderBtn: '📋 주문 메시지 복사', copyOrderDone: '주문 메시지 복사됐어요!', copyOrderNone: '복사할 주문 품목이 없어요',
       copyOrderViberBtn: '💬 복사 + 바이버 열기', copyOrderViberToast: '복사했어요! 바이버 단톡방에 붙여넣기 하세요',
       ordersEmptyTitle: '지금 챙길 발주가 없어요', ordersEmptyDesc: '재고가 기준 이하로 보고되면 여기에 구매처별로 모여요.',
@@ -1163,7 +1195,7 @@
       errName: '이름을 입력해 주세요.', errPin: 'PIN은 4자리 숫자예요.', errRate: '올바른 시급을 입력해 주세요.', errCurPin: '현재 PIN이 맞지 않아요.',
       errGeneric: '문제가 생겼어요.', errNameExists: '이미 있는 이름이에요.', errForbidden: '관리자만 할 수 있어요.', errLastAdmin: '마지막 관리자는 차단하거나 삭제할 수 없어요.', errCannotDeleteSelf: '본인 계정은 삭제할 수 없어요.', errCannotBlockSelf: '본인 계정은 퇴사 처리할 수 없어요.',
       parseNoFormat: "'품목 - 수량' 형식으로 읽지 못했어요", parseNoQty: '수량을 읽지 못했어요', parseNoItem: '품목을 찾지 못했어요',
-      tabManual: '매뉴얼', tabRecipe: '레시피',
+      tabManual: '매뉴얼', tabRecipe: '레시피', tabChecklist: '체크리스트',
       manualAll: '전체', manualGeneral: 'General', manualKitchen: 'Kitchen', manualBarista: 'Barista', manualCashier: 'Cashier',
       manualSearch: '매뉴얼 검색', recipeSearch: '레시피 검색', recipeBarista: '☕ 바리스타', recipeKitchen: '🍳 주방',
       addManual: '새 매뉴얼', addRecipe: '새 레시피', docEmpty: '아직 등록된 내용이 없어요.', docNoMatch: '검색 결과가 없어요.',
@@ -1197,6 +1229,11 @@
       fieldInvSupplier: '구매처', fieldInvName: '품목명', fieldInvUnit: '단위',
       fieldInvThreshold: '최소(발주기준) 수량', fieldInvOrderQty: '고정 주문수량', fieldInvTarget: '주간 목표수량',
       fieldInvAliases: '인식 별칭',
+      fieldInvLinkTitle: '원재료 발주 연동 (선택)',
+      fieldInvOrderAsName: '발주 원재료명', fieldInvOrderAsVendor: '발주 업체',
+      fieldInvMinQty: '발주 기준(미만)', fieldInvOrderKg: '추천 발주량(kg)',
+      invLinkHint: '이 완제품 재고가 발주 기준(미만)보다 적으면, 적힌 원재료가 해당 업체 발주 카드에 올라와요. 비워 두면 연동하지 않아요.',
+      invOrderAsNamePh: '예: 원재료명', invOrderAsVendorPh: '업체 선택 또는 새 업체명 입력',
       invSupplierPh: '구매처 선택 또는 새 구매처 입력', invNamePh: '예: Choco Powder', invUnitPh: '예: 개, 팩, 박스, kg',
       invAliasesPh: '예: choco, choc powder',
       invSaved: '품목 정보를 저장했어요', invAdded: '품목을 추가했어요', invDeleted: '품목을 삭제했어요',
@@ -1204,6 +1241,7 @@
       invSetupToast: '재고 관리 DB 설정(SQL)이 필요해요',
       errInvPart: '파트를 선택해 주세요.', errInvName: '품목명을 입력해 주세요.', errInvSupplier: '구매처를 입력해 주세요.',
       errInvUnit: '단위가 너무 길어요.', errInvThreshold: '올바른 최소 수량을 입력해 주세요.', errInvOrderQty: '올바른 고정 주문수량을 입력해 주세요.', errInvTarget: '올바른 주간 목표수량을 입력해 주세요.', errInvAliases: '별칭이 너무 길어요.',
+      errInvOrderAsName: '발주 원재료명이 너무 길어요.', errInvOrderAsVendor: '발주 업체명이 너무 길어요.', errInvOrderKg: '올바른 추천 발주량(kg)을 입력해 주세요.',
       syncTitle: '시트 동기화 / 이력', syncBadge: '시트 동기화', syncBadgeTitle: '시트 동기화', syncSetupTitle: '시트 동기화 DB 설정(SQL)이 필요해요',
       syncLast: '마지막', syncNone: '아직 동기화 기록이 없어요', syncStatusOk: '성공', syncStatusNoChange: '변경 없음', syncStatusBlocked: '차단', syncStatusError: '오류',
       syncStatusPending: '동기화 요청됨', syncIssueCount: '문제 {n}건', syncSetupNeeded: '시트 동기화 DB 설정(SQL)이 필요해요',
@@ -1377,6 +1415,8 @@
     catalogCat: 'all',
     catalogQuery: '',
     catalogOpen: {},
+    sortMode: 'az',
+    dc: null,
     staffSub: 'active',
     staffPos: 'all',
     modal: null,
@@ -1434,6 +1474,29 @@
   }
   function supText(str) {
     return String(str == null ? '' : str);
+  }
+  /* v33: 재고 · 발주 기본 정렬 A–Z (대소문자 무관) + 정렬 토글 (A–Z → 기본 순 → 부족 순) · localStorage 기억 */
+  var SORT_MODES = ['az', 'default', 'need'];
+  var SORT_KEY = 'cafe_luke_sort_mode';
+  function sortModeLoad() {
+    try { var v = localStorage.getItem(SORT_KEY); return SORT_MODES.indexOf(v) !== -1 ? v : 'az'; } catch (e) { return 'az'; }
+  }
+  function sortModeSave(v) { try { localStorage.setItem(SORT_KEY, v); } catch (e) {} }
+  function sortMode() { return SORT_MODES.indexOf(S.sortMode) !== -1 ? S.sortMode : 'az'; }
+  function cmpAlphabet(a, b) {
+    var x = String(a == null ? '' : a).trim().toLowerCase();
+    var y = String(b == null ? '' : b).trim().toLowerCase();
+    if (x === y) return 0;
+    try { var r = x.localeCompare(y); if (r) return r; } catch (e) {}
+    return x < y ? -1 : 1;
+  }
+  function sortModeLabel(m) {
+    return m === 'default' ? t('sortDefault') : (m === 'need' ? t('sortNeed') : t('sortAz'));
+  }
+  function sortBtnHtml() {
+    var m = sortMode();
+    return '<button type="button" class="sort-btn" data-action="cycleSortMode" aria-label="' + esc(t('sortLabel') + ': ' + sortModeLabel(m)) + '">' +
+      '<span class="sort-ic" aria-hidden="true">⇅</span><span class="sort-lbl">' + esc(sortModeLabel(m)) + '</span></button>';
   }
   /* 한국 배송(온라인) 구매처 판별 — DB 구매처의 where/where_note 또는 is_korea 필드로만 판단한다 (이름/id 하드코딩 없음) */
   function isKoreaSupplier(s) {
@@ -1736,7 +1799,11 @@
         p_threshold: item.threshold == null ? null : item.threshold,
         p_order_qty: item.order_qty == null ? null : item.order_qty,
         p_target: item.target == null ? null : item.target,
-        p_aliases: Array.isArray(item.aliases) ? item.aliases : []
+        p_aliases: Array.isArray(item.aliases) ? item.aliases : [],
+        /* v33: 완제품 → 원재료 발주 연동 (선택) — 기존 SQL 호환을 위해 항상 빈 문자열 기본값으로 보냄 */
+        p_order_as_name: item.order_as_name == null ? '' : item.order_as_name,
+        p_order_as_vendor: item.order_as_vendor == null ? '' : item.order_as_vendor,
+        p_order_unit: item.order_unit == null ? '' : item.order_unit
       });
     },
     deleteInventoryItem: function (token, id) { return rpc('delete_inventory_item', { p_token: token, p_id: id }); },
@@ -1797,7 +1864,9 @@
   function demoStateFromQty(it, qty) {
     if (qty == null) return 'unknown';
     if (qty <= 0) return 'zero';
-    if (qty <= (Number(it.threshold) || 0)) return 'low';
+    var thr = Number(it.threshold) || 0;
+    /* v33: 완제품 → 원재료 연동 품목(order_as_name 있음)은 기준 "미만" — 기준 5면 4 이하일 때 부족 */
+    if (isLinkedItem(it) ? (qty < thr) : (qty <= thr)) return 'low';
     return 'ok';
   }
   /* v16: 데모 DB 구매처 목록 — 새 구매처를 추가·저장할 수 있게 db.suppliers 로 복사해 둔다 */
@@ -1963,7 +2032,7 @@
           var db = JSON.parse(raw);
           if (db && Array.isArray(db.staff) && Array.isArray(db.items)) {
             /* v16: 관리자가 앱에서 바꾼 품목 정보를 덮어쓰지 않도록, 빠진 필드만 시드에서 채운다 */
-            var ITEM_KEYS = ['part', 'name', 'suppliers', 'threshold', 'order_qty', 'target', 'unit', 'aliases', 'note', 'alt_note', 'urgent_max', 'urgent_text', 'sort_order'];
+            var ITEM_KEYS = ['part', 'name', 'suppliers', 'threshold', 'order_qty', 'target', 'unit', 'aliases', 'note', 'alt_note', 'urgent_max', 'urgent_text', 'sort_order', 'order_as_name', 'order_as_vendor', 'order_unit'];
             db.items.forEach(function (it) {
               var def = DEMO_SEED.items.filter(function (x) { return x.id === it.id; })[0];
               if (!def) return;
@@ -2067,6 +2136,14 @@
               db.next_cashier_seq = 1;
               this.save(db);
             }
+            /* v33: 완제품 → 원재료 발주 연동 컬럼 3개 저장분 보정 (order_as_name · order_as_vendor · order_unit) */
+            var linkChanged = false;
+            db.items.forEach(function (it) {
+              if (typeof it.order_as_name !== 'string') { it.order_as_name = ''; linkChanged = true; }
+              if (typeof it.order_as_vendor !== 'string') { it.order_as_vendor = ''; linkChanged = true; }
+              if (typeof it.order_unit !== 'string') { it.order_unit = ''; linkChanged = true; }
+            });
+            if (linkChanged) this.save(db);
             /* v15: positions 컬럼이 생기기 전 브라우저 저장분 → DEMO_SEED 기준으로 한 번 채워준다 */
             var posChanged = false;
             db.staff.forEach(function (s) {
@@ -2138,6 +2215,9 @@
       id: it.id, part: it.part, name: it.name, suppliers: it.suppliers, threshold: it.threshold,
       order_qty: it.order_qty, target: it.target, unit: it.unit, note: it.note, aliases: it.aliases,
       urgent_max: it.urgent_max, urgent_text: it.urgent_text, alt_note: it.alt_note,
+      order_as_name: it.order_as_name == null ? '' : it.order_as_name,
+      order_as_vendor: it.order_as_vendor == null ? '' : it.order_as_vendor,
+      order_unit: it.order_unit == null ? '' : it.order_unit,
       qty: it.qty, state: it.state, updated_at: it.updated_at, updated_by_name: it.updated_by_name, sort_order: it.sort_order
     };
     if (isAdmin) o.order_price = it.order_price == null ? null : it.order_price;
@@ -2158,7 +2238,7 @@
       if (q == null || q < 0) return { ok: false, error: 'bad_qty' };
       q = Number(q);
       if (q <= 0) st = 'zero';
-      else if (q <= (Number(it.threshold) || 0)) st = 'low';
+      else if (isLinkedItem(it) ? (q < (Number(it.threshold) || 0)) : (q <= (Number(it.threshold) || 0))) st = 'low';
       else st = 'ok';
     }
     it.qty = q; it.state = st; it.updated_at = new Date().toISOString(); it.updated_by_name = me.name;
@@ -2655,6 +2735,13 @@
       var thVal = th.val == null ? 0 : th.val;
       var oq = num(item && item.order_qty); if (!oq.ok) return { ok: false, error: 'bad_order_qty' };
       var tg = num(item && item.target); if (!tg.ok) return { ok: false, error: 'bad_target' };
+      /* v33: 완제품 → 원재료 발주 연동 (선택) — 발주 원재료명 · 발주 업체 · 발주 단위 */
+      var oasName = String(item && item.order_as_name == null ? '' : item.order_as_name).trim();
+      var oasVendor = String(item && item.order_as_vendor == null ? '' : item.order_as_vendor).trim();
+      var oasUnit = String(item && item.order_unit == null ? '' : item.order_unit).trim();
+      if (oasName.length > 80) return { ok: false, error: 'bad_order_as_name' };
+      if (oasVendor.length > 80) return { ok: false, error: 'bad_order_as_vendor' };
+      if (oasUnit.length > 20) return { ok: false, error: 'bad_order_unit' };
       var rawAliases = Array.isArray(item && item.aliases) ? item.aliases : [];
       if (rawAliases.length > 200) return { ok: false, error: 'bad_aliases' };
       var aliases = [];
@@ -2692,6 +2779,7 @@
         var oldSups = Array.isArray(ex.suppliers) ? ex.suppliers : [];
         ex.part = part; ex.name = name; ex.unit = unit || null;
         ex.threshold = thVal; ex.order_qty = oq.val; ex.target = tg.val; ex.aliases = aliases;
+        ex.order_as_name = oasName; ex.order_as_vendor = oasVendor; ex.order_unit = oasUnit;
         /* 첫 구매처 그대로면 대체 구매처 보존, 다른 구매처를 고르면 그 구매처 하나로 교체 (SQL 과 동일) */
         if (!(oldSups.length > 1 && oldSups[0] === sup.id)) ex.suppliers = [sup.id];
         ex.updated_by_name = me.name; ex.updated_at = new Date().toISOString();
@@ -2702,7 +2790,8 @@
         db.items.push({
           id: id, part: part, name: name, suppliers: [sup.id], threshold: thVal, order_qty: oq.val, target: tg.val,
           unit: unit || null, aliases: aliases, note: null, alias_note: null, urgent_max: null, urgent_text: null,
-          alt_note: null, order_price: null, is_active: true, qty: null, state: 'unknown',
+          alt_note: null, order_price: null, order_as_name: oasName, order_as_vendor: oasVendor, order_unit: oasUnit,
+          is_active: true, qty: null, state: 'unknown',
           updated_by_name: me.name, updated_at: new Date().toISOString(), sort_order: imax + 1
         });
       }
@@ -3247,15 +3336,45 @@
     if (it.qty == null) return false;
     var st = it.state || 'unknown';
     if (st === 'zero' || st === 'noback' || st === 'only') return true;
-    if (it.qty <= (Number(it.threshold) || 0)) return true;
+    var thr = Number(it.threshold) || 0;
+    /* v33: 완제품 → 원재료 연동 품목(order_as_name 있음)은 기준 "미만" — 기준 5면 0~4 에서 발주 */
+    if (isLinkedItem(it) ? (Number(it.qty) < thr) : (Number(it.qty) <= thr)) return true;
     if (it.target != null && it.qty < Number(it.target)) return true;
     return false;
   }
-  /* 발주 계산 (v12 확정 규칙 — schema.sql get_app_data.orders 사본과 동일):
+  /* v33: 완제품 → 원재료 발주 연동 — order_as_name(발주 원재료명) 이 있으면 연동 품목 */
+  function isLinkedItem(it) { return !!(it && String(it.order_as_name == null ? '' : it.order_as_name).trim()); }
+  function linkedOrderName(it) { return String(it.order_as_name == null ? '' : it.order_as_name).trim(); }
+  function linkedVendorName(it) { return String(it.order_as_vendor == null ? '' : it.order_as_vendor).trim(); }
+  function normVendorKey(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
+  function rowOrderable(r) { return r.linked ? true : r.recommend >= 1; }
+  /* 연동 품목이 향하는 구매처 — order_as_vendor 이름 일치(같은 파트 우선). 비어 있으면 품목의 첫 구매처. 없으면 null(가상 카드) */
+  function linkedTargetSup(it, suppliers) {
+    var v = normVendorKey(linkedVendorName(it));
+    if (v) {
+      var same = null, other = null;
+      (suppliers || []).forEach(function (s) {
+        if (normVendorKey(supName(s)) !== v) return;
+        if (s.part === it.part && !same) same = s;
+        if (!other) other = s;
+      });
+      return same || other || null;
+    }
+    var ids = it.suppliers || [];
+    for (var i = 0; i < ids.length; i++) {
+      var hit = (suppliers || []).filter(function (s) { return s.part === it.part && s.id === ids[i]; })[0];
+      if (hit) return hit;
+    }
+    return null;
+  }
+  /* 발주 계산 (v12 확정 규칙 + v33 완제품→원재료 연동):
      · target 이 있는 품목(주방 품목 등): 추천 = max(0, target − 현재), no back up 은 현재 0
      · target 이 없는 바리스타 품목:
          - 발주 기준에 걸린 품목(needsOrder)  → 고정 order_qty (최소 주문수량, 예: Ordinary Coffee Bean 9)
-         - 같은 현지 가게의 나머지 품목        → max(0, order_qty − 현재) */
+         - 같은 현지 가게의 나머지 품목        → max(0, order_qty − 현재)
+     · v33 연동 품목(order_as_name): 자기 이름 대신, 부족하면 order_as_vendor 업체 카드에 order_as_name 원재료 1줄로 묶는다
+         - 여러 완제품이 같은 원재료면 1줄 + 사유(source 완제품 이름·수량) 나열
+         - 추천 발주량(order_qty, kg) 미설정이면 kg null → 카드에 "kg 입력 필요", 복사 텍스트엔 (___ kg) */
   function hasTargetOf(it) {
     return it.target != null && it.target !== '' && isFinite(Number(it.target));
   }
@@ -3290,21 +3409,46 @@
     if (oq != null && cur != null) return Math.max(0, oq - cur);
     return 0;
   }
+  function linkedKgOf(sources) {
+    var total = 0, any = false;
+    (sources || []).forEach(function (it) {
+      var q = (it.order_qty != null && it.order_qty !== '' && isFinite(Number(it.order_qty))) ? Number(it.order_qty) : 0;
+      if (q > 0) { total += q; any = true; }
+    });
+    return any ? Math.round(total * 100) / 100 : null;
+  }
   function computeOrders(items, suppliers) {
     var out = [];
-    suppliers.slice().sort(function (a, b) {
+    items = items || []; suppliers = suppliers || [];
+    var supList = suppliers.slice().sort(function (a, b) {
       if (a.part !== b.part) return a.part === 'barista' ? -1 : 1;
       return (a.sort_order || 0) - (b.sort_order || 0);
-    }).forEach(function (sup) {
+    });
+    /* v33: 부족한 연동 품목 — order_as_vendor 이름에 맞는 구매처가 없으면 가상 카드(같은 업체명끼리 1장)로라도 보여준다 */
+    var linkedShort = items.filter(function (it) { return isLinkedItem(it) && needsOrder(it); });
+    var virtualByKey = {}, virtualList = [];
+    linkedShort.forEach(function (it) {
+      if (linkedTargetSup(it, supList)) return;
+      var vname = linkedVendorName(it);
+      var key = it.part + '::' + (normVendorKey(vname) || '_unset');
+      if (virtualByKey[key]) return;
+      virtualByKey[key] = {
+        part: it.part, id: 'linked_' + (normVendorKey(vname).replace(/[^a-z0-9]+/g, '_') || 'vendor'),
+        name: vname, where: null, sort_order: 9999, virtual: true, _vkey: normVendorKey(vname) || '_unset'
+      };
+      virtualList.push(virtualByKey[key]);
+    });
+    supList.concat(virtualList).forEach(function (sup) {
       /* 현지(한국 배송이 아닌) 바리스타 가게는 1품목이라도 발주 기준에 걸리면 같은 가게 전체 품목을 함께 보여준다 */
       var localStore = sup.part === 'barista' && !isKoreaSupplier(sup);
       var pool = items.filter(function (it) {
+        if (isLinkedItem(it)) return false;  /* v33: 연동 품목은 자기 이름 대신 원재료 1줄로 아래에서 합친다 */
         return it.part === sup.part && (it.suppliers || []).indexOf(sup.id) !== -1;
       });
       /* 다른 파트 품목 중 같은 가게(같은 id · group · 이름 토큰)가 맡는 품목은 이 발주 카드에 함께 올린다 (부족할 때만) */
-      if (sup.part === 'barista') {
+      if (sup.part === 'barista' && !sup.virtual) {
         var cross = items.filter(function (it) {
-          if (it.part === sup.part || !needsOrder(it)) return false;
+          if (it.part === sup.part || isLinkedItem(it) || !needsOrder(it)) return false;
           var ids = it.suppliers || [];
           return suppliers.some(function (ks) {
             return ks.part === it.part && ids.indexOf(ks.id) !== -1 && sameStore(ks, sup);
@@ -3323,6 +3467,35 @@
           cross_part: it.part !== sup.part
         };
       });
+      /* v33: 이 구매처로 가는 부족한 연동 완제품 → order_as_name 별로 원재료 1줄로 묶는다 */
+      var srcLinked = linkedShort.filter(function (it) {
+        if (it.part !== sup.part) return false;
+        if (sup.virtual) {
+          if (linkedTargetSup(it, supList)) return false;
+          return (normVendorKey(linkedVendorName(it)) || '_unset') === sup._vkey;
+        }
+        var tgt = linkedTargetSup(it, supList);
+        return !!tgt && tgt.part === sup.part && tgt.id === sup.id;
+      });
+      var groups = {}, gOrder = [];
+      srcLinked.forEach(function (it) {
+        var nm = linkedOrderName(it);
+        var gk = nm.toLowerCase();
+        if (!groups[gk]) { groups[gk] = { name: nm, src: [] }; gOrder.push(gk); }
+        groups[gk].src.push(it);
+      });
+      gOrder.forEach(function (gk) {
+        var g = groups[gk];
+        var sources = g.src.map(function (it) { return { item_id: it.id, name: it.name, qty: it.qty, state: it.state }; });
+        var kg = linkedKgOf(g.src);
+        rows.push({
+          item_id: null, part: sup.part, name: g.name, linked: true,
+          unit: (g.src[0] && g.src[0].order_unit) ? g.src[0].order_unit : 'kg',
+          kg: kg, sources: sources,
+          reason: sources.map(function (x) { return x.name + ' ' + orderNum(x.qty); }).join(' · '),
+          short: true, rest: false, recommend: kg == null ? 0 : kg, cross_part: false
+        });
+      });
       var shortRows = rows.filter(function (r) { return r.short; });
       if (!shortRows.length) return;
       var list = localStore ? rows : shortRows;
@@ -3332,8 +3505,9 @@
         return String(a.name).localeCompare(String(b.name));
       });
       out.push({
-        part: sup.part, supplier_id: sup.id, supplier_name: supName(sup), items: list,
-        order_count: list.filter(function (r) { return r.recommend >= 1; }).length
+        part: sup.part, supplier_id: sup.id, supplier_name: sup.virtual ? (sup.name || t('orderVendorUnset')) : supName(sup),
+        items: list,
+        order_count: list.filter(rowOrderable).length
       });
     });
     return out;
@@ -3666,6 +3840,9 @@
     S.staffSub = 'active';
     S.staffPos = 'all';
     S.modal = null;
+    /* v33: 재고·발주 정렬 모드(기본 A–Z · localStorage 기억) · Daily Checklist 페이지 상태 초기화 */
+    S.sortMode = sortModeLoad();
+    S.dc = null;
     initWeekSelection();
     S.payWeek = S.weekStart || 'all';
   }
@@ -3967,6 +4144,9 @@
       case 'bad_order_qty': return t('errInvOrderQty');
       case 'bad_target': return t('errInvTarget');
       case 'bad_aliases': return t('errInvAliases');
+      case 'bad_order_as_name': return t('errInvOrderAsName');
+      case 'bad_order_as_vendor': return t('errInvOrderAsVendor');
+      case 'bad_order_unit': return t('errInvOrderKg');
       case 'bad_color': return t('errCalColor');
       case 'bad_date': return t('errCalDate');
       case 'bad_memo': return t('errCalMemo');
@@ -4615,6 +4795,12 @@
       order_qty: it && it.order_qty != null ? String(it.order_qty) : '',
       target: it && it.target != null ? String(it.target) : '',
       aliases: it && Array.isArray(it.aliases) ? it.aliases.join(', ') : '',
+      /* v33: 원재료 발주 연동 (선택) — 발주 원재료명 · 발주 업체 · 발주 기준(미만) · 추천 발주량(kg) */
+      order_as_name: it ? String(it.order_as_name || '') : '',
+      order_as_vendor: it ? String(it.order_as_vendor || '') : '',
+      order_unit: it ? String(it.order_unit || '') : '',
+      min_qty: it && it.threshold != null ? String(it.threshold) : '',
+      order_kg: it && it.order_qty != null ? String(it.order_qty) : '',
       busy: false
     };
     renderModal();
@@ -4630,6 +4816,10 @@
     m.order_qty = val('inv-order-qty');
     m.target = val('inv-target');
     m.aliases = val('inv-aliases');
+    m.order_as_name = val('inv-order-as-name');
+    m.order_as_vendor = val('inv-order-as-vendor');
+    m.min_qty = val('inv-min-qty');
+    m.order_kg = val('inv-order-kg');
   }
   function applyLocalInventorySave(d) {
     S.data.suppliers = S.data.suppliers || [];
@@ -4647,6 +4837,7 @@
       it.part = d.part; it.name = d.name; it.unit = d.unit;
       it.threshold = d.threshold; it.order_qty = d.order_qty; it.target = d.target;
       it.aliases = d.aliases.slice();
+      it.order_as_name = d.order_as_name || ''; it.order_as_vendor = d.order_as_vendor || ''; it.order_unit = d.order_unit || '';
       /* 첫 구매처 그대로면 대체 구매처 보존, 다른 구매처를 고르면 그 구매처 하나로 교체 (SQL 과 동일) */
       if (!(prevSups.length > 1 && prevSups[0] === d.supplier_id)) it.suppliers = [d.supplier_id];
       it.updated_at = now; it.updated_by_name = S.me.name;
@@ -4656,6 +4847,7 @@
         id: d.id, part: d.part, name: d.name, suppliers: [d.supplier_id],
         threshold: d.threshold, order_qty: d.order_qty, target: d.target, unit: d.unit,
         note: null, aliases: d.aliases.slice(), urgent_max: null, urgent_text: null, alt_note: null,
+        order_as_name: d.order_as_name || '', order_as_vendor: d.order_as_vendor || '', order_unit: d.order_unit || '',
         qty: null, state: 'unknown', updated_at: now, updated_by_name: S.me.name,
         sort_order: maxSort + 1, order_price: null
       });
@@ -4670,6 +4862,7 @@
     var part = m.part === 'kitchen' ? 'kitchen' : 'barista';
     var supEl = $('inv-supplier'), nameEl = $('inv-name'), unitEl = $('inv-unit'), thEl = $('inv-threshold');
     var oqEl = $('inv-order-qty'), tgEl = $('inv-target'), alEl = $('inv-aliases'), btn = $('m-submit');
+    var oanEl = $('inv-order-as-name'), oavEl = $('inv-order-as-vendor'), mqEl = $('inv-min-qty'), kgEl = $('inv-order-kg');
     var supplierName = supEl ? String(supEl.value || '').trim() : '';
     var name = nameEl ? String(nameEl.value || '').trim() : '';
     var unit = unitEl ? String(unitEl.value || '').trim() : '';
@@ -4677,24 +4870,39 @@
     var oq = parseInvNumber(oqEl ? oqEl.value : '');
     var tg = parseInvNumber(tgEl ? tgEl.value : '');
     var al = parseInvAliases(alEl ? alEl.value : '');
+    /* v33: 원재료 발주 연동 (선택) — 발주 원재료명이 있으면 연동 품목: 기준은 "미만"(< threshold)으로 해석 */
+    var oan = oanEl ? String(oanEl.value || '').trim() : '';
+    var oav = oavEl ? String(oavEl.value || '').trim() : '';
+    var linked = !!oan;
+    var mqRaw = mqEl ? String(mqEl.value || '').trim() : '';
+    var mq = (linked && mqRaw !== '') ? parseInvNumber(mqRaw) : th;
+    var kg = parseInvNumber(kgEl ? kgEl.value : '');
+    var oqEff = linked ? kg : oq;
     modalFail('');
     if (!name || name.length > 120) return modalFail(t('errInvName'));
     if (!supplierName || supplierName.length > 80) return modalFail(t('errInvSupplier'));
     if (unit.length > 20) return modalFail(t('errInvUnit'));
-    if (!th.ok) return modalFail(t('errInvThreshold'));
-    if (!oq.ok) return modalFail(t('errInvOrderQty'));
+    if (oan.length > 80) return modalFail(t('errInvOrderAsName'));
+    if (oav.length > 80) return modalFail(t('errInvOrderAsVendor'));
+    if (!mq.ok) return modalFail(t('errInvThreshold'));
+    if (!oqEff.ok) return modalFail(linked ? t('errInvOrderKg') : t('errInvOrderQty'));
     if (!tg.ok) return modalFail(t('errInvTarget'));
     if (!al.ok) return modalFail(t('errInvAliases'));
     m.busy = true;
     if (btn) btn.disabled = true;
     var isNew = !m.id;
-    var payload = { id: m.id || null, part: part, supplier_name: supplierName, name: name, unit: unit || null, threshold: th.val == null ? 0 : th.val, order_qty: oq.val, target: tg.val, aliases: al.list };
+    var thVal = mq.val == null ? 0 : mq.val;
+    var payload = {
+      id: m.id || null, part: part, supplier_name: supplierName, name: name, unit: unit || null,
+      threshold: thVal, order_qty: oqEff.val, target: tg.val, aliases: al.list,
+      order_as_name: linked ? oan : '', order_as_vendor: linked ? oav : '', order_unit: linked ? 'kg' : ''
+    };
     api.upsertInventoryItem(S.token, payload).then(function (res) {
       if (!res || res.ok !== true) {
         m.busy = false; if (btn) btn.disabled = false;
         return modalFail(errorText(res && res.error));
       }
-      applyLocalInventorySave({ isNew: isNew, id: res.id, supplier_id: res.supplier_id, part: part, supplier_name: supplierName, name: name, unit: unit || null, threshold: payload.threshold, order_qty: oq.val, target: tg.val, aliases: al.list });
+      applyLocalInventorySave({ isNew: isNew, id: res.id, supplier_id: res.supplier_id, part: part, supplier_name: supplierName, name: name, unit: unit || null, threshold: payload.threshold, order_qty: payload.order_qty, target: tg.val, aliases: al.list, order_as_name: payload.order_as_name, order_as_vendor: payload.order_as_vendor, order_unit: payload.order_unit });
       S.modal = null; renderModal(); render();
       toast(isNew ? t('invAdded') : t('invSaved'));
     }).catch(function (e) {
@@ -5494,9 +5702,8 @@
       : (S.me.role === 'staff'
         ? '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>'
         : '');
-    /* v32: 캐셔 직원 전용 Daily Checklist 버튼 — 스케줄 화면 맨 위(홈) 찾기 쉬운 위치 · 관리자 화면엔 절대 두지 않는다 */
-    var cashierBar = dailyChecklistBarHtml();
-    var schedToolbar = cashierBar + '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
+    /* v33: 스케줄 상단 검정 Daily Checklist 버튼 카드 제거 → 캐셔 직원은 하단 Checklist 탭(전용 페이지)에서 연다 */
+    var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
 
     /* v28: 월간 달력 — 주간 선택 칩 · 요일 스트립 대신 월별 달력 화면만 렌더 */
     if (S.scheduleMode === 'month' && canMonth) {
@@ -5543,7 +5750,10 @@
     var unit = it.unit || '';
     var bits = [];
     if (it.target != null) bits.push((ko ? '목표 ' : 'Target ') + it.target + unit);
-    if (Number(it.threshold) > 0) bits.push(ko ? ('기준 ' + it.threshold + ' 이하') : ('≤ ' + it.threshold + (unit ? ' ' + unit : '')));
+    /* v33: 연동 품목은 기준 "미만"(<) — 기준 5면 4 이하일 때 발주 */
+    if (Number(it.threshold) > 0) bits.push(isLinkedItem(it)
+      ? (ko ? ('기준 ' + it.threshold + ' 미만') : ('< ' + it.threshold + (unit ? ' ' + unit : '')))
+      : (ko ? ('기준 ' + it.threshold + ' 이하') : ('≤ ' + it.threshold + (unit ? ' ' + unit : ''))));
     else if (it.target == null) bits.push(ko ? '0이면 발주' : 'Order at 0');
     return bits.join(' · ');
   }
@@ -5556,6 +5766,7 @@
     var qtyVal = it.qty == null ? '' : String(it.qty);
     var bits = [];
     if (it.alt_note) bits.push(esc(supText(it.alt_note)));
+    if (isLinkedItem(it) && it.order_as_name) bits.push(esc((S.lang === 'ko' ? '원재료 발주 → ' : 'Order as → ') + String(it.order_as_name).trim() + (it.order_as_vendor ? ' · ' + String(it.order_as_vendor).trim() : '')));
     if (it.urgent_text && it.qty != null && it.qty <= Number(it.urgent_max)) bits.push('<b class="warn-text">' + esc(supText(it.urgent_text)) + '</b>');
     if (it.updated_by_name) bits.push(esc(t('by')) + ' ' + esc(it.updated_by_name));
     /* v24: 헷더 행 = 품목명(왼쪽) · ✏️ 수정(오른쪽 끝 = 수량 스테퍼 오른쪽 끝선과 정렬) / 아래 행 = 상태·메모·퀵칩 + 스테퍼
@@ -5587,8 +5798,18 @@
     var mayEdit = canEditNow();
     var itemsAll = S.data.items || [];
     var part = S.stockPart;
+    var mode = sortMode();
     var items = itemsAll.filter(function (i) { return i.part === part; });
-    var sups = (S.data.suppliers || []).filter(function (s) { return s.part === part; }).sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
+    var sups = (S.data.suppliers || []).filter(function (s) { return s.part === part; });
+    /* v33: 기본 A–Z 정렬 — 업체 카드 · 카드 안 품목 모두 (대소문자 무관). 정렬 버튼으로 A–Z → 기본 순 → 부족 순 */
+    if (mode === 'az') {
+      sups = sups.slice().sort(function (a, b) { return cmpAlphabet(supName(a), supName(b)) || ((Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)); });
+    } else if (mode === 'need') {
+      var supShortN = function (id) { return items.filter(function (it) { return (it.suppliers || []).indexOf(id) !== -1 && needsOrder(it); }).length; };
+      sups = sups.slice().sort(function (a, b) { return (supShortN(b.id) - supShortN(a.id)) || cmpAlphabet(supName(a), supName(b)); });
+    } else {
+      sups = sups.slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
+    }
     var nBarista = itemsAll.filter(function (i) { return i.part === 'barista'; }).length;
     var nKitchen = itemsAll.filter(function (i) { return i.part === 'kitchen'; }).length;
     var counts = { total: items.length, reported: 0, out: 0, low: 0, only: 0 };
@@ -5601,6 +5822,8 @@
     var cards = sups.map(function (sup) {
       var rows = items.filter(function (it) { return (it.suppliers || []).indexOf(sup.id) !== -1; });
       if (!rows.length) return '';
+      if (mode === 'az') rows = rows.slice().sort(function (a, b) { return cmpAlphabet(a.name, b.name); });
+      else if (mode === 'need') rows = rows.slice().sort(function (a, b) { return ((needsOrder(b) ? 1 : 0) - (needsOrder(a) ? 1 : 0)) || cmpAlphabet(a.name, b.name); });
       var shorts = rows.filter(needsOrder).length;
       var unknown = rows.filter(function (it) { return it.state === 'unknown'; }).length;
       var open = isSupOpen(part, sup);
@@ -5622,12 +5845,13 @@
         '<button class="' + (part === 'kitchen' ? 'on' : '') + '" data-action="setStockPart" data-part="kitchen">' + esc(t('stockPartKitchen')) + ' <small>' + nKitchen + '</small></button>' +
       '</div>' +
       '<section class="card stock-top">' +
-        '<div class="chips">' +
+        /* v33: 요약 칩 줄(입력됨 · 부족 · 적음 · 백업만) 바로 옆에 정렬 토글 버튼 (기본 A–Z) */
+        '<div class="stock-chips-row"><div class="chips">' +
           '<span class="chip">' + esc(t('reported')) + ' <b>' + counts.reported + '/' + counts.total + '</b></span>' +
           '<span class="chip ' + (counts.out ? 'red' : '') + '">' + esc(t('outLabel')) + ' <b>' + counts.out + '</b></span>' +
           '<span class="chip ' + (counts.low ? 'amber' : '') + '">' + esc(t('lowLabel')) + ' <b>' + counts.low + '</b></span>' +
           '<span class="chip ' + (counts.only ? 'amber' : '') + '">' + esc(t('onlyLabel')) + ' <b>' + counts.only + '</b></span>' +
-        '</div>' +
+        '</div>' + sortBtnHtml() + '</div>' +
         (mayEdit ? '<div class="stock-actions two">' +
           '<button class="btn primary stock-act" data-action="openPaste">📋 ' + esc(t('pasteBtn')) + '</button>' +
           '<button class="btn primary stock-act" data-action="openInventoryForm">＋ ' + esc(t('invAddBtn')) + '</button>' +
@@ -5818,13 +6042,26 @@
     if (it.short && st !== 'ok') bits.push(esc(st === 'zero' ? t('orderNoneLeft') : stateLabel(st)));
     return bits.join(' · ');
   }
-  /* 오른쪽 큰 배지: 추천 ≥ 1 → +N개, 기준 밖 나머지 품목 → 여유, 미입력이면 배지 없음 */
+  /* 오른쪽 큰 배지: 추천 ≥ 1 → +N개, 기준 밖 나머지 품목 → 여유, 미입력이면 배지 없음
+     v33 연동 원재료 줄: kg 있으면 +N kg, 없으면 "kg 입력 필요" */
   function orderBadgeHtml(it) {
+    if (it.linked) {
+      if (it.kg != null && it.kg > 0) return '<span class="order-badge kg">+' + esc(orderNum(it.kg) + ' ' + (it.unit || 'kg')) + '</span>';
+      return '<span class="order-badge need-kg">' + esc(t('orderKgNeeded')) + '</span>';
+    }
     if (it.recommend >= 1) return '<span class="order-badge">+' + esc(orderNum(it.recommend) + (it.unit || t('orderUnit'))) + '</span>';
     if (it.current != null) return '<span class="order-badge rest">' + esc(t('orderEnough')) + '</span>';
     return '';
   }
   function orderRowHtml(it) {
+    if (it.linked) {
+      /* v33: 완제품 → 원재료 연동 줄 — 원재료명 + 사유(부족한 완제품 이름·수량) + kg 배지/입력 필요 */
+      return '<div class="order-row linked">' +
+        '<div class="order-info">' +
+          '<div class="order-name">' + esc(it.name) + '</div>' +
+          '<div class="order-meta order-reason">' + esc(it.reason || '') + '</div>' +
+        '</div>' + orderBadgeHtml(it) + '</div>';
+    }
     var notes = [it.alt_note].map(supText).filter(Boolean).join(' · ');
     var canOrder = it.recommend >= 1;
     return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + '">' +
@@ -5834,9 +6071,14 @@
         (notes ? '<div class="order-note">' + esc(notes) + '</div>' : '') +
       '</div>' + orderBadgeHtml(it) + '</div>';
   }
-  /* 주문 메시지: 추천 수량이 1 이상인 품목만, 영문 고정 템플릿 */
+  /* 주문 메시지: 추천 수량이 1 이상인 품목만, 영문 고정 템플릿
+     v33: 연동 원재료 줄은 `원재료명 (___ kg)` — kg 미설정이면 밑줄로 채워 넣기 편하게 */
   function orderMessageText(o) {
-    var lines = o.items.filter(function (it) { return it.recommend >= 1; }).map(function (it) {
+    var lines = o.items.filter(rowOrderable).map(function (it) {
+      if (it.linked) {
+        var kgTxt = (it.kg != null && it.kg > 0) ? orderNum(it.kg) : '___';
+        return it.name + ' (' + kgTxt + ' kg)';
+      }
       return orderNum(it.recommend) + ' ' + it.name;
     });
     if (!lines.length) return '';
@@ -5863,6 +6105,28 @@
       setTimeout(function () { window.location.href = 'viber://'; }, 250);
     });
   }
+  /* v33: 발주 화면 정렬 — 기본 A–Z (업체 카드 · 카드 안 품목) · 기본 순(기존 short-first) · 부족 순(발주 품목 많은 카드 먼저) */
+  function orderRowCmpDefault(a, b) {
+    if (!!a.cross_part !== !!b.cross_part) return a.cross_part ? 1 : -1;
+    return String(a.name).localeCompare(String(b.name));
+  }
+  function orderRowsForView(rows) {
+    var mode = sortMode();
+    var arr = rows.slice();
+    if (mode === 'az') arr.sort(function (a, b) { return cmpAlphabet(a.name, b.name) || orderRowCmpDefault(a, b); });
+    else arr.sort(orderRowCmpDefault);
+    return arr;
+  }
+  function orderCardsForView(orders, part) {
+    var mode = sortMode();
+    var list = orders.filter(function (o) { return o.part === part; });
+    if (mode === 'az') {
+      list.sort(function (a, b) { return cmpAlphabet(a.supplier_name, b.supplier_name) || cmpAlphabet(a.supplier_id, b.supplier_id); });
+    } else if (mode === 'need') {
+      list.sort(function (a, b) { return (b.order_count - a.order_count) || cmpAlphabet(a.supplier_name, b.supplier_name); });
+    }
+    return list;
+  }
   function ordersListHtml() {
     var items = S.data.items || [];
     var suppliers = S.data.suppliers || [];
@@ -5873,8 +6137,9 @@
         '<h2>' + esc(t('ordersEmptyTitle')) + '</h2><p class="muted small">' + esc(t('ordersEmptyDesc')) + '</p></section>';
     }
     function card(o) {
-      var orderRows = o.items.filter(function (it) { return it.short; });
-      var restRows = o.items.filter(function (it) { return !it.short; });
+      /* v33: 카드 안에서도 알파벳 순(A→Z) 기본 — 부족 줄 · '같은 가게 · 나머지 재고' 줄 각각 정렬 */
+      var orderRows = orderRowsForView(o.items.filter(function (it) { return it.short; }));
+      var restRows = orderRowsForView(o.items.filter(function (it) { return !it.short; }));
       var canCopy = o.order_count > 0;
       /* v26: '💬 복사 + 바이버 열기' 는 편집 가능한 관리자(role = 'admin')에게만 — 읽기 전용 Admin 은 복사 버튼만 */
       var canViber = canEditNow();
@@ -5890,7 +6155,7 @@
         '</section>';
     }
     function section(part, titleKey) {
-      var list = orders.filter(function (o) { return o.part === part; });
+      var list = orderCardsForView(orders, part);
       var body = list.length ? list.map(card).join('') : '<div class="card empty-box"><p class="muted small">' + esc(t('ordersEmptyDesc')) + '</p></div>';
       return '<h3 class="sect-title">' + esc(t(titleKey)) + '</h3>' + body;
     }
@@ -6015,7 +6280,8 @@
       '<button class="' + (S.ordersSeg === 'catalog' ? 'on' : '') + '" data-action="setOrdersSeg" data-seg="catalog">' + esc(t('ordersSegCatalog')) + '</button>' +
     '</div>';
     if (S.ordersSeg === 'catalog') return seg + viewCatalog();
-    return seg + ordersListHtml();
+    /* v33: 발주 탭 상단 정렬 토글 (재고 탭과 같은 설정 공유 · 기본 A–Z) */
+    return seg + '<div class="orders-tools">' + sortBtnHtml() + '</div>' + ordersListHtml();
   }
 
   /* ---------------------------------------------------------------- view: staff */
@@ -6427,6 +6693,23 @@
       '</div>' +
       '<div class="field"><span>' + esc(t('fieldInvAliases')) + '</span>' +
         '<input id="inv-aliases" type="text" autocomplete="off" maxlength="500" placeholder="' + esc(t('invAliasesPh')) + '" value="' + esc(m.aliases || '') + '"></div>' +
+      /* v33: 원재료 발주 연동 (선택) — 완제품 재고가 발주 기준(미만)보다 적으면 적힌 원재료를 업체 발주 카드에 올린다 */
+      '<div class="inv-link-sec">' +
+        '<div class="inv-link-title">' + esc(t('fieldInvLinkTitle')) + '</div>' +
+        '<p class="inv-link-hint">' + esc(t('invLinkHint')) + '</p>' +
+        '<div class="form-row">' +
+          '<div class="field"><span>' + esc(t('fieldInvOrderAsName')) + '</span>' +
+            '<input id="inv-order-as-name" type="text" autocomplete="off" maxlength="80" placeholder="' + esc(t('invOrderAsNamePh')) + '" value="' + esc(m.order_as_name || '') + '"></div>' +
+          '<div class="field"><span>' + esc(t('fieldInvOrderAsVendor')) + '</span>' +
+            '<input id="inv-order-as-vendor" type="text" list="sup-dl" autocomplete="off" maxlength="80" placeholder="' + esc(t('invOrderAsVendorPh')) + '" value="' + esc(m.order_as_vendor || '') + '"></div>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><span>' + esc(t('fieldInvMinQty')) + '</span>' +
+            '<input id="inv-min-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="5" value="' + esc(m.min_qty == null ? '' : m.min_qty) + '"></div>' +
+          '<div class="field"><span>' + esc(t('fieldInvOrderKg')) + '</span>' +
+            '<input id="inv-order-kg" type="number" inputmode="decimal" min="0" step="any" placeholder="–" value="' + esc(m.order_kg == null ? '' : m.order_kg) + '"></div>' +
+        '</div>' +
+      '</div>' +
       '<div class="m-error" id="m-error"></div>' +
       '<div class="modal-actions">' +
         (isEdit ? '<button type="button" class="btn danger-ghost" data-action="askDeleteInventory" data-id="' + esc(m.id) + '">' + esc(t('deleteBtn')) + '</button>' : '') +
@@ -6470,7 +6753,6 @@
     else if (m.type === 'bell') inner = bellModalHtml(m);
     else if (m.type === 'annNew') inner = annNewModalHtml(m);
     else if (m.type === 'confirmAnnDelete') inner = confirmAnnDeleteHtml(m);
-    else if (m.type === 'dailyChecklist') inner = dailyChecklistModalHtml(m);
     else if (m.type === 'cashierReportView') inner = cashierReportDetailHtml(m);
     else if (m.type === 'reqNew') inner = reqNewModalHtml(m);
     else if (m.type === 'calCats') inner = calCatFormModalHtml(m);
@@ -7466,16 +7748,7 @@
     }).catch(function () {});
   }
 
-  /* ----- v32 📋 Daily Checklist (캐셔 직원 전용 입력 모달 · 직원 화면 영어 고정) ----- */
-  function dailyChecklistBarHtml() {
-    if (!isCashierStaff(S.me)) return '';
-    var infos = myTodayCashierSlots();
-    var bits = infos.map(function (x) { return cashierSlotLabel(x.shift_slot) + ' ' + manilaHHMM(x.submitted_at); });
-    return '<section class="card dc-bar">' +
-      '<button type="button" class="btn primary block dc-open-btn" data-action="openDailyChecklist">' + esc(t('dcTitle')) + '</button>' +
-      (bits.length ? '<div class="dc-bar-sub">' + esc(t('dcTodaySubmitted') + ' · ' + bits.join(' · ')) + '</div>' : '') +
-      '</section>';
-  }
+  /* ----- v32/v33 📋 Daily Checklist (캐셔 직원 전용 · 하단 Checklist 탭 전용 페이지 · 직원 화면 영어 고정) ----- */
   function dcState(m) {
     if (!m.slots) m.slots = {};
     if (!m.slots[m.slot]) m.slots[m.slot] = { base: {}, carry: {}, note: '' };
@@ -7513,15 +7786,29 @@
     for (var i = 0; i < items.length; i++) out.push({ label: items[i].label, done: !!st.base[i] });
     return out;
   }
-  function dailyChecklistModalHtml(m) {
+  /* v33: 모달이 아니라 Checklist 탭 전용 페이지의 상태 (S.dc) — 탭에 새로 들어올 때마다 마닐라 현재 시각 기본 탭으로 시작 */
+  function dcPageState() {
+    if (!S.dc) {
+      var sl = manilaDefaultSlot();
+      var slots = {};
+      CASHIER_SLOTS.forEach(function (x) { slots[x] = { base: {}, carry: {}, note: '' }; });
+      S.dc = { slot: sl, slots: slots, duty: String((S.me && S.me.name) || ''), confirm: false, busy: false, error: '' };
+    }
+    return S.dc;
+  }
+  function viewChecklist() {
+    if (!isCashierStaff(S.me)) return '';
+    return dailyChecklistPageHtml(dcPageState());
+  }
+  /* v33: 4탭 바(Morning|Afternoon|Evening|Night)는 100% 풀폭 4등분 · Staff on duty 입력칸은 별도 한 줄(100%) */
+  function dailyChecklistPageHtml(m) {
     var slot = CASHIER_SLOTS.indexOf(m.slot) !== -1 ? m.slot : manilaDefaultSlot();
     m.slot = slot;
     var st = dcState(m);
     var items = dcSlotItems(slot);
     var carr = dcCarryItemsFor(slot);
     var info = myTodaySlotInfo(slot);
-    var head = '<div class="sheet-head"><h2>📋 ' + esc(t('dcOpenTitle')) + '</h2>' +
-      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    var head = '<div class="sheet-head dc-page-head"><h2>📋 ' + esc(t('dcOpenTitle')) + '</h2></div>';
     var tabs = '<div class="seg sm dc-tabs" role="tablist">' + CASHIER_SLOTS.map(function (s) {
       var done = !!myTodaySlotInfo(s);
       return '<button type="button" class="' + (slot === s ? 'on' : '') + (done ? ' done' : '') + '" data-action="dcSetSlot" data-slot="' + s + '">' +
@@ -7561,47 +7848,45 @@
       html += '<div class="modal-actions dc-actions"><button type="button" class="btn ghost" data-action="dcBack"' + (m.busy ? ' disabled' : '') + '>' + esc(t('dcBack')) + '</button>' +
         '<button type="button" class="btn primary dc-submit" id="dc-submit" data-action="dcConfirmSubmit"' + (m.busy ? ' disabled' : '') + '>' + esc(m.busy ? '…' : t('dcConfirmSubmit')) + '</button></div>';
     } else {
-      html += '<div class="modal-actions dc-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button>' +
-        '<button type="button" class="btn primary dc-submit" id="dc-submit" data-action="dcAskSubmit">' + esc(t('dcSubmit')) + '</button></div>';
+      html += '<div class="modal-actions dc-actions"><button type="button" class="btn primary block dc-submit" id="dc-submit" data-action="dcAskSubmit">' + esc(t('dcSubmit')) + '</button></div>';
     }
-    return html;
+    return '<section class="card dc-page">' + html + '</section>';
   }
+  /* v33: openDailyChecklist 는 하단 Checklist 탭으로 이동하는 리다이렉트 (캐셔 직원만) */
   function openDailyChecklist(slot) {
     if (!isCashierStaff(S.me)) return;
-    var sl = CASHIER_SLOTS.indexOf(slot) !== -1 ? slot : manilaDefaultSlot();
-    var slots = {};
-    CASHIER_SLOTS.forEach(function (x) { slots[x] = { base: {}, carry: {}, note: '' }; });
-    S.modal = { type: 'dailyChecklist', slot: sl, slots: slots, duty: String(S.me.name || ''), confirm: false, busy: false, error: '' };
-    renderModal();
+    if (slot != null && CASHIER_SLOTS.indexOf(slot) !== -1) dcPageState().slot = slot;
+    S.tab = 'checklist';
+    render();
   }
   function dcAskSubmit() {
-    var m = S.modal; if (!m || m.type !== 'dailyChecklist' || m.busy) return;
+    var m = S.dc; if (!m || m.busy) return;
     m.confirm = true; m.error = '';
-    renderModal();
+    render();
   }
   function dcBack() {
-    var m = S.modal; if (!m || m.type !== 'dailyChecklist' || m.busy) return;
+    var m = S.dc; if (!m || m.busy) return;
     m.confirm = false; m.error = '';
-    renderModal();
+    render();
   }
   function dcSubmitReport() {
-    var m = S.modal; if (!m || m.type !== 'dailyChecklist' || m.busy) return;
+    var m = S.dc; if (!m || m.busy) return;
     if (!m.confirm) { dcAskSubmit(); return; }
-    if (!isCashierStaff(S.me)) { m.error = t('dcErrForbidden'); renderModal(); modalFail(t('dcErrForbidden')); return; }
+    if (!isCashierStaff(S.me)) { m.error = t('dcErrForbidden'); render(); modalFail(t('dcErrForbidden')); return; }
     var duty = String(m.duty == null ? '' : m.duty).trim();
-    if (duty.length > 80) { m.error = t('dcErrDuty'); m.confirm = false; renderModal(); modalFail(t('dcErrDuty')); return; }
+    if (duty.length > 80) { m.error = t('dcErrDuty'); m.confirm = false; render(); modalFail(t('dcErrDuty')); return; }
     var note = String(dcState(m).note || '').trim();
-    if (note.length > 1000) { m.error = t('dcErrNote'); m.confirm = false; renderModal(); modalFail(t('dcErrNote')); return; }
+    if (note.length > 1000) { m.error = t('dcErrNote'); m.confirm = false; render(); modalFail(t('dcErrNote')); return; }
     var slot = m.slot;
     var items = dcBuildItems(m);
     m.busy = true; m.error = '';
-    renderModal();
+    render();
     Promise.resolve().then(function () {
       return api.submitCashierReport(S.token, slot, items, note, null, duty);
     }).then(function (res) {
-      if (!S.modal || S.modal.type !== 'dailyChecklist') return;
+      if (!S.dc || S.tab !== 'checklist') return;
       if (res && res.ok) {
-        S.modal.busy = false; S.modal.confirm = false; S.modal.error = '';
+        S.dc.busy = false; S.dc.confirm = false; S.dc.error = '';
         var info = {
           shift_slot: slot, submitted_at: (res && res.created_at) || new Date().toISOString(),
           checked_count: (res && res.checked_count != null) ? res.checked_count : items.filter(function (x) { return x.done; }).length,
@@ -7612,23 +7897,23 @@
         arr.push(info);
         if (S.data) S.data.my_today_cashier_slots = arr;
         toast(tfmt('dcSubmittedToast', { slot: cashierSlotLabel(slot) }));
-        render(); renderModal();
+        render();
         return refreshDataQuiet();
       }
       if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
-      S.modal.busy = false; S.modal.confirm = false;
+      S.dc.busy = false; S.dc.confirm = false;
       var em;
       if (res && res.error === 'forbidden') em = t('dcErrForbidden');
       else if (res && res.error === 'bad_note') em = t('dcErrNote');
       else if (res && res.error === 'bad_staff_on_duty') em = t('dcErrDuty');
       else em = errorText(res && res.error) || t('errGeneric');
-      S.modal.error = em; renderModal(); modalFail(em);
+      S.dc.error = em; render(); modalFail(em);
     }).catch(function (err) {
-      if (!S.modal || S.modal.type !== 'dailyChecklist') return;
+      if (!S.dc || S.tab !== 'checklist') return;
       if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
-      S.modal.busy = false; S.modal.confirm = false;
+      S.dc.busy = false; S.dc.confirm = false;
       var msg = isMissingFnError(err && err.message) ? t('dcErrMissing') : t('errGeneric');
-      S.modal.error = msg; renderModal(); modalFail(msg);
+      S.dc.error = msg; render(); modalFail(msg);
     });
   }
 
@@ -8062,6 +8347,8 @@
   /* ---------------------------------------------------------------- shell render */
   /* v29: 하단 탭 아이콘 = 기량님 손그림 커스텀 아이콘(assets/icons/*.png, CSS mask 착색) */
   var TABS_STAFF = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe']];
+  /* v33: 캐셔 직원(role staff + is_cashier) 전용 5탭 — 3번째 자리 Checklist (Schedule · Inventory · Checklist · Manual · Recipe) */
+  var TABS_STAFF_CASHIER = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['checklist', 'checklist', 'tabChecklist'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe']];
   var TABS_ADMIN = [['schedule', 'schedule', 'tabSchedule'], ['payroll', 'payroll', 'tabPayroll'], ['stock', 'inventory', 'tabStock'], ['orders', 'orders', 'tabOrders'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe'], ['staff', 'staff', 'tabStaff']];
   /* v29: 시트 동기화 버튼 아이콘 — 손그림 아이콘과 같은 둥글고 도톰한 블랙 실루엣 원형 화살표 인라인 SVG */
   var SYNC_ICON_SVG = '<svg class="sync-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -8081,18 +8368,30 @@
         '</button>' +
       '</div></header>';
   }
+  /* v33: 캐셔 전용 Checklist 탭 아이콘 — v29 손그림 화풍의 메모장(둥근 모서리 + 가로 줄 3개 + 우측 위 연필) 인라인 SVG
+     색은 v29 하단 탭 규칙 그대로 CSS(.ic-svg #6B7280 · .tab.on .ic-svg #F97316) */
+  var CHECKLIST_TAB_SVG = '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<rect x="3.4" y="4.4" width="13.2" height="17" rx="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
+    '<rect x="7.3" y="2.1" width="5.6" height="3.8" rx="1.9" fill="currentColor"/>' +
+    '<path d="M7 10.2h4.8M7 13.5h4.4M7 16.8h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<path d="M16.2 8.8l4.6-4.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M14.6 9.6l2 2-2.9 1 .9-3Z" fill="currentColor"/></svg>';
   function tabbarHtml(tabs) {
     return '<nav class="tabbar' + (tabs.length > 5 ? ' many' : '') + '" aria-label="Main">' + tabs.map(function (x) {
       var on = S.tab === x[0];
       var lb = t(x[2]);
+      var icm = x[1] === 'checklist'
+        ? '<span class="ic tab-ic-svg" aria-hidden="true">' + CHECKLIST_TAB_SVG + '</span>'
+        : '<span class="ic icm icm-' + x[1] + '" aria-hidden="true"></span>';
       /* v24: 하단 탭은 아이콘만 표시 — 라벨은 aria-label·title 로 접근성만 유지 (.lb 는 CSS 로 숨김) */
       return '<button class="tab ' + (on ? 'on' : '') + '" data-action="setTab" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '" aria-label="' + esc(lb) + '" title="' + esc(lb) + '">' +
-        '<span class="ic icm icm-' + x[1] + '" aria-hidden="true"></span><span class="lb">' + esc(lb) + '</span></button>';
+        icm + '<span class="lb">' + esc(lb) + '</span></button>';
     }).join('') + '</nav>';
   }
   function appHtml() {
     var isAdmin = isAdminView();
-    var tabs = isAdmin ? TABS_ADMIN : TABS_STAFF;
+    /* v33: 캐셔 직원(role staff + is_cashier)만 5번째 Checklist 탭 — 관리자 · admin_readonly · 비캐셔 직원은 기존 탭 그대로 */
+    var tabs = isAdmin ? TABS_ADMIN : (isCashierStaff(S.me) ? TABS_STAFF_CASHIER : TABS_STAFF);
     if (!tabs.some(function (x) { return x[0] === S.tab; })) S.tab = 'schedule';
     var view = '';
     try {
@@ -8102,6 +8401,7 @@
       else if (S.tab === 'orders') view = isAdmin ? viewOrders() : viewSchedule();
       else if (S.tab === 'manual') view = viewManual();
       else if (S.tab === 'recipe') view = viewRecipe();
+      else if (S.tab === 'checklist') view = isCashierStaff(S.me) ? viewChecklist() : viewSchedule();
       else if (S.tab === 'staff') view = isAdmin ? viewStaff() : viewSchedule();
     } catch (err) {
       view = '<div class="card empty-box"><p class="muted small">' + esc(String(err && err.message || err)) + '</p></div>';
@@ -8155,7 +8455,15 @@
       case 'pinBack': loginChangeId(); break;
       case 'pinDigit': loginDigit(el.getAttribute('data-digit')); break;
       case 'pinDel': loginDel(); break;
-      case 'setTab': S.tab = el.getAttribute('data-tab'); render(); window.scrollTo(0, 0); break;
+      case 'setTab': {
+        var nt = el.getAttribute('data-tab');
+        if (nt === 'checklist') {
+          /* v33: Checklist 는 캐셔 직원 전용 탭 — 아니면 무시, 탭에 새로 들어올 때 페이지 상태 새로 시작 */
+          if (!isCashierStaff(S.me)) nt = 'schedule';
+          else if (S.tab !== 'checklist') S.dc = null;
+        }
+        S.tab = nt; render(); window.scrollTo(0, 0); break;
+      }
       case 'setWeek': {
         S.weekStart = el.getAttribute('data-week');
         var w = weekByStart(S.weekStart);
@@ -8177,6 +8485,13 @@
       }
       case 'logout': doLogout(); break;
       case 'setStockPart': S.stockPart = el.getAttribute('data-part'); render(); break;
+      /* v33: 재고 · 발주 정렬 토글 (A–Z 기본 → 기본 순 → 부족 순) — localStorage 기억 */
+      case 'cycleSortMode': {
+        var smi = SORT_MODES.indexOf(sortMode());
+        S.sortMode = SORT_MODES[(smi + 1) % SORT_MODES.length];
+        sortModeSave(S.sortMode);
+        render(); break;
+      }
       case 'toggleSup': {
         var part = el.getAttribute('data-part'), supId = el.getAttribute('data-sup');
         var sup = (S.data.suppliers || []).filter(function (s) { return s.part === part && s.id === supId; })[0];
@@ -8325,41 +8640,42 @@
       }
       /* v32: 캐셔 일일 체크리스트 — 직원 입력(캐셔만) · 관리자 전용 보고 카드/상세 */
       case 'openDailyChecklist': openDailyChecklist(); break;
+      case 'dcClose': if (S.tab === 'checklist') { S.tab = 'schedule'; render(); window.scrollTo(0, 0); } break;
       case 'dcSetSlot': {
-        if (!S.modal || S.modal.type !== 'dailyChecklist' || S.modal.busy) break;
+        if (!S.dc || S.dc.busy) break;
         var dcs = el.getAttribute('data-slot');
         if (CASHIER_SLOTS.indexOf(dcs) === -1) break;
-        S.modal.slot = dcs; S.modal.confirm = false; S.modal.error = '';
-        renderModal();
+        S.dc.slot = dcs; S.dc.confirm = false; S.dc.error = '';
+        render();
         break;
       }
       case 'dcToggleBase': {
-        if (!S.modal || S.modal.type !== 'dailyChecklist' || S.modal.busy) break;
+        if (!S.dc || S.dc.busy) break;
         var dbi = Number(el.getAttribute('data-idx'));
         if (!(dbi >= 0)) break;
-        var dbs = dcState(S.modal);
+        var dbs = dcState(S.dc);
         dbs.base[dbi] = !dbs.base[dbi];
-        S.modal.confirm = false; S.modal.error = '';
-        renderModal();
+        S.dc.confirm = false; S.dc.error = '';
+        render();
         break;
       }
       case 'dcToggleCarry': {
-        if (!S.modal || S.modal.type !== 'dailyChecklist' || S.modal.busy) break;
+        if (!S.dc || S.dc.busy) break;
         var dci = Number(el.getAttribute('data-idx'));
         if (!(dci >= 0)) break;
-        var dcs2 = dcState(S.modal);
+        var dcs2 = dcState(S.dc);
         dcs2.carry[dci] = !dcs2.carry[dci];
-        S.modal.confirm = false; S.modal.error = '';
-        renderModal();
+        S.dc.confirm = false; S.dc.error = '';
+        render();
         break;
       }
       case 'dcCheckAll': {
-        if (!S.modal || S.modal.type !== 'dailyChecklist' || S.modal.busy) break;
-        var dall = dcAllBaseChecked(S.modal);
-        var dcst = dcState(S.modal), dlen = dcSlotItems(S.modal.slot).length;
+        if (!S.dc || S.dc.busy) break;
+        var dall = dcAllBaseChecked(S.dc);
+        var dcst = dcState(S.dc), dlen = dcSlotItems(S.dc.slot).length;
         for (var di = 0; di < dlen; di++) dcst.base[di] = !dall;
-        S.modal.confirm = false; S.modal.error = '';
-        renderModal();
+        S.dc.confirm = false; S.dc.error = '';
+        render();
         break;
       }
       case 'dcAskSubmit': dcAskSubmit(); break;
@@ -8463,6 +8779,14 @@
   }
   function onInput(e) {
     var tg = e.target;
+    if (tg.id === 'inv-threshold' || tg.id === 'inv-min-qty') {
+      /* v33: 재고 수정 모달 — 최소(발주기준) 수량 ↔ 발주 기준(미만) 은 같은 값(threshold)이므로 입력을 동기화 */
+      var invTwin = $(tg.id === 'inv-threshold' ? 'inv-min-qty' : 'inv-threshold');
+      if (invTwin) invTwin.value = tg.value;
+    } else if (tg.id === 'inv-order-qty' || tg.id === 'inv-order-kg') {
+      var invTwin2 = $(tg.id === 'inv-order-qty' ? 'inv-order-kg' : 'inv-order-qty');
+      if (invTwin2) invTwin2.value = tg.value;
+    }
     if (tg.matches && tg.matches('[data-qty-input]')) {
       var it = findItem(tg.getAttribute('data-id')); if (!it) return;
       var raw = tg.value.trim();
@@ -8505,11 +8829,11 @@
         if (af === 'title' || af === 'body') S.modal[af] = tg.value;
       }
     } else if (tg.matches && tg.matches('[data-dc-field]')) {
-      /* v32: Daily Checklist 모달 — 담당자 이름 · 특이사항 입력 중에는 다시 그리지 않고 값만 갱신 (포커스 유지) */
-      if (S.modal && S.modal.type === 'dailyChecklist') {
+      /* v32/v33: Daily Checklist 페이지 — 담당자 이름 · 특이사항 입력 중에는 다시 그리지 않고 값만 갱신 (포커스 유지) */
+      if (S.dc && S.tab === 'checklist') {
         var df = tg.getAttribute('data-dc-field');
-        if (df === 'staff') S.modal.duty = tg.value;
-        else if (df === 'notes') dcState(S.modal).note = tg.value;
+        if (df === 'staff') S.dc.duty = tg.value;
+        else if (df === 'notes') dcState(S.dc).note = tg.value;
       }
     }
   }
