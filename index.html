@@ -641,6 +641,60 @@
   .pay-cover.minus { background: #FDECEC; color: #C81E1E; }
   .pay-totalh { font-size: 12px; font-weight: 800; color: #111; white-space: nowrap; }
 
+  /* ---------- v28 admin monthly calendar (관리자 전용 월간 달력 · 카테고리 · 일정) ---------- */
+  .sched-toolbar .mode-seg.three { width: 186px; }
+  .cal-nav { display: flex; align-items: center; gap: 6px; padding: 2px 2px 0; }
+  .cal-month { flex: 1; text-align: center; font-size: 16px; font-weight: 800; letter-spacing: -.01em; min-width: 0; }
+  .cal-arrow { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: #222; display: inline-grid; place-items: center; font-size: 12px; cursor: pointer; flex: 0 0 auto; padding: 0; }
+  .cal-arrow:active { background: #F1F1F3; }
+  .cal-today-btn { flex: 0 0 auto; min-height: 36px; }
+  .cal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cal-actions .btn { min-height: 38px; font-size: 13px; min-width: 0; white-space: nowrap; }
+  .cal-cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+  .cal-cats::-webkit-scrollbar { display: none; }
+  .cal-cats .fchip { display: inline-flex; align-items: center; gap: 5px; }
+  .cal-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; display: inline-block; }
+  .cal-card { padding: 10px 10px 12px; }
+  .cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
+  .cal-dow span { text-align: center; font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; padding: 2px 0; }
+  .cal-dow span.sun { color: #C81E1E; }
+  .cal-dow span.sat { color: #1D4ED8; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .cal-cell { position: relative; border: 1px solid var(--line); background: #fff; border-radius: 10px; min-height: 58px; padding: 4px 3px 3px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; cursor: pointer; overflow: hidden; min-width: 0; text-align: left; font: inherit; color: inherit; }
+  .cal-cell.out { background: #FAFAFB; opacity: .55; }
+  .cal-cell.sel { border-color: #111; box-shadow: inset 0 0 0 1.5px #111; }
+  .cal-cell.today .cal-num { background: var(--orange); color: #fff; }
+  .cal-num { align-self: flex-start; font-size: 11px; font-weight: 800; color: #222; min-width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 999px; padding: 0 3px; }
+  .cal-mini { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 8.5px; font-weight: 800; color: #333; line-height: 1.2; white-space: nowrap; }
+  .cal-mini i { width: 5px; height: 5px; border-radius: 50%; flex: 0 0 auto; display: inline-block; }
+  .cal-mini em { font-style: normal; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .cal-more { font-size: 8.5px; font-weight: 800; color: #8A8F96; line-height: 1.1; }
+  .cal-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .cal-day-head h2 { margin: 0; font-size: 15px; font-weight: 800; }
+  .cal-ev-list { display: flex; flex-direction: column; gap: 6px; }
+  .cal-ev-card { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 13px; padding: 9px 10px; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; color: inherit; font: inherit; }
+  button.cal-ev-card:active { background: #FAFAFB; }
+  div.cal-ev-card { cursor: default; }
+  .cal-ev-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; margin-top: 4px; }
+  .cal-ev-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cal-ev-title { font-size: 13.5px; font-weight: 800; color: #111; line-height: 1.3; overflow-wrap: anywhere; }
+  .cal-ev-memo { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cal-ev-cat { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; background: #F1F1F3; color: #444; white-space: nowrap; max-width: 38%; overflow: hidden; text-overflow: ellipsis; }
+  .cal-empty { margin: 4px 2px 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; text-align: center; line-height: 1.5; }
+  .cal-empty-add { display: flex; justify-content: center; }
+  .cal-cat-list { display: flex; flex-direction: column; gap: 6px; }
+  .cal-cat-row { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 12px; padding: 8px 10px; }
+  .cal-cat-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; color: #111; overflow-wrap: anywhere; }
+  .cal-cat-btn { border: 0; background: #fff; border-radius: 9px; min-height: 32px; padding: 0 9px; font-size: 11.5px; font-weight: 800; color: #333; cursor: pointer; box-shadow: 0 1px 2px rgba(17, 17, 17, .06); flex: 0 0 auto; }
+  .cal-cat-btn.del { color: #C2410C; background: #FFF3F0; }
+  .cal-cat-sect { font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--muted); margin: 4px 2px 0; }
+  .cal-palette { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0; }
+  .cal-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; box-shadow: inset 0 0 0 2px #fff; }
+  .cal-swatch.on { border-color: #111; box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #111; }
+  .cal-ev-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cal-ev-cats .fchip { display: inline-flex; align-items: center; gap: 5px; }
+  .cal-setup { border: 1px solid #FDE3B0; background: #FFFBF0; border-radius: 13px; padding: 10px 11px; font-size: 12px; font-weight: 700; color: #78350F; line-height: 1.45; }
+
   @media (min-width: 600px) {
     body { padding: 0; }
     #root { box-shadow: 0 0 0 1px var(--line); }
@@ -869,7 +923,25 @@
       coverConfirmSummary: 'coverer +{h}h / requester −{h}h',
       cmpTitle: 'Before / after comparison', cmpOpen: 'Open 07:00', cmpClose: 'Close 06:00', cmpGap: 'GAP', cmpHourly: 'Staff by hour', cmpSame: 'Same',
       cmpHoursPay: 'Total hours & pay', cmpTotal: 'Total', cmpShiftGone: 'The two shifts in this request are no longer in the schedule.',
-      coverCol: 'Cover (+/-)', payCopyCover: 'cover'
+      coverCol: 'Cover (+/-)', payCopyCover: 'cover',
+      /* v28: 관리자 전용 월간 달력 */
+      viewMonth: 'Month', calPrev: 'Previous month', calNext: 'Next month', calTodayBtn: 'Today',
+      calAddCat: '+ Category', calAddEvent: '+ Add event', calAll: 'All', calNoEvents: 'No events on this day.',
+      calEventCount: '{n}', calCatManage: 'Categories', calCatNone: 'No category',
+      calCatNewTitle: 'New category', calCatEditTitle: 'Edit category', calCatName: 'Name', calCatNamePh: 'e.g. Delivery, Event',
+      calCatColor: 'Color', calCatAddBtn: 'Add category', calCatSaveBtn: 'Save', calCatEditBtn: 'Edit', calCatCancelEdit: 'Cancel edit',
+      calCatAdded: 'Category added', calCatSaved: 'Category saved', calCatDeleted: 'Category deleted',
+      calCatDeleteTitle: 'Delete “{name}”?', calCatDeleteDesc: 'Events in this category stay, without a category.',
+      calEventNewTitle: 'Add event', calEventEditTitle: 'Edit event', calEventDate: 'Date', calEventCategory: 'Category',
+      calEventTitle: 'Title', calEventTitlePh: 'e.g. Delivery at 2 PM', calEventMemo: 'Memo (optional)', calEventMemoPh: 'Notes, details…',
+      calEventAdded: 'Event added', calEventSaved: 'Event saved', calEventDeleted: 'Event deleted',
+      calEventDeleteTitle: 'Delete “{name}”?', calEventDeleteDesc: 'This removes the event from the calendar right away.',
+      calDowMon: 'Mon', calDowTue: 'Tue', calDowWed: 'Wed', calDowThu: 'Thu', calDowFri: 'Fri', calDowSat: 'Sat', calDowSun: 'Sun',
+      errCalName: 'Please enter a category name (30 characters max).', errCalColor: 'Pick a color.',
+      errCalDate: 'Please enter a date.', errCalTitle: 'Please enter a title.', errCalMemo: 'Memo is too long.',
+      errCalCategory: 'Pick a valid category.',
+      calSetupToast: 'Calendar DB setup (SQL) is needed',
+      calSetupDesc: 'Run the Cafe Luke v28 SQL file once in the Supabase SQL Editor and the monthly calendar will work. Every other screen keeps working normally.'
     },
     ko: {
       appName: 'Cafe Luke', loginSub: '카페 루크', loginPick: '이름 선택', loginPin: 'PIN 입력',
@@ -1055,7 +1127,25 @@
       coverConfirmSummary: '커버자 +{h}h / 신청자 −{h}h',
       cmpTitle: '변경 전 / 후 비교', cmpOpen: '오픈 07:00', cmpClose: '마감 06:00', cmpGap: '공백', cmpHourly: '시간대별 근무 인원', cmpSame: '동일',
       cmpHoursPay: '총 근무시간 · 급여', cmpTotal: '합계', cmpShiftGone: '이 요청의 두 근무가 지금 스케줄에 없어요.',
-      coverCol: '커버 조정 (Cover +/-)', payCopyCover: '커버'
+      coverCol: '커버 조정 (Cover +/-)', payCopyCover: '커버',
+      /* v28: 관리자 전용 월간 달력 */
+      viewMonth: '월간', calPrev: '이전 달', calNext: '다음 달', calTodayBtn: '오늘',
+      calAddCat: '+ 카테고리', calAddEvent: '+ 일정 추가', calAll: '전체', calNoEvents: '이 날 등록된 일정이 없어요',
+      calEventCount: '{n}건', calCatManage: '카테고리 관리', calCatNone: '카테고리 없음',
+      calCatNewTitle: '새 카테고리', calCatEditTitle: '카테고리 수정', calCatName: '이름', calCatNamePh: '예: 배달, 행사',
+      calCatColor: '색상', calCatAddBtn: '카테고리 추가', calCatSaveBtn: '저장', calCatEditBtn: '수정', calCatCancelEdit: '수정 취소',
+      calCatAdded: '카테고리를 추가했어요', calCatSaved: '카테고리를 저장했어요', calCatDeleted: '카테고리를 삭제했어요',
+      calCatDeleteTitle: '“{name}” 카테고리를 삭제할까요?', calCatDeleteDesc: '이 카테고리의 일정은 카테고리 없이 그대로 남아요.',
+      calEventNewTitle: '일정 추가', calEventEditTitle: '일정 수정', calEventDate: '날짜', calEventCategory: '카테고리',
+      calEventTitle: '제목', calEventTitlePh: '예: 오후 2시 배달', calEventMemo: '메모 (선택)', calEventMemoPh: '메모, 상세 내용…',
+      calEventAdded: '일정을 추가했어요', calEventSaved: '일정을 저장했어요', calEventDeleted: '일정을 삭제했어요',
+      calEventDeleteTitle: '“{name}” 일정을 삭제할까요?', calEventDeleteDesc: '달력에서 이 일정을 바로 지워요.',
+      calDowMon: '월', calDowTue: '화', calDowWed: '수', calDowThu: '목', calDowFri: '금', calDowSat: '토', calDowSun: '일',
+      errCalName: '카테고리 이름을 입력해 주세요 (30자 이하).', errCalColor: '색상을 선택해 주세요.',
+      errCalDate: '날짜를 입력해 주세요.', errCalTitle: '제목을 입력해 주세요.', errCalMemo: '메모가 너무 길어요.',
+      errCalCategory: '올바른 카테고리를 선택해 주세요.',
+      calSetupToast: '달력 DB 설정(SQL)이 필요해요',
+      calSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v28 SQL 파일을 한 번 실행하면 월간 달력을 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.'
     }
   };
   function t(key) {
@@ -1083,6 +1173,9 @@
     stockPart: 'barista',
     stockOpen: {},
     scheduleMode: 'day',
+    calMonth: '',
+    calDay: '',
+    calCat: 'all',
     payWeek: 'all',
     docQuery: { manual: '', recipe: '' },
     manualCat: 'general',
@@ -1393,6 +1486,19 @@
       });
     },
     deleteInventoryItem: function (token, id) { return rpc('delete_inventory_item', { p_token: token, p_id: id }); },
+    /* v28: 관리자 전용 월간 달력 — 카테고리 · 일정 (admin 전용) */
+    upsertCalendarCategory: function (token, cat) {
+      return rpc('upsert_calendar_category', { p_token: token, p_id: cat.id || null, p_name: cat.name, p_color: cat.color });
+    },
+    deleteCalendarCategory: function (token, id) { return rpc('delete_calendar_category', { p_token: token, p_id: id }); },
+    upsertCalendarEvent: function (token, ev) {
+      return rpc('upsert_calendar_event', {
+        p_token: token, p_id: ev.id || null, p_event_date: ev.event_date,
+        p_category_id: ev.category_id == null || ev.category_id === '' ? null : ev.category_id,
+        p_title: ev.title, p_memo: ev.memo == null ? '' : ev.memo
+      });
+    },
+    deleteCalendarEvent: function (token, id) { return rpc('delete_calendar_event', { p_token: token, p_id: id }); },
     getScheduleSyncAdmin: function (token, weekStart) { return rpc('get_schedule_sync_admin', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     requestScheduleSync: function (token, weekStart) { return rpc('request_schedule_sync', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     restoreScheduleVersion: function (token, versionId) { return rpc('restore_schedule_version', { p_token: token, p_version_id: versionId == null ? null : Number(versionId) }); },
@@ -1433,6 +1539,12 @@
   function demoSeedSuppliers() {
     return (DEMO_SEED.suppliers || []).map(function (s) {
       return { part: s.part, id: s.id, name: s.name, group: s.group == null ? null : s.group, where: s.where == null ? null : s.where, sort_order: s.sort_order };
+    });
+  }
+  /* v28: 데모 월간 달력 기본 카테고리 3개 (주문/공휴일/직원 특이사항 — 라이브 DB 시드와 같은 이름·색) */
+  function demoSeedCalendarCategories() {
+    return (DEMO_SEED.calendar_categories || []).map(function (c, i) {
+      return { id: c.id || ('calcat_' + (i + 1)), name: c.name, color: c.color || '#F97316', sort_order: c.sort_order == null ? (i + 1) : c.sort_order, created_at: new Date().toISOString() };
     });
   }
   function demoRand(n) {
@@ -1554,6 +1666,9 @@
             updated_by: null, updated_by_name: null, updated_at: null
           };
         }),
+        /* v28: 관리자 전용 월간 달력 저장소 — 기본 카테고리 3개 시드 · 일정 빈 배열(0건) */
+        calendar_categories: demoSeedCalendarCategories(),
+        calendar_events: [],
         shift_requests: [],
         shift_request_reads: {},
         next_shift_request_id: 1
@@ -1654,6 +1769,15 @@
               });
               this.save(db);
             }
+            /* v28: 관리자 전용 월간 달력 저장소 — 기본 카테고리 3개 시드 · 일정 빈 배열 */
+            if (!Array.isArray(db.calendar_categories)) {
+              db.calendar_categories = demoSeedCalendarCategories();
+              this.save(db);
+            }
+            if (!Array.isArray(db.calendar_events)) {
+              db.calendar_events = [];
+              this.save(db);
+            }
             /* v15: positions 컬럼이 생기기 전 브라우저 저장분 → DEMO_SEED 기준으로 한 번 채워준다 */
             var posChanged = false;
             db.staff.forEach(function (s) {
@@ -1703,6 +1827,21 @@
       spec: c.spec == null ? '' : c.spec, price: c.price == null ? '' : c.price, note: c.note == null ? '' : c.note,
       updated_by: c.updated_by == null ? null : c.updated_by, updated_by_name: c.updated_by_name == null ? null : c.updated_by_name,
       updated_at: c.updated_at == null ? null : c.updated_at
+    };
+  }
+  /* v28: 관리자 전용 월간 달력 공개 형태 (SQL get_app_data 반환과 동일) */
+  function calendarPublicCategory(c) {
+    return {
+      id: c.id, name: c.name, color: c.color || '#F97316',
+      sort_order: c.sort_order == null ? 100 : c.sort_order,
+      created_at: c.created_at == null ? null : c.created_at
+    };
+  }
+  function calendarPublicEvent(e) {
+    return {
+      id: e.id, event_date: e.event_date, category_id: e.category_id == null ? null : e.category_id,
+      title: e.title, memo: e.memo == null ? '' : e.memo, created_by: e.created_by == null ? null : e.created_by,
+      created_at: e.created_at == null ? null : e.created_at, updated_at: e.updated_at == null ? null : e.updated_at
     };
   }
   function demoPublicItem(it, isAdmin) {
@@ -1809,6 +1948,17 @@
         items: db.items.filter(function (i) { return i.is_active !== false; }).map(function (i) { return demoPublicItem(i, isAdmin); }),
         docs: (db.docs || []).map(function (d) { return demoPublicDoc(d); })
       };
+      /* v28: 관리자 전용 월간 달력 — admin · admin_readonly 만 실데이터, staff 는 빈 배열 '[]' (SQL get_app_data 와 동일) */
+      out.calendar_categories = isAdmin ? (db.calendar_categories || []).slice().sort(function (a, b) {
+        return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)
+          || String(a.created_at || '').localeCompare(String(b.created_at || ''))
+          || String(a.id || '').localeCompare(String(b.id || ''));
+      }).map(calendarPublicCategory) : [];
+      out.calendar_events = isAdmin ? (db.calendar_events || []).slice().sort(function (a, b) {
+        return String(a.event_date || '').localeCompare(String(b.event_date || ''))
+          || String(a.created_at || '').localeCompare(String(b.created_at || ''))
+          || String(a.id || '').localeCompare(String(b.id || ''));
+      }).map(calendarPublicEvent) : [];
       var myReads = (db.shift_request_reads && db.shift_request_reads[me.id]) || {};
       /* v25: 읽기 전용 관리자(admin_readonly)에게는 스케줄 요청을 내려주지 않는다 (SQL get_app_data 와 동일) */
       out.shift_requests = me.role === 'admin_readonly' ? [] : (db.shift_requests || []).slice().sort(function (a, b) {
@@ -2199,6 +2349,81 @@
       var before = db.items.length;
       db.items = db.items.filter(function (it) { return it.id !== id; });
       if (db.items.length === before) return { ok: false, error: 'not_found' };
+      demo.save(db);
+      return { ok: true, id: id };
+    },
+    /* v28: 관리자 전용 월간 달력 — 카테고리/일정 CRUD (SQL RPC 와 같은 규칙 · admin 전용) */
+    upsertCalendarCategory: function (token, cat) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var name = String(cat && cat.name == null ? '' : cat.name).trim();
+      var color = String(cat && cat.color == null ? '' : cat.color).trim().toUpperCase();
+      var cid = cat && cat.id ? String(cat.id) : null;
+      if (name.length < 1 || name.length > 30) return { ok: false, error: 'bad_name' };
+      if (!/^#[0-9A-F]{6}$/.test(color)) return { ok: false, error: 'bad_color' };
+      db.calendar_categories = db.calendar_categories || [];
+      var dup = db.calendar_categories.some(function (c) { return c.id !== cid && String(c.name || '').trim().toLowerCase() === name.toLowerCase(); });
+      if (dup) return { ok: false, error: 'name_exists' };
+      var out;
+      if (cid) {
+        out = db.calendar_categories.filter(function (c) { return c.id === cid; })[0];
+        if (!out) return { ok: false, error: 'not_found' };
+        out.name = name; out.color = color;
+      } else {
+        var maxSort = db.calendar_categories.reduce(function (m, c) { return Math.max(m, Number(c.sort_order) || 0); }, 0);
+        out = { id: 'calcat_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8), name: name, color: color, sort_order: maxSort + 1, created_at: new Date().toISOString() };
+        db.calendar_categories.push(out);
+      }
+      demo.save(db);
+      return { ok: true, category: calendarPublicCategory(out) };
+    },
+    deleteCalendarCategory: function (token, id) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var list = db.calendar_categories || [];
+      var next = list.filter(function (c) { return c.id !== id; });
+      if (next.length === list.length) return { ok: false, error: 'not_found' };
+      db.calendar_categories = next;
+      (db.calendar_events || []).forEach(function (e) { if (e.category_id === id) e.category_id = null; });
+      demo.save(db);
+      return { ok: true, id: id };
+    },
+    upsertCalendarEvent: function (token, ev) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var eid = ev && ev.id ? String(ev.id) : null;
+      var date = String(ev && ev.event_date == null ? '' : ev.event_date).trim();
+      var catId = ev && ev.category_id != null && String(ev.category_id) !== '' ? String(ev.category_id) : null;
+      var title = String(ev && ev.title == null ? '' : ev.title).trim();
+      var memo = String(ev && ev.memo == null ? '' : ev.memo).trim();
+      if (!calIsoValid(date)) return { ok: false, error: 'bad_date' };
+      if (title.length < 1 || title.length > 120) return { ok: false, error: 'bad_title' };
+      if (memo.length > 1000) return { ok: false, error: 'bad_memo' };
+      if (catId && !(db.calendar_categories || []).some(function (c) { return c.id === catId; })) return { ok: false, error: 'bad_category' };
+      db.calendar_events = db.calendar_events || [];
+      var out;
+      if (eid) {
+        out = db.calendar_events.filter(function (e) { return e.id === eid; })[0];
+        if (!out) return { ok: false, error: 'not_found' };
+        out.event_date = date; out.category_id = catId; out.title = title; out.memo = memo; out.updated_at = new Date().toISOString();
+      } else {
+        out = { id: 'calev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8), event_date: date, category_id: catId, title: title, memo: memo, created_by: me.id, created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+        db.calendar_events.push(out);
+      }
+      demo.save(db);
+      return { ok: true, event: calendarPublicEvent(out) };
+    },
+    deleteCalendarEvent: function (token, id) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var list = db.calendar_events || [];
+      var next = list.filter(function (e) { return e.id !== id; });
+      if (next.length === list.length) return { ok: false, error: 'not_found' };
+      db.calendar_events = next;
       demo.save(db);
       return { ok: true, id: id };
     },
@@ -2929,6 +3154,9 @@
     S.stockPart = 'barista';
     S.stockOpen = {};
     S.scheduleMode = 'day';
+    S.calMonth = '';
+    S.calDay = '';
+    S.calCat = 'all';
     S.docQuery = { manual: '', recipe: '' };
     S.manualCat = 'general';
     S.recipePart = 'barista';
@@ -3239,6 +3467,9 @@
       case 'bad_order_qty': return t('errInvOrderQty');
       case 'bad_target': return t('errInvTarget');
       case 'bad_aliases': return t('errInvAliases');
+      case 'bad_color': return t('errCalColor');
+      case 'bad_date': return t('errCalDate');
+      case 'bad_memo': return t('errCalMemo');
       case 'not_found': return t('errNotFound');
       case 'not_configured': return t('syncSetupToast');
       case 'disabled': return t('syncDisabled');
@@ -4281,6 +4512,411 @@
       '<button type="button" class="btn danger-solid" data-action="doRestore" data-id="' + esc(m.versionId) + '"' + (m.restoring ? ' disabled' : '') + '>' + esc(t('syncRestoreConfirm')) + '</button></div>';
   }
 
+  /* ---------------------------------------------------------------- v28 admin monthly calendar */
+  /* 관리자(admin · admin_readonly) 전용 월간 달력.
+     · admin          : 조회 + 카테고리/일정 추가·수정·삭제
+     · admin_readonly : 조회만 (추가·수정·삭제 버튼 미표시 · 서버 RPC 도 forbidden)
+     · staff          : 월간 토글 자체가 없고 서버 get_app_data 도 빈 배열 '[]' */
+  var CAL_PALETTE = ['#F97316', '#EF4444', '#3B82F6', '#22C55E', '#8B5CF6', '#EC4899', '#EAB308', '#14B8A6', '#64748B', '#111111'];
+  var CAL_MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function calIsoValid(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return false;
+    var p = String(iso).split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && p[2] >= 1 && p[2] <= 31 && d.getDate() === p[2];
+  }
+  function calendarReady() { return !!(S.data && Array.isArray(S.data.calendar_categories) && Array.isArray(S.data.calendar_events)); }
+  function calendarCategories() { return (S.data && Array.isArray(S.data.calendar_categories)) ? S.data.calendar_categories : []; }
+  function calendarEvents() { return (S.data && Array.isArray(S.data.calendar_events)) ? S.data.calendar_events : []; }
+  function calCatById(id) {
+    if (!id) return null;
+    var list = calendarCategories();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function calEventById(id) {
+    var list = calendarEvents();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function calCatColor(id) { var c = calCatById(id); return c && c.color ? c.color : '#9AA0A6'; }
+  function calCatName(id) { var c = calCatById(id); return c ? c.name : t('calCatNone'); }
+  function calMonthKey() { return (S.calMonth && /^\d{4}-\d{2}$/.test(S.calMonth)) ? S.calMonth : todayISO().slice(0, 7); }
+  function calShiftMonth(mk, delta) {
+    var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7)) - 1 + delta;
+    var d = new Date(y, m, 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  }
+  function calDowNames() {
+    return [t('calDowMon'), t('calDowTue'), t('calDowWed'), t('calDowThu'), t('calDowFri'), t('calDowSat'), t('calDowSun')];
+  }
+  function calMonthLabel(mk) {
+    var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7));
+    if (S.lang === 'ko') return y + '년 ' + m + '월';
+    return CAL_MONTHS_EN[m - 1] + ' ' + y;
+  }
+  function calDayLabel(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return String(iso || '');
+    var dow = (new Date(p[0], p[1] - 1, p[2]).getDay() + 6) % 7;
+    if (S.lang === 'ko') return p[1] + '월 ' + p[2] + '일 (' + calDowNames()[dow] + ')';
+    return calDowNames()[dow] + ', ' + CAL_MONTHS_EN[p[1] - 1] + ' ' + p[2];
+  }
+  /* 월간 달력 셀 — 기존 근무표 시작 요일과 같은 월요일(MON~SUN) 시작 */
+  function calMonthCells(mk) {
+    var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7));
+    var first = new Date(y, m - 1, 1);
+    var dow = (first.getDay() + 6) % 7;
+    var daysInMonth = new Date(y, m, 0).getDate();
+    var total = Math.ceil((dow + daysInMonth) / 7) * 7;
+    var today = todayISO(), cells = [];
+    for (var i = 0; i < total; i++) {
+      var dt = new Date(y, m - 1, 1 - dow + i);
+      var iso = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+      cells.push({ iso: iso, day: dt.getDate(), inMonth: dt.getMonth() === m - 1, today: iso === today });
+    }
+    return cells;
+  }
+  function calFilteredEvents() {
+    var cat = S.calCat || 'all';
+    if (cat !== 'all' && !calCatById(cat)) { S.calCat = 'all'; cat = 'all'; }
+    return calendarEvents().filter(function (ev) { return cat === 'all' || ev.category_id === cat; });
+  }
+  function calGoMonth(delta) {
+    S.calMonth = calShiftMonth(calMonthKey(), delta);
+    var today = todayISO();
+    S.calDay = today.slice(0, 7) === S.calMonth ? today : (S.calMonth + '-01');
+    render();
+  }
+  function viewCalendarMonth() {
+    var mk = calMonthKey();
+    S.calMonth = mk;
+    var today = todayISO();
+    if (!S.calDay || !calIsoValid(S.calDay) || S.calDay.slice(0, 7) !== mk) {
+      S.calDay = today.slice(0, 7) === mk ? today : (mk + '-01');
+    }
+    var cats = calendarCategories();
+    var evs = calFilteredEvents();
+    var byDate = {};
+    evs.forEach(function (ev) {
+      if (!ev.event_date) return;
+      (byDate[ev.event_date] = byDate[ev.event_date] || []).push(ev);
+    });
+    var canEdit = canEditNow();
+    var dows = calDowNames();
+    var dowHtml = dows.map(function (d, i) {
+      return '<span class="' + (i === 6 ? 'sun' : (i === 5 ? 'sat' : '')) + '">' + esc(d) + '</span>';
+    }).join('');
+    var cells = calMonthCells(mk).map(function (c) {
+      var list = byDate[c.iso] || [];
+      var cls = 'cal-cell' + (c.inMonth ? '' : ' out') + (c.today ? ' today' : '') + (c.iso === S.calDay ? ' sel' : '');
+      var mini = list.slice(0, 2).map(function (ev) {
+        return '<span class="cal-mini"><i style="background:' + esc(calCatColor(ev.category_id)) + '"></i><em>' + esc(ev.title || '') + '</em></span>';
+      }).join('');
+      var more = list.length > 2 ? '<span class="cal-more">+' + (list.length - 2) + '</span>' : '';
+      return '<button type="button" class="' + cls + '" data-action="calPickDay" data-day="' + esc(c.iso) + '">' +
+        '<span class="cal-num">' + c.day + '</span>' + mini + more + '</button>';
+    }).join('');
+    var dayEvents = byDate[S.calDay] || [];
+    var dayHead = '<div class="cal-day-head"><h2>' + esc(calDayLabel(S.calDay)) + '</h2>' +
+      (dayEvents.length ? '<span class="tt-count">' + esc(tfmt('calEventCount', { n: dayEvents.length })) + '</span>' : '') + '</div>';
+    var evCards = dayEvents.map(function (ev) {
+      var inner = '<span class="cal-ev-dot" style="background:' + esc(calCatColor(ev.category_id)) + '"></span>' +
+        '<span class="cal-ev-main"><span class="cal-ev-title">' + esc(ev.title || '') + '</span>' +
+        (ev.memo ? '<span class="cal-ev-memo">' + esc(ev.memo) + '</span>' : '') + '</span>' +
+        '<span class="cal-ev-cat">' + esc(calCatName(ev.category_id)) + '</span>';
+      return canEdit
+        ? '<button type="button" class="cal-ev-card" data-action="openCalEvent" data-id="' + esc(ev.id) + '">' + inner + '</button>'
+        : '<div class="cal-ev-card">' + inner + '</div>';
+    }).join('');
+    var dayBody;
+    if (evCards) {
+      dayBody = '<div class="cal-ev-list">' + evCards + '</div>';
+    } else {
+      dayBody = '<p class="cal-empty">' + esc(t('calNoEvents')) + '</p>' +
+        (canEdit ? '<div class="cal-empty-add"><button type="button" class="btn primary sm" data-action="openCalEventNew">' + esc(t('calAddEvent')) + '</button></div>' : '');
+    }
+    var filterChips = '<button type="button" class="fchip ' + (S.calCat === 'all' ? 'on' : '') + '" data-action="calPickCat" data-cat="all">' + esc(t('calAll')) + '</button>' +
+      cats.map(function (c) {
+        return '<button type="button" class="fchip ' + (S.calCat === c.id ? 'on' : '') + '" data-action="calPickCat" data-cat="' + esc(c.id) + '">' +
+          '<i class="cal-dot" style="background:' + esc(c.color || '#F97316') + '"></i>' + esc(c.name) + '</button>';
+      }).join('');
+    var actionRow = canEdit
+      ? '<div class="cal-actions">' +
+          '<button type="button" class="btn ghost sm" data-action="openCalCats">' + esc(t('calAddCat')) + '</button>' +
+          '<button type="button" class="btn primary sm" data-action="openCalEventNew">' + esc(t('calAddEvent')) + '</button>' +
+        '</div>'
+      : '';
+    var setup = calendarReady() ? '' : '<div class="cal-setup">' + esc(t('calSetupDesc')) + '</div>';
+    return '<div class="cal-nav">' +
+        '<button type="button" class="cal-arrow" data-action="calPrevMonth" aria-label="' + esc(t('calPrev')) + '">◀</button>' +
+        '<b class="cal-month">' + esc(calMonthLabel(mk)) + '</b>' +
+        '<button type="button" class="cal-arrow" data-action="calNextMonth" aria-label="' + esc(t('calNext')) + '">▶</button>' +
+        '<button type="button" class="btn ghost sm cal-today-btn" data-action="calToday">' + esc(t('calTodayBtn')) + '</button>' +
+      '</div>' +
+      actionRow + setup +
+      '<div class="cal-cats" role="tablist">' + filterChips + '</div>' +
+      '<section class="card cal-card">' +
+        '<div class="cal-dow">' + dowHtml + '</div>' +
+        '<div class="cal-grid">' + cells + '</div>' +
+      '</section>' +
+      '<section class="card cal-day-card">' + dayHead + dayBody + '</section>';
+  }
+  function calCatFormModalHtml(m) {
+    var editing = !!m.editId;
+    var name = m.name != null ? m.name : '';
+    var color = String(m.color || CAL_PALETTE[0]).toUpperCase();
+    var rows = calendarCategories().map(function (c) {
+      return '<div class="cal-cat-row">' +
+        '<span class="cal-dot" style="background:' + esc(c.color || '#F97316') + '"></span>' +
+        '<span class="cal-cat-name">' + esc(c.name) + '</span>' +
+        '<button type="button" class="cal-cat-btn" data-action="calCatEdit" data-id="' + esc(c.id) + '">' + esc(t('calCatEditBtn')) + '</button>' +
+        '<button type="button" class="cal-cat-btn del" data-action="askCalCatDelete" data-id="' + esc(c.id) + '">' + esc(t('deleteBtn')) + '</button>' +
+      '</div>';
+    }).join('');
+    var swatches = CAL_PALETTE.map(function (hex) {
+      var on = String(color).toUpperCase() === hex.toUpperCase();
+      return '<button type="button" class="cal-swatch' + (on ? ' on' : '') + '" data-action="calCatPickColor" data-color="' + hex + '" style="background:' + hex + '" aria-label="' + hex + '"></button>';
+    }).join('');
+    return '<div class="sheet-head"><h2>' + esc(t('calCatManage')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      (calendarReady()
+        ? (rows ? '<div class="cal-cat-list">' + rows + '</div>' : '')
+        : '<div class="cal-setup">' + esc(t('calSetupDesc')) + '</div>') +
+      '<div class="cal-cat-sect">' + esc(editing ? t('calCatEditTitle') : t('calCatNewTitle')) + '</div>' +
+      '<div class="field"><span>' + esc(t('calCatName')) + '</span>' +
+        '<input id="cal-cat-name" type="text" autocomplete="off" maxlength="30" placeholder="' + esc(t('calCatNamePh')) + '" value="' + esc(name) + '"></div>' +
+      '<div class="field"><span>' + esc(t('calCatColor')) + '</span><div class="cal-palette" role="group">' + swatches + '</div></div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions">' +
+        (editing ? '<button type="button" class="btn ghost" data-action="calCatCancelEdit">' + esc(t('calCatCancelEdit')) + '</button>' : '') +
+        '<button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="m-submit" data-action="submitCalCat">' + esc(editing ? t('calCatSaveBtn') : t('calCatAddBtn')) + '</button>' +
+      '</div>';
+  }
+  function calEventFormModalHtml(m) {
+    var editing = !!m.id;
+    var cats = calendarCategories();
+    var selCat = m.category_id == null ? '' : String(m.category_id);
+    var chips = '<button type="button" class="fchip ' + (selCat === '' ? 'on' : '') + '" data-action="calEvPickCat" data-cat="">' + esc(t('calCatNone')) + '</button>' +
+      cats.map(function (c) {
+        return '<button type="button" class="fchip ' + (selCat === c.id ? 'on' : '') + '" data-action="calEvPickCat" data-cat="' + esc(c.id) + '">' +
+          '<i class="cal-dot" style="background:' + esc(c.color || '#F97316') + '"></i>' + esc(c.name) + '</button>';
+      }).join('');
+    return '<div class="sheet-head"><h2>' + esc(editing ? t('calEventEditTitle') : t('calEventNewTitle')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="field"><span>' + esc(t('calEventDate')) + '</span>' +
+        '<input id="cal-ev-date" type="date" value="' + esc(m.event_date || '') + '"></div>' +
+      '<div class="field"><span>' + esc(t('calEventCategory')) + '</span>' +
+        '<div class="cal-ev-cats" role="group">' + chips + '</div></div>' +
+      '<div class="field"><span>' + esc(t('calEventTitle')) + '</span>' +
+        '<input id="cal-ev-title" type="text" autocomplete="off" maxlength="120" placeholder="' + esc(t('calEventTitlePh')) + '" value="' + esc(m.title || '') + '"></div>' +
+      '<div class="field"><span>' + esc(t('calEventMemo')) + '</span>' +
+        '<textarea id="cal-ev-memo" rows="3" maxlength="1000" placeholder="' + esc(t('calEventMemoPh')) + '">' + esc(m.memo || '') + '</textarea></div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions">' +
+        (editing ? '<button type="button" class="btn danger-ghost" data-action="askCalEventDelete" data-id="' + esc(m.id) + '">' + esc(t('deleteBtn')) + '</button>' : '') +
+        '<button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="m-submit" data-action="submitCalEvent">' + esc(t('save')) + '</button></div>';
+  }
+  function confirmCalCatDeleteHtml(m) {
+    return '<div class="confirm-body">' +
+        '<h2>' + esc(tpl(t('calCatDeleteTitle'), m.name || '')) + '</h2>' +
+        '<p>' + esc(t('calCatDeleteDesc')) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn danger-solid" data-action="doCalCatDelete" data-id="' + esc(m.id) + '">' + esc(t('deleteBtn')) + '</button></div>';
+  }
+  function confirmCalEventDeleteHtml(m) {
+    return '<div class="confirm-body">' +
+        '<h2>' + esc(tpl(t('calEventDeleteTitle'), m.name || '')) + '</h2>' +
+        '<p>' + esc(t('calEventDeleteDesc')) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn danger-solid" data-action="doCalEventDelete" data-id="' + esc(m.id) + '">' + esc(t('deleteBtn')) + '</button></div>';
+  }
+  function openCalCatsModal() {
+    if (!canEditNow()) return;
+    if (!calendarReady()) { toast(t('calSetupToast')); return; }
+    S.modal = { type: 'calCats', editId: null, name: '', color: CAL_PALETTE[0], busy: false };
+    renderModal();
+  }
+  function captureCalCatDraft() {
+    if (!S.modal || S.modal.type !== 'calCats') return;
+    var nameEl = $('cal-cat-name');
+    if (nameEl && nameEl.value != null) S.modal.name = String(nameEl.value);
+  }
+  function editCalCat(id) {
+    var c = calCatById(id); if (!c) return;
+    if (!S.modal || S.modal.type !== 'calCats') S.modal = { type: 'calCats', editId: null, name: '', color: CAL_PALETTE[0], busy: false };
+    S.modal.editId = c.id; S.modal.name = String(c.name || ''); S.modal.color = String(c.color || CAL_PALETTE[0]);
+    renderModal();
+  }
+  function upsertLocalCalCat(cat) {
+    if (!cat || !cat.id) return;
+    if (!Array.isArray(S.data.calendar_categories)) S.data.calendar_categories = [];
+    var list = S.data.calendar_categories, idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === cat.id) { idx = i; break; }
+    var merged = {
+      id: cat.id, name: cat.name, color: cat.color || '#F97316',
+      sort_order: cat.sort_order == null ? (idx === -1 ? (list.length + 1) : list[idx].sort_order) : cat.sort_order,
+      created_at: cat.created_at || (idx === -1 ? new Date().toISOString() : list[idx].created_at)
+    };
+    if (idx === -1) list.push(merged); else list[idx] = merged;
+    list.sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)
+        || String(a.created_at || '').localeCompare(String(b.created_at || ''))
+        || String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  }
+  function submitCalCat() {
+    var m = S.modal; if (!m || m.type !== 'calCats' || m.busy) return;
+    var nameEl = $('cal-cat-name');
+    var name = nameEl && nameEl.value != null ? String(nameEl.value).trim() : String(m.name || '').trim();
+    var color = String(m.color || CAL_PALETTE[0]).toUpperCase();
+    modalFail('');
+    if (!name || name.length > 30) return modalFail(t('errCalName'));
+    if (!/^#[0-9A-F]{6}$/.test(color)) return modalFail(t('errCalColor'));
+    m.busy = true;
+    var btn = $('m-submit'); if (btn) btn.disabled = true;
+    var isNew = !m.editId;
+    api.upsertCalendarCategory(S.token, { id: m.editId || null, name: name, color: color }).then(function (res) {
+      if (!res || res.ok !== true) {
+        m.busy = false; if (btn) btn.disabled = false;
+        return modalFail(errorText(res && res.error));
+      }
+      var cat = res.category || { id: m.editId, name: name, color: color };
+      upsertLocalCalCat(cat);
+      S.modal = { type: 'calCats', editId: null, name: '', color: CAL_PALETTE[0], busy: false };
+      renderModal(); render();
+      toast(isNew ? t('calCatAdded') : t('calCatSaved'));
+    }).catch(function (e) {
+      m.busy = false; if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) return modalFail(t('calSetupToast'));
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  function askCalCatDelete(id) {
+    var c = calCatById(id); if (!c) return;
+    S.modal = { type: 'confirmCalCatDelete', id: c.id, name: c.name || '' };
+    renderModal();
+  }
+  function doCalCatDelete(id) {
+    api.deleteCalendarCategory(S.token, id).then(function (res) {
+      if (!res || res.ok !== true) { toast(errorText(res && res.error)); return; }
+      S.data.calendar_categories = calendarCategories().filter(function (c) { return c.id !== id; });
+      (S.data.calendar_events || []).forEach(function (ev) { if (ev.category_id === id) ev.category_id = null; });
+      if (S.calCat === id) S.calCat = 'all';
+      S.modal = { type: 'calCats', editId: null, name: '', color: CAL_PALETTE[0], busy: false };
+      renderModal(); render();
+      toast(t('calCatDeleted'));
+    }).catch(function (e) {
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('calSetupToast')); return; }
+      toast(t('errGeneric'));
+    });
+  }
+  function calDefaultEventDate() {
+    var mk = calMonthKey();
+    if (S.calDay && S.calDay.slice(0, 7) === mk) return S.calDay;
+    var today = todayISO();
+    return today.slice(0, 7) === mk ? today : (mk + '-01');
+  }
+  function openCalEventForm(id) {
+    if (!canEditNow()) return;
+    if (!calendarReady()) { toast(t('calSetupToast')); return; }
+    var ev = id ? calEventById(id) : null;
+    if (id && !ev) return;
+    var cats = calendarCategories();
+    var defCat = (S.calCat !== 'all' && calCatById(S.calCat)) ? S.calCat : (cats[0] ? cats[0].id : null);
+    S.modal = {
+      type: 'calEventForm', id: ev ? ev.id : null,
+      event_date: ev ? String(ev.event_date || '') : calDefaultEventDate(),
+      category_id: ev ? (ev.category_id == null ? null : ev.category_id) : defCat,
+      title: ev ? String(ev.title || '') : '',
+      memo: ev ? String(ev.memo || '') : '',
+      busy: false
+    };
+    renderModal();
+  }
+  function captureCalEventDraft() {
+    if (!S.modal || S.modal.type !== 'calEventForm') return;
+    var dEl = $('cal-ev-date'), tEl = $('cal-ev-title'), mEl = $('cal-ev-memo');
+    if (dEl && dEl.value != null) S.modal.event_date = String(dEl.value);
+    if (tEl && tEl.value != null) S.modal.title = String(tEl.value);
+    if (mEl && mEl.value != null) S.modal.memo = String(mEl.value);
+  }
+  function upsertLocalCalEvent(ev) {
+    if (!ev || !ev.id) return;
+    if (!Array.isArray(S.data.calendar_events)) S.data.calendar_events = [];
+    var list = S.data.calendar_events, idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === ev.id) { idx = i; break; }
+    var merged = {
+      id: ev.id, event_date: ev.event_date, category_id: ev.category_id == null ? null : ev.category_id,
+      title: ev.title, memo: ev.memo == null ? '' : ev.memo, created_by: ev.created_by == null ? null : ev.created_by,
+      created_at: ev.created_at || (idx === -1 ? new Date().toISOString() : list[idx].created_at),
+      updated_at: ev.updated_at || new Date().toISOString()
+    };
+    if (idx === -1) list.push(merged); else list[idx] = merged;
+    list.sort(function (a, b) {
+      return String(a.event_date || '').localeCompare(String(b.event_date || ''))
+        || String(a.created_at || '').localeCompare(String(b.created_at || ''))
+        || String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  }
+  function submitCalEvent() {
+    var m = S.modal; if (!m || m.type !== 'calEventForm' || m.busy) return;
+    var dEl = $('cal-ev-date'), tEl = $('cal-ev-title'), mEl = $('cal-ev-memo');
+    var date = dEl && dEl.value != null ? String(dEl.value).trim() : String(m.event_date || '').trim();
+    var title = tEl && tEl.value != null ? String(tEl.value).trim() : String(m.title || '').trim();
+    var memo = mEl && mEl.value != null ? String(mEl.value).trim() : String(m.memo || '').trim();
+    var catId = m.category_id || null;
+    modalFail('');
+    if (!calIsoValid(date)) return modalFail(t('errCalDate'));
+    if (!title || title.length > 120) return modalFail(t('errCalTitle'));
+    if (memo.length > 1000) return modalFail(t('errCalMemo'));
+    if (catId && !calCatById(catId)) return modalFail(t('errCalCategory'));
+    m.busy = true;
+    var btn = $('m-submit'); if (btn) btn.disabled = true;
+    var isNew = !m.id;
+    api.upsertCalendarEvent(S.token, { id: m.id || null, event_date: date, category_id: catId, title: title, memo: memo }).then(function (res) {
+      if (!res || res.ok !== true) {
+        m.busy = false; if (btn) btn.disabled = false;
+        return modalFail(errorText(res && res.error));
+      }
+      var ev = res.event || { id: m.id, event_date: date, category_id: catId, title: title, memo: memo };
+      upsertLocalCalEvent(ev);
+      S.modal = null; renderModal();
+      if (S.scheduleMode === 'month') {
+        S.calMonth = date.slice(0, 7);
+        S.calDay = date;
+      }
+      render();
+      toast(isNew ? t('calEventAdded') : t('calEventSaved'));
+    }).catch(function (e) {
+      m.busy = false; if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) return modalFail(t('calSetupToast'));
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  function askCalEventDelete(id) {
+    var ev = calEventById(id); if (!ev) return;
+    S.modal = { type: 'confirmCalEventDelete', id: ev.id, name: ev.title || '' };
+    renderModal();
+  }
+  function doCalEventDelete(id) {
+    api.deleteCalendarEvent(S.token, id).then(function (res) {
+      if (!res || res.ok !== true) { toast(errorText(res && res.error)); return; }
+      S.data.calendar_events = calendarEvents().filter(function (ev) { return ev.id !== id; });
+      S.modal = null; renderModal(); render();
+      toast(t('calEventDeleted'));
+    }).catch(function (e) {
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('calSetupToast')); return; }
+      toast(t('errGeneric'));
+    });
+  }
+
   /* ---------------------------------------------------------------- view: schedule */
   function viewSchedule() {
     var weeks = S.data.weeks || [];
@@ -4343,10 +4979,15 @@
       ? '<div class="view-foot"><button class="link-btn" data-action="openPin" data-id="' + esc(S.me.id) + '" data-self="1">' + esc(t('changePin')) + '</button></div>'
       : '';
 
-    var modeSeg = '<div class="seg sm mode-seg" role="tablist">' +
-      '<button class="' + (S.scheduleMode !== 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="day">' + esc(t('viewDay')) + '</button>' +
-      '<button class="' + (S.scheduleMode === 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="week">' + esc(t('viewWeek')) + '</button></div>';
-    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼
+    /* v28: 관리자(admin · admin_readonly)만 '월간' 토글 표시 · staff 는 기존 일간|주간 그대로 */
+    var canMonth = isAdminView();
+    if (S.scheduleMode === 'month' && !canMonth) S.scheduleMode = 'day';
+    var modeSeg = '<div class="seg sm mode-seg' + (canMonth ? ' three' : '') + '" role="tablist">' +
+      '<button class="' + (S.scheduleMode === 'day' ? 'on' : '') + '" data-action="setSchedMode" data-mode="day">' + esc(t('viewDay')) + '</button>' +
+      '<button class="' + (S.scheduleMode === 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="week">' + esc(t('viewWeek')) + '</button>' +
+      (canMonth ? '<button class="' + (S.scheduleMode === 'month' ? 'on' : '') + '" data-action="setSchedMode" data-mode="month">' + esc(t('viewMonth')) + '</button>' : '') +
+      '</div>';
+    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간(관리자는 월간까지) 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼
        v25: 읽기 전용 Admin(admin_readonly)은 오른쪽 버튼 없음 (시트 동기화 버튼 · 알림 경고 숨김) */
     var schedRightBtn = (S.me.role === 'admin')
       ? '<button class="btn ghost sm sched-req-btn" data-action="openSync">' + esc(t('syncBadge')) + '</button>'
@@ -4354,6 +4995,11 @@
         ? '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>'
         : '');
     var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
+
+    /* v28: 월간 달력 — 주간 선택 칩 · 요일 스트립 대신 월별 달력 화면만 렌더 */
+    if (S.scheduleMode === 'month' && canMonth) {
+      return schedToolbar + viewCalendarMonth() + pinLink;
+    }
 
     var zone;
     if (S.scheduleMode === 'week') {
@@ -5321,6 +5967,10 @@
     else if (m.type === 'confirmRestore') inner = confirmRestoreHtml(m);
     else if (m.type === 'bell') inner = bellModalHtml(m);
     else if (m.type === 'reqNew') inner = reqNewModalHtml(m);
+    else if (m.type === 'calCats') inner = calCatFormModalHtml(m);
+    else if (m.type === 'confirmCalCatDelete') inner = confirmCalCatDeleteHtml(m);
+    else if (m.type === 'calEventForm') inner = calEventFormModalHtml(m);
+    else if (m.type === 'confirmCalEventDelete') inner = confirmCalEventDeleteHtml(m);
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
     var sheet = root.querySelector ? root.querySelector('.modal-sheet') : null;
     if (sheet && keepScroll) { try { sheet.scrollTop = keepScroll; } catch (e4) {} }
@@ -5333,6 +5983,12 @@
       /* v13: iOS Safari 에서 모달을 열자마자 날짜 input 에 포커스가 잡혀 달력이 자동으로 뜨지 않도록
          시트 컨테이너(.modal-sheet[tabindex=-1])에만 포커스를 준다. 사용자가 칸을 직접 누를 때만 달력이 열림
          v16: 품목 추가/수정 모달도 열자마자 자동 포커스 없이 시트에만 포커스 */
+      if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e) { try { sheet.focus(); } catch (e2) {} } }
+      if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
+        try { document.activeElement.blur(); } catch (e3) {}
+      }
+    } else if (m.type === 'calEventForm') {
+      /* v28: 일정 모달도 iOS Safari 에서 날짜 input 자동 달력이 뜨지 않도록 시트에만 포커스 */
       if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e) { try { sheet.focus(); } catch (e2) {} } }
       if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
         try { document.activeElement.blur(); } catch (e3) {}
@@ -6444,7 +7100,18 @@
         render(); break;
       }
       case 'setDay': S.dayIso = el.getAttribute('data-day'); render(); break;
-      case 'setSchedMode': S.scheduleMode = el.getAttribute('data-mode') === 'week' ? 'week' : 'day'; render(); break;
+      case 'setSchedMode': {
+        var smode = el.getAttribute('data-mode');
+        if (smode === 'month') {
+          if (!isAdminView()) break;  /* v28: staff 는 월간 불가 (토글도 없음) */
+          S.scheduleMode = 'month';
+          if (!S.calMonth) S.calMonth = todayISO().slice(0, 7);
+          if (!S.calDay) S.calDay = todayISO();
+        } else {
+          S.scheduleMode = smode === 'week' ? 'week' : 'day';
+        }
+        render(); break;
+      }
       case 'logout': doLogout(); break;
       case 'setStockPart': S.stockPart = el.getAttribute('data-part'); render(); break;
       case 'toggleSup': {
@@ -6604,6 +7271,43 @@
       case 'reqSetHours': if (S.modal && S.modal.type === 'reqNew') { S.modal.hours = Number(el.getAttribute('data-h')); renderModal(); } break;
       case 'reqToggleAck': if (S.modal && S.modal.type === 'reqNew') { S.modal.ack = !S.modal.ack; renderModal(); } break;
       case 'submitReqNew': submitReqNew(); break;
+      /* v28: 관리자 전용 월간 달력 — 월 이동 · 날짜/카테고리 선택 · 카테고리/일정 관리 */
+      case 'calPrevMonth': calGoMonth(-1); break;
+      case 'calNextMonth': calGoMonth(1); break;
+      case 'calToday': S.calMonth = todayISO().slice(0, 7); S.calDay = todayISO(); render(); break;
+      case 'calPickDay': {
+        var cday = String(el.getAttribute('data-day') || '');
+        if (!calIsoValid(cday)) break;
+        S.calDay = cday; S.calMonth = cday.slice(0, 7);
+        render(); break;
+      }
+      case 'calPickCat': {
+        var ccat = el.getAttribute('data-cat') || 'all';
+        S.calCat = (ccat !== 'all' && calCatById(ccat)) ? ccat : 'all';
+        render(); break;
+      }
+      case 'openCalCats': openCalCatsModal(); break;
+      case 'calCatEdit': if (!canEditNow()) break; editCalCat(id); break;
+      case 'calCatCancelEdit': if (S.modal && S.modal.type === 'calCats') { S.modal.editId = null; S.modal.name = ''; S.modal.color = CAL_PALETTE[0]; renderModal(); } break;
+      case 'calCatPickColor':
+        if (!S.modal || S.modal.type !== 'calCats' || !canEditNow()) break;
+        captureCalCatDraft();
+        S.modal.color = el.getAttribute('data-color') || CAL_PALETTE[0];
+        renderModal(); break;
+      case 'submitCalCat': submitCalCat(); break;
+      case 'askCalCatDelete': if (!canEditNow()) break; askCalCatDelete(id); break;
+      case 'doCalCatDelete': if (!canEditNow()) break; doCalCatDelete(id); break;
+      case 'openCalEventNew': openCalEventForm(null); break;
+      case 'openCalEvent': if (!canEditNow()) break; openCalEventForm(id); break;
+      case 'calEvPickCat':
+        if (!S.modal || S.modal.type !== 'calEventForm' || !canEditNow()) break;
+        captureCalEventDraft();
+        var evcat = el.getAttribute('data-cat') || '';
+        S.modal.category_id = (evcat && calCatById(evcat)) ? evcat : null;
+        renderModal(); break;
+      case 'submitCalEvent': submitCalEvent(); break;
+      case 'askCalEventDelete': if (!canEditNow()) break; askCalEventDelete(id); break;
+      case 'doCalEventDelete': if (!canEditNow()) break; doCalEventDelete(id); break;
       default: break;
     }
   }
