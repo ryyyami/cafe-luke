@@ -403,6 +403,19 @@
   .staff-pos { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
   .pill.pos { background: #F3F4F6; color: #222; font-weight: 800; font-size: 10.5px; padding: 3px 7px; border: 1px solid #E6E7EB; }
   .pos-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* v40: 포지션 관리 행·모달 */
+  .pos-manage-row { display: flex; justify-content: flex-end; margin: -2px 2px 6px; }
+  .pos-manage-btn { padding: 5px 10px; font-size: 12px; min-height: 0; line-height: 1.25; }
+  .pos-manage-sect { font-size: 12px; font-weight: 800; color: #6B7280; margin: 12px 0 6px; }
+  .pos-manage-list { display: flex; flex-direction: column; gap: 6px; }
+  .pos-manage-item { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: #fff; min-width: 0; }
+  .pos-manage-name { font-size: 14px; font-weight: 800; color: #111; min-width: 0; overflow-wrap: anywhere; }
+  .pos-manage-slug { flex: 1 1 auto; min-width: 0; font-size: 11px; color: #9CA3AF; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pos-manage-del { flex: 0 0 auto; border: 1px solid #FECACA; background: #FEF2F2; color: #B91C1C; border-radius: 9px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .pos-manage-add { display: flex; gap: 6px; align-items: center; }
+  .pos-manage-add input { flex: 1 1 auto; min-width: 0; height: 42px; border: 1px solid #D9DADF; border-radius: 12px; padding: 0 10px; font-size: 15px; font-weight: 600; background: #fff; color: #111; outline: none; -webkit-appearance: none; }
+  .pos-manage-add input:focus { border-color: var(--orange); }
+  .pos-manage-add .btn { flex: 0 0 auto; }
   /* v17: 근무 가능시간 블록표 (7일 × 24시간 = 168칸) — 가능 오렌지(#f26522) / 불가 연회색 */
   .avail-tools { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 5px; }
   .avail-tool { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; color: #444; cursor: pointer; touch-action: manipulation; }
@@ -966,9 +979,16 @@
       fieldHireDate: 'Hire date (optional)', fieldPhone: 'Phone (optional)', fieldNotes: 'Notes (optional)',
       fieldPhonePh: 'e.g. 0917-XXX-XXXX', fieldNotesPh: 'Written notice, reminders, special notes…',
       staffProfileSaved: 'Saved staff info', hrSetupToast: 'Staff info DB setup (SQL) is needed',
-      staffPosAll: 'All', staffPosBarista: 'Barista', staffPosKitchen: 'Kitchen', staffPosCashier: 'Cashier', staffPosCleaning: 'Cleaning',
-      staffPosBadgeBarista: '☕ Barista', staffPosBadgeKitchen: '🍳 Kitchen', staffPosBadgeCashier: '💳 Cashier', staffPosBadgeCleaning: '🧹 Cleaning',
+      staffPosAll: 'All', staffPosBarista: 'Barista', staffPosKitchen: 'Kitchen', staffPosCashier: 'Cashier', staffPosCleaning: 'Cleaning', staffPosBaker: 'Baker',
+      staffPosBadgeBarista: '☕ Barista', staffPosBadgeKitchen: '🍳 Kitchen', staffPosBadgeCashier: '💳 Cashier', staffPosBadgeCleaning: '🧹 Cleaning', staffPosBadgeBaker: '🥐 Baker',
       staffPosLabel: 'Positions', staffPosEmpty: 'No staff with this position.',
+      staffPosManageBtn: 'Manage positions', staffPosManageTitle: 'Manage positions',
+      staffPosListTitle: 'Positions', staffPosNewTitle: 'Add position',
+      staffPosAddPh: 'e.g. Roaster', staffPosAddBtn: 'Add', staffPosDeleteBtn: 'Delete',
+      staffPosAdded: 'Position added', staffPosDeleted: 'Position deleted', staffPosNone: 'No positions yet.',
+      staffPosDeleteTitle: 'Delete the "{name}" position?', staffPosDeleteDesc: 'Staff who have this position will also have it removed from their profile.',
+      errStaffPosLabel: 'Enter a position name (1–40 characters).', errStaffPosLabelDup: 'That position already exists.',
+      errStaffPosSlug: 'Use lowercase letters, numbers, - or _ for the slug.', errStaffPosLast: 'Keep at least one position.',
       availLabel: 'Availability', availHint: 'Tap or drag across blocks to paint available (orange) / unavailable. Tap a day or an hour label to toggle the whole line.',
       availDayMon: 'M', availDayTue: 'T', availDayWed: 'W', availDayThu: 'T', availDayFri: 'F', availDaySat: 'S', availDaySun: 'S',
       availSelectAll: 'Select all', availClearAll: 'Clear', availAllDay: '24h',
@@ -1218,9 +1238,16 @@
       fieldHireDate: '입사일 (선택)', fieldPhone: '전화번호 (선택)', fieldNotes: '메모 (선택)',
       fieldPhonePh: '예: 0917-XXX-XXXX', fieldNotesPh: 'Written Notice, 특이사항 등',
       staffProfileSaved: '직원 정보를 저장했어요', hrSetupToast: '직원 정보 DB 설정(SQL)이 필요해요',
-      staffPosAll: '전체', staffPosBarista: '바리스타', staffPosKitchen: '키친', staffPosCashier: '캐셔', staffPosCleaning: '청소',
-      staffPosBadgeBarista: '☕ 바리스타', staffPosBadgeKitchen: '🍳 키친', staffPosBadgeCashier: '💳 캐셔', staffPosBadgeCleaning: '🧹 청소',
+      staffPosAll: '전체', staffPosBarista: '바리스타', staffPosKitchen: '키친', staffPosCashier: '캐셔', staffPosCleaning: '청소', staffPosBaker: '베이커',
+      staffPosBadgeBarista: '☕ 바리스타', staffPosBadgeKitchen: '🍳 키친', staffPosBadgeCashier: '💳 캐셔', staffPosBadgeCleaning: '🧹 청소', staffPosBadgeBaker: '🥐 베이커',
       staffPosLabel: '가능 포지션', staffPosEmpty: '이 포지션의 직원이 없어요',
+      staffPosManageBtn: '포지션 관리', staffPosManageTitle: '포지션 관리',
+      staffPosListTitle: '포지션 목록', staffPosNewTitle: '새 포지션 추가',
+      staffPosAddPh: '예: 로스터', staffPosAddBtn: '추가', staffPosDeleteBtn: '삭제',
+      staffPosAdded: '포지션을 추가했어요', staffPosDeleted: '포지션을 삭제했어요', staffPosNone: '등록된 포지션이 없어요.',
+      staffPosDeleteTitle: '"{name}" 포지션을 삭제할까요?', staffPosDeleteDesc: '이 포지션을 가진 직원의 정보에서도 자동으로 빠져요.',
+      errStaffPosLabel: '포지션 이름을 1~40자로 입력해 주세요.', errStaffPosLabelDup: '이미 있는 포지션이에요.',
+      errStaffPosSlug: 'slug 는 영문 소문자·숫자·-·_ 만 쓸 수 있어요.', errStaffPosLast: '포지션은 최소 1개 이상 남겨야 해요.',
       availLabel: '근무 가능시간', availHint: '칸을 누르거나 손가락으로 쓸어서 가능(주황)/불가를 칠해요. 요일이나 시간을 누르면 한 줄 전체가 바뀌어요.',
       availDayMon: '월', availDayTue: '화', availDayWed: '수', availDayThu: '목', availDayFri: '금', availDaySat: '토', availDaySun: '일',
       availSelectAll: '전체 선택', availClearAll: '초기화', availAllDay: '24시간',
@@ -1570,19 +1597,61 @@
   function posKey(pos) {
     return { 'Back-Up': 'backup', 'Cashier': 'cashier', 'Barista': 'barista', 'Kitchen': 'kitchen' }[pos] || 'kitchen';
   }
-  /* v15: 직원 가능 포지션 — schema.sql 과 같은 4개 값(barista / kitchen / cashier / cleaning)만 사용 */
-  var STAFF_POSITIONS = ['barista', 'kitchen', 'cashier', 'cleaning'];
-  var STAFF_POS_CAP = { barista: 'Barista', kitchen: 'Kitchen', cashier: 'Cashier', cleaning: 'Cleaning' };
-  function staffPosKey(v) {
+  /* v15: 직원 가능 포지션 — v40: DB public.staff_positions 가 기준 (동적 목록 · 기본 5종 Baker 포함)
+     구서버/SQL 미적용 폴백은 기본 5종(barista / kitchen / cashier / cleaning / baker)만 사용 */
+  var STAFF_POSITIONS_DEFAULT = ['barista', 'kitchen', 'cashier', 'cleaning', 'baker'];
+  var STAFF_POS_CAP = { barista: 'Barista', kitchen: 'Kitchen', cashier: 'Cashier', cleaning: 'Cleaning', baker: 'Baker' };
+  var STAFF_POS_LABEL_FALLBACK = { barista: 'Barista', kitchen: 'Kitchen', cashier: 'Cashier', cleaning: 'Cleaning', baker: 'Baker' };
+  function staffPosSlugNorm(v) {
     var s = String(v == null ? '' : v).trim().toLowerCase();
-    return STAFF_POSITIONS.indexOf(s) !== -1 ? s : '';
+    return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(s) ? s : '';
   }
-  /* 허용된 4개 값만 남기고 중복·순서를 정리 (barista → kitchen → cashier → cleaning) */
-  function cleanStaffPositions(list) {
+  /* v40: 현재 포지션 목록 (정규화 · sort_order 순) — S.data.staff_positions 가 없으면 기본 5종 폴백 */
+  function staffPositionsList() {
+    var raw = (S.data && Array.isArray(S.data.staff_positions)) ? S.data.staff_positions : null;
+    var list = [], seen = {};
+    if (raw) {
+      raw.forEach(function (p, i) {
+        if (!p) return;
+        var slug = staffPosSlugNorm(p.slug);
+        if (!slug || seen[slug]) return;
+        seen[slug] = true;
+        var lbl = String(p.label == null ? '' : p.label).trim();
+        list.push({ slug: slug, label: lbl || staffPosDisplayName(slug), sort_order: Number(p.sort_order == null ? 100 + i : p.sort_order), is_default: p.is_default === true });
+      });
+    } else {
+      STAFF_POSITIONS_DEFAULT.forEach(function (slug, i) {
+        list.push({ slug: slug, label: staffPosDisplayName(slug), sort_order: (i + 1) * 10, is_default: true });
+      });
+    }
+    list.sort(function (a, b) { return (a.sort_order - b.sort_order) || String(a.slug).localeCompare(String(b.slug)); });
+    return list;
+  }
+  function staffPosSlugs() { return staffPositionsList().map(function (p) { return p.slug; }); }
+  /* 표시명 — 기본 포지션은 i18n(관리자 한국어 · 직원 영어), 앱에서 추가한 포지션은 관리자가 적은 label 그대로 */
+  function staffPosDisplayName(slug) {
+    var k = STAFF_POS_CAP[slug];
+    if (k) {
+      var v = t('staffPos' + k);
+      if (v && v !== 'staffPos' + k) return v;
+      return STAFF_POS_LABEL_FALLBACK[slug] || String(slug || '');
+    }
+    var raw = (S.data && Array.isArray(S.data.staff_positions)) ? S.data.staff_positions : [];
+    for (var i = 0; i < raw.length; i++) {
+      if (raw[i] && staffPosSlugNorm(raw[i].slug) === slug) return String(raw[i].label || slug);
+    }
+    return String(slug || '');
+  }
+  function staffPosKey(v) {
+    var s = staffPosSlugNorm(v);
+    return (s && staffPosSlugs().indexOf(s) !== -1) ? s : '';
+  }
+  /* 허용된 포지션만 남기고 중복·순서를 정리 (staff_positions sort_order 순 · 폴백은 barista → kitchen → cashier → cleaning → baker) */
+  function cleanStaffPositions(list, slugs) {
     if (!Array.isArray(list)) return [];
     var out = [];
-    var norm = list.map(staffPosKey);
-    STAFF_POSITIONS.forEach(function (p) { if (norm.indexOf(p) !== -1) out.push(p); });
+    var norm = list.map(staffPosSlugNorm);
+    (Array.isArray(slugs) ? slugs : staffPosSlugs()).forEach(function (p) { if (norm.indexOf(p) !== -1 && out.indexOf(p) === -1) out.push(p); });
     return out;
   }
   /* v32: 캐셔 일일 체크리스트 — 4개 시프트 고정 항목 (원문 그대로 · 오타/대소문자 유지) */
@@ -1645,8 +1714,17 @@
   }
   function cashierSlotLabel(slot) { return CASHIER_SLOT_CAP[slot] || String(slot || ''); }
   function cashierSlotOrder(slot) { return CASHIER_SLOTS.indexOf(slot); }
-  function staffPosLabel(p) { var k = staffPosKey(p); return k ? t('staffPos' + STAFF_POS_CAP[k]) : ''; }
-  function staffPosBadge(p) { var k = staffPosKey(p); return k ? t('staffPosBadge' + STAFF_POS_CAP[k]) : ''; }
+  function staffPosLabel(p) { var k = staffPosKey(p); return k ? staffPosDisplayName(k) : ''; }
+  function staffPosBadge(p) {
+    var k = staffPosKey(p);
+    if (!k) return '';
+    var cap = STAFF_POS_CAP[k];
+    if (cap) {
+      var v = t('staffPosBadge' + cap);
+      if (v && v !== 'staffPosBadge' + cap) return v;
+    }
+    return staffPosDisplayName(k);
+  }
   /* v17: 직원 근무 가능시간 — 7일(월~일) × 24시간, 카페 운영 시간축 그대로 07시 시작 (07,08,...,23,00,...,06) */
   var AVAIL_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
   var AVAIL_DAY_CAP = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
@@ -1939,6 +2017,9 @@
       });
     },
     deleteCalendarEvent: function (token, id) { return rpc('delete_calendar_event', { p_token: token, p_id: id }); },
+    /* v40: 직원 포지션 목록 관리 (admin 전용 — admin_readonly · staff 는 서버에서 forbidden) */
+    upsertStaffPosition: function (token, label, slug) { return rpc('upsert_staff_position', { p_token: token, p_label: label, p_slug: slug == null ? null : slug }); },
+    deleteStaffPosition: function (token, slug) { return rpc('delete_staff_position', { p_token: token, p_slug: slug }); },
     getScheduleSyncAdmin: function (token, weekStart) { return rpc('get_schedule_sync_admin', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     requestScheduleSync: function (token, weekStart) { return rpc('request_schedule_sync', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     restoreScheduleVersion: function (token, versionId) { return rpc('restore_schedule_version', { p_token: token, p_version_id: versionId == null ? null : Number(versionId) }); },
@@ -1999,6 +2080,24 @@
     return (DEMO_SEED.calendar_categories || []).map(function (c, i) {
       return { id: c.id || ('calcat_' + (i + 1)), name: c.name, color: c.color || '#F97316', sort_order: c.sort_order == null ? (i + 1) : c.sort_order, created_at: new Date().toISOString() };
     });
+  }
+  /* v40: 데모 직원 포지션 기본 5종 (barista · kitchen · cashier · cleaning · baker — 라이브 DB 시드와 동일) */
+  function demoSeedStaffPositions() {
+    var src = (Array.isArray(DEMO_SEED.staff_positions) && DEMO_SEED.staff_positions.length)
+      ? DEMO_SEED.staff_positions
+      : [
+          { slug: 'barista', label: 'Barista', sort_order: 10, is_default: true },
+          { slug: 'kitchen', label: 'Kitchen', sort_order: 20, is_default: true },
+          { slug: 'cashier', label: 'Cashier', sort_order: 30, is_default: true },
+          { slug: 'cleaning', label: 'Cleaning', sort_order: 40, is_default: true },
+          { slug: 'baker', label: 'Baker', sort_order: 50, is_default: true }
+        ];
+    return src.map(function (p, i) {
+      return { slug: p.slug, label: p.label || p.slug, sort_order: p.sort_order == null ? (i + 1) * 10 : Number(p.sort_order), is_default: p.is_default !== false, created_at: new Date().toISOString() };
+    });
+  }
+  function demoStaffPosSlugs(db) {
+    return (Array.isArray(db && db.staff_positions) ? db.staff_positions : demoSeedStaffPositions()).map(function (p) { return p && p.slug; });
   }
   function demoRand(n) {
     var s = '';
@@ -2122,6 +2221,8 @@
         /* v28: 관리자 전용 월간 달력 저장소 — 기본 카테고리 3개 시드 · 일정 빈 배열(0건) */
         calendar_categories: demoSeedCalendarCategories(),
         calendar_events: [],
+        /* v40: 직원 포지션 목록 — 기본 5종 시드 (Baker 포함) */
+        staff_positions: demoSeedStaffPositions(),
         /* v31: 공지사항 저장소 */
         announcements: [],
         announcement_reads: {},
@@ -2235,6 +2336,11 @@
             }
             if (!Array.isArray(db.calendar_events)) {
               db.calendar_events = [];
+              this.save(db);
+            }
+            /* v40: 직원 포지션 목록 (이전 데모 저장분 보정 — 기본 5종 Baker 포함) */
+            if (!Array.isArray(db.staff_positions)) {
+              db.staff_positions = demoSeedStaffPositions();
               this.save(db);
             }
             /* v31: 공지사항 저장소 (이전 데모 저장분 보정) */
@@ -2436,6 +2542,10 @@
         items: db.items.filter(function (i) { return i.is_active !== false; }).map(function (i) { return demoPublicItem(i, isAdmin); }),
         docs: (db.docs || []).map(function (d) { return demoPublicDoc(d); })
       };
+      /* v40: 직원 포지션 목록 — 모든 역할 (SQL get_app_data 와 동일 · 개인정보 0건) */
+      out.staff_positions = (Array.isArray(db.staff_positions) ? db.staff_positions : demoSeedStaffPositions()).slice().sort(function (a, b) {
+        return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0) || String(a.slug || '').localeCompare(String(b.slug || ''));
+      }).map(function (p) { return { slug: p.slug, label: p.label, sort_order: Number(p.sort_order) || 0, is_default: p.is_default === true }; });
       /* v28: 관리자 전용 월간 달력 — admin · admin_readonly 만 실데이터, staff 는 빈 배열 '[]' (SQL get_app_data 와 동일) */
       out.calendar_categories = isAdmin ? (db.calendar_categories || []).slice().sort(function (a, b) {
         return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)
@@ -2577,7 +2687,7 @@
       if (isAdmin) {
         out.staff = db.staff.map(function (s) {
           var locked = !!(s.locked_until && (s.locked_until === 'infinity' || new Date(s.locked_until).getTime() > Date.now()));
-          return { id: s.id, name: s.name, role: s.role, color: s.color || null, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
+          return { id: s.id, name: s.name, role: s.role, color: s.color || null, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions, demoStaffPosSlugs(db)), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
         });
         out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests);
         out.orders = computeOrders(out.items, out.suppliers);
@@ -2731,8 +2841,8 @@
       if (ph.length > 40) return { ok: false, error: 'bad_phone' };
       if (nt.length > 2000) return { ok: false, error: 'bad_notes' };
       st.hire_date = hd || null; st.phone = ph || null; st.notes = nt || null;
-      /* v15: positions 를 null 로 보내면 기존 값 유지 (SQL 의 p_positions is null 동작과 동일) */
-      if (positions !== undefined && positions !== null) st.positions = cleanStaffPositions(positions);
+      /* v15: positions 를 null 로 보내면 기존 값 유지 (SQL 의 p_positions is null 동작과 동일) — v40: db.staff_positions 기준으로 검증 */
+      if (positions !== undefined && positions !== null) st.positions = cleanStaffPositions(positions, demoStaffPosSlugs(db));
       else if (!Array.isArray(st.positions)) st.positions = [];
       /* v17: availability 를 null 로 보내면 기존 값 유지, 객체이면 7일 × 24시간(0..23 정수)만 정제해 저장 (SQL 과 동일) */
       if (availability !== undefined && availability !== null) st.availability = cleanAvailability(availability);
@@ -3324,6 +3434,68 @@
       demo.save(db);
       return { ok: true, removed: n };
     },
+    /* v40: 직원 포지션 추가/수정 (admin 전용) — SQL upsert_staff_position 과 동일 규칙 */
+    upsertStaffPosition: function (token, label, slug) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var lbl = String(label == null ? '' : label).trim();
+      if (lbl.length < 1 || lbl.length > 40) return { ok: false, error: 'bad_label' };
+      if (!Array.isArray(db.staff_positions)) db.staff_positions = demoSeedStaffPositions();
+      var list = db.staff_positions;
+      var sl = String(slug == null ? '' : slug).trim().toLowerCase();
+      var existing = null;
+      var dupLabel = function (skip) {
+        return list.some(function (p) { return p && p.slug !== skip && String(p.label || '').trim().toLowerCase() === lbl.toLowerCase(); });
+      };
+      if (sl) {
+        if (!/^[a-z0-9][a-z0-9_-]{0,31}$/.test(sl) || sl === 'all' || sl === 'individual') return { ok: false, error: 'bad_slug' };
+        existing = list.filter(function (p) { return p && p.slug === sl; })[0] || null;
+        if (dupLabel(sl)) return { ok: false, error: 'label_exists' };
+        if (existing) existing.label = lbl;
+      }
+      if (!existing) {
+        if (dupLabel(null)) return { ok: false, error: 'label_exists' };
+        if (!sl) {
+          var base = lbl.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24);
+          if (base.length < 2) {
+            var h = 0;
+            for (var i = 0; i < lbl.length; i++) h = ((h * 31) + lbl.charCodeAt(i)) >>> 0;
+            base = 'pos_' + ('00000000' + h.toString(16)).slice(-8);
+          }
+          if (base === 'all' || base === 'individual') base = 'pos_' + base;
+          sl = base;
+          var n = 1;
+          while (list.some(function (p) { return p && p.slug === sl; })) { n++; sl = base.slice(0, 32 - String(n).length - 1) + '_' + n; }
+        }
+        var maxSort = list.reduce(function (mx, p) { return Math.max(mx, Number(p && p.sort_order) || 0); }, 0);
+        existing = { slug: sl, label: lbl, sort_order: maxSort + 10, is_default: false, created_at: new Date().toISOString() };
+        list.push(existing);
+      }
+      demo.save(db);
+      return { ok: true, position: { slug: existing.slug, label: existing.label, sort_order: Number(existing.sort_order) || 0, is_default: existing.is_default === true, created_at: existing.created_at || new Date().toISOString() } };
+    },
+    /* v40: 직원 포지션 삭제 (admin 전용) — 최소 1개 유지 · 직원 positions 배열도 정리 */
+    deleteStaffPosition: function (token, slug) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      if (!Array.isArray(db.staff_positions)) db.staff_positions = demoSeedStaffPositions();
+      var list = db.staff_positions;
+      var sl = String(slug == null ? '' : slug).trim().toLowerCase();
+      if (!list.some(function (p) { return p && p.slug === sl; })) return { ok: false, error: 'not_found' };
+      if (list.length <= 1) return { ok: false, error: 'last_position' };
+      var fixed = 0;
+      (db.staff || []).forEach(function (st) {
+        if (st && Array.isArray(st.positions) && st.positions.indexOf(sl) !== -1) {
+          st.positions = st.positions.filter(function (x) { return x !== sl; });
+          fixed++;
+        }
+      });
+      db.staff_positions = list.filter(function (p) { return !p || p.slug !== sl; });
+      demo.save(db);
+      return { ok: true, slug: sl, affected_staff: fixed };
+    },
     /* v31: 공지사항 — 발송(admin 전용 · 수신 그룹 합집합 중복 제거) · 읽음 · 삭제(admin 전용) */
     sendAnnouncement: function (token, title, body, targetGroups, targetStaffIds) {
       var db = demo.load();
@@ -3333,7 +3505,7 @@
       var bd = String(body == null ? '' : body).trim();
       if (ttl.length < 1 || ttl.length > 120) return { ok: false, error: 'bad_title' };
       if (bd.length < 1 || bd.length > 2000) return { ok: false, error: 'bad_body' };
-      var allowed = ['all', 'barista', 'kitchen', 'cashier', 'individual'];
+      var allowed = ['all', 'individual'].concat(demoStaffPosSlugs(db));
       var groups = [];
       (Array.isArray(targetGroups) ? targetGroups : []).forEach(function (g) {
         if (allowed.indexOf(g) !== -1 && groups.indexOf(g) === -1) groups.push(g);
@@ -3346,13 +3518,12 @@
         if (v && ids.indexOf(v) === -1) ids.push(v);
       });
       ids.sort();
+      var posGroups = demoStaffPosSlugs(db).filter(function (sl) { return groups.indexOf(sl) !== -1; });
       var recips = db.staff.filter(function (st) {
         if (!st || !st.is_active) return false;
         var pos = Array.isArray(st.positions) ? st.positions : [];
         return groups.indexOf('all') !== -1
-          || (groups.indexOf('barista') !== -1 && pos.indexOf('barista') !== -1)
-          || (groups.indexOf('kitchen') !== -1 && pos.indexOf('kitchen') !== -1)
-          || (groups.indexOf('cashier') !== -1 && pos.indexOf('cashier') !== -1)
+          || posGroups.some(function (sl) { return pos.indexOf(sl) !== -1; })
           || (groups.indexOf('individual') !== -1 && ids.indexOf(st.id) !== -1);
       }).map(function (st) { return st.id; });
       if (!recips.length) return { ok: false, error: 'no_recipients' };
@@ -4348,6 +4519,92 @@
     if (i === -1) cur.push(p); else cur.splice(i, 1);
     m.positions = cleanStaffPositions(cur);
     renderModal();
+  }
+  /* v40: 포지션 관리 (admin 전용) — 목록 · 추가 · 삭제(확인) */
+  function staffPosErrText(code) {
+    switch (code) {
+      case 'bad_label': return t('errStaffPosLabel');
+      case 'label_exists': return t('errStaffPosLabelDup');
+      case 'bad_slug': return t('errStaffPosSlug');
+      case 'last_position': return t('errStaffPosLast');
+      case 'forbidden': return t('errForbidden');
+      case 'not_found': return t('errNotFound');
+      default: return errorText(code);
+    }
+  }
+  function openStaffPosManageModal() {
+    if (!canEditNow()) return;
+    S.modal = { type: 'staffPosManage', label: '', busy: false, error: '' };
+    renderModal();
+  }
+  function upsertLocalStaffPosition(p) {
+    var slug = staffPosSlugNorm(p && p.slug);
+    if (!slug) return;
+    if (!Array.isArray(S.data.staff_positions)) S.data.staff_positions = staffPositionsList();
+    var list = S.data.staff_positions, idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i] && staffPosSlugNorm(list[i].slug) === slug) { idx = i; break; }
+    var cur = idx === -1 ? null : list[idx];
+    var merged = {
+      slug: slug,
+      label: String(p.label == null ? '' : p.label).trim() || (cur && cur.label) || slug,
+      sort_order: p.sort_order == null ? (cur ? Number(cur.sort_order) || 100 : 100) : Number(p.sort_order),
+      is_default: p.is_default === true || !!(cur && cur.is_default)
+    };
+    if (idx === -1) list.push(merged); else list[idx] = merged;
+  }
+  function submitStaffPosAdd() {
+    var m = S.modal; if (!m || m.type !== 'staffPosManage' || m.busy) return;
+    if (!canEditNow()) return;
+    var el = $('staff-pos-label');
+    var label = el && el.value != null ? String(el.value).trim() : String(m.label || '').trim();
+    m.label = label;
+    modalFail('');
+    if (!label || label.length > 40) return modalFail(t('errStaffPosLabel'));
+    if (staffPositionsList().some(function (p) { return String(p.label || '').trim().toLowerCase() === label.toLowerCase(); })) return modalFail(t('errStaffPosLabelDup'));
+    m.busy = true;
+    var btn = $('staff-pos-add'); if (btn) btn.disabled = true;
+    api.upsertStaffPosition(S.token, label, null).then(function (res) {
+      if (!res || res.ok !== true) {
+        m.busy = false; if (btn) btn.disabled = false;
+        return modalFail(staffPosErrText(res && res.error));
+      }
+      var p = res.position || { slug: '', label: label, sort_order: 999, is_default: false };
+      upsertLocalStaffPosition(p);
+      S.modal = { type: 'staffPosManage', label: '', busy: false, error: '' };
+      S.staffPos = 'all';
+      renderModal(); render();
+      toast(t('staffPosAdded'));
+    }).catch(function (e) {
+      m.busy = false; if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  function askStaffPosDelete(slug) {
+    if (!canEditNow()) return;
+    var k = staffPosSlugNorm(slug); if (!k) return;
+    if (!staffPositionsList().some(function (p) { return p.slug === k; })) return;
+    S.modal = { type: 'confirmStaffPosDelete', slug: k, name: staffPosDisplayName(k) };
+    renderModal();
+  }
+  function doStaffPosDelete(slug) {
+    if (!canEditNow()) return;
+    var k = staffPosSlugNorm(slug); if (!k) return;
+    api.deleteStaffPosition(S.token, k).then(function (res) {
+      if (!res || res.ok !== true) {
+        if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+        toast(staffPosErrText(res && res.error)); return;
+      }
+      S.data.staff_positions = (Array.isArray(S.data.staff_positions) ? S.data.staff_positions : []).filter(function (p) { return !p || staffPosSlugNorm(p.slug) !== k; });
+      (S.data.staff || []).forEach(function (st) { if (Array.isArray(st.positions)) st.positions = st.positions.filter(function (x) { return String(x).toLowerCase() !== k; }); });
+      if (S.staffPos === k) S.staffPos = 'all';
+      S.modal = { type: 'staffPosManage', label: '', busy: false, error: '' };
+      renderModal(); render();
+      toast(t('staffPosDeleted'));
+    }).catch(function (e) {
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      toast(t('errGeneric'));
+    });
   }
   /* v17: 모달 블록표 — 칸 하나(가능↔불가), 요일 헤더(그 요일 24시간), 시간 라벨(그 시간 7일) 전체 토글 */
   function toggleAvailCell(day, hour) {
@@ -6522,12 +6779,18 @@
       '<button class="' + (sub === 'active' ? 'on' : '') + '" data-action="setStaffSub" data-sub="active">' + esc(t('staffActiveSeg')) + ' <small>(' + activeList.length + ')</small></button>' +
       '<button class="' + (sub === 'former' ? 'on' : '') + '" data-action="setStaffSub" data-sub="former">' + esc(t('staffFormerSeg')) + ' <small>(' + formerList.length + ')</small></button>' +
     '</div>';
-    /* v15: 포지션 필터 칩 — 전체 | 바리스타 | 키친 | 캐셔 | 청소 (S.staffPos) */
-    var pos = STAFF_POSITIONS.indexOf(S.staffPos) !== -1 ? S.staffPos : 'all';
+    /* v15: 포지션 필터 칩 — 전체 | 바리스타 | 키친 | 캐셔 | 청소 (S.staffPos) · v40: staff_positions 동적 목록(Baker·추가 포지션 포함) */
+    var posList = staffPositionsList();
+    var posSlugs = posList.map(function (p) { return p.slug; });
+    var pos = posSlugs.indexOf(S.staffPos) !== -1 ? S.staffPos : 'all';
     var chips = '<div class="fchip-row" role="group" aria-label="' + esc(t('staffPosLabel')) + '">' +
-      ['all'].concat(STAFF_POSITIONS).map(function (p) {
+      ['all'].concat(posSlugs).map(function (p) {
         return '<button type="button" class="fchip' + (pos === p ? ' on' : '') + '" data-action="setStaffPos" data-pos="' + p + '">' + esc(p === 'all' ? t('staffPosAll') : staffPosLabel(p)) + '</button>';
       }).join('') + '</div>';
+    /* v40: 관리자(admin) 전용 포지션 관리 버튼 — admin_readonly · staff 에는 숨김 */
+    var posManage = canEditNow()
+      ? '<div class="pos-manage-row"><button type="button" class="btn ghost sm pos-manage-btn" data-action="openStaffPosManage">⚙️ ' + esc(t('staffPosManageBtn')) + '</button></div>'
+      : '';
     var base = sub === 'former' ? formerList : activeList;
     /* 특정 포지션 필터: 해당 포지션을 가진 직원만 (Admin 은 positions 가 없으면 all 에서만 표시) */
     var list = pos === 'all' ? base : base.filter(function (s) { return cleanStaffPositions(s.positions).indexOf(pos) !== -1; });
@@ -6536,20 +6799,20 @@
     var body = list.length
       ? '<div class="staff-list">' + cards + '</div>'
       : '<div class="card empty-box"><p class="muted small" style="margin:0">' + esc(emptyMsg) + '</p></div>';
-    return seg + chips +
+    return seg + chips + posManage +
       (sub === 'active' && canEditNow() ? '<button class="btn primary block" data-action="openAddStaff">＋ ' + esc(t('addStaff')) + '</button>' : '') +
       body +
       '<p class="hint">' + esc(t(sub === 'former' ? 'staffFormerHint' : 'staffHint')) + '</p>';
   }
 
-  /* v15: 모달 안 가능 포지션 다중 토글 칩 (눌러서 여러 개 선택/해제) */
+  /* v15: 모달 안 가능 포지션 다중 토글 칩 (눌러서 여러 개 선택/해제) — v40: staff_positions 동적 목록 */
   function posChipsHtml(selected) {
     var sel = cleanStaffPositions(selected);
     return '<div class="field"><span>' + esc(t('staffPosLabel')) + '</span>' +
       '<div class="pos-chips" role="group">' +
-      STAFF_POSITIONS.map(function (p) {
-        var on = sel.indexOf(p) !== -1;
-        return '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-action="togglePosChip" data-pos="' + p + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(staffPosBadge(p)) + '</button>';
+      staffPositionsList().map(function (p) {
+        var on = sel.indexOf(p.slug) !== -1;
+        return '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-action="togglePosChip" data-pos="' + esc(p.slug) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(staffPosBadge(p.slug)) + '</button>';
       }).join('') + '</div></div>';
   }
   /* v17: 모달 안 근무 가능시간 블록표 (7일 × 24시간 = 168칸) — 칸/요일/시간 버튼 모두 data-action 으로 동작 */
@@ -6646,6 +6909,35 @@
       '<div class="m-error" id="m-error"></div>' +
       '<div class="modal-actions"><button class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
       '<button class="btn primary" id="m-submit" data-action="submitStaffProfile">' + esc(t('save')) + '</button></div>';
+  }
+  /* v40: 포지션 관리 모달 (admin 전용) — 현재 목록 + 삭제(확인) + 새 포지션 추가 */
+  function staffPosManageModalHtml(m) {
+    var list = staffPositionsList();
+    var rows = list.map(function (p) {
+      return '<div class="pos-manage-item">' +
+        '<span class="pos-manage-name">' + esc(staffPosDisplayName(p.slug)) + '</span>' +
+        '<span class="pos-manage-slug">' + esc(p.slug) + '</span>' +
+        '<button type="button" class="pos-manage-del" data-action="askStaffPosDelete" data-slug="' + esc(p.slug) + '">' + esc(t('staffPosDeleteBtn')) + '</button>' +
+      '</div>';
+    }).join('');
+    return '<div class="sheet-head"><h2>⚙️ ' + esc(t('staffPosManageTitle')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="pos-manage-sect">' + esc(t('staffPosListTitle')) + '</div>' +
+      (rows ? '<div class="pos-manage-list">' + rows + '</div>' : '<p class="muted small" style="margin:0">' + esc(t('staffPosNone')) + '</p>') +
+      '<div class="pos-manage-sect">' + esc(t('staffPosNewTitle')) + '</div>' +
+      '<div class="pos-manage-add">' +
+        '<input id="staff-pos-label" type="text" autocomplete="off" maxlength="40" placeholder="' + esc(t('staffPosAddPh')) + '" value="' + esc(m.label || '') + '">' +
+        '<button type="button" class="btn primary sm" id="staff-pos-add" data-action="submitStaffPosAdd"' + (m.busy ? ' disabled' : '') + '>' + esc(t('staffPosAddBtn')) + '</button>' +
+      '</div>' +
+      '<div class="m-error" id="m-error">' + esc(m.error || '') + '</div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
+  }
+  function confirmStaffPosDeleteHtml(m) {
+    return '<div class="confirm-body">' +
+        '<h2>' + esc(tpl(t('staffPosDeleteTitle'), m.name || '')) + '</h2>' +
+        '<p>' + esc(t('staffPosDeleteDesc')) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn danger-solid" data-action="doStaffPosDelete" data-slug="' + esc(m.slug) + '">' + esc(t('staffPosDeleteBtn')) + '</button></div>';
   }
   function pinModalHtml(m) {
     var title = m.self ? t('selfPinTitle') : tpl(t('resetPinTitle'), m.name || '');
@@ -6940,6 +7232,8 @@
     else if (m.type === 'confirmCalCatDelete') inner = confirmCalCatDeleteHtml(m);
     else if (m.type === 'calEventForm') inner = calEventFormModalHtml(m);
     else if (m.type === 'confirmCalEventDelete') inner = confirmCalEventDeleteHtml(m);
+    else if (m.type === 'staffPosManage') inner = staffPosManageModalHtml(m);
+    else if (m.type === 'confirmStaffPosDelete') inner = confirmStaffPosDeleteHtml(m);
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
     var sheet = root.querySelector ? root.querySelector('.modal-sheet') : null;
     if (sheet && keepScroll) { try { sheet.scrollTop = keepScroll; } catch (e4) {} }
@@ -7575,7 +7869,8 @@
   }
 
   /* ----- v31 📢 공지사항 (🔔 알림창 '공지사항' 탭 · 관리자 전용 발송 · Web Push) ----- */
-  var ANN_GROUPS = ['all', 'barista', 'kitchen', 'cashier', 'individual'];
+  /* v40: 수신 그룹 = 전체(all) + staff_positions 동적 목록(Baker·커스텀 포함) + 개별(individual) */
+  function annGroupsList() { return ['all'].concat(staffPosSlugs()).concat(['individual']); }
   function announcementsReady() { return !!(S.data && Array.isArray(S.data.announcements)); }
   function allAnnouncements() { return (S.data && Array.isArray(S.data.announcements)) ? S.data.announcements : []; }
   function announcementUnreadCount() {
@@ -7583,10 +7878,12 @@
     if (typeof S.unreadAnnouncements === 'number' && S.unreadAnnouncements >= 0) return S.unreadAnnouncements;
     return allAnnouncements().filter(function (a) { return a && !a.read_by_me; }).length;
   }
-  function annGroupKey(key) {
-    return { all: 'annGroupAll', barista: 'annGroupBarista', kitchen: 'annGroupKitchen', cashier: 'annGroupCashier', individual: 'annGroupIndividual' }[key] || '';
+  function annGroupLabel(key) {
+    if (key === 'all') return t('annGroupAll');
+    if (key === 'individual') return t('annGroupIndividual');
+    var nm = staffPosDisplayName(String(key || ''));
+    return nm || String(key || '');
   }
-  function annGroupLabel(key) { var k = annGroupKey(key); return k ? t(k) : String(key || ''); }
   function annGroupTagHtml(g) {
     return '<span class="ann-gtag' + (g === 'individual' ? ' ind' : '') + '">' + esc(annGroupLabel(g)) + '</span>';
   }
@@ -7604,23 +7901,18 @@
   }
   function annStaffPosText(s) {
     var pos = (s && Array.isArray(s.positions)) ? s.positions : [];
-    return pos.map(function (p) {
-      var key = 'staffPos' + p.charAt(0).toUpperCase() + p.slice(1);
-      var v = t(key);
-      return v === key ? p : v;
-    }).join(' · ');
+    return pos.map(function (p) { return staffPosDisplayName(String(p == null ? '' : p)); }).filter(Boolean).join(' · ');
   }
-  /* 서버 send_announcement 와 같은 규칙: 재직 직원 중 수신 그룹 합집합(중복 제거) */
+  /* 서버 send_announcement 와 같은 규칙: 재직 직원 중 수신 그룹 합집합(중복 제거) — v40: 포지션 그룹은 staff_positions 동적 */
   function annRecipientIds(m) {
     var g = (m && m.groups) || {}, sel = (m && m.staffIds) || {};
+    var posGroups = staffPosSlugs().filter(function (sl) { return !!g[sl]; });
     var out = [];
     annActiveStaff().forEach(function (s) {
       var pos = Array.isArray(s.positions) ? s.positions : [];
       var hit = !!g.all
-        || (!!g.barista && pos.indexOf('barista') !== -1)
-        || (!!g.kitchen && pos.indexOf('kitchen') !== -1)
-        || (!!g.cashier && pos.indexOf('cashier') !== -1)
-        || (!!g.individual && !!sel[s.id]);
+        || (!!g.individual && !!sel[s.id])
+        || posGroups.some(function (sl) { return pos.indexOf(sl) !== -1; });
       if (hit) out.push(s.id);
     });
     return out;
@@ -7661,9 +7953,9 @@
     var g = m.groups || {}, sel = m.staffIds || {};
     var staffList = annActiveStaff();
     var recips = annRecipientIds(m);
-    var groupBtns = ANN_GROUPS.map(function (key) {
+    var groupBtns = annGroupsList().map(function (key) {
       var on = !!g[key];
-      return '<button type="button" class="ann-gchip' + (on ? ' on' : '') + '" data-action="annToggleGroup" data-group="' + key + '">' +
+      return '<button type="button" class="ann-gchip' + (on ? ' on' : '') + '" data-action="annToggleGroup" data-group="' + esc(key) + '">' +
         '<span class="req-check">' + (on ? '✓' : '') + '</span>' + esc(annGroupLabel(key)) + '</button>';
     }).join('');
     var staffBox = '';
@@ -7748,7 +8040,7 @@
       m.confirm = false; m.error = eMsg; renderModal(); modalFail(eMsg); return;
     }
     m.busy = true; m.error = ''; renderModal();
-    var groups = ANN_GROUPS.filter(function (k) { return !!(m.groups && m.groups[k]); });
+    var groups = annGroupsList().filter(function (k) { return !!(m.groups && m.groups[k]); });
     var ids = Object.keys(m.staffIds || {}).filter(function (k) { return !!m.staffIds[k]; });
     Promise.resolve().then(function () {
       return api.sendAnnouncement(S.token, String(m.title || '').trim(), String(m.body || '').trim(), groups, ids);
@@ -8956,9 +9248,14 @@
       case 'setStaffSub': S.staffSub = el.getAttribute('data-sub') === 'former' ? 'former' : 'active'; render(); break;
       case 'setStaffPos': {
         var spos = el.getAttribute('data-pos') || 'all';
-        S.staffPos = (spos === 'all' || STAFF_POSITIONS.indexOf(spos) !== -1) ? spos : 'all';
+        S.staffPos = (spos === 'all' || staffPosSlugs().indexOf(spos) !== -1) ? spos : 'all';
         render(); break;
       }
+      /* v40: 포지션 관리 — 관리자(admin) 전용 */
+      case 'openStaffPosManage': openStaffPosManageModal(); break;
+      case 'submitStaffPosAdd': submitStaffPosAdd(); break;
+      case 'askStaffPosDelete': askStaffPosDelete(el.getAttribute('data-slug')); break;
+      case 'doStaffPosDelete': doStaffPosDelete(el.getAttribute('data-slug')); break;
       case 'togglePosChip': togglePosChip(el.getAttribute('data-pos')); break;
       case 'toggleAvailDay': toggleAvailGroup('day', el.getAttribute('data-day')); break;
       case 'toggleAvailHour': toggleAvailGroup('hour', el.getAttribute('data-hour')); break;
@@ -9126,7 +9423,7 @@
       case 'annToggleGroup': {
         if (!S.modal || S.modal.type !== 'annNew' || S.modal.busy) break;
         var ag = el.getAttribute('data-group');
-        if (ANN_GROUPS.indexOf(ag) === -1) break;
+        if (annGroupsList().indexOf(ag) === -1) break;
         captureAnnNewDraft();
         S.modal.groups = S.modal.groups || {};
         S.modal.groups[ag] = !S.modal.groups[ag];
