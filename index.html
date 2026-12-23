@@ -769,6 +769,16 @@
   /* ---------- v32 📋 캐셔 일일 체크리스트 (Daily Checklist) + 관리자 알림 카드/상세 ---------- */
   /* v33: 스케줄 상단 검정 버튼 카드 제거 → 하단 Checklist 탭 전용 페이지 (dc-page) */
   .dc-page { display: flex; flex-direction: column; gap: 12px; }
+  /* v39: Checklist 상단 날짜 선택 바 — Report date + ‹ [date] › + (오늘이 아니면) Today · 390px 1줄 컴팩트 */
+  .dc-datebar { display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0; border: 1px solid var(--line); background: #fff; border-radius: 13px; padding: 5px 6px; }
+  .dc-datebar.past { border-color: #FDBA74; background: #FFF7ED; }
+  .dc-date-lbl { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .dc-date-input { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; width: 100%; height: 34px; padding: 0 4px; border: 1px solid #D9DADF; border-radius: 10px; background: #fff; color: #111; font-size: 13px; font-weight: 800; line-height: 32px; }
+  .dc-datebar.past .dc-date-input { border-color: #FDBA74; }
+  .dc-date-input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+  .dc-date-nav { flex: 0 0 auto; width: 30px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: #111; font-size: 18px; font-weight: 800; line-height: 1; display: inline-grid; place-items: center; cursor: pointer; }
+  .dc-date-nav:disabled { opacity: .3; cursor: default; }
+  .dc-today-btn { flex: 0 0 auto; height: 34px; padding: 0 9px; border: 0; border-radius: 10px; background: var(--orange); color: #fff; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
   /* v33: Staff on duty 입력칸은 별도 한 줄(100%) · 4탭 바(Morning|Afternoon|Evening|Night)는 100% 풀폭 4등분 그리드 */
   .dc-top { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
   .dc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; flex: none; }
@@ -810,6 +820,7 @@
   .cr-title { font-size: 13px; font-weight: 800; color: #111; line-height: 1.35; }
   .cr-unread-dot { width: 7px; height: 7px; border-radius: 50%; background: #F97316; display: inline-block; }
   .cr-when { margin-left: auto; font-size: 11px; font-weight: 700; color: #8A8F96; }
+  .cr-date { font-size: 10.5px; font-weight: 800; background: #FFE8C2; color: #92400E; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
   .cr-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700; color: #333; }
   .cr-duty b { font-weight: 800; color: #111; }
   .cr-inc { font-size: 11.5px; font-weight: 800; color: #B45309; line-height: 1.4; }
@@ -1137,6 +1148,9 @@
       dcConfirmText: 'Submit this {slot} report? ({done}/{total} checked)',
       dcSubmittedToast: '{slot} report submitted', dcSubmittedAt: 'Submitted {time}', dcTodaySubmitted: 'Today',
       dcCarryTitle: 'Pending from {slot}', dcCarryTag: 'from {slot}',
+      /* v39: report date picker (per-date cumulative) + prev night -> next morning carry-over */
+      dcReportDate: 'Report date', dcToday: 'Today', dcPrevDay: 'Previous day', dcNextDay: 'Next day',
+      dcCarryTitlePrev: 'Pending from Prev {slot}', dcCarryTagPrev: 'from Prev {slot}',
       dcErrMissing: 'Cashier report DB setup (SQL) is needed — run the Cafe Luke v32 SQL file once in the Supabase SQL Editor.',
       dcErrForbidden: 'Only staff can submit the Daily Checklist. If you are staff, run the Cafe Luke v37 SQL file once in the Supabase SQL Editor.',
       dcErrNote: 'Special notes must be 1000 characters or less.', dcErrDuty: 'Staff name must be 80 characters or less.',
@@ -1386,6 +1400,8 @@
       dcConfirmText: '{slot} 보고서를 제출할까요? ({done}/{total} 체크)',
       dcSubmittedToast: '{slot} 보고서 제출 완료', dcSubmittedAt: '제출 완료 {time}', dcTodaySubmitted: '오늘',
       dcCarryTitle: '이전 타임 인계 ({slot})', dcCarryTag: '{slot} 인계',
+      dcReportDate: '보고 날짜', dcToday: '오늘', dcPrevDay: '이전 날', dcNextDay: '다음 날',
+      dcCarryTitlePrev: '전날 {slot} 인계', dcCarryTagPrev: '전날 {slot} 인계',
       dcErrMissing: '캐셔 일일 보고 DB 설정(SQL)이 필요해요 — Supabase SQL Editor에서 Cafe Luke v32 SQL 파일을 한 번 실행해 주세요.',
       dcErrForbidden: '재직 직원만 Daily Checklist를 제출할 수 있어요. 직원이라면 Supabase SQL Editor에서 Cafe Luke v37 SQL 파일을 한 번 실행해 주세요.',
       dcErrNote: '특이사항은 1000자 이하로 입력해 주세요.', dcErrDuty: '담당자 이름은 80자 이하로 입력해 주세요.',
@@ -1437,6 +1453,7 @@
     catalogOpen: {},
     sortMode: 'az',
     dc: null,
+    dcSubmitted: {},
     staffSub: 'active',
     staffPos: 'all',
     modal: null,
@@ -2496,6 +2513,35 @@
           });
         }
         out.pending_cashier_carryover = carry;
+        /* v39: 날짜 선택기용 — 최근 15일 본인 제출 상태(my_cashier_slots) + 날짜+타임별 최신 체크 상태(cashier_shift_states)
+           · 체크 누적·전날 Night→다음 날 Morning 인계를 위해 items/staff_on_duty 는 재직 직원 모두 공유
+           · note 는 본인 보고(is_own)에만 · staff_id 등 계정 정보 비노출 (SQL _cashier_extra 와 동일) */
+        var minWinM = manilaDateAddISO(todayM, -15);
+        var stSeen = {}, mySeen = {}, mySlots = [], shiftStates = [];
+        crAll.forEach(function (r) {
+          if (!r || !r.report_date || CASHIER_SLOTS.indexOf(r.shift_slot) === -1) return;
+          if (r.report_date < minWinM || r.report_date > todayM) return;
+          var sk = r.report_date + '|' + r.shift_slot;
+          var own = r.staff_id === me.id;
+          if (!stSeen[sk]) {
+            stSeen[sk] = true;
+            shiftStates.push({
+              report_date: r.report_date, shift_slot: r.shift_slot,
+              staff_on_duty: r.staff_on_duty == null ? '' : r.staff_on_duty, is_own: own,
+              items: Array.isArray(r.items) ? r.items : [], checked_count: r.checked_count, total_count: r.total_count,
+              created_at: r.created_at, note: own ? (r.note == null ? '' : r.note) : ''
+            });
+          }
+          if (own && !mySeen[sk]) {
+            mySeen[sk] = true;
+            mySlots.push({
+              report_date: r.report_date, shift_slot: r.shift_slot, submitted_at: r.created_at,
+              checked_count: r.checked_count, total_count: r.total_count, staff_on_duty: r.staff_on_duty == null ? '' : r.staff_on_duty
+            });
+          }
+        });
+        out.my_cashier_slots = mySlots;
+        out.cashier_shift_states = shiftStates;
       }
       var myReads = (db.shift_request_reads && db.shift_request_reads[me.id]) || {};
       /* v25: 읽기 전용 관리자(admin_readonly)에게는 스케줄 요청을 내려주지 않는다 (SQL get_app_data 와 동일) */
@@ -3383,12 +3429,13 @@
       var seq = Number(db.next_cashier_seq || 0) + 1;
       db.next_cashier_seq = seq;
       var id = 'cr_' + Date.now().toString(36) + '_' + seq + '_' + Math.random().toString(36).slice(2, 8);
+      var nowIso = new Date().toISOString();
       db.cashier_reports.push({
         id: id, report_date: date, shift_slot: sl, staff_id: me.id, staff_on_duty: duty, items: clean,
-        checked_count: checked, total_count: clean.length, note: nt, is_read_by_admin: false, created_at: new Date().toISOString(), seq: seq
+        checked_count: checked, total_count: clean.length, note: nt, is_read_by_admin: false, created_at: nowIso, seq: seq
       });
       demo.save(db);
-      return { ok: true, id: id, report_date: date, shift_slot: sl, staff_on_duty: duty, checked_count: checked, total_count: clean.length, push_queued: 0 };
+      return { ok: true, id: id, report_date: date, shift_slot: sl, staff_on_duty: duty, checked_count: checked, total_count: clean.length, created_at: nowIso, push_queued: 0 };
     },
     markCashierReportsRead: function (token, ids) {
       var db = demo.load();
@@ -3947,6 +3994,7 @@
     /* v33: 재고·발주 정렬 모드(기본 A–Z · localStorage 기억) · Daily Checklist 페이지 상태 초기화 */
     S.sortMode = sortModeLoad();
     S.dc = null;
+    S.dcSubmitted = {};
     initWeekSelection();
     S.payWeek = S.weekStart || 'all';
   }
@@ -3979,7 +4027,7 @@
     chain.then(function () { S.booting = false; render(); }).catch(function () { S.booting = false; render(); });
   }
   function handleUnauthorized() {
-    S.token = null; S.me = null; S.data = null; S.modal = null;
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {};
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
@@ -3989,7 +4037,7 @@
   }
   function doLogout() {
     var tk = S.token;
-    S.token = null; S.me = null; S.data = null; S.modal = null;
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {};
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
@@ -7805,6 +7853,12 @@
     if (list.length <= max) return list.join(', ');
     return list.slice(0, max).join(', ') + ' +' + (list.length - max);
   }
+  /* v39: 관리자 알림 카드 날짜 표시 — report_date(보고 날짜) MM/DD */
+  function crReportDateLabel(r) {
+    var d = String(r && r.report_date || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d.slice(5).replace('-', '/');
+    return manilaDateMD(r && r.created_at);
+  }
   function crCardHtml(r) {
     var inc = crIncompleteLabels(r), carryDone = crCarryDoneLabels(r);
     var note = String(r && r.note || '').trim();
@@ -7812,8 +7866,9 @@
     var ok = inc.length === 0 && total > 0;
     var html = '<button type="button" class="cr-card' + (r && r.is_read_by_admin ? '' : ' unread') + '" data-action="openCashierReport" data-id="' + esc(r && r.id) + '">';
     html += '<div class="cr-head"><span class="cr-title">✅ ' + esc(t('crCardTitle')) + ' · ' + esc(cashierSlotLabel(r && r.shift_slot)) + '</span>' +
+      '<span class="cr-date" aria-label="' + esc(t('crReportDate')) + '" title="' + esc(String(r && r.report_date || '')) + '">📅 ' + esc(crReportDateLabel(r)) + '</span>' +
       (r && r.is_read_by_admin ? '' : '<span class="cr-unread-dot" aria-hidden="true"></span>') +
-      '<span class="cr-when">' + esc(manilaDateMD(r && r.created_at) + ' ' + manilaHHMM(r && r.created_at)) + '</span></div>';
+      '<span class="cr-when">' + esc((r && r.report_date && manilaDateMD(r && r.created_at) === crReportDateLabel(r) ? '' : manilaDateMD(r && r.created_at) + ' ') + manilaHHMM(r && r.created_at)) + '</span></div>';
     html += '<div class="cr-meta"><span class="cr-duty">' + esc(t('crDuty')) + ': <b>' + esc(crDutyText(r)) + '</b></span>' +
       '<span class="pill sm ' + (ok ? 'green' : 'amber') + '">' + esc(tfmt('crChecked', { done: done, total: total })) + '</span></div>';
     if (inc.length) html += '<div class="cr-inc">' + esc(tfmt('crIncomplete', { n: inc.length, items: crShortList(inc, 4) })) + '</div>';
@@ -7829,6 +7884,12 @@
       return '<div class="cr-section"><div class="cr-sec-head">' + headInner + '</div><div class="cr-setup">' + esc(t('crSetupDesc')) + '</div></div>';
     }
     var list = allCashierReports().filter(function (r) { return !!r; });
+    /* v39: 날짜별 확인이 쉽도록 보고 날짜(report_date) 최신순 → 제출 시각 최신순으로 정렬 */
+    list.sort(function (a, b) {
+      return String(b.report_date || '').localeCompare(String(a.report_date || ''))
+        || String(b.created_at || '').localeCompare(String(a.created_at || ''))
+        || String(b.id || '').localeCompare(String(a.id || ''));
+    });
     var unread = cashierReportUnreadCount();
     var head = '<div class="cr-sec-head">' + headInner + (unread > 0 ? '<span class="cr-sec-n">' + (unread > 99 ? '99+' : unread) + '</span>' : '') + '</div>';
     if (!list.length) return '<div class="cr-section">' + head + '<p class="muted small" style="margin:0">' + esc(t('crEmpty')) + '</p></div>';
@@ -7881,14 +7942,178 @@
     }).catch(function () {});
   }
 
-  /* ----- v32/v33 📋 Daily Checklist (v37: 모든 재직 직원 · 하단 Checklist 탭 전용 페이지 · 직원 화면 영어 고정) ----- */
+  /* ----- v32/v33 📋 Daily Checklist (v37: 모든 재직 직원 · 하단 Checklist 탭 전용 페이지 · 직원 화면 영어 고정 · v39: 날짜 선택기 + 날짜별 누적 체크 + 전날 Night→다음 날 Morning 인계) ----- */
+  /* v39: 날짜 선택기 범위 — 오늘(마닐라) 포함 최근 14일 · 미래 날짜는 막는다 */
+  var CASHIER_DATE_BACK_DAYS = 14;
+  function manilaDateAddISO(iso, days) {
+    var p = String(iso || manilaTodayISO()).split('-');
+    var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) + (Number(days) || 0) * 86400000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function cashierMinDateISO() { return manilaDateAddISO(manilaTodayISO(), -CASHIER_DATE_BACK_DAYS); }
+  function dcNormDate(iso) {
+    var s = String(iso == null ? '' : iso).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return manilaTodayISO();
+    var p = s.split('-');
+    var t = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var d = new Date(t);
+    if (isNaN(t) || d.getUTCFullYear() !== Number(p[0]) || d.getUTCMonth() !== Number(p[1]) - 1 || d.getUTCDate() !== Number(p[2])) return manilaTodayISO();
+    var today = manilaTodayISO();
+    if (s > today) return today;
+    var min = cashierMinDateISO();
+    if (s < min) return min;
+    return s;
+  }
+  /* v39: 새 서버(cashier_shift_states)면 날짜+타임별 최신 체크 상태 배열, 구서버면 null */
+  function cashierShiftStates() { return (S.data && Array.isArray(S.data.cashier_shift_states)) ? S.data.cashier_shift_states : null; }
+  function myCashierSlots() { return (S.data && Array.isArray(S.data.my_cashier_slots)) ? S.data.my_cashier_slots : null; }
+  function dcStateKey(date, slot) { return String(date || '') + '|' + String(slot || ''); }
+  /* v39: 날짜+타임별 최신 상태 — 이번 세션 제출분(S.dcSubmitted)과 서버 상태 중 더 최신 */
+  function dcStateFor(date, slot) {
+    var key = dcStateKey(date, slot);
+    var sess = (S.dcSubmitted && S.dcSubmitted[key]) || null;
+    var srv = null;
+    var states = cashierShiftStates();
+    if (states) {
+      for (var i = 0; i < states.length; i++) {
+        var x = states[i];
+        if (x && x.report_date === date && x.shift_slot === slot) { srv = x; break; }
+      }
+    }
+    if (sess && srv) return (String(srv.created_at || '') >= String(sess.created_at || '')) ? srv : sess;
+    return sess || srv || null;
+  }
+  /* v39: 제출 완료 표시(현재 선택한 날짜+타임 기준) — 서버 상태 + 이번 세션 제출분 · 구서버는 오늘 것만 my_today_cashier_slots */
+  function dcSubmittedInfo(date, slot) {
+    var state = dcStateFor(date, slot);
+    if (state) {
+      return {
+        shift_slot: slot, report_date: date, submitted_at: state.created_at,
+        checked_count: state.checked_count, total_count: state.total_count, staff_on_duty: state.staff_on_duty
+      };
+    }
+    if (!cashierShiftStates() && date === manilaTodayISO()) {
+      var t = myTodaySlotInfo(slot);
+      if (t) return t;
+      var ms = myCashierSlots();
+      if (ms) {
+        for (var i = 0; i < ms.length; i++) if (ms[i] && ms[i].report_date === date && ms[i].shift_slot === slot) return ms[i];
+      }
+    }
+    return null;
+  }
+  /* v39: 서버 상태(cashier_shift_states) + 이번 세션 제출분을 합친 날짜+타임별 상태 목록 (구서버는 세션 제출분만, 없으면 null) */
+  function cashierStatesAll() {
+    var states = cashierShiftStates();
+    if (!states) {
+      if (!S.dcSubmitted || !Object.keys(S.dcSubmitted).length) return null;
+      states = [];
+    }
+    var map = {}, order = [];
+    states.forEach(function (x) {
+      if (!x || !x.report_date || CASHIER_SLOTS.indexOf(x.shift_slot) === -1) return;
+      var k = dcStateKey(x.report_date, x.shift_slot);
+      if (!map[k]) order.push(k);
+      map[k] = x;
+    });
+    if (S.dcSubmitted) Object.keys(S.dcSubmitted).forEach(function (k) {
+      var s = S.dcSubmitted[k];
+      if (!s || !s.report_date || CASHIER_SLOTS.indexOf(s.shift_slot) === -1) return;
+      if (!map[k]) { map[k] = s; order.push(k); return; }
+      if (String(s.created_at || '') > String(map[k].created_at || '')) map[k] = s;
+    });
+    return order.map(function (k) { return map[k]; });
+  }
   function dcState(m) {
     if (!m.slots) m.slots = {};
-    if (!m.slots[m.slot]) m.slots[m.slot] = { base: {}, carry: {}, note: '' };
-    return m.slots[m.slot];
+    var key = dcStateKey(m.reportDate || manilaTodayISO(), m.slot);
+    if (!m.slots[key]) m.slots[key] = dcSeedState(m.reportDate || manilaTodayISO(), m.slot);
+    return m.slots[key];
   }
-  /* 직전 제출 보고서의 미완료 항목 — 현재 선택한 타임이 그 보고서 타임 이후일 때만 인계 배너로 보여준다 */
-  function dcCarryItemsFor(slot) {
+  /* v39: 이미 제출된 날짜+타임 보고의 체크·메모·담당자 상태를 불러와 이어서 누적 체크 (메모·담당자는 본인 보고일 때만) */
+  function dcSeedState(date, slot) {
+    var st = { base: {}, carry: {}, note: '', duty: '' };
+    var saved = dcStateFor(date, slot);
+    if (!saved) return st;
+    var savedItems = Array.isArray(saved.items) ? saved.items : [];
+    var used = {}, i, k, j, it;
+    var baseItems = dcSlotItems(slot);
+    for (i = 0; i < baseItems.length; i++) {
+      for (k = 0; k < savedItems.length; k++) {
+        it = savedItems[k];
+        if (used[k] || !it || it.carry_from) continue;
+        if (String(it.label || '') === String(baseItems[i].label)) {
+          if (it.done === true) st.base[i] = true;
+          used[k] = true;
+          break;
+        }
+      }
+    }
+    var carr = dcCarryItemsFor(date, slot);
+    for (j = 0; j < carr.length; j++) {
+      var found = -1;
+      for (k = 0; k < savedItems.length; k++) {
+        it = savedItems[k];
+        if (used[k] || !it || !it.carry_from) continue;
+        if (String(it.label || '') === String(carr[j].label) && String(it.carry_from) === String(carr[j].from_shift)) { found = k; break; }
+      }
+      if (found === -1) {
+        for (k = 0; k < savedItems.length; k++) {
+          it = savedItems[k];
+          if (used[k] || !it || !it.carry_from) continue;
+          if (String(it.label || '') === String(carr[j].label)) { found = k; break; }
+        }
+      }
+      if (found !== -1) {
+        used[found] = true;
+        if (savedItems[found].done === true) st.carry[j] = true;
+      }
+    }
+    if (saved.is_own) {
+      st.note = String(saved.note || '');
+      st.duty = String(saved.staff_on_duty || '');
+    }
+    return st;
+  }
+  /* v39: 선택한 날짜+타임 맥락에서 '직전'의 최신 보고(같은 날 이전 타임 → 없으면 거슬러 올라가 전날 Night 등)의 미완료 항목 — 인계 배너 */
+  function dcCarryItemsFor(date, slot) {
+    var targetDate = String(date || '');
+    if (cashierSlotOrder(slot) === -1) return [];
+    var states = cashierStatesAll();
+    if (states) {
+      var targetRank = cashierSlotOrder(slot);
+      var best = null, bestKey = '';
+      for (var i = 0; i < states.length; i++) {
+        var x = states[i];
+        if (!x || !x.report_date) continue;
+        var rank = cashierSlotOrder(x.shift_slot);
+        if (rank === -1) continue;
+        var older = (x.report_date < targetDate) || (x.report_date === targetDate && rank < targetRank);
+        if (!older) continue;
+        var kk = x.report_date + '|' + pad2(rank);
+        if (!best || kk > bestKey) { best = x; bestKey = kk; }
+      }
+      if (!best) return [];
+      var out = [];
+      var items = Array.isArray(best.items) ? best.items : [];
+      for (var j = 0; j < items.length; j++) {
+        var it = items[j];
+        if (!it || typeof it !== 'object' || it.done === true) continue;
+        var lbl = String(it.label == null ? '' : it.label).trim();
+        if (!lbl) continue;
+        out.push({
+          label: lbl,
+          from_shift: CASHIER_SLOTS.indexOf(it.carry_from) !== -1 ? it.carry_from : best.shift_slot,
+          from_staff: String(best.staff_on_duty || '').trim(),
+          report_date: String(best.report_date || ''),
+          source_shift: best.shift_slot,
+          prev_day: String(best.report_date || '') < targetDate
+        });
+      }
+      return out;
+    }
+    /* 구서버(v37 이하) 폴백 — 날짜별 상태가 없으므로 오늘 화면에서만 기존 pending_cashier_carryover 사용 */
+    if (targetDate !== manilaTodayISO()) return [];
     var list = pendingCashierCarryover();
     if (!list.length) return [];
     var src = list[0] || {};
@@ -7897,7 +8122,22 @@
     if (srcDate >= manilaTodayISO()) {
       if (cashierSlotOrder(slot) <= cashierSlotOrder(srcShift)) return [];
     }
-    return list;
+    var res = [];
+    for (var n = 0; n < list.length; n++) {
+      var li = list[n];
+      if (!li) continue;
+      var ll = String(li.label == null ? '' : li.label).trim();
+      if (!ll) continue;
+      res.push({
+        label: ll,
+        from_shift: CASHIER_SLOTS.indexOf(li.from_shift) !== -1 ? li.from_shift : srcShift,
+        from_staff: String(li.from_staff || ''),
+        report_date: srcDate,
+        source_shift: srcShift,
+        prev_day: !!srcDate && srcDate < targetDate
+      });
+    }
+    return res;
   }
   function dcSlotItems(slot) { return CASHIER_SHIFT_ITEMS[slot] || CASHIER_SHIFT_ITEMS.morning; }
   function dcAllBaseChecked(m) {
@@ -7907,58 +8147,83 @@
     return true;
   }
   function dcCheckedCount(m) {
-    var st = dcState(m), items = dcSlotItems(m.slot), carr = dcCarryItemsFor(m.slot), n = 0;
+    var st = dcState(m), items = dcSlotItems(m.slot), carr = dcCarryItemsFor(m.reportDate || manilaTodayISO(), m.slot), n = 0;
     for (var i = 0; i < items.length; i++) if (st.base[i]) n++;
     for (var j = 0; j < carr.length; j++) if (st.carry[j]) n++;
     return n;
   }
-  function dcTotalCount(m) { return dcSlotItems(m.slot).length + dcCarryItemsFor(m.slot).length; }
+  function dcTotalCount(m) { return dcSlotItems(m.slot).length + dcCarryItemsFor(m.reportDate || manilaTodayISO(), m.slot).length; }
   function dcBuildItems(m) {
-    var st = dcState(m), out = [], carr = dcCarryItemsFor(m.slot), items = dcSlotItems(m.slot);
+    var st = dcState(m), out = [], carr = dcCarryItemsFor(m.reportDate || manilaTodayISO(), m.slot), items = dcSlotItems(m.slot);
     for (var j = 0; j < carr.length; j++) out.push({ label: carr[j].label, done: !!st.carry[j], carry_from: carr[j].from_shift });
     for (var i = 0; i < items.length; i++) out.push({ label: items[i].label, done: !!st.base[i] });
     return out;
   }
-  /* v33: 모달이 아니라 Checklist 탭 전용 페이지의 상태 (S.dc) — 탭에 새로 들어올 때마다 마닐라 현재 시각 기본 탭으로 시작 */
+  /* v39: 날짜/타임 전환 — 해당 날짜+타임의 저장된 상태(본인 보고면 담당자 이름 포함)를 불러오고 다시 그린다 */
+  function dcSetDate(iso) {
+    var m = S.dc; if (!m) return;
+    m.reportDate = dcNormDate(iso);
+    m.confirm = false; m.error = '';
+    var st = dcState(m);
+    if (st && st.duty) m.duty = st.duty;
+    render();
+  }
+  /* v33: 모달이 아니라 Checklist 탭 전용 페이지의 상태 (S.dc) — 탭에 새로 들어올 때마다 마닐라 현재 시각 기본 탭 · 날짜는 오늘로 시작 */
   function dcPageState() {
     if (!S.dc) {
       var sl = manilaDefaultSlot();
       var slots = {};
-      CASHIER_SLOTS.forEach(function (x) { slots[x] = { base: {}, carry: {}, note: '' }; });
-      S.dc = { slot: sl, slots: slots, duty: String((S.me && S.me.name) || ''), confirm: false, busy: false, error: '' };
+      S.dc = { slot: sl, reportDate: manilaTodayISO(), slots: slots, duty: String((S.me && S.me.name) || ''), confirm: false, busy: false, error: '' };
+      var st0 = dcState(S.dc);
+      if (st0 && st0.duty) S.dc.duty = st0.duty;
     }
+    if (!S.dc.reportDate) S.dc.reportDate = manilaTodayISO();
+    S.dc.reportDate = dcNormDate(S.dc.reportDate);
     return S.dc;
   }
   function viewChecklist() {
     if (!isCashierStaff(S.me)) return '';
     return dailyChecklistPageHtml(dcPageState());
   }
-  /* v33: 4탭 바(Morning|Afternoon|Evening|Night)는 100% 풀폭 4등분 · Staff on duty 입력칸은 별도 한 줄(100%) */
+  /* v33: 4탭 바(Morning|Afternoon|Evening|Night)는 100% 풀폭 4등분 · Staff on duty 입력칸은 별도 한 줄(100%) · v39: 그 위에 날짜 선택 바(Report date) */
   function dailyChecklistPageHtml(m) {
     var slot = CASHIER_SLOTS.indexOf(m.slot) !== -1 ? m.slot : manilaDefaultSlot();
     m.slot = slot;
+    var todayIso = manilaTodayISO();
+    var date = dcNormDate(m.reportDate || todayIso);
+    m.reportDate = date;
+    var isToday = date === todayIso;
     var st = dcState(m);
     var items = dcSlotItems(slot);
-    var carr = dcCarryItemsFor(slot);
-    var info = myTodaySlotInfo(slot);
+    var carr = dcCarryItemsFor(date, slot);
+    var info = dcSubmittedInfo(date, slot);
     var head = '<div class="sheet-head dc-page-head"><h2>📋 ' + esc(t('dcOpenTitle')) + '</h2></div>';
+    var dateBar = '<div class="dc-datebar' + (isToday ? '' : ' past') + '" id="dc-datebar">' +
+      '<span class="dc-date-lbl">' + esc(t('dcReportDate')) + '</span>' +
+      '<button type="button" class="dc-date-nav" data-action="dcPrevDate" aria-label="' + esc(t('dcPrevDay')) + '"' + (date <= cashierMinDateISO() ? ' disabled' : '') + '>‹</button>' +
+      '<input id="dc-date" class="dc-date-input" type="date" data-dc-field="date" aria-label="' + esc(t('dcReportDate')) + '" min="' + cashierMinDateISO() + '" max="' + todayIso + '" value="' + esc(date) + '">' +
+      '<button type="button" class="dc-date-nav" data-action="dcNextDate" aria-label="' + esc(t('dcNextDay')) + '"' + (isToday ? ' disabled' : '') + '>›</button>' +
+      (isToday ? '' : '<button type="button" class="dc-today-btn" data-action="dcToday">' + esc(t('dcToday')) + '</button>') +
+      '</div>';
     var tabs = '<div class="seg sm dc-tabs" role="tablist">' + CASHIER_SLOTS.map(function (s) {
-      var done = !!myTodaySlotInfo(s);
+      var done = !!dcSubmittedInfo(date, s);
       return '<button type="button" class="' + (slot === s ? 'on' : '') + (done ? ' done' : '') + '" data-action="dcSetSlot" data-slot="' + s + '">' +
         esc(cashierSlotLabel(s)) + (done ? ' ✓' : '') + '</button>';
     }).join('') + '</div>';
     var staffField = '<label class="field dc-staff-field"><span>' + esc(t('dcStaffLabel')) + '</span>' +
       '<input id="dc-staff" type="text" maxlength="80" autocomplete="off" value="' + esc(m.duty == null ? '' : m.duty) + '" data-dc-field="staff" placeholder="' + esc(t('dcStaffPh')) + '"></label>';
-    var html = head + '<div class="dc-top">' + tabs + staffField + '</div>';
+    var html = head + dateBar + '<div class="dc-top">' + tabs + staffField + '</div>';
     if (info) html += '<div class="dc-submitted">✓ ' + esc(tfmt('dcSubmittedAt', { time: manilaHHMM(info.submitted_at) })) + ' · ' + esc(info.checked_count + '/' + info.total_count) + '</div>';
     if (carr.length) {
       var prevLabel = cashierSlotLabel(carr[0].from_shift);
-      html += '<div class="dc-carry"><div class="dc-carry-head">⏳ ' + esc(tfmt('dcCarryTitle', { slot: prevLabel })) + ' <span>' + carr.length + '</span></div>' +
+      var carryTitleKey = carr[0].prev_day ? 'dcCarryTitlePrev' : 'dcCarryTitle';
+      html += '<div class="dc-carry"><div class="dc-carry-head">⏳ ' + esc(tfmt(carryTitleKey, { slot: prevLabel })) + ' <span>' + carr.length + '</span></div>' +
         carr.map(function (c, j) {
           var on = !!st.carry[j];
+          var tagKey = c.prev_day ? 'dcCarryTagPrev' : 'dcCarryTag';
           return '<button type="button" class="dc-row dc-carry-row' + (on ? ' on' : '') + '" data-action="dcToggleCarry" data-idx="' + j + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
             '<span class="dc-box">' + (on ? '✓' : '') + '</span><span class="dc-lbl"><b>' + esc(c.label) + '</b>' +
-            '<span class="dc-carry-tag">↪ ' + esc(tfmt('dcCarryTag', { slot: cashierSlotLabel(c.from_shift) })) + (c.from_staff ? ' · ' + esc(c.from_staff) : '') + '</span></span></button>';
+            '<span class="dc-carry-tag">↪ ' + esc(tfmt(tagKey, { slot: cashierSlotLabel(c.from_shift) })) + (c.from_staff ? ' · ' + esc(c.from_staff) : '') + '</span></span></button>';
         }).join('') + '</div>';
     }
     html += '<div class="dc-list-head"><span>' + esc(t('dcTitle')) + ' · ' + esc(cashierSlotLabel(slot)) + '</span>' +
@@ -7989,6 +8254,8 @@
   function openDailyChecklist(slot) {
     if (!isCashierStaff(S.me)) return;
     if (slot != null && CASHIER_SLOTS.indexOf(slot) !== -1) dcPageState().slot = slot;
+    var ost = dcState(dcPageState());
+    if (ost && ost.duty) S.dc.duty = ost.duty;
     S.tab = 'checklist';
     render();
   }
@@ -8011,24 +8278,37 @@
     var note = String(dcState(m).note || '').trim();
     if (note.length > 1000) { m.error = t('dcErrNote'); m.confirm = false; render(); modalFail(t('dcErrNote')); return; }
     var slot = m.slot;
+    var reportDate = dcNormDate(m.reportDate || manilaTodayISO());
     var items = dcBuildItems(m);
     m.busy = true; m.error = '';
     render();
     Promise.resolve().then(function () {
-      return api.submitCashierReport(S.token, slot, items, note, null, duty);
+      return api.submitCashierReport(S.token, slot, items, note, reportDate, duty);
     }).then(function (res) {
       if (!S.dc || S.tab !== 'checklist') return;
       if (res && res.ok) {
         S.dc.busy = false; S.dc.confirm = false; S.dc.error = '';
+        var submittedAt = (res && res.created_at) || new Date().toISOString();
         var info = {
-          shift_slot: slot, submitted_at: (res && res.created_at) || new Date().toISOString(),
+          report_date: reportDate,
+          shift_slot: slot, submitted_at: submittedAt,
           checked_count: (res && res.checked_count != null) ? res.checked_count : items.filter(function (x) { return x.done; }).length,
           total_count: (res && res.total_count != null) ? res.total_count : items.length,
           staff_on_duty: (res && res.staff_on_duty) || duty || String(S.me.name || '')
         };
-        var arr = ((S.data && Array.isArray(S.data.my_today_cashier_slots)) ? S.data.my_today_cashier_slots : []).filter(function (x) { return x && x.shift_slot !== slot; });
-        arr.push(info);
-        if (S.data) S.data.my_today_cashier_slots = arr;
+        if (reportDate === manilaTodayISO()) {
+          var arr = ((S.data && Array.isArray(S.data.my_today_cashier_slots)) ? S.data.my_today_cashier_slots : []).filter(function (x) { return x && x.shift_slot !== slot; });
+          arr.push(info);
+          if (S.data) S.data.my_today_cashier_slots = arr;
+        }
+        /* v39: 이번 세션 제출분 — 날짜+타임별 체크 상태 즉시 반영(누적 체크 · Submitted 배지 · 다음 타임 인계) */
+        S.dcSubmitted = S.dcSubmitted || {};
+        S.dcSubmitted[dcStateKey(reportDate, slot)] = {
+          report_date: reportDate, shift_slot: slot, staff_on_duty: info.staff_on_duty,
+          items: items.map(function (x) { var o = { label: x.label, done: !!x.done }; if (x.carry_from) o.carry_from = x.carry_from; return o; }),
+          checked_count: info.checked_count, total_count: info.total_count,
+          created_at: submittedAt, note: note, is_own: true, id: (res && res.id) || ''
+        };
         toast(tfmt('dcSubmittedToast', { slot: cashierSlotLabel(slot) }));
         render();
         return refreshDataQuiet();
@@ -8782,7 +9062,24 @@
         var dcs = el.getAttribute('data-slot');
         if (CASHIER_SLOTS.indexOf(dcs) === -1) break;
         S.dc.slot = dcs; S.dc.confirm = false; S.dc.error = '';
+        var dst = dcState(S.dc);
+        if (dst && dst.duty) S.dc.duty = dst.duty;
         render();
+        break;
+      }
+      case 'dcPrevDate': {
+        if (!S.dc || S.dc.busy) break;
+        dcSetDate(manilaDateAddISO(S.dc.reportDate || manilaTodayISO(), -1));
+        break;
+      }
+      case 'dcNextDate': {
+        if (!S.dc || S.dc.busy) break;
+        dcSetDate(manilaDateAddISO(S.dc.reportDate || manilaTodayISO(), 1));
+        break;
+      }
+      case 'dcToday': {
+        if (!S.dc || S.dc.busy) break;
+        dcSetDate(manilaTodayISO());
         break;
       }
       case 'dcToggleBase': {
@@ -8970,11 +9267,17 @@
         var df = tg.getAttribute('data-dc-field');
         if (df === 'staff') S.dc.duty = tg.value;
         else if (df === 'notes') dcState(S.dc).note = tg.value;
+        if (df === 'staff') dcState(S.dc).duty = tg.value;
       }
     }
   }
   function onChange(e) {
     var tg = e.target;
+    if (tg.matches && tg.matches('[data-dc-field="date"]')) {
+      /* v39: Daily Checklist 날짜 선택기 — 선택한 날짜로 전환 (날짜+타임별 체크/메모 상태 분리) */
+      if (S.dc && S.tab === 'checklist' && !S.dc.busy) dcSetDate(tg.value);
+      return;
+    }
     if (tg.matches && tg.matches('[data-qty-input]')) {
       var it = findItem(tg.getAttribute('data-id')); if (!it) return;
       var raw = tg.value.trim();
