@@ -268,6 +268,10 @@
   .my-hrs { font-weight: 800; font-size: 13px; }
 
   .week-hours { padding: 0; }
+  /* v50: Schedule 하단 통합 급여 카드 (기존 Payroll 탭 내용 그대로) */
+  .sched-payroll { display: flex; flex-direction: column; gap: 10px; }
+  .sched-payroll-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 0; }
+  .sched-payroll-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
   .mode-seg { width: 148px; align-self: flex-end; }
   .week-card { padding: 12px 12px 12px; }
   .week-card.is-today { border-color: #FFD3B8; }
@@ -835,6 +839,9 @@
   .dc-row.on { border-color: var(--orange); background: var(--orange-soft); }
   .dc-box { width: 20px; height: 20px; flex: 0 0 auto; border-radius: 6px; border: 1.5px solid #C9CBD1; background: #fff; display: inline-grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; }
   .dc-row.on .dc-box { background: var(--orange); border-color: var(--orange); }
+  /* v50: admin_readonly 읽기 전용 체크리스트 — 행·안내문구 */
+  .dc-row.ro { cursor: default; }
+  .dc-ro-hint { font-size: 12px; font-weight: 700; color: #475569; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 12px; padding: 9px 11px; line-height: 1.45; }
   .dc-lbl { font-size: 13px; font-weight: 700; line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
   .dc-lbl b { font-weight: 800; }
   .dc-notes-field { margin: 0; }
@@ -1122,6 +1129,7 @@
       docsSetupTitle: 'Manual & Recipe DB setup needed', docsSetupDesc: 'Run the Cafe Luke v6 SQL and the v7 manual category patch once in the Supabase SQL Editor and the Manual and Recipe tabs will work. Every other tab keeps working normally.',
       recipeCatLabel: 'Category (optional)', recipeCatNone: 'None', recipeCatNew: '+ New category', recipeCatPh: 'New category name (e.g. Coffee, Ade)', errDocCat: 'Category name must be 30 characters or fewer.',
       ordersSegOrders: 'Orders', ordersSegCatalog: 'Catalog',
+      invSegStock: 'Inventory',  /* v50: 재고 탭 상단 3단 세그먼트(재고 | 발주 목록 | 카탈로그 · 관리자 전용) */
       catalogSearch: 'Search name, store, size, note', catalogAll: 'All',
       catalogCatBarista: 'Barista', catalogCatKitchen: 'Kitchen', catalogCatBakery: 'Bakery', catalogCatSupplies: 'Supplies',
       catalogAdd: 'Add product', catalogEdit: 'Edit', catalogDelete: 'Delete',
@@ -1284,6 +1292,7 @@
       dcCarryTitlePrev: 'Pending from Prev {slot}', dcCarryTagPrev: 'from Prev {slot}',
       dcErrMissing: 'Cashier report DB setup (SQL) is needed — run the Cafe Luke v48 SQL file once in the Supabase SQL Editor.',
       dcErrForbidden: 'Only staff can submit the Daily Checklist. If you are staff, run the Cafe Luke v37 SQL file once in the Supabase SQL Editor.',
+      dcReadOnlyHint: 'View only — this account can view the checklist but not submit it.',  /* v50: admin_readonly 체크리스트 읽기 전용 안내 */
       dcErrNote: 'Special notes must be 1000 characters or less.', dcErrDuty: 'Staff name must be 80 characters or less.',
       /* v48: Cashier | Barista | Kitchen 체크리스트 + Kitchen 리필 메모 + 역할별 관리자 알림 */
       dcRoleLabel: 'Checklist role', dcRefillLabel: 'Stocks Refill memo', dcRefillPh: 'What did you refill?',
@@ -1422,6 +1431,7 @@
       docsSetupTitle: '매뉴얼·레시피 DB 설정이 필요해요', docsSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v6 SQL과 v7 매뉴얼 카테고리 패치를 한 번씩 실행하면 매뉴얼과 레시피를 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.',
       recipeCatLabel: '카테고리 (선택)', recipeCatNone: '없음', recipeCatNew: '＋ 새 카테고리', recipeCatPh: '새 카테고리 이름 (예: Coffee, Ade)', errDocCat: '카테고리 이름은 30자 이하로 입력해 주세요.',
       ordersSegOrders: '발주 목록', ordersSegCatalog: '카탈로그',
+      invSegStock: '재고',  /* v50: 재고 탭 상단 3단 세그먼트(재고 | 발주 목록 | 카탈로그 · 관리자 전용) */
       catalogSearch: '상품명 · 마트 · 용량 · 메모 검색', catalogAll: '전체',
       catalogCatBarista: '바리스타', catalogCatKitchen: '주방', catalogCatBakery: '베이커리', catalogCatSupplies: '비품',
       catalogAdd: '상품 추가', catalogEdit: '수정', catalogDelete: '삭제',
@@ -1583,6 +1593,7 @@
       dcCarryTitlePrev: '전날 {slot} 인계', dcCarryTagPrev: '전날 {slot} 인계',
       dcErrMissing: '캐셔 일일 보고 DB 설정(SQL)이 필요해요 — Supabase SQL Editor에서 Cafe Luke v48 SQL 파일을 한 번 실행해 주세요.',
       dcErrForbidden: '재직 직원만 Daily Checklist를 제출할 수 있어요. 직원이라면 Supabase SQL Editor에서 Cafe Luke v37 SQL 파일을 한 번 실행해 주세요.',
+      dcReadOnlyHint: '읽기 전용 계정이에요 — 체크리스트를 볼 수만 있고 제출할 수는 없어요.',  /* v50: admin_readonly 체크리스트 읽기 전용 안내 */
       dcErrNote: '특이사항은 1000자 이하로 입력해 주세요.', dcErrDuty: '담당자 이름은 80자 이하로 입력해 주세요.',
       /* v48: Cashier | Barista | Kitchen 체크리스트 + Kitchen 리필 메모 + 역할별 관리자 알림 */
       dcRoleLabel: '체크리스트 종류', dcRefillLabel: '리필 메모', dcRefillPh: '리필한 품목 메모',
@@ -1659,6 +1670,8 @@
     recipePart: 'barista',
     recipeCat: 'all',
     ordersSeg: 'orders',
+    /* v50: 재고 탭 상단 3단 세그먼트(재고 | 발주 목록 | 카탈로그 · admin · admin_readonly 전용) — 세션 동안 유지 · staff 는 항상 'stock' */
+    invMode: 'stock',
     /* v42: 발주 수량 직접 조절(- / + 스테퍼) — part/supplier_id:item_id → 주문 수량 (클라이언트 상태만 · DB 저장 없음) */
     orderQtyOverrides: {},
     /* v47: 발주 매장 카드 접기 · '같은 가게 · 나머지 재고' 펼침 상태 (supplier_id 키 · 기본: 카드 펼침 · 나머지 재고 접힘) */
@@ -1945,6 +1958,10 @@
   }
   /* v37: 재직 중 직원이면 누구나 Daily Checklist 사용 — role = 'staff' (관리자 admin · admin_readonly 비노출 · 서버 검증과 동일) */
   function isCashierStaff(u) { return !!(u && u.role === 'staff'); }
+  /* v50: Checklist 탭 열람 — 재직 직원(staff) + 관리자(admin · admin_readonly)도 같은 화면을 그대로 볼 수 있다 */
+  function canOpenChecklist(u) { return !!(u && (u.role === 'staff' || u.role === 'admin' || u.role === 'admin_readonly')); }
+  /* v50: Checklist 제출 — staff + admin · admin_readonly 는 읽기 전용으로 제출 불가 (서버 submit_cashier_report 도 동일) */
+  function canSubmitChecklist(u) { return !!(u && (u.role === 'staff' || u.role === 'admin')); }
   /* v32: 마닐라(Asia/Manila = UTC+8, DST 없음) 기준 시각 헬퍼 */
   function manilaParts(ms) {
     var d = new Date((ms == null ? Date.now() : ms) + 8 * 3600000);
@@ -3049,6 +3066,30 @@
         out.my_cashier_slots = mySlots;
         out.cashier_shift_states = shiftStates;
       }
+      /* v50: 관리자(admin · admin_readonly)도 Checklist 탭에서 제출 현황을 그대로 열람 — 최근 15일 날짜+역할+타임별 최신 체크 상태 (SQL _cashier_extra 와 동일)
+         · note · refill_memo 는 본인 보고(is_own)에만 · staff_id 비노출 */
+      if (me.role === 'admin' || me.role === 'admin_readonly') {
+        var todayAdm = cafeTodayISO();
+        var minWinAdm = manilaDateAddISO(todayAdm, -15);
+        var stSeenAdm = {}, statesAdm = [];
+        crAll.forEach(function (r) {
+          if (!r || !r.report_date || CASHIER_SLOTS.indexOf(r.shift_slot) === -1) return;
+          if (r.report_date < minWinAdm || r.report_date > todayAdm) return;
+          var rrAdm = dcNormRole(r.checklist_role);
+          var skAdm = r.report_date + '|' + rrAdm + '|' + r.shift_slot;
+          if (stSeenAdm[skAdm]) return;
+          stSeenAdm[skAdm] = true;
+          var ownAdm = r.staff_id === me.id;
+          statesAdm.push({
+            report_date: r.report_date, shift_slot: r.shift_slot, checklist_role: rrAdm,
+            staff_on_duty: r.staff_on_duty == null ? '' : r.staff_on_duty, is_own: ownAdm,
+            items: Array.isArray(r.items) ? r.items : [], checked_count: r.checked_count, total_count: r.total_count,
+            created_at: r.created_at, note: ownAdm ? (r.note == null ? '' : r.note) : '',
+            refill_memo: ownAdm ? (r.refill_memo == null ? '' : r.refill_memo) : ''
+          });
+        });
+        out.cashier_shift_states = statesAdm;
+      }
       var myReads = (db.shift_request_reads && db.shift_request_reads[me.id]) || {};
       /* v25: 읽기 전용 관리자(admin_readonly)에게는 스케줄 요청을 내려주지 않는다 (SQL get_app_data 와 동일) */
       out.shift_requests = me.role === 'admin_readonly' ? [] : (db.shift_requests || []).slice().sort(function (a, b) {
@@ -3999,7 +4040,7 @@
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me) return { ok: false, error: 'unauthorized' };
-      if (me.role !== 'staff') return { ok: false, error: 'forbidden' };  /* v37: 재직 직원 누구나 제출 가능 (admin · admin_readonly forbidden) */
+      if (me.role !== 'staff' && me.role !== 'admin') return { ok: false, error: 'forbidden' };  /* v50: 재직 직원(staff) + 관리자(admin) 제출 가능 · admin_readonly 읽기 전용 forbidden */
       var rl = String(checklistRole == null || checklistRole === '' ? 'cashier' : checklistRole).trim().toLowerCase();
       if (CHECKLIST_ROLES.indexOf(rl) === -1) return { ok: false, error: 'bad_role' };
       var sl = String(slot == null ? '' : slot).trim().toLowerCase();
@@ -4857,6 +4898,7 @@
     S.recipePart = 'barista';
     S.recipeCat = 'all';
     S.ordersSeg = 'orders';
+    S.invMode = 'stock';  /* v50: 재고 탭 서브탭은 로그인 시 항상 재고부터 */
     S.catalogCat = 'all';
     S.catalogQuery = '';
     S.catalogOpen = {};
@@ -6846,16 +6888,16 @@
         '<span class="dtab-dow">' + esc(dd.short) + '</span><span class="dtab-md">' + esc(dd.md) + '</span>' + (isToday ? '<i></i>' : '') + '</button>';
     }).join('');
 
-    var weekHours = '';
+    /* v50: Payroll 탭 제거 → Schedule 하단 급여 카드로 통합 (weeklyHours 카드 자리)
+       · admin · admin_readonly 만 렌더 · staff 는 급여 데이터·시급·급여 카드 완전 비노출
+       · 기존 viewPayroll() 그대로 사용: v49 주차별 시급 입력(data-week · 이전 주 불변 · 다음 주 상속) · 주차 선택/4주 전체 · 총 급여 · 텍스트로 복사
+       · 기본 주차는 현재 선택한 Schedule 주차와 연동 (applySession · setWeek 에서 S.payWeek = S.weekStart) */
+    var payrollCard = '';
     if (isAdminView()) {
-      var hm = {};
-      (w.days || []).forEach(function (dd) {
-        (dd.shifts || []).forEach(function (sh) { hm[sh.name] = (hm[sh.name] || 0) + (sh.end - sh.start); });
-      });
-      var arr = Object.keys(hm).map(function (n) { return [n, hm[n]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
-      var total = arr.reduce(function (n, x) { return n + x[1]; }, 0);
-      weekHours = '<details class="card week-hours" open><summary><span>' + esc(t('weeklyHours')) + '</span><b>' + total + 'h</b></summary>' +
-        '<div class="wh-list">' + arr.map(function (x) { return '<div class="wh-row"><span class="wh-name"><span class="wh-dot" style="background:' + staffColor(x[0]) + '"></span>' + esc(x[0]) + '</span><b>' + x[1] + 'h</b></div>'; }).join('') + '</div></details>';
+      payrollCard = '<div class="sched-payroll" id="sched-payroll">' +
+        '<div class="sched-payroll-head"><h2>💰 ' + esc(t('tabPayroll')) + '</h2></div>' +
+        viewPayroll() +
+        '</div>';
     }
     var pinLink = (S.me.role === 'staff' || S.me.role === 'admin_readonly')
       ? '<div class="view-foot"><button class="link-btn" data-action="openPin" data-id="' + esc(S.me.id) + '" data-self="1">' + esc(t('changePin')) + '</button></div>'
@@ -6911,7 +6953,7 @@
        1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
     return schedToolbar +
       '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
-      zone + myCard + weekHours + pinLink;
+      zone + myCard + payrollCard + pinLink;
   }
 
   /* ---------------------------------------------------------------- view: stock */
@@ -7565,16 +7607,33 @@
       '<div id="catalog-list">' + catalogListHtml() + '</div>';
   }
   function viewOrders() {
-    var seg = '<div class="seg" role="tablist">' +
-      '<button class="' + (S.ordersSeg !== 'catalog' ? 'on' : '') + '" data-action="setOrdersSeg" data-seg="orders">' + esc(t('ordersSegOrders')) + '</button>' +
-      '<button class="' + (S.ordersSeg === 'catalog' ? 'on' : '') + '" data-action="setOrdersSeg" data-seg="catalog">' + esc(t('ordersSegCatalog')) + '</button>' +
-    '</div>';
-    if (S.ordersSeg === 'catalog') return seg + viewCatalog();
+    /* v50: 발주 목록 화면 — 재고 탭 상단 3단 세그먼트(재고 | 발주 목록 | 카탈로그)의 '발주 목록' 서브탭 내용 (기존 발주 목록 그대로 · 상단 2단 세그먼트는 재고 탭 3단 세그먼트로 이동) */
     /* v33: 발주 탭 상단 정렬 토글 (재고 탭과 같은 설정 공유 · 기본 A–Z) · v47: 모두 접기/펼치기 */
     var ords = computeOrders(S.data.items || [], S.data.suppliers || []);
     var allCollapsed = ords.length > 0 && ords.every(function (o) { return orderStoreCollapsed(o.supplier_id); });
     var collapseAll = ords.length ? '<button type="button" class="btn ghost sm order-collapse-all" data-action="toggleOrderAllStores">' + esc(t(allCollapsed ? 'orderExpandAll' : 'orderCollapseAll')) + '</button>' : '';
-    return seg + '<div class="orders-tools">' + collapseAll + sortBtnHtml() + '</div>' + ordersListHtml();
+    return '<div class="orders-tools">' + collapseAll + sortBtnHtml() + '</div>' + ordersListHtml();
+  }
+  /* v50: 재고(Inventory) 탭 = 관리자(admin · admin_readonly)에게만 최상단 3단 세그먼트 재고 | 발주 목록 | 카탈로그
+     · S.invMode ('stock' | 'orders' | 'catalog') 세션 동안 유지 · 기본 'stock'
+     · staff 는 3단 세그먼트 없이 기존 재고 화면 그대로 (강제 'stock') */
+  var INV_MODES = ['stock', 'orders', 'catalog'];
+  function invModeNow() {
+    if (!isAdminView()) return 'stock';
+    return INV_MODES.indexOf(S.invMode) !== -1 ? S.invMode : 'stock';
+  }
+  function viewInventory() {
+    if (!isAdminView()) return viewStock();  /* v50: staff 는 상단 3단 세그먼트 비노출 — 바리스타 | 주방 | 베이커리 재고만 */
+    var mode = invModeNow();
+    S.invMode = mode;
+    var seg = '<div class="seg inv-main-seg" role="tablist" aria-label="' + esc(t('tabStock')) + '">' +
+      '<button type="button" class="' + (mode === 'stock' ? 'on' : '') + '" data-action="setInvMode" data-mode="stock">' + esc(t('invSegStock')) + '</button>' +
+      '<button type="button" class="' + (mode === 'orders' ? 'on' : '') + '" data-action="setInvMode" data-mode="orders">' + esc(t('ordersSegOrders')) + '</button>' +
+      '<button type="button" class="' + (mode === 'catalog' ? 'on' : '') + '" data-action="setInvMode" data-mode="catalog">' + esc(t('ordersSegCatalog')) + '</button>' +
+    '</div>';
+    if (mode === 'orders') return seg + viewOrders();
+    if (mode === 'catalog') return seg + viewCatalog();
+    return seg + viewStock();
   }
 
   /* ---------------------------------------------------------------- view: staff */
@@ -9061,6 +9120,8 @@
     var sc = scState() || {};
     return { ok: Number(sc.ok_count) || 0, pending: Number(sc.pending_count) || 0, change: Number(sc.change_count) || 0, unres: Number(sc.change_unresolved_count) || 0 };
   }
+  /* v50: 메인 Schedule 화면 상단 배너는 더 이상 렌더하지 않는다 (scheduleCheckBannerHtml 미사용 — 호출 없음)
+     근무표 확인은 🔔 알림 패널 안에서만: 알림 탭의 scheduleCheckAlertHtml 카드 + 공지사항 탭의 공지 카드 '현황 보기' */
   function scheduleCheckBannerHtml() {
     if (!isAdminView()) return '';
     var sc = scState();
@@ -9734,7 +9795,7 @@
     return S.dc;
   }
   function viewChecklist() {
-    if (!isCashierStaff(S.me)) return '';
+    if (!canOpenChecklist(S.me)) return '';  /* v50: staff + admin · admin_readonly 열람 */
     return dailyChecklistPageHtml(dcPageState());
   }
   /* v33/v39/v48: 역할 세그먼트(Cashier | Barista | Kitchen) → 날짜 선택 바(Report date) → 타임 탭(역할별 3~4개 · 100% 등분) → Staff on duty(별도 한 줄)
@@ -9749,6 +9810,7 @@
     var date = dcNormDate(m.reportDate || todayIso);
     m.reportDate = date;
     var isToday = date === todayIso;
+    var maySubmit = canSubmitChecklist(S.me);  /* v50: admin_readonly 는 읽기 전용 (체크·메모·제출 불가) */
     var st = dcState(m);
     var items = dcSlotItems(slot, role);
     var carr = role === 'cashier' ? dcCarryItemsFor(date, slot, role) : [];
@@ -9770,7 +9832,7 @@
         esc(cashierSlotLabel(s)) + (done ? ' ✓' : '') + '</button>';
     }).join('') + '</div>';
     var staffField = '<label class="field dc-staff-field"><span>' + esc(t('dcStaffLabel')) + '</span>' +
-      '<input id="dc-staff" type="text" maxlength="80" autocomplete="off" value="' + esc(m.duty == null ? '' : m.duty) + '" data-dc-field="staff" placeholder="' + esc(t('dcStaffPh')) + '"></label>';
+      '<input id="dc-staff" type="text" maxlength="80" autocomplete="off" value="' + esc(m.duty == null ? '' : m.duty) + '" data-dc-field="staff" placeholder="' + esc(t('dcStaffPh')) + '"' + (maySubmit ? '' : ' readonly') + '></label>';
     var html = head + roleTabs + dateBar + '<div class="dc-top">' + tabs + staffField + '</div>';
     if (info) html += '<div class="dc-submitted">✓ ' + esc(tfmt('dcSubmittedAt', { time: manilaHHMM(info.submitted_at) })) + ' · ' + esc(info.checked_count + '/' + info.total_count) + '</div>';
     if (carr.length) {
@@ -9780,32 +9842,40 @@
         carr.map(function (c, j) {
           var on = !!st.carry[j];
           var tagKey = c.prev_day ? 'dcCarryTagPrev' : 'dcCarryTag';
-          return '<button type="button" class="dc-row dc-carry-row' + (on ? ' on' : '') + '" data-action="dcToggleCarry" data-idx="' + j + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
-            '<span class="dc-box">' + (on ? '✓' : '') + '</span><span class="dc-lbl"><b>' + esc(c.label) + '</b>' +
-            '<span class="dc-carry-tag">↪ ' + esc(tfmt(tagKey, { slot: cashierSlotLabel(c.from_shift) })) + (c.from_staff ? ' · ' + esc(c.from_staff) : '') + '</span></span></button>';
+          var carryInner = '<span class="dc-box">' + (on ? '✓' : '') + '</span><span class="dc-lbl"><b>' + esc(c.label) + '</b>' +
+            '<span class="dc-carry-tag">↪ ' + esc(tfmt(tagKey, { slot: cashierSlotLabel(c.from_shift) })) + (c.from_staff ? ' · ' + esc(c.from_staff) : '') + '</span></span>';
+          if (!maySubmit) return '<div class="dc-row dc-carry-row ro' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-disabled="true">' + carryInner + '</div>';
+          return '<button type="button" class="dc-row dc-carry-row' + (on ? ' on' : '') + '" data-action="dcToggleCarry" data-idx="' + j + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' + carryInner + '</button>';
         }).join('') + '</div>';
     }
     html += '<div class="dc-list-head"><span>' + esc(t('dcTitle')) + ' · ' + esc(checklistRoleLabel(role)) + ' · ' + esc(cashierSlotLabel(slot)) + '</span>' +
-      '<button type="button" class="btn ghost sm dc-checkall" data-action="dcCheckAll">' + esc(dcAllBaseChecked(m) ? t('dcUncheckAll') : t('dcCheckAll')) + '</button></div>';
+      (maySubmit ? '<button type="button" class="btn ghost sm dc-checkall" data-action="dcCheckAll">' + esc(dcAllBaseChecked(m) ? t('dcUncheckAll') : t('dcCheckAll')) + '</button>' : '') + '</div>';
     html += '<div class="dc-list">';
     var lastGroup = '';
     items.forEach(function (it, i) {
       if (it.group && it.group !== lastGroup) html += '<div class="dc-group">' + esc(it.group) + '</div>';
       lastGroup = it.group || '';
       var on = !!st.base[i];
-      html += '<button type="button" class="dc-row' + (it.group ? ' sub' : '') + (on ? ' on' : '') + '" data-action="dcToggleBase" data-idx="' + i + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
-        '<span class="dc-box">' + (on ? '✓' : '') + '</span><span class="dc-lbl">' + esc(it.group ? it.sub : it.label) + '</span></button>';
+      if (maySubmit) {
+        html += '<button type="button" class="dc-row' + (it.group ? ' sub' : '') + (on ? ' on' : '') + '" data-action="dcToggleBase" data-idx="' + i + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
+          '<span class="dc-box">' + (on ? '✓' : '') + '</span><span class="dc-lbl">' + esc(it.group ? it.sub : it.label) + '</span></button>';
+      } else {
+        html += '<div class="dc-row ro' + (it.group ? ' sub' : '') + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-disabled="true">' +
+          '<span class="dc-box">' + (on ? '✓' : '') + '</span><span class="dc-lbl">' + esc(it.group ? it.sub : it.label) + '</span></div>';
+      }
       /* v48: Kitchen 'Stocks Refill' 바로 아래 리필 메모칸 */
       if (role === 'kitchen' && i === 0) {
         html += '<label class="field dc-refill-field"><span>' + esc(t('dcRefillLabel')) + '</span>' +
-          '<input id="dc-refill" type="text" maxlength="500" autocomplete="off" value="' + esc(st.refill || '') + '" data-dc-field="refill" placeholder="' + esc(t('dcRefillPh')) + '"></label>';
+          '<input id="dc-refill" type="text" maxlength="500" autocomplete="off" value="' + esc(st.refill || '') + '" data-dc-field="refill" placeholder="' + esc(t('dcRefillPh')) + '"' + (maySubmit ? '' : ' readonly') + '></label>';
       }
     });
     html += '</div>';
     html += '<label class="field dc-notes-field"><span>' + esc(t('dcNotesLabel')) + '</span>' +
-      '<textarea id="dc-notes" class="paste-area dc-notes" maxlength="1000" data-dc-field="notes" placeholder="' + esc(t('dcNotesPh')) + '">' + esc(st.note || '') + '</textarea></label>';
+      '<textarea id="dc-notes" class="paste-area dc-notes" maxlength="1000" data-dc-field="notes" placeholder="' + esc(t('dcNotesPh')) + '"' + (maySubmit ? '' : ' readonly') + '>' + esc(st.note || '') + '</textarea></label>';
     html += '<div class="m-error" id="m-error">' + esc(m.error || '') + '</div>';
-    if (m.confirm) {
+    if (!maySubmit) {
+      html += '<div class="dc-ro-hint" id="dc-ro-hint">👀 ' + esc(t('dcReadOnlyHint')) + '</div>';
+    } else if (m.confirm) {
       html += '<div class="dc-confirm">' + esc(tfmt('dcConfirmText', { slot: cashierSlotLabel(slot), done: dcCheckedCount(m), total: dcTotalCount(m) })) + '</div>';
       html += '<div class="modal-actions dc-actions"><button type="button" class="btn ghost" data-action="dcBack"' + (m.busy ? ' disabled' : '') + '>' + esc(t('dcBack')) + '</button>' +
         '<button type="button" class="btn primary dc-submit" id="dc-submit" data-action="dcConfirmSubmit"' + (m.busy ? ' disabled' : '') + '>' + esc(m.busy ? '…' : t('dcConfirmSubmit')) + '</button></div>';
@@ -9814,9 +9884,9 @@
     }
     return '<section class="card dc-page">' + html + '</section>';
   }
-  /* v33: openDailyChecklist 는 하단 Checklist 탭으로 이동하는 리다이렉트 (캐셔 직원만) */
+  /* v33: openDailyChecklist 는 하단 Checklist 탭으로 이동하는 리다이렉트 · v50: staff + admin · admin_readonly 도 열람 가능 */
   function openDailyChecklist(slot) {
-    if (!isCashierStaff(S.me)) return;
+    if (!canOpenChecklist(S.me)) return;
     var pst = dcPageState();
     if (slot != null && dcSlotsForRole(pst.role).indexOf(slot) !== -1) pst.slot = slot;
     var ost = dcState(pst);
@@ -9826,6 +9896,7 @@
   }
   function dcAskSubmit() {
     var m = S.dc; if (!m || m.busy) return;
+    if (!canSubmitChecklist(S.me)) return;  /* v50: admin_readonly 읽기 전용 — 제출 불가 */
     m.confirm = true; m.error = '';
     render();
   }
@@ -9837,7 +9908,7 @@
   function dcSubmitReport() {
     var m = S.dc; if (!m || m.busy) return;
     if (!m.confirm) { dcAskSubmit(); return; }
-    if (!isCashierStaff(S.me)) { m.error = t('dcErrForbidden'); render(); modalFail(t('dcErrForbidden')); return; }
+    if (!canSubmitChecklist(S.me)) { m.error = t('dcErrForbidden'); render(); modalFail(t('dcErrForbidden')); return; }
     var duty = String(m.duty == null ? '' : m.duty).trim();
     if (duty.length > 80) { m.error = t('dcErrDuty'); m.confirm = false; render(); modalFail(t('dcErrDuty')); return; }
     var note = String(dcState(m).note || '').trim();
@@ -10332,7 +10403,10 @@
   var TABS_STAFF = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual']];
   /* v33: 5탭 — 3번째 자리 Checklist (Schedule · Inventory · Checklist · Recipe · Manual) · v37: 모든 재직 직원(role staff)에게 노출 · v47: Recipe 가 Manual 앞 */
   var TABS_STAFF_CASHIER = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['checklist', 'checklist', 'tabChecklist'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual']];
-  var TABS_ADMIN = [['schedule', 'schedule', 'tabSchedule'], ['payroll', 'payroll', 'tabPayroll'], ['stock', 'inventory', 'tabStock'], ['orders', 'orders', 'tabOrders'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual'], ['staff', 'staff', 'tabStaff']];
+  /* v50: 관리자 하단 탭 6개 — Schedule · Inventory · Checklist · Recipe · Manual · Staff
+     · 발주(Orders) 탭 제거 → Inventory 상단 3단 세그먼트(재고 | 발주 목록 | 카탈로그)
+     · 급여(Payroll) 탭 제거 → Schedule 하단 급여 카드로 통합 (weeklyHours 카드 자리) */
+  var TABS_ADMIN = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['checklist', 'checklist', 'tabChecklist'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual'], ['staff', 'staff', 'tabStaff']];
   /* v29: 시트 동기화 버튼 아이콘 — 손그림 아이콘과 같은 둥글고 도톰한 블랙 실루엣 원형 화살표 인라인 SVG */
   var SYNC_ICON_SVG = '<svg class="sync-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.27 9.91A6.1 6.1 0 0 1 16.67 8.08"/><path d="M17.73 14.09A6.1 6.1 0 0 1 7.33 15.92"/></g>' +
@@ -10373,20 +10447,33 @@
         icm + '<span class="lb">' + esc(lb) + '</span></button>';
     }).join('') + '</nav>';
   }
+  /* v50: 예전 Payroll 경로로 들어오면 Schedule 하단 통합 급여 카드로 스크롤 */
+  function scrollToPayrollCard() {
+    try {
+      var el = $('sched-payroll');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+    } catch (e) {}
+  }
   function appHtml() {
     var isAdmin = isAdminView();
-    /* v33: Checklist 탭은 3번째 자리 — v37: 모든 재직 직원(role staff)에게 노출 · 관리자(admin · admin_readonly)만 기존 탭 그대로 */
+    /* v33: Checklist 탭은 3번째 자리 — v37: 모든 재직 직원(role staff)에게 노출 · v50: 관리자(admin · admin_readonly)는 4번째 자리 Checklist 탭 */
     var tabs = isAdmin ? TABS_ADMIN : (isCashierStaff(S.me) ? TABS_STAFF_CASHIER : TABS_STAFF);
+    /* v50: 예전 발주(orders) 탭 경로는 재고 탭의 '발주 목록' 서브탭으로 안전 이동 (딥링크 · 알림 카드 호환) — staff 는 무시 */
+    if (S.tab === 'orders') {
+      if (isAdmin) { S.tab = 'stock'; S.invMode = 'orders'; }
+      else S.tab = 'schedule';
+    }
+    /* v50: Payroll 탭 제거 — 예전 payroll 경로는 Schedule 탭으로 안전 이동 */
+    if (S.tab === 'payroll') S.tab = 'schedule';
+    if (!isAdmin) S.invMode = 'stock';  /* v50: staff 는 재고 탭만 — 발주 목록 · 카탈로그 서브탭 비노출 */
     if (!tabs.some(function (x) { return x[0] === S.tab; })) S.tab = 'schedule';
     var view = '';
     try {
-      if (S.tab === 'schedule') view = scheduleCheckBannerHtml() + viewSchedule();  /* v44: Schedule 탭 상단 배너(관리자) */
-      else if (S.tab === 'stock') view = viewStock();
-      else if (S.tab === 'payroll') view = isAdmin ? viewPayroll() : viewSchedule();
-      else if (S.tab === 'orders') view = isAdmin ? viewOrders() : viewSchedule();
+      if (S.tab === 'schedule') view = viewSchedule();  /* v50: 근무표 확인은 🔔 알림(공지사항) 안에서만 — 메인 근무표 화면 상단 배너 카드 제거 */
+      else if (S.tab === 'stock') view = viewInventory();
       else if (S.tab === 'manual') view = viewManual();
       else if (S.tab === 'recipe') view = viewRecipe();
-      else if (S.tab === 'checklist') view = isCashierStaff(S.me) ? viewChecklist() : viewSchedule();
+      else if (S.tab === 'checklist') view = canOpenChecklist(S.me) ? viewChecklist() : viewSchedule();
       else if (S.tab === 'staff') view = isAdmin ? viewStaff() : viewSchedule();
     } catch (err) {
       view = '<div class="card empty-box"><p class="muted small">' + esc(String(err && err.message || err)) + '</p></div>';
@@ -10445,17 +10532,25 @@
       case 'pinDel': loginDel(); break;
       case 'setTab': {
         var nt = el.getAttribute('data-tab');
+        var wantPay = false;
+        if (nt === 'payroll') {
+          /* v50: Payroll 탭 제거 → Schedule 하단 통합 급여 카드로 안전 리다이렉트 (예전 링크 · 딥링크 호환) */
+          nt = 'schedule'; wantPay = isAdminView();
+        }
         if (nt === 'checklist') {
-          /* v37: Checklist 는 재직 직원(role staff) 탭 — 관리자 · admin_readonly 는 무시, 탭에 새로 들어올 때 페이지 상태 새로 시작 */
-          if (!isCashierStaff(S.me)) nt = 'schedule';
+          /* v50: Checklist 탭 — 재직 직원(staff) + 관리자(admin · admin_readonly) 열람 가능 · 탭에 새로 들어올 때 페이지 상태 새로 시작 */
+          if (!canOpenChecklist(S.me)) nt = 'schedule';
           else if (S.tab !== 'checklist') S.dc = null;
         }
-        S.tab = nt; render(); window.scrollTo(0, 0); break;
+        S.tab = nt; render(); window.scrollTo(0, 0);
+        if (wantPay) scrollToPayrollCard();
+        break;
       }
       case 'setWeek': {
         S.weekStart = el.getAttribute('data-week');
         var w = weekByStart(S.weekStart);
         if (w) S.dayIso = inWeek(todayISO(), w) ? todayISO() : w.week_start;
+        S.payWeek = S.weekStart;  /* v50: Schedule 하단 급여 카드 주차도 선택한 근무표 주차로 기본 연동 */
         render(); break;
       }
       case 'setDay': S.dayIso = el.getAttribute('data-day'); render(); break;
@@ -10610,7 +10705,19 @@
       case 'submitDocForm': submitDocForm(); break;
       case 'askDeleteDoc': if (!canEditNow()) break; if (docById(id)) { S.modal = { type: 'confirmDocDelete', id: id }; renderModal(); } break;
       case 'doDeleteDoc': doDeleteDoc(id); break;
-      case 'setOrdersSeg': S.ordersSeg = el.getAttribute('data-seg') === 'catalog' ? 'catalog' : 'orders'; render(); break;
+      /* v50: 재고 탭 최상단 3단 세그먼트 — 재고 | 발주 목록 | 카탈로그 (관리자 admin · admin_readonly 전용 · staff 는 항상 재고) */
+      case 'setInvMode': {
+        var im = el.getAttribute('data-mode');
+        if (!isAdminView()) { S.invMode = 'stock'; render(); break; }
+        S.invMode = INV_MODES.indexOf(im) !== -1 ? im : 'stock';
+        render(); break;
+      }
+      /* v50: 예전 2단 발주 세그먼트 핸들러 호환 — 재고 탭의 발주 목록 / 카탈로그 서브탭으로 매핑 */
+      case 'setOrdersSeg':
+        if (!isAdminView()) break;
+        S.tab = 'stock';
+        S.invMode = el.getAttribute('data-seg') === 'catalog' ? 'catalog' : 'orders';
+        render(); break;
       case 'setCatalogCat': {
         var ccat = el.getAttribute('data-cat') || 'all';
         S.catalogCat = (ccat === 'all' || CATALOG_CATS.indexOf(ccat) !== -1) ? ccat : 'all';
@@ -10646,10 +10753,10 @@
       case 'openBell': openBell(); break;
       case 'enablePush': enablePush(); break;
       case 'disablePush': disablePush(); break;
-      /* v25: 발주 필요 요약 카드 → 🛒 발주 탭으로 이동 */
+      /* v25: 발주 필요 요약 카드 → 재고 탭 > 발주 목록 서브탭으로 이동 (v50: 별도 발주 탭 통합) */
       case 'openOrdersFromBell':
         if (!isAdminView()) break;
-        S.modal = null; S.tab = 'orders'; S.ordersSeg = 'orders';
+        S.modal = null; S.tab = 'stock'; S.invMode = 'orders';
         renderModal(); render();
         break;
       case 'setBellTab': if (S.modal && S.modal.type === 'bell') { S.modal.tab = el.getAttribute('data-tab'); renderModal(); } break;
@@ -10703,7 +10810,7 @@
         break;
       }
       case 'dcToggleBase': {
-        if (!S.dc || S.dc.busy) break;
+        if (!S.dc || S.dc.busy || !canSubmitChecklist(S.me)) break;  /* v50: admin_readonly 읽기 전용 */
         var dbi = Number(el.getAttribute('data-idx'));
         if (!(dbi >= 0)) break;
         var dbs = dcState(S.dc);
@@ -10713,7 +10820,7 @@
         break;
       }
       case 'dcToggleCarry': {
-        if (!S.dc || S.dc.busy) break;
+        if (!S.dc || S.dc.busy || !canSubmitChecklist(S.me)) break;  /* v50: admin_readonly 읽기 전용 */
         var dci = Number(el.getAttribute('data-idx'));
         if (!(dci >= 0)) break;
         var dcs2 = dcState(S.dc);
@@ -10723,7 +10830,7 @@
         break;
       }
       case 'dcCheckAll': {
-        if (!S.dc || S.dc.busy) break;
+        if (!S.dc || S.dc.busy || !canSubmitChecklist(S.me)) break;  /* v50: admin_readonly 읽기 전용 */
         var dall = dcAllBaseChecked(S.dc);
         var dcst = dcState(S.dc), dlen = dcSlotItems(S.dc.slot, S.dc.role).length;
         for (var di = 0; di < dlen; di++) dcst.base[di] = !dall;
