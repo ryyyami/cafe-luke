@@ -349,6 +349,23 @@
   .pay-rate input { width: 64px; border: 0; background: transparent; text-align: right; font-weight: 800; font-size: 16px; outline: none; color: #111; }
   .pay-rate input:focus { outline: none; }
   .pay-copy { margin-top: 12px; }
+  /* v52: 급여 실근무시간 수동 오버라이드 — 평소엔 깔끔한 숫자만 · admin 이 시간을 탭해 수정 · 수동 입력 행엔 작은 '수동' 칩만 */
+  .pay-hrs-btn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; padding: 2px 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pay-hrs-btn .pay-hrs { text-decoration: underline dotted #C3C7CC; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .pay-hrs-btn.is-ovr .pay-hrs { text-decoration: none; }
+  .pay-hrs-wrap { display: inline-flex; align-items: center; gap: 4px; }
+  .pay-ovr-tag { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .02em; line-height: 1.3; color: #9A5B00; background: #FFF3DC; border: 1px solid #F6DFAE; border-radius: 999px; padding: 0 5px; white-space: nowrap; }
+  .payh-who { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .payh-who b { font-size: 17px; font-weight: 800; color: #111; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .payh-who span { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .payh-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .payh-input { display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+  .payh-input:focus-within { border-color: var(--orange); }
+  .payh-input input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; text-align: right; font-size: 24px; font-weight: 800; color: #111; }
+  .payh-input span { font-size: 14px; font-weight: 800; color: var(--muted); }
+  .payh-auto { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
+  .payh-auto b { color: #111; font-weight: 800; }
+  .payh-reset { align-self: center; border: 0; background: transparent; color: #6B7078; font-size: 12px; font-weight: 700; padding: 4px 8px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 
   /* ---------- Orders ---------- */
   .sect-title { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--muted); margin: 6px 2px -4px; text-transform: uppercase; }
@@ -1117,6 +1134,7 @@
       payrollHint: 'Enter hourly rates to calculate pay automatically. Rates are visible to admins only.', setRate: 'Set rate', staffName: 'Staff', noPayroll: 'No hours in this period.',
       payrollWeekRateHint: 'Hourly rates are saved per week — changing this week never changes earlier weeks.', payrollPickWeek: 'Pick a week above to edit hourly rates.',
       copyPayBtn: '📋 Copy as text', copyPayDone: 'Copied!', copyPayFail: 'Could not copy', copyPayTotal: 'Total', copyPayAllHead: '4 Weeks Total',
+      payOvrTag: 'manual', payHoursTitle: 'Edit worked hours', payHoursField: 'Actual hours worked', payHoursAutoRef: 'Schedule auto', payHoursNote: 'Memo (optional)', payHoursNotePh: 'e.g. covered shift, left early', payHoursReset: '↺ Reset to auto', payHoursResetDone: 'Reverted to schedule hours', errPayHours: 'Enter hours between 0 and 168.',
       addStaff: 'Add staff', fieldName: 'Name', fieldRole: 'Role', fieldPin: 'PIN (4 digits)', fieldRate: 'Hourly rate ₱ (optional)',
       roleStaff: 'Staff', roleAdmin: 'Admin',
       active: 'Active', blocked: 'Former', activeTag: 'Active', blockedTag: 'Former', resetPin: '🔑 Account', deleteBtn: 'Delete', meWord: 'ME', renameBtn: 'Rename',
@@ -1449,6 +1467,7 @@
       payrollHint: '시급을 입력하면 주간 급여가 자동 계산돼요. 시급은 관리자만 볼 수 있어요.', setRate: '시급 입력', staffName: '직원', noPayroll: '이 기간에 근무가 없어요.',
       payrollWeekRateHint: '시급은 주별로 저장돼요 — 이 주에서 바꿔도 이전 주 시급은 그대로예요.', payrollPickWeek: '위에서 주를 선택하면 시급을 수정할 수 있어요.',
       copyPayBtn: '📋 텍스트로 복사하기', copyPayDone: '복사됐어요!', copyPayFail: '복사하지 못했어요', copyPayTotal: '총합계', copyPayAllHead: '4주 전체',
+      payOvrTag: '수동', payHoursTitle: '실근무시간 수정', payHoursField: '실제 근무시간', payHoursAutoRef: '근무표 자동 계산', payHoursNote: '메모 (선택)', payHoursNotePh: '예: 대타 · 조기 퇴근', payHoursReset: '↺ 자동으로 되돌리기', payHoursResetDone: '근무표 자동 시간으로 되돌렸어요', errPayHours: '0~168 사이의 시간을 입력해 주세요.',
       addStaff: '직원 추가', fieldName: '이름', fieldRole: '역할', fieldPin: 'PIN (4자리)', fieldRate: '시급 ₱ (선택)',
       roleStaff: '직원', roleAdmin: '관리자',
       active: '재직 중', blocked: '퇴사자', activeTag: '활성', blockedTag: '퇴사', resetPin: '🔑 계정 변경', deleteBtn: '삭제', meWord: '나', renameBtn: '이름 변경',
@@ -2385,6 +2404,7 @@
     updateStaffProfile: function (token, staffId, hireDate, phone, notes, positions, availability, resignDate) { return rpc('update_staff_profile', { p_token: token, p_staff_id: staffId, p_hire_date: hireDate == null ? null : hireDate, p_phone: phone == null ? null : phone, p_notes: notes == null ? null : notes, p_positions: positions == null ? null : positions, p_availability: availability == null ? null : availability, p_resign_date: resignDate == null ? null : resignDate }); },
     deleteStaff: function (token, staffId) { return rpc('delete_staff', { p_token: token, p_staff_id: staffId }); },
     updateStaffRate: function (token, staffId, rate, weekStart) { return rpc('update_staff_rate', { p_token: token, p_staff_id: staffId, p_hourly_rate: rate, p_week_start: weekStart == null ? null : weekStart }); },
+    upsertStaffWeeklyHours: function (token, staffId, weekStart, hours, note) { return rpc('upsert_staff_weekly_hours', { p_token: token, p_staff_id: staffId, p_week_start: weekStart, p_hours: hours == null ? null : hours, p_note: note == null ? null : note }); },
     upsertDoc: function (token, doc) {
       return rpc('upsert_cafe_doc', {
         p_token: token, p_id: doc.id || null, p_doc_type: doc.doc_type, p_sub_type: doc.sub_type,
@@ -2666,7 +2686,7 @@
   var demo = {
     fresh: function () {
       var db = {
-        demoVersion: 27,
+        demoVersion: 28,
         staff: DEMO_SEED.staff.map(function (s, si) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
@@ -2713,6 +2733,8 @@
         next_cashier_seq: 1,
         /* v49: 주차별 시급 스냅샷 저장소 (week_start × staff_id) */
         staff_weekly_rates: [],
+        /* v52: 주간 실근무시간 수동 오버라이드 저장소 (week_start × staff_id) */
+        staff_weekly_hours: [],
         /* v51: 🎬 Reels 저장소 — 라벨 · 프로젝트 */
         reels_labels: [],
         reels_projects: [],
@@ -2865,6 +2887,11 @@
               db.staff_weekly_rates = [];
               this.save(db);
             }
+            /* v52: 주간 실근무시간 수동 오버라이드 저장소 (이전 데모 저장분 보정) */
+            if (!Array.isArray(db.staff_weekly_hours)) {
+              db.staff_weekly_hours = [];
+              this.save(db);
+            }
             /* v51: 🎬 Reels 저장소 · Social Media 기본 포지션 (이전 데모 저장분 보정 — demoVersion 27) */
             if (!db.demoVersion || db.demoVersion < 27) {
               if (!Array.isArray(db.reels_labels)) db.reels_labels = [];
@@ -2873,6 +2900,12 @@
                 db.staff_positions.push({ slug: 'social_media', label: 'Social Media', sort_order: 60, is_default: true, created_at: new Date().toISOString() });
               }
               db.demoVersion = 27;
+              this.save(db);
+            }
+            /* v52: 주간 실근무시간 수동 오버라이드 저장소 (이전 데모 저장분 보정 — demoVersion 28) */
+            if (!db.demoVersion || db.demoVersion < 28) {
+              if (!Array.isArray(db.staff_weekly_hours)) db.staff_weekly_hours = [];
+              db.demoVersion = 28;
               this.save(db);
             }
             if (!db.next_cashier_seq) {
@@ -3290,7 +3323,11 @@
         out.staff_weekly_rates = (db.staff_weekly_rates || []).slice().sort(function (a, b) {
           return String(a.week_start || '').localeCompare(String(b.week_start || '')) || String(a.staff_id || '').localeCompare(String(b.staff_id || ''));
         }).map(function (r) { return { week_start: r.week_start, staff_id: r.staff_id, hourly_rate: Number(r.hourly_rate || 0), updated_by: r.updated_by == null ? null : r.updated_by, updated_at: r.updated_at }; });
-        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests, out.staff_weekly_rates);
+        /* v52: 주간 실근무시간 수동 오버라이드 (admin · admin_readonly 조회 전용 · staff 응답에는 키 자체가 없음) */
+        out.staff_weekly_hours = (db.staff_weekly_hours || []).slice().sort(function (a, b) {
+          return String(a.week_start || '').localeCompare(String(b.week_start || '')) || String(a.staff_id || '').localeCompare(String(b.staff_id || ''));
+        }).map(function (h) { return { week_start: h.week_start, staff_id: h.staff_id, hours: Number(h.hours), note: h.note == null ? null : h.note }; });
+        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests, out.staff_weekly_rates, out.staff_weekly_hours);
         out.orders = computeOrders(out.items, out.suppliers);
         out.catalog = (db.catalog || []).map(catalogPublicItem);
       }
@@ -3499,6 +3536,33 @@
       else db.staff_weekly_rates.push({ week_start: wk, staff_id: staffId, hourly_rate: v, updated_by: me.id, updated_at: new Date().toISOString() });
       demo.save(db);
       return { ok: true, staff_id: staffId, hourly_rate: v, week_start: wk };
+    },
+    upsertStaffWeeklyHours: function (token, staffId, weekStart, hours, note) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };  /* v52: admin_readonly · staff forbidden */
+      if (!weekStart) return { ok: false, error: 'bad_week' };
+      var st = db.staff.filter(function (s) { return s.id === staffId; })[0];
+      if (!st) return { ok: false, error: 'not_found' };
+      var wk = weekMondayISO(weekStart);
+      if (!Array.isArray(db.staff_weekly_hours)) db.staff_weekly_hours = [];
+      var idx = -1;
+      db.staff_weekly_hours.forEach(function (r, i) { if (r && r.staff_id === staffId && r.week_start === wk) idx = i; });
+      if (hours == null) {
+        /* v52: null 이면 그 주 오버라이드 행 삭제 → 근무표 자동 계산으로 복귀 */
+        if (idx !== -1) db.staff_weekly_hours.splice(idx, 1);
+        demo.save(db);
+        return { ok: true, staff_id: staffId, week_start: wk, hours: null, note: null };
+      }
+      var h = Number(hours);
+      if (!isFinite(h) || h < 0 || h > 168) return { ok: false, error: 'bad_hours' };
+      h = Math.round(h * 100) / 100;
+      var nt = note == null ? '' : String(note).trim().slice(0, 120);
+      nt = nt ? nt : null;
+      var row = { week_start: wk, staff_id: staffId, hours: h, note: nt, updated_by: me.id, updated_at: new Date().toISOString() };
+      if (idx !== -1) db.staff_weekly_hours[idx] = row; else db.staff_weekly_hours.push(row);
+      demo.save(db);
+      return { ok: true, staff_id: staffId, week_start: wk, hours: h, note: nt };
     },
     upsertDoc: function (token, doc) {
       var db = demo.load();
@@ -4782,7 +4846,7 @@
     });
     return coverBy;
   }
-  function computeServerPayroll(weeks, staffList, reqs, weeklyRates) {
+  function computeServerPayroll(weeks, staffList, reqs, weeklyRates, weeklyHours) {
     var coverBy = coverAdjustMap(reqs, weeks);
     var out = [];
     weeks.forEach(function (w) {
@@ -4803,12 +4867,18 @@
         if (!st) return;
         var hrs = hm[sid] || 0;
         var cov = Math.round((coverBy[w.week_start + '|' + sid] || 0) * 100) / 100;
-        var fin = Math.round((hrs + cov) * 100) / 100;
+        var autoH = Math.round((hrs + cov) * 100) / 100;
+        /* v52: 그 주 실근무시간 수동 오버라이드가 있으면 자동 계산 대신 그 시간으로 급여 계산 */
+        var ov = null;
+        (weeklyHours || []).forEach(function (h) { if (h && h.staff_id === sid && h.week_start === w.week_start && h.hours != null) ov = h; });
+        var fin = ov ? Math.round(Number(ov.hours) * 100) / 100 : autoH;
         /* v49: 주차별 시급(그 주 행 → 이전 주 상속 → 기본 시급) */
         var wrate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
         out.push({
           week_start: w.week_start, week_label: w.week_label, staff_id: sid, name: st.name,
-          sort_order: st.sort_order, hours: hrs, cover_hours: cov, final_hours: fin, hourly_rate: wrate,
+          sort_order: st.sort_order, hours: hrs, cover_hours: cov, auto_hours: autoH, final_hours: fin,
+          override_hours: ov ? fin : null, override_note: ov ? (ov.note == null ? null : ov.note) : null,
+          is_hours_overridden: !!ov, hourly_rate: wrate,
           pay: Math.round(fin * wrate * 100) / 100
         });
       });
@@ -4850,6 +4920,26 @@
     if (hit) { hit.hourly_rate = rate; hit.updated_at = new Date().toISOString(); }
     else rows.push({ week_start: weekStart, staff_id: staffId, hourly_rate: rate, updated_by: S.me ? S.me.id : null, updated_at: new Date().toISOString() });
   }
+  /* v52: 주간 실근무시간 수동 오버라이드 — 근무표 자동 계산(근무시간 + 확정 커버) 대신 그 주만 실제 근무시간으로 급여 계산 */
+  function staffWeeklyHours() { return (S.data && Array.isArray(S.data.staff_weekly_hours)) ? S.data.staff_weekly_hours : []; }
+  function hoursOverrideFor(staffId, weekStart) {
+    var rows = staffWeeklyHours();
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].staff_id === staffId && rows[i].week_start === weekStart && rows[i].hours != null) return rows[i];
+    }
+    return null;
+  }
+  function setLocalWeeklyHours(staffId, weekStart, hours, note) {
+    if (!S.data) return;
+    if (!Array.isArray(S.data.staff_weekly_hours)) S.data.staff_weekly_hours = [];
+    var rows = S.data.staff_weekly_hours, idx = -1;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].staff_id === staffId && rows[i].week_start === weekStart) { idx = i; break; }
+    }
+    if (hours == null) { if (idx !== -1) rows.splice(idx, 1); return; }
+    var row = { week_start: weekStart, staff_id: staffId, hours: hours, note: note == null ? null : note };
+    if (idx !== -1) rows[idx] = row; else rows.push(row);
+  }
   function computePayroll(period) {
     var allWeeks = S.data.weeks || [];
     var weeks = allWeeks.filter(function (w) { return period === 'all' || w.week_start === period; });
@@ -4876,19 +4966,25 @@
         if (!st) return;
         var hours = hm[sid] || 0;
         var cover = Number(coverBy[w.week_start + '|' + sid] || 0);
-        var finalH = Math.round((hours + cover) * 100) / 100;
-        if (hours <= 0 && !cover) return;
+        var autoH = Math.round((hours + cover) * 100) / 100;
+        /* v52: 그 주 실근무시간 수동 오버라이드가 있으면 자동 계산 대신 그 시간으로 급여 계산 */
+        var ov = hoursOverrideFor(sid, w.week_start);
+        var overridden = !!(ov && ov.hours != null);
+        var finalH = overridden ? Math.round(Number(ov.hours) * 100) / 100 : autoH;
+        if (hours <= 0 && !cover && !overridden) return;
         /* v49: 주차별 시급 — 각 주 근무시간 × 그 주 시급으로 급여 계산 (과거 주는 자기 주 시급 그대로) */
         var rate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
         var a = agg[sid];
         if (!a) {
-          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active };
+          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, auto_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active, is_hours_overridden: false, override_hours: null, override_note: null };
           order.push(sid);
         }
         a.hours += hours;
         a.cover_hours += cover;
+        a.auto_hours += autoH;
         a.final_hours += finalH;
         a.pay += finalH * rate;
+        if (overridden) { a.is_hours_overridden = true; a.override_hours = finalH; a.override_note = ov.note == null ? null : ov.note; }
         if (finalH !== 0 && a.rates.indexOf(rate) === -1) a.rates.push(rate);
       });
     });
@@ -4901,7 +4997,11 @@
       return {
         staff_id: a.staff_id, name: a.name,
         hours: Math.round(a.hours * 100) / 100, cover_hours: Math.round(a.cover_hours * 100) / 100,
+        auto_hours: Math.round(a.auto_hours * 100) / 100,
         final_hours: Math.round(a.final_hours * 100) / 100,
+        override_hours: (a.is_hours_overridden && period !== 'all') ? a.override_hours : null,
+        override_note: (a.is_hours_overridden && period !== 'all') ? a.override_note : null,
+        is_hours_overridden: a.is_hours_overridden,
         hourly_rate: mixed ? rates[rates.length - 1] : rates[0],
         rate_text: mixed ? (hourNumText(rates[0]) + '–' + hourNumText(rates[rates.length - 1])) : hourNumText(rates[0]),
         rate_mixed: mixed,
@@ -5464,6 +5564,7 @@
       case 'name_exists': return t('errNameExists');
       case 'pin_format': return t('errPin');
       case 'bad_rate': return t('errRate');
+      case 'bad_hours': return t('errPayHours');  /* v52: 급여 실근무시간 오버라이드 */
       case 'bad_name': return t('errName');
       case 'bad_id': return t('errBadId');
       case 'id_exists': return t('errIdExists');
@@ -7490,6 +7591,7 @@
     /* v49: 주차별 시급 — 주를 선택한 화면에서만 시급을 바꾼다 (4주 전체는 읽기 전용 요약) */
     var editWeek = period !== 'all' ? period : null;
     var mayEdit = canEditNow();
+    var canEditHours = !!(S.me && S.me.role === 'admin' && editWeek);  /* v52: 주 선택 화면에서 admin 만 실근무시간 수정 (admin_readonly 는 읽기 전용) */
     var totalHours = rows.reduce(function (n, r) { return n + r.final_hours; }, 0);
     var totalPay = rows.reduce(function (n, r) { return n + r.pay; }, 0);
     var body = rows.length ? rows.map(function (r) {
@@ -7498,8 +7600,15 @@
       if (!r.hourly_rate) badges += '<span class="pill orange sm">' + esc(t('setRate')) + '</span>';
       var covCls = r.cover_hours ? (r.cover_hours > 0 ? ' plus' : ' minus') : '';
       /* v24: 긴 '커버 조정 (Cover +/-)' 라벨 제거 — 2줄 레이아웃
-         윗줄: 이름 ··· 총급여 / 아랫줄: 근무시간 · 시급 입력(₱ XX /h) · ±숫자(0 이면 숨김) */
+         v52: 평소엔 근무시간 숫자만 깔끔하게 — admin 은 숫자를 탭해 실근무시간 수정, 수동 입력 행엔 작은 '수동' 칩만 */
+      var ovr = !!(editWeek && r.is_hours_overridden);
       var deltaHtml = r.cover_hours ? '<span class="pay-delta' + covCls + '">' + esc(hourNumSigned(r.cover_hours)) + '</span>' : '';
+      if (ovr) deltaHtml = '';
+      var hrsNum = ovr ? r.final_hours : r.hours;
+      var hrsCore = '<span class="pay-hrs">' + esc(hourNumText(hrsNum)) + 'h</span>' + (ovr ? '<i class="pay-ovr-tag">' + esc(t('payOvrTag')) + '</i>' : '');
+      var hrsHtml = canEditHours
+        ? '<button type="button" class="pay-hrs-btn' + (ovr ? ' is-ovr' : '') + '" data-action="openHoursEdit" data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(t('payHoursTitle') + ' · ' + r.name) + '">' + hrsCore + '</button>'
+        : (ovr ? '<span class="pay-hrs-wrap">' + hrsCore + '</span>' : hrsCore);
       /* v49: 입력칸에 data-week=선택한 주 — 그 주(week_start)에만 저장되고 이전 주는 바뀌지 않는다 · 4주 전체는 주별 시급 요약 표시 */
       var rateHtml = (mayEdit && editWeek)
         ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
@@ -7507,7 +7616,7 @@
       return '<div class="pay-row">' +
         '<div class="pay-who"><span>' + esc(r.name) + '</span>' + badges + '</div>' +
         '<div class="pay-amt">' + peso(r.pay) + '</div>' +
-        '<div class="pay-sub"><span class="pay-hrs">' + r.hours + 'h</span>' +
+        '<div class="pay-sub">' + hrsHtml +
           rateHtml + deltaHtml +
         '</div>' +
       '</div>';
@@ -7533,8 +7642,10 @@
       total += Number(r.pay || 0);
       /* v22: 확정 커버가 있으면 최종 시간과 커버 조정을 함께 표기 */
       var hrs = r.final_hours != null ? r.final_hours : r.hours;
-      var covTag = r.cover_hours ? ' · ' + t('payCopyCover') + ' ' + hourNumSigned(r.cover_hours) : '';
-      lines.push(r.name + '(' + hourNumText(hrs) + 'h' + covTag + ') ' + cleanPeso(r.pay));
+      /* v52: 수동 입력한 실근무시간은 복사 텍스트에도 '· 수동' 으로 표시 */
+      var ovrTag = r.is_hours_overridden ? ' · ' + t('payOvrTag') : '';
+      var covTag = (!r.is_hours_overridden && r.cover_hours) ? ' · ' + t('payCopyCover') + ' ' + hourNumSigned(r.cover_hours) : '';
+      lines.push(r.name + '(' + hourNumText(hrs) + 'h' + covTag + ovrTag + ') ' + cleanPeso(r.pay));
     });
     lines.push(t('copyPayTotal') + ' ' + cleanPeso(total));
     return lines.join('\n');
@@ -7569,6 +7680,90 @@
   }
   function copyPayroll() {
     copyPlainText(payrollCopyText(S.payWeek || 'all'), function (ok) { toast(t(ok ? 'copyPayDone' : 'copyPayFail')); });
+  }
+
+  /* v52: 실근무시간 수동 오버라이드 — Schedule 하단 급여 카드에서 근무시간을 탭하면 열리는 시트
+     · admin 전용 · 원래 근무표 자동 계산(autoHours)을 참고로 보여주고 · 저장 시 그 주만 실제 근무시간으로 급여 계산
+     · 이미 수동 입력한 주면 '자동으로 되돌리기' 로 오버라이드 행을 삭제 */
+  function payHoursModalHtml(m) {
+    return '<div class="sheet-head"><h2>' + esc(t('payHoursTitle')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="payh-who"><b>' + esc(m.name || '') + '</b><span>' + esc(m.weekLabel || m.weekStart || '') + '</span></div>' +
+      '<label class="payh-field"><span>' + esc(t('payHoursField')) + '</span>' +
+        '<div class="payh-input"><input id="payh-hours" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="' + esc(hourNumText(m.hours)) + '" aria-label="' + esc(t('payHoursField')) + '"><span>h</span></div></label>' +
+      '<p class="payh-auto">' + esc(t('payHoursAutoRef')) + ' <b>' + esc(hourNumText(m.autoHours)) + 'h</b>' +
+        (m.isOverride ? ' · ' + esc(t('payOvrTag')) + ' ' + esc(hourNumText(m.hours)) + 'h' : '') + '</p>' +
+      '<div class="field"><span>' + esc(t('payHoursNote')) + '</span>' +
+        '<input id="payh-note" type="text" maxlength="120" autocomplete="off" placeholder="' + esc(t('payHoursNotePh')) + '" value="' + esc(m.note || '') + '"></div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      (m.isOverride ? '<button type="button" class="payh-reset" data-action="resetPayHours">' + esc(t('payHoursReset')) + '</button>' : '') +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="m-submit" data-action="submitPayHours">' + esc(t('save')) + '</button></div>';
+  }
+  function openHoursEditModal(staffId, weekStart) {
+    if (!(S.me && S.me.role === 'admin')) return;  /* v52: admin 만 — admin_readonly · staff 는 수정 불가 */
+    if (!staffId || !weekStart || weekStart === 'all') return;
+    var rs = computePayroll(weekStart).filter(function (x) { return x.staff_id === staffId; })[0];
+    if (!rs) return;
+    var wk = weekByStart(weekStart);
+    var ovr = !!rs.is_hours_overridden;
+    S.modal = {
+      type: 'payHours', staffId: staffId, name: rs.name,
+      weekStart: weekStart, weekLabel: wk ? wk.week_label : weekStart,
+      autoHours: rs.auto_hours, hours: ovr ? rs.override_hours : rs.auto_hours,
+      note: (ovr && rs.override_note) ? rs.override_note : '',
+      isOverride: ovr, busy: false
+    };
+    renderModal();
+  }
+  function submitPayHours() {
+    var m = S.modal; if (!m || m.type !== 'payHours' || m.busy) return;
+    if (!(S.me && S.me.role === 'admin')) return;
+    var el = $('payh-hours'), noteEl = $('payh-note'), btn = $('m-submit');
+    var raw = el ? String(el.value || '').trim() : '';
+    var note = noteEl ? String(noteEl.value || '').trim().slice(0, 120) : '';
+    modalFail('');
+    if (raw === '' || !isFinite(Number(raw))) return modalFail(t('errPayHours'));
+    var hrs = Math.round(Number(raw) * 100) / 100;
+    if (hrs < 0 || hrs > 168) return modalFail(t('errPayHours'));
+    m.busy = true; if (btn) btn.disabled = true;
+    api.upsertStaffWeeklyHours(S.token, m.staffId, m.weekStart, hrs, note || null).then(function (res) {
+      if (!res || res.ok !== true) {
+        m.busy = false; if (btn) btn.disabled = false;
+        return modalFail(errorText(res && res.error));
+      }
+      var wk = (res && res.week_start) || m.weekStart;
+      var hOut = (res && res.hours != null) ? Number(res.hours) : hrs;
+      setLocalWeeklyHours(m.staffId, wk, hOut, (res && res.note != null) ? res.note : (note || null));
+      S.modal = null; renderModal(); render();
+      toast(t('saved'));
+    }).catch(function (e) {
+      m.busy = false; if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  function resetPayHours() {
+    var m = S.modal; if (!m || m.type !== 'payHours' || m.busy) return;
+    if (!(S.me && S.me.role === 'admin')) return;
+    m.busy = true;
+    var btn = $('m-submit'); if (btn) btn.disabled = true;
+    modalFail('');
+    api.upsertStaffWeeklyHours(S.token, m.staffId, m.weekStart, null, null).then(function (res) {
+      if (!res || res.ok !== true) {
+        m.busy = false; if (btn) btn.disabled = false;
+        return modalFail(errorText(res && res.error));
+      }
+      var wk = (res && res.week_start) || m.weekStart;
+      setLocalWeeklyHours(m.staffId, wk, null, null);
+      S.modal = null; renderModal(); render();
+      toast(t('payHoursResetDone'));
+    }).catch(function (e) {
+      m.busy = false; if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
   }
 
   /* v42: Viber 앱 기본 채팅 목록 탭을 여는 공식 딥링크 (빈 viber:// · 특정 채팅방 링크 아님) */
@@ -8502,6 +8697,7 @@
     else if (m.type === 'reelsProject') inner = reelsProjectModalHtml(m);  /* v51 */
     else if (m.type === 'confirmReelsDelete') inner = confirmReelsDeleteHtml(m);  /* v51 */
     else if (m.type === 'reelsLabels') inner = reelsLabelsModalHtml(m);  /* v51 */
+    else if (m.type === 'payHours') inner = payHoursModalHtml(m);  /* v52 */
     else if (m.type === 'confirmReelsLabelDelete') inner = confirmReelsLabelDeleteHtml(m);  /* v51 */
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
     var sheet = root.querySelector ? root.querySelector('.modal-sheet') : null;
@@ -8524,6 +8720,12 @@
       if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e) { try { sheet.focus(); } catch (e2) {} } }
       if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
         try { document.activeElement.blur(); } catch (e3) {}
+      }
+    } else if (m.type === 'payHours') {
+      /* v52: 실근무시간 수정 시트도 열자마자 숫자 키보드가 올라오지 않게 시트에만 포커스 */
+      if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e4) { try { sheet.focus(); } catch (e5) {} } }
+      if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
+        try { document.activeElement.blur(); } catch (e6) {}
       }
     } else if (m.type === 'pin') {
       var c = root.querySelector('#m-curpin') || root.querySelector('#m-newpin'); if (c) c.focus();
@@ -11239,10 +11441,10 @@
     '<path d="M14.6 9.6l2 2-2.9 1 .9-3Z" fill="currentColor"/></svg>';
   /* v51: 🎬 Reels 탭 아이콘 — v29 손그림 화풍 클래퍼보드 인라인 SVG (색은 하단 탭 규칙 그대로 .ic-svg / .tab.on .ic-svg) */
   var REELS_TAB_SVG = '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-    '<rect x="2.8" y="9.4" width="18.4" height="11.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
-    '<path d="M3.6 6.4 19.2 2.8l1 4.3L4.6 10.7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' +
-    '<path d="m7.4 5.5 1.9 3.5M11.5 4.6l1.9 3.5M15.6 3.7l1.9 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
-    '<path d="M8.4 14.4l4.4 2.5-4.4 2.5z" fill="currentColor"/></svg>';
+    '<rect x="3" y="3.5" width="18" height="17" rx="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/>' +
+    '<line x1="3.4" y1="8.8" x2="20.6" y2="8.8" stroke="currentColor" stroke-width="1.9"/>' +
+    '<path d="M8.4 3.6 10.9 8.8M13.8 3.6 16.3 8.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<path d="M10.1 12.1 15.1 14.9 10.1 17.7Z" fill="currentColor" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/></svg>';
   function tabbarHtml(tabs) {
     return '<nav class="tabbar' + (tabs.length > 5 ? ' many' : '') + '" aria-label="Main">' + tabs.map(function (x) {
       var on = S.tab === x[0];
@@ -11408,6 +11610,10 @@
       case 'closeModal': S.modal = null; renderModal(); break;
       case 'setPayWeek': S.payWeek = el.getAttribute('data-week'); render(); break;
       case 'copyPay': copyPayroll(); break;
+      /* v52: 급여 실근무시간 수동 오버라이드 (admin 전용) */
+      case 'openHoursEdit': openHoursEditModal(el.getAttribute('data-staff-id'), el.getAttribute('data-week')); break;
+      case 'submitPayHours': submitPayHours(); break;
+      case 'resetPayHours': resetPayHours(); break;
       case 'copyOrder': copyOrder(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
       case 'copyOrderViber': copyOrderViber(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
       /* v42: 발주 수량 직접 조절 (− / + · 추천값 복원) */
