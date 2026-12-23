@@ -351,7 +351,19 @@
   .order-card { padding: 0; overflow: hidden; }
   .order-head { display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; gap: 8px; }
   .order-sup { font-size: 15px; font-weight: 800; }
-  .order-side { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .order-side { display: flex; flex-direction: row; align-items: center; gap: 6px; }
+  /* v47: 매장 카드 접기/펼치기(헤더 탭) + 같은 가게 · 나머지 재고 접기 토글 */
+  .order-head { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .order-head-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .order-sub { font-size: 11.5px; color: #8A8F96; font-weight: 600; }
+  .order-head .chev { font-size: 22px; }
+  .order-rest-toggle { width: 100%; display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #FAFAFB; border: 0; border-top: 1px solid var(--line); cursor: pointer; text-align: left; font: inherit; color: #8A8F96; -webkit-tap-highlight-color: transparent; }
+  .order-rest-toggle:active { background: #F1F2F4; }
+  .order-rest-chev { font-size: 12px; line-height: 1; color: #8A8F96; width: 12px; flex: 0 0 auto; }
+  .order-rest-lb { font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: #8A8F96; }
+  .order-rest-n { margin-left: auto; font-size: 11px; font-weight: 800; color: #A0A4AA; white-space: nowrap; }
+  .order-rest-body .order-row { background: #FAFAFB; }
+  .order-collapse-all { min-height: 30px; height: 30px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
   .order-row { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); }
   .order-info { flex: 1; min-width: 0; }
   .order-name { font-size: 13.5px; font-weight: 700; }
@@ -1024,6 +1036,7 @@
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
       orderKgNeeded: 'kg needed', orderVendorUnset: 'Vendor not set',
       orderQtyLabel: 'Order quantity', orderQtyMinus: 'Decrease', orderQtyPlus: 'Increase', orderQtyReset: 'Reset',
+      orderCollapseAll: 'Collapse all', orderExpandAll: 'Expand all', orderSummaryFmt: '{need} short · {total} total',
       sortLabel: 'Sort', sortAz: 'A–Z', sortDefault: 'Default', sortNeed: 'Low first',
       copyOrderBtn: '📋 Copy order', copyOrderDone: 'Order message copied!', copyOrderNone: 'Nothing to copy — no items to order.',
       copyOrderViberBtn: '💬 Copy & Open Viber', copyOrderViberToast: 'Copied! Paste it in your Viber group chat',
@@ -1316,6 +1329,7 @@
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
       orderKgNeeded: 'kg 입력 필요', orderVendorUnset: '업체 미지정',
       orderQtyLabel: '주문 수량', orderQtyMinus: '줄이기', orderQtyPlus: '늘리기', orderQtyReset: '복원',
+      orderCollapseAll: '모두 접기', orderExpandAll: '모두 펼치기', orderSummaryFmt: '부족 {need} · 전체 {total}',
       sortLabel: '정렬', sortAz: 'A–Z', sortDefault: '기본 순', sortNeed: '부족 순',
       copyOrderBtn: '📋 주문 메시지 복사', copyOrderDone: '주문 메시지 복사됐어요!', copyOrderNone: '복사할 주문 품목이 없어요',
       copyOrderViberBtn: '💬 복사 + 바이버 열기', copyOrderViberToast: '복사했어요! 바이버 단톡방에 붙여넣기 하세요',
@@ -1617,6 +1631,9 @@
     ordersSeg: 'orders',
     /* v42: 발주 수량 직접 조절(- / + 스테퍼) — part/supplier_id:item_id → 주문 수량 (클라이언트 상태만 · DB 저장 없음) */
     orderQtyOverrides: {},
+    /* v47: 발주 매장 카드 접기 · '같은 가게 · 나머지 재고' 펼침 상태 (supplier_id 키 · 기본: 카드 펼침 · 나머지 재고 접힘) */
+    orderCollapsed: {},
+    orderRestExpanded: {},
     catalogCat: 'all',
     catalogQuery: '',
     catalogOpen: {},
@@ -4653,6 +4670,8 @@
     S.catalogCat = 'all';
     S.catalogQuery = '';
     S.catalogOpen = {};
+    S.orderCollapsed = {};
+    S.orderRestExpanded = {};
     S.staffSub = 'active';
     S.staffPos = 'all';
     S.modal = null;
@@ -4694,7 +4713,7 @@
     chain.then(function () { S.booting = false; render(); }).catch(function () { S.booting = false; render(); });
   }
   function handleUnauthorized() {
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {};
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {};
     S.sc = { editWeek: null, draft: '', error: '', busy: false }; S.scData = null;  /* v44 */
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
@@ -4705,7 +4724,7 @@
   }
   function doLogout() {
     var tk = S.token;
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {};
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {};
     S.sc = { editWeek: null, draft: '', error: '', busy: false }; S.scData = null;  /* v44 */
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
@@ -7182,6 +7201,9 @@
     }
     return list;
   }
+  /* v47: 발주 매장 카드 접기 상태 · '같은 가게 · 나머지 재고' 펼침 상태 (기본: 카드 펼침 · 나머지 재고 접힘) */
+  function orderStoreCollapsed(id) { return !!(S.orderCollapsed && S.orderCollapsed[id]); }
+  function orderRestIsOpen(id) { return !!(S.orderRestExpanded && S.orderRestExpanded[id]); }
   function ordersListHtml() {
     var items = S.data.items || [];
     var suppliers = S.data.suppliers || [];
@@ -7201,11 +7223,25 @@
       /* v26: '💬 복사 + 바이버 열기' 는 편집 가능한 관리자(role = 'admin')에게만 — 읽기 전용 Admin 은 복사 버튼만 */
       var canViber = canEditNow();
       var rowHtml = function (it) { return orderRowHtml(it, o); };
-      return '<section class="card order-card">' +
-        '<div class="order-head"><div><div class="order-sup">' + esc(supName({ id: o.supplier_id, name: o.supplier_name })) + '</div></div>' +
-        '<div class="order-side"><span class="pill orange">' + effCount + ' ' + esc(t('itemsWord')) + '</span></div></div>' +
+      /* v47: 매장 카드 접기/펼치기 — 카드 헤더를 탭하면 접고 펴고(기본 펼침) · 헤더에 매장명 · 부족/전체 요약 · 품목 수 · chevron
+         '같은 가게 · 나머지 재고' 섹션은 기본 접힘 → 토글을 탭하면 펼침 (S.orderRestExpanded · 재렌더에도 유지) */
+      var collapsed = orderStoreCollapsed(o.supplier_id);
+      var restOpen = orderRestIsOpen(o.supplier_id);
+      var shortCount = o.items.filter(function (it) { return it.short; }).length;
+      var headHtml = '<div class="order-head" role="button" tabindex="0" data-action="toggleOrderStore" data-sup="' + esc(o.supplier_id) + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' +
+        '<div class="order-head-main"><div class="order-sup">' + esc(supName({ id: o.supplier_id, name: o.supplier_name })) + '</div>' +
+          '<div class="order-sub">' + esc(tfmt('orderSummaryFmt', { need: shortCount, total: o.items.length })) + '</div></div>' +
+        '<div class="order-side"><span class="pill orange">' + effCount + ' ' + esc(t('itemsWord')) + '</span>' +
+          '<span class="chev' + (collapsed ? '' : ' up') + '" aria-hidden="true">›</span></div></div>';
+      if (collapsed) return '<section class="card order-card is-collapsed">' + headHtml + '</section>';
+      return '<section class="card order-card">' + headHtml +
         orderRows.map(rowHtml).join('') +
-        (restRows.length ? '<div class="order-group-label">' + esc(t('orderRestLabel')) + '</div>' + restRows.map(rowHtml).join('') : '') +
+        (restRows.length ? '<button type="button" class="order-rest-toggle" data-action="toggleOrderRest" data-sup="' + esc(o.supplier_id) + '" aria-expanded="' + (restOpen ? 'true' : 'false') + '">' +
+            '<span class="order-rest-chev" aria-hidden="true">' + (restOpen ? '▾' : '▸') + '</span>' +
+            '<span class="order-rest-lb">' + esc(t('orderRestLabel')) + '</span>' +
+            '<span class="order-rest-n">' + restRows.length + ' ' + esc(t('itemsWord')) + '</span>' +
+          '</button>' +
+          (restOpen ? '<div class="order-rest-body">' + restRows.map(rowHtml).join('') + '</div>' : '') : '') +
         '<div class="order-actions' + (canViber ? '' : ' one') + '">' +
           '<button class="btn ghost block order-copy" data-action="copyOrder" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderBtn')) + '</button>' +
           (canViber ? '<button class="btn primary order-viber" data-action="copyOrderViber" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderViberBtn')) + '</button>' : '') +
@@ -7336,8 +7372,11 @@
       '<button class="' + (S.ordersSeg === 'catalog' ? 'on' : '') + '" data-action="setOrdersSeg" data-seg="catalog">' + esc(t('ordersSegCatalog')) + '</button>' +
     '</div>';
     if (S.ordersSeg === 'catalog') return seg + viewCatalog();
-    /* v33: 발주 탭 상단 정렬 토글 (재고 탭과 같은 설정 공유 · 기본 A–Z) */
-    return seg + '<div class="orders-tools">' + sortBtnHtml() + '</div>' + ordersListHtml();
+    /* v33: 발주 탭 상단 정렬 토글 (재고 탭과 같은 설정 공유 · 기본 A–Z) · v47: 모두 접기/펼치기 */
+    var ords = computeOrders(S.data.items || [], S.data.suppliers || []);
+    var allCollapsed = ords.length > 0 && ords.every(function (o) { return orderStoreCollapsed(o.supplier_id); });
+    var collapseAll = ords.length ? '<button type="button" class="btn ghost sm order-collapse-all" data-action="toggleOrderAllStores">' + esc(t(allCollapsed ? 'orderExpandAll' : 'orderCollapseAll')) + '</button>' : '';
+    return seg + '<div class="orders-tools">' + collapseAll + sortBtnHtml() + '</div>' + ordersListHtml();
   }
 
   /* ---------------------------------------------------------------- view: staff */
@@ -9993,10 +10032,11 @@
 
   /* ---------------------------------------------------------------- shell render */
   /* v29: 하단 탭 아이콘 = 기량님 손그림 커스텀 아이콘(assets/icons/*.png, CSS mask 착색) */
-  var TABS_STAFF = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe']];
-  /* v33: 5탭 — 3번째 자리 Checklist (Schedule · Inventory · Checklist · Manual · Recipe) · v37: 모든 재직 직원(role staff)에게 노출 */
-  var TABS_STAFF_CASHIER = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['checklist', 'checklist', 'tabChecklist'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe']];
-  var TABS_ADMIN = [['schedule', 'schedule', 'tabSchedule'], ['payroll', 'payroll', 'tabPayroll'], ['stock', 'inventory', 'tabStock'], ['orders', 'orders', 'tabOrders'], ['manual', 'manuals', 'tabManual'], ['recipe', 'recipes', 'tabRecipe'], ['staff', 'staff', 'tabStaff']];
+  /* v47: Recipe 탭을 Manual 탭 앞으로 이동 (Recipe · Manual) — admin · admin_readonly · staff 공통 */
+  var TABS_STAFF = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual']];
+  /* v33: 5탭 — 3번째 자리 Checklist (Schedule · Inventory · Checklist · Recipe · Manual) · v37: 모든 재직 직원(role staff)에게 노출 · v47: Recipe 가 Manual 앞 */
+  var TABS_STAFF_CASHIER = [['schedule', 'schedule', 'tabSchedule'], ['stock', 'inventory', 'tabStock'], ['checklist', 'checklist', 'tabChecklist'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual']];
+  var TABS_ADMIN = [['schedule', 'schedule', 'tabSchedule'], ['payroll', 'payroll', 'tabPayroll'], ['stock', 'inventory', 'tabStock'], ['orders', 'orders', 'tabOrders'], ['recipe', 'recipes', 'tabRecipe'], ['manual', 'manuals', 'tabManual'], ['staff', 'staff', 'tabStaff']];
   /* v29: 시트 동기화 버튼 아이콘 — 손그림 아이콘과 같은 둥글고 도톰한 블랙 실루엣 원형 화살표 인라인 SVG */
   var SYNC_ICON_SVG = '<svg class="sync-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.27 9.91A6.1 6.1 0 0 1 16.67 8.08"/><path d="M17.73 14.09A6.1 6.1 0 0 1 7.33 15.92"/></g>' +
@@ -10164,6 +10204,27 @@
       /* v42: 발주 수량 직접 조절 (− / + · 추천값 복원) */
       case 'orderQtyStep': stepOrderQty(el.getAttribute('data-part'), el.getAttribute('data-sup'), el.getAttribute('data-id'), parseInt(el.getAttribute('data-delta'), 10) || 0); break;
       case 'orderQtyReset': resetOrderQty(el.getAttribute('data-part'), el.getAttribute('data-sup'), el.getAttribute('data-id')); break;
+      /* v47: 발주 매장 카드 접기/펼치기 · '같은 가게 · 나머지 재고' 토글 · 모두 접기/펼치기 */
+      case 'toggleOrderStore': {
+        var ostore = el.getAttribute('data-sup') || '';
+        if (!S.orderCollapsed) S.orderCollapsed = {};
+        S.orderCollapsed[ostore] = !S.orderCollapsed[ostore];
+        render(); break;
+      }
+      case 'toggleOrderRest': {
+        var rstore = el.getAttribute('data-sup') || '';
+        if (!S.orderRestExpanded) S.orderRestExpanded = {};
+        S.orderRestExpanded[rstore] = !S.orderRestExpanded[rstore];
+        render(); break;
+      }
+      case 'toggleOrderAllStores': {
+        var allOrds = computeOrders(S.data.items || [], S.data.suppliers || []);
+        if (!S.orderCollapsed) S.orderCollapsed = {};
+        var everyC = allOrds.length > 0 && allOrds.every(function (o2) { return !!S.orderCollapsed[o2.supplier_id]; });
+        if (everyC) S.orderCollapsed = {};
+        else { S.orderCollapsed = {}; allOrds.forEach(function (o2) { S.orderCollapsed[o2.supplier_id] = true; }); }
+        render(); break;
+      }
       case 'openAddStaff': if (!canEditNow()) break; S.modal = { type: 'addStaff', positions: [], availability: cleanAvailability() }; renderModal(); break;
       case 'submitAddStaff': submitAddStaff(); break;
       case 'openPin': {
@@ -10602,6 +10663,17 @@
   function onKeydown(e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'login-id') { e.preventDefault && e.preventDefault(); loginContinue(); return; }
     if (e.key === 'Escape' && S.modal) { S.modal = null; renderModal(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+      var tglEl = e.target.closest('[data-action="toggleOrderStore"]');
+      if (tglEl) {
+        e.preventDefault && e.preventDefault();
+        var ksup = tglEl.getAttribute('data-sup') || '';
+        if (!S.orderCollapsed) S.orderCollapsed = {};
+        S.orderCollapsed[ksup] = !S.orderCollapsed[ksup];
+        render();
+        return;
+      }
+    }
   }
 
   /* ---------------------------------------------------------------- start */
