@@ -873,6 +873,17 @@
   .order-meta.order-reason { color: #92400E; font-weight: 700; }
   .order-badge.kg { background: var(--orange); color: #fff; }
   .order-badge.need-kg { background: #FFF3E6; color: #B45309; border: 1px solid #FCD9B6; font-size: 12px; font-weight: 800; }
+  /* v42: 발주 수량 직접 조절 스테퍼 (− / 수량 / + · 추천값과 다르면 강조 + 추천 N + 복원) */
+  .order-qty { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .order-qty-ctl { display: inline-flex; align-items: center; gap: 3px; }
+  .qty-step { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); font-size: 16px; font-weight: 800; color: #111; cursor: pointer; display: grid; place-items: center; line-height: 1; padding: 0; }
+  .qty-step:active { background: #E9E9EC; }
+  .qty-step:disabled { opacity: .35; cursor: default; }
+  .order-qty .qty-val { min-width: 42px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; border: 1px solid #D9DADF; background: #fff; font-size: 14px; font-weight: 800; color: #111; padding: 0 6px; white-space: nowrap; box-sizing: border-box; }
+  .order-qty.is-overridden .qty-val { border-color: var(--orange); background: #FFF7ED; color: var(--orange-dark); }
+  .order-qty-rec { font-size: 11px; font-weight: 700; color: #8A8F96; white-space: nowrap; }
+  .order-qty-reset { border: 1px solid var(--line); background: #fff; color: #555; border-radius: 999px; font-size: 10.5px; font-weight: 700; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+  .order-row.is-overridden .order-name { color: var(--ink, #111827); }
   .inv-link-sec { border: 1px dashed #E2DFDA; background: #FFFCF8; border-radius: 14px; padding: 11px 11px 12px; display: flex; flex-direction: column; gap: 8px; }
   .inv-link-title { font-size: 12.5px; font-weight: 800; color: #92400E; }
   .inv-link-hint { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
@@ -950,6 +961,7 @@
       ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', ordersBakery: 'Bakery orders', recommend: 'Order', kitchenTag: 'Kitchen', bakeryTag: 'Bakery',
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
       orderKgNeeded: 'kg needed', orderVendorUnset: 'Vendor not set',
+      orderQtyLabel: 'Order quantity', orderQtyMinus: 'Decrease', orderQtyPlus: 'Increase', orderQtyReset: 'Reset',
       sortLabel: 'Sort', sortAz: 'A–Z', sortDefault: 'Default', sortNeed: 'Low first',
       copyOrderBtn: '📋 Copy order', copyOrderDone: 'Order message copied!', copyOrderNone: 'Nothing to copy — no items to order.',
       copyOrderViberBtn: '💬 Copy & Open Viber', copyOrderViberToast: 'Copied! Paste it in your Viber group chat',
@@ -1209,6 +1221,7 @@
       ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', ordersBakery: '베이커리 발주', recommend: '추천', kitchenTag: '주방', bakeryTag: '베이커리',
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
       orderKgNeeded: 'kg 입력 필요', orderVendorUnset: '업체 미지정',
+      orderQtyLabel: '주문 수량', orderQtyMinus: '줄이기', orderQtyPlus: '늘리기', orderQtyReset: '복원',
       sortLabel: '정렬', sortAz: 'A–Z', sortDefault: '기본 순', sortNeed: '부족 순',
       copyOrderBtn: '📋 주문 메시지 복사', copyOrderDone: '주문 메시지 복사됐어요!', copyOrderNone: '복사할 주문 품목이 없어요',
       copyOrderViberBtn: '💬 복사 + 바이버 열기', copyOrderViberToast: '복사했어요! 바이버 단톡방에 붙여넣기 하세요',
@@ -1476,6 +1489,8 @@
     recipePart: 'barista',
     recipeCat: 'all',
     ordersSeg: 'orders',
+    /* v42: 발주 수량 직접 조절(- / + 스테퍼) — part/supplier_id:item_id → 주문 수량 (클라이언트 상태만 · DB 저장 없음) */
+    orderQtyOverrides: {},
     catalogCat: 'all',
     catalogQuery: '',
     catalogOpen: {},
@@ -3697,11 +3712,13 @@
     }
     return null;
   }
-  /* 발주 계산 (v12 확정 규칙 + v33 완제품→원재료 연동):
+  /* 발주 계산 (v12 확정 규칙 + v33 완제품→원재료 연동 + v42 현지 전체 품목 통일):
      · target 이 있는 품목(주방 품목 등): 추천 = max(0, target − 현재), no back up 은 현재 0
-     · target 이 없는 바리스타 품목:
+     · target 이 없는 품목(바리스타 · 베이커리):
          - 발주 기준에 걸린 품목(needsOrder)  → 고정 order_qty (최소 주문수량, 예: Ordinary Coffee Bean 9)
          - 같은 현지 가게의 나머지 품목        → max(0, order_qty − 현재)
+     · v42: 현지(한국 배송이 아닌) 가게는 파트와 무관하게(바리스타 · 주방 · 베이커리) 부족이 1건이라도 있으면
+         같은 가게 전체 품목을 카드에 함께 보여준다 ('같은 가게 · 나머지 재고' 줄) — 한국 배송 거래처만 부족 품목만 보여준다
      · v33 연동 품목(order_as_name): 자기 이름 대신, 부족하면 order_as_vendor 업체 카드에 order_as_name 원재료 1줄로 묶는다
          - 여러 완제품이 같은 원재료면 1줄 + 사유(source 완제품 이름·수량) 나열
          - 추천 발주량(order_qty, kg) 미설정이면 kg null → 카드에 "kg 입력 필요", 복사 텍스트엔 (___ kg) */
@@ -3769,8 +3786,9 @@
       virtualList.push(virtualByKey[key]);
     });
     supList.concat(virtualList).forEach(function (sup) {
-      /* 현지(한국 배송이 아닌) 바리스타 가게는 1품목이라도 발주 기준에 걸리면 같은 가게 전체 품목을 함께 보여준다 */
-      var localStore = sup.part === 'barista' && !isKoreaSupplier(sup);
+      /* v42: 현지(한국 배송이 아닌) 가게는 파트와 무관하게(바리스타 · 주방 · 베이커리) 1품목이라도 발주 기준에 걸리면
+         같은 가게 전체 품목을 함께 보여준다 — 연동 품목(완제품)은 아래 pool 에서 빠지므로 완제품만 모인 그룹은 카드가 생기지 않는다 (v34 그대로) */
+      var localStore = !isKoreaSupplier(sup);
       var pool = items.filter(function (it) {
         if (isLinkedItem(it)) return false;  /* v33: 연동 품목은 자기 이름 대신 원재료 1줄로 아래에서 합친다 */
         return it.part === sup.part && (it.suppliers || []).indexOf(sup.id) !== -1;
@@ -4210,7 +4228,7 @@
     chain.then(function () { S.booting = false; render(); }).catch(function () { S.booting = false; render(); });
   }
   function handleUnauthorized() {
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {};
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {};
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
@@ -4220,7 +4238,7 @@
   }
   function doLogout() {
     var tk = S.token;
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {};
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {};
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
@@ -6481,10 +6499,71 @@
     copyPlainText(payrollCopyText(S.payWeek || 'all'), function (ok) { toast(t(ok ? 'copyPayDone' : 'copyPayFail')); });
   }
 
+  /* v42: Viber 앱 기본 채팅 목록 탭을 여는 공식 딥링크 (빈 viber:// · 특정 채팅방 링크 아님) */
+  var VIBER_APP_URL = 'viber://chats';
   function orderNum(n) {
     var v = Number(n);
     if (!isFinite(v)) return '0';
     return String(Math.round(v * 100) / 100);
+  }
+  /* v42: 발주 수량 직접 조절 — 추천 수량(recommend)은 배지로 그대로 두고, 관리자가 각 줄의 − / + 로 실제 주문 수량을 바꾼다.
+     · 바뀐 수량은 S.orderQtyOverrides['part/supplier_id:item_id'] 에만 보관 (임시 조정 · DB 저장 없음)
+     · 최소 0 (0 이면 주문 메시지 복사/바이버 텍스트에서 자동 제외) · 추천값과 같아지면 override 삭제 · 읽기 전용 계정은 버튼 없음
+     · 연동 원재료(kg) 줄은 수량 조절 대상이 아니다 (재고 수정 모달의 발주 kg 입력으로 관리) */
+  function orderQtyKey(part, supId, itemId) { return String(part) + '/' + String(supId) + ':' + String(itemId); }
+  function orderQtyBase(it) { return it.recommend >= 1 ? Number(it.recommend) : 0; }
+  function orderQtyOverrideOf(part, supId, itemId) {
+    var ov = S.orderQtyOverrides || {};
+    var k = orderQtyKey(part, supId, itemId);
+    if (!Object.prototype.hasOwnProperty.call(ov, k)) return null;
+    var v = Number(ov[k]);
+    return (isFinite(v) && v >= 0) ? v : null;
+  }
+  function orderQtyOf(o, it) {
+    if (it.linked) return 1;
+    var ov = orderQtyOverrideOf(o.part, o.supplier_id, it.item_id);
+    return ov != null ? ov : orderQtyBase(it);
+  }
+  function orderQtyIsOverridden(o, it) {
+    return !it.linked && orderQtyOverrideOf(o.part, o.supplier_id, it.item_id) != null;
+  }
+  function orderRowOrderable(o, it) { return it.linked ? true : orderQtyOf(o, it) >= 1; }
+  function orderEffectiveCount(o) { return o.items.filter(function (it) { return orderRowOrderable(o, it); }).length; }
+  function orderQtyStepHtml(o, it) {
+    if (it.linked || !canEditNow()) return '';
+    var eff = orderQtyOf(o, it), base = orderQtyBase(it);
+    var over = orderQtyIsOverridden(o, it);
+    var unit = it.unit || t('orderUnit');
+    var attrs = ' data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '" data-id="' + esc(it.item_id) + '"';
+    return '<div class="order-qty' + (over ? ' is-overridden' : '') + '">' +
+      '<div class="order-qty-ctl" role="group" aria-label="' + esc(t('orderQtyLabel') + ' · ' + it.name) + '">' +
+        '<button type="button" class="qty-step qty-minus" data-action="orderQtyStep" data-delta="-1"' + attrs + (eff <= 0 ? ' disabled' : '') + ' aria-label="' + esc(t('orderQtyMinus') + ' · ' + it.name) + '">−</button>' +
+        '<span class="qty-val">' + esc(orderNum(eff) + unit) + '</span>' +
+        '<button type="button" class="qty-step qty-plus" data-action="orderQtyStep" data-delta="1"' + attrs + ' aria-label="' + esc(t('orderQtyPlus') + ' · ' + it.name) + '">+</button>' +
+      '</div>' +
+      (over ? '<span class="order-qty-rec">' + esc(t('recommend') + ' ' + orderNum(base) + unit) + '</span>' +
+        '<button type="button" class="order-qty-reset" data-action="orderQtyReset"' + attrs + '>' + esc(t('orderQtyReset')) + '</button>' : '') +
+    '</div>';
+  }
+  function stepOrderQty(part, supId, itemId, delta) {
+    if (!canEditNow() || !delta) return;
+    var orders = computeOrders(S.data.items || [], S.data.suppliers || []);
+    var o = orders.filter(function (x) { return x.part === part && x.supplier_id === supId; })[0];
+    if (!o) return;
+    var it = o.items.filter(function (x) { return !x.linked && String(x.item_id) === String(itemId); })[0];
+    if (!it) return;
+    var next = Math.round((orderQtyOf(o, it) + delta) * 100) / 100;
+    if (next < 0) next = 0;
+    if (!S.orderQtyOverrides) S.orderQtyOverrides = {};
+    var k = orderQtyKey(part, supId, itemId);
+    if (next === orderQtyBase(it)) delete S.orderQtyOverrides[k];
+    else S.orderQtyOverrides[k] = next;
+    render();
+  }
+  function resetOrderQty(part, supId, itemId) {
+    if (!canEditNow()) return;
+    if (S.orderQtyOverrides) delete S.orderQtyOverrides[orderQtyKey(part, supId, itemId)];
+    render();
   }
   function orderMetaHtml(it) {
     if (it.current == null) return esc(t('stateUnknown'));
@@ -6505,7 +6584,7 @@
     if (it.current != null) return '<span class="order-badge rest">' + esc(t('orderEnough')) + '</span>';
     return '';
   }
-  function orderRowHtml(it) {
+  function orderRowHtml(it, o) {
     if (it.linked) {
       /* v33: 완제품 → 원재료 연동 줄 — 원재료명 + 사유(부족한 완제품 이름·수량) + kg 배지/입력 필요 */
       return '<div class="order-row linked">' +
@@ -6515,23 +6594,28 @@
         '</div>' + orderBadgeHtml(it) + '</div>';
     }
     var notes = [it.alt_note].map(supText).filter(Boolean).join(' · ');
-    var canOrder = it.recommend >= 1;
-    return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + '">' +
+    /* v42: 실제 주문 수량(직접 조절값 또는 추천값) ≥ 1 이면 주문 대상 · 조절값이 추천과 다르면 is-overridden */
+    var eff = o ? orderQtyOf(o, it) : orderQtyBase(it);
+    var canOrder = eff >= 1;
+    var over = !!(o && orderQtyIsOverridden(o, it));
+    return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + (over ? ' is-overridden' : '') + '">' +
       '<div class="order-info">' +
         '<div class="order-name">' + (it.cross_part ? '<span class="' + (it.part === 'bakery' ? 'tag-bakery' : 'tag-kitchen') + '">[' + esc(t(it.part === 'bakery' ? 'bakeryTag' : 'kitchenTag')) + ']</span> ' : '') + esc(it.name) + '</div>' +
         '<div class="order-meta">' + orderMetaHtml(it) + '</div>' +
         (notes ? '<div class="order-note">' + esc(notes) + '</div>' : '') +
+        (o ? orderQtyStepHtml(o, it) : '') +
       '</div>' + orderBadgeHtml(it) + '</div>';
   }
   /* 주문 메시지: 추천 수량이 1 이상인 품목만, 영문 고정 템플릿
      v33: 연동 원재료 줄은 `원재료명 (___ kg)` — kg 미설정이면 밑줄로 채워 넣기 편하게 */
   function orderMessageText(o) {
-    var lines = o.items.filter(rowOrderable).map(function (it) {
+    /* v42: 직접 조절한 주문 수량(orderQtyOf)을 그대로 사용 — 0 이면 줄 자체가 빠진다 */
+    var lines = o.items.filter(function (it) { return orderRowOrderable(o, it); }).map(function (it) {
       if (it.linked) {
         var kgTxt = (it.kg != null && it.kg > 0) ? orderNum(it.kg) : '___';
         return it.name + ' (' + kgTxt + ' kg)';
       }
-      return orderNum(it.recommend) + ' ' + it.name;
+      return orderNum(orderQtyOf(o, it)) + ' ' + it.name;
     });
     if (!lines.length) return '';
     return 'Hello I would like to order the following:\n\n' + lines.join('\n') + '\n\nThank you';
@@ -6543,18 +6627,37 @@
     if (!text) { toast(t('copyOrderNone')); return; }
     copyPlainText(text, function (ok) { toast(t(ok ? 'copyOrderDone' : 'copyPayFail')); });
   }
-  /* v26: 주문 메시지 복사 → 토스트 → 바이버 앱 바로 열기(viber://).
-     클립보드 복사가 끝난 뒤 250ms 기다렸다가 연다 (복사 완료 전 앱 전환이 일어나지 않게). */
+  /* v26: 주문 메시지 복사 → 토스트 → 바이버 앱 바로 열기.
+     v42: Viber 오류 문구 수정 — 빈 스킴(viber://)은 Viber 가 'Invalid link' 류 오류를 띄우고,
+          setTimeout 250ms 지연 호출은 iOS PWA/Safari 에서 사용자 제스처가 끊겨 경고가 뜬다.
+          → Viber 공식 기본 탭 경로인 viber://chats(앱 채팅 목록)로, 클릭(제스처) 안에서 지연 없이 곧바로 연다.
+          클립보드 API 가 있으면 쓰기를 시작한 그 클릭 안에서 바로 연다 (지연 0 · 특정 채팅방 링크 아님). */
   function copyOrderViber(part, supId) {
     if (!canEditNow()) return;
     var orders = computeOrders(S.data.items || [], S.data.suppliers || []);
     var o = orders.filter(function (x) { return x.part === part && x.supplier_id === supId; })[0];
     var text = o ? orderMessageText(o) : '';
     if (!text) { toast(t('copyOrderNone')); return; }
+    var opened = false;
+    var goViber = function () {
+      if (opened) return;
+      opened = true;
+      try { window.location.href = VIBER_APP_URL; } catch (e) {}
+    };
+    var hasClip = false;
+    try { hasClip = !!(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'); } catch (e) {}
+    if (hasClip) {
+      /* 클릭(사용자 제스처) 안에서 복사 시작 + Viber 열기 — 지연(setTimeout) 없음 */
+      copyPlainText(text, function (ok) { if (!ok) toast(t('copyPayFail')); });
+      toast(t('copyOrderViberToast'));
+      goViber();
+      return;
+    }
+    /* 클립보드 API 없는 환경: execCommand 복사(동기) 결과를 보고 성공일 때만 Viber 를 연다 */
     copyPlainText(text, function (ok) {
       if (!ok) { toast(t('copyPayFail')); return; }
       toast(t('copyOrderViberToast'));
-      setTimeout(function () { window.location.href = 'viber://'; }, 250);
+      goViber();
     });
   }
   /* v33: 발주 화면 정렬 — 기본 A–Z (업체 카드 · 카드 안 품목) · 기본 순(기존 short-first) · 부족 순(발주 품목 많은 카드 먼저) */
@@ -6592,14 +6695,17 @@
       /* v33: 카드 안에서도 알파벳 순(A→Z) 기본 — 부족 줄 · '같은 가게 · 나머지 재고' 줄 각각 정렬 */
       var orderRows = orderRowsForView(o.items.filter(function (it) { return it.short; }));
       var restRows = orderRowsForView(o.items.filter(function (it) { return !it.short; }));
-      var canCopy = o.order_count > 0;
+      /* v42: 품목 수 · 복사 가능 여부는 직접 조절한 주문 수량 기준 (override 없으면 order_count 와 같다) */
+      var effCount = orderEffectiveCount(o);
+      var canCopy = effCount > 0;
       /* v26: '💬 복사 + 바이버 열기' 는 편집 가능한 관리자(role = 'admin')에게만 — 읽기 전용 Admin 은 복사 버튼만 */
       var canViber = canEditNow();
+      var rowHtml = function (it) { return orderRowHtml(it, o); };
       return '<section class="card order-card">' +
         '<div class="order-head"><div><div class="order-sup">' + esc(supName({ id: o.supplier_id, name: o.supplier_name })) + '</div></div>' +
-        '<div class="order-side"><span class="pill orange">' + o.order_count + ' ' + esc(t('itemsWord')) + '</span></div></div>' +
-        orderRows.map(orderRowHtml).join('') +
-        (restRows.length ? '<div class="order-group-label">' + esc(t('orderRestLabel')) + '</div>' + restRows.map(orderRowHtml).join('') : '') +
+        '<div class="order-side"><span class="pill orange">' + effCount + ' ' + esc(t('itemsWord')) + '</span></div></div>' +
+        orderRows.map(rowHtml).join('') +
+        (restRows.length ? '<div class="order-group-label">' + esc(t('orderRestLabel')) + '</div>' + restRows.map(rowHtml).join('') : '') +
         '<div class="order-actions' + (canViber ? '' : ' one') + '">' +
           '<button class="btn ghost block order-copy" data-action="copyOrder" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderBtn')) + '</button>' +
           (canViber ? '<button class="btn primary order-viber" data-action="copyOrderViber" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderViberBtn')) + '</button>' : '') +
@@ -9233,6 +9339,9 @@
       case 'copyPay': copyPayroll(); break;
       case 'copyOrder': copyOrder(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
       case 'copyOrderViber': copyOrderViber(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
+      /* v42: 발주 수량 직접 조절 (− / + · 추천값 복원) */
+      case 'orderQtyStep': stepOrderQty(el.getAttribute('data-part'), el.getAttribute('data-sup'), el.getAttribute('data-id'), parseInt(el.getAttribute('data-delta'), 10) || 0); break;
+      case 'orderQtyReset': resetOrderQty(el.getAttribute('data-part'), el.getAttribute('data-sup'), el.getAttribute('data-id')); break;
       case 'openAddStaff': if (!canEditNow()) break; S.modal = { type: 'addStaff', positions: [], availability: cleanAvailability() }; renderModal(); break;
       case 'submitAddStaff': submitAddStaff(); break;
       case 'openPin': {
