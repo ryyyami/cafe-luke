@@ -1020,7 +1020,7 @@
       appliedToast: '{n} items updated',
       stateUnknown: 'Not reported', stateOk: 'OK', stateLow: 'Low stock', stateZero: 'Out (0)', stateNoback: 'No back-up', stateOnly: 'Only back-up',
       by: 'by', target: 'Target', viewDay: 'Day', viewWeek: 'Week',
-      ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', ordersBakery: 'Bakery orders', recommend: 'Order', kitchenTag: 'Kitchen', bakeryTag: 'Bakery',
+      ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', ordersBakery: 'Bakery orders', ordersAll: 'Orders by store', recommend: 'Order', kitchenTag: 'Kitchen', bakeryTag: 'Bakery',
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
       orderKgNeeded: 'kg needed', orderVendorUnset: 'Vendor not set',
       orderQtyLabel: 'Order quantity', orderQtyMinus: 'Decrease', orderQtyPlus: 'Increase', orderQtyReset: 'Reset',
@@ -1080,7 +1080,7 @@
       parseNoFormat: "Read it as 'item - quantity'", parseNoQty: 'Could not read the quantity', parseNoItem: 'Item not found',
       tabManual: 'Manual', tabRecipe: 'Recipe', tabChecklist: 'Checklist',
       manualAll: 'All', manualGeneral: 'General', manualKitchen: 'Kitchen', manualBarista: 'Barista', manualCashier: 'Cashier',
-      manualSearch: 'Search manuals', recipeSearch: 'Search recipes', recipeBarista: '☕ Barista', recipeKitchen: '🍳 Kitchen',
+      manualSearch: 'Search manuals', recipeSearch: 'Search recipes', recipeBarista: '☕ Barista', recipeKitchen: '🍳 Kitchen', recipeBaking: '🍞 Baking', docBaking: 'Baking',
       addManual: 'New manual', addRecipe: 'New recipe', docEmpty: 'Nothing here yet.', docNoMatch: 'No results found.',
       docBy: 'by', docEdit: 'Edit', docDelete: 'Delete',
       docFormNewManual: 'New manual', docFormEditManual: 'Edit manual', docFormNewRecipe: 'New recipe', docFormEditRecipe: 'Edit recipe',
@@ -1312,7 +1312,7 @@
       appliedToast: '{n}개 품목 저장했어요',
       stateUnknown: '미입력', stateOk: '여유', stateLow: '부족', stateZero: '0 · 여분 없음', stateNoback: 'no back-up', stateOnly: 'only back-up',
       by: '입력', target: '목표', viewDay: '일간', viewWeek: '주간',
-      ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', ordersBakery: '베이커리 발주', recommend: '추천', kitchenTag: '주방', bakeryTag: '베이커리',
+      ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', ordersBakery: '베이커리 발주', ordersAll: '매장별 발주', recommend: '추천', kitchenTag: '주방', bakeryTag: '베이커리',
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
       orderKgNeeded: 'kg 입력 필요', orderVendorUnset: '업체 미지정',
       orderQtyLabel: '주문 수량', orderQtyMinus: '줄이기', orderQtyPlus: '늘리기', orderQtyReset: '복원',
@@ -1372,7 +1372,7 @@
       parseNoFormat: "'품목 - 수량' 형식으로 읽지 못했어요", parseNoQty: '수량을 읽지 못했어요', parseNoItem: '품목을 찾지 못했어요',
       tabManual: '매뉴얼', tabRecipe: '레시피', tabChecklist: '체크리스트',
       manualAll: '전체', manualGeneral: 'General', manualKitchen: 'Kitchen', manualBarista: 'Barista', manualCashier: 'Cashier',
-      manualSearch: '매뉴얼 검색', recipeSearch: '레시피 검색', recipeBarista: '☕ 바리스타', recipeKitchen: '🍳 주방',
+      manualSearch: '매뉴얼 검색', recipeSearch: '레시피 검색', recipeBarista: '☕ 바리스타', recipeKitchen: '🍳 주방', recipeBaking: '🍞 베이킹', docBaking: '베이킹',
       addManual: '새 매뉴얼', addRecipe: '새 레시피', docEmpty: '아직 등록된 내용이 없어요.', docNoMatch: '검색 결과가 없어요.',
       docBy: '작성', docEdit: '수정', docDelete: '삭제',
       docFormNewManual: '새 매뉴얼', docFormEditManual: '매뉴얼 수정', docFormNewRecipe: '새 레시피', docFormEditRecipe: '레시피 수정',
@@ -4140,6 +4140,57 @@
     });
     return any ? Math.round(total * 100) / 100 : null;
   }
+  /* v46: 발주 화면(Orders) 매장 합산 — 기량님: "같은 거임! 합산하고 Barista도 같이 합산"
+     · Inventory(재고) 탭은 barista · kitchen · bakery 3파트로 그대로 분리 — 이 합산은 발주 화면 전용이다
+     · suppliers 기본키는 (part, id) 복합키라 같은 매장 id 의 barista · kitchen · bakery 행이 각각 존재한다
+       → 발주 화면에서는 이 행들을 하나의 매장 카드 · 하나의 주문 메시지로 합산한다
+     · 같은 매장 안의 같은 품목(이름 대소문자 무시 · 확인된 별칭 oil ↔ cooking oil)은 한 줄로 합산한다
+       (추천 수량 합 · 스테퍼 1개 · 메시지 1줄 · Kitchen/Bakery 꼬리표 없음) */
+  function storeItemMergeKey(name) {
+    var n = String(name == null ? '' : name).trim().toLowerCase().replace(/\s+/g, ' ');
+    /* v46: 기량님 확인 — kitchen 'Oil' 과 bakery 'Cooking Oil' 은 같은 품목 (같은 매장 카드 안에서만 합쳐진다) */
+    if (n === 'oil') return 'cooking oil';
+    return n;
+  }
+  function mergeStoreRows(rows) {
+    var slots = [], byKey = {};
+    rows.forEach(function (r) {
+      if (r.linked) { slots.push({ row: r }); return; }
+      var k = storeItemMergeKey(r.name);
+      if (!byKey[k]) { byKey[k] = { rows: [] }; slots.push(byKey[k]); }
+      byKey[k].rows.push(r);
+    });
+    return slots.map(function (slot) {
+      if (slot.row) return slot.row;
+      if (slot.rows.length === 1) return slot.rows[0];
+      var first = slot.rows[0];
+      var canonKey = storeItemMergeKey(first.name);
+      var display = '';
+      slot.rows.forEach(function (r) {
+        var nm = String(r.name == null ? '' : r.name).trim().toLowerCase().replace(/\s+/g, ' ');
+        if (!display && nm === canonKey) display = r.name;
+      });
+      if (!display) display = first.name;
+      var recommend = 0, short = false, currentSum = 0, anyCur = false, unit = '', altNote = '', states = [];
+      slot.rows.forEach(function (r) {
+        recommend += Number(r.recommend) || 0;
+        if (r.short) short = true;
+        if (r.current != null) { currentSum += Number(r.current); anyCur = true; }
+        if (!unit && r.unit) unit = r.unit;
+        if (!altNote && r.alt_note) altNote = r.alt_note;
+        states.push(r.state || 'unknown');
+      });
+      var st = 'unknown';
+      ['zero', 'noback', 'only', 'low', 'ok'].some(function (s) { if (states.indexOf(s) !== -1) { st = s; return true; } return false; });
+      return {
+        item_id: first.item_id, part: first.part, name: display, merged: true,
+        sources: slot.rows.map(function (r) { return { item_id: r.item_id, part: r.part, name: r.name, qty: r.qty, state: r.state, current: r.current, recommend: r.recommend, short: r.short }; }),
+        qty: anyCur ? currentSum : null, state: st, current: anyCur ? currentSum : null,
+        threshold: null, target: null, order_qty: null, unit: unit, note: null, alt_note: altNote || null,
+        goal: null, fill: null, short: short, rest: !short, recommend: recommend, cross_part: false
+      };
+    });
+  }
   function computeOrders(items, suppliers) {
     var out = [];
     items = items || []; suppliers = suppliers || [];
@@ -4161,16 +4212,36 @@
       };
       virtualList.push(virtualByKey[key]);
     });
+    /* v46: 같은 매장(suppliers.id)의 barista · kitchen · bakery 공급처 행을 하나의 매장 그룹으로 묶는다 */
+    var storeGroups = [], storeGroupById = {};
     supList.concat(virtualList).forEach(function (sup) {
+      if (sup.virtual) { storeGroups.push({ id: sup.id, rows: [sup], virtual: true }); return; }
+      var sg = storeGroupById[sup.id];
+      if (!sg) { sg = storeGroupById[sup.id] = { id: sup.id, rows: [], virtual: false }; storeGroups.push(sg); }
+      sg.rows.push(sup);
+    });
+    storeGroups.forEach(function (sg) {
+      var rowsOfGroup = sg.rows;  /* partRank 순(barista → kitchen → bakery) · 파트 안 sort_order 순 */
+      var primarySup = rowsOfGroup[0];
+      var groupParts = [];
+      rowsOfGroup.forEach(function (r) { if (groupParts.indexOf(r.part) === -1) groupParts.push(r.part); });
       /* v42: 현지(한국 배송이 아닌) 가게는 파트와 무관하게(바리스타 · 주방 · 베이커리) 1품목이라도 발주 기준에 걸리면
-         같은 가게 전체 품목을 함께 보여준다 — 연동 품목(완제품)은 아래 pool 에서 빠지므로 완제품만 모인 그룹은 카드가 생기지 않는다 (v34 그대로) */
-      var localStore = !isKoreaSupplier(sup);
-      var pool = items.filter(function (it) {
-        if (isLinkedItem(it)) return false;  /* v33: 연동 품목은 자기 이름 대신 원재료 1줄로 아래에서 합친다 */
-        return it.part === sup.part && (it.suppliers || []).indexOf(sup.id) !== -1;
+         같은 가게 전체 품목을 함께 보여준다 — 연동 품목(완제품)은 아래 pool 에서 빠지므로 완제품만 모인 그룹은 카드가 생기지 않는다 (v34 그대로)
+         v46: 한 매장의 여러 파트 행 중 하나라도 한국 배송이면 한국 배송 매장(부족 품목만)으로 본다 */
+      var localStore = !rowsOfGroup.some(function (r) { return isKoreaSupplier(r); });
+      var pool = [];
+      rowsOfGroup.forEach(function (sup) {
+        items.forEach(function (it) {
+          if (isLinkedItem(it)) return false;  /* v33: 연동 품목은 자기 이름 대신 원재료 1줄로 아래에서 합친다 */
+          if (it.part !== sup.part) return;
+          if ((it.suppliers || []).indexOf(sup.id) === -1) return;
+          if (pool.some(function (e) { return e.it === it; })) return;
+          pool.push({ it: it, cross: false });
+        });
       });
-      /* 다른 파트 품목 중 같은 가게(같은 id · group · 이름 토큰)가 맡는 품목은 이 발주 카드에 함께 올린다 (부족할 때만) */
-      if (sup.part === 'barista' && !sup.virtual) {
+      /* v42 cross_part: barista 매장 카드에 다른 파트의 같은 가게(다른 store id 라도 group · 이름 토큰이 같은) 품목을 부족할 때만 올린다 */
+      rowsOfGroup.forEach(function (sup) {
+        if (sup.part !== 'barista' || sup.virtual) return;
         var cross = items.filter(function (it) {
           if (it.part === sup.part || isLinkedItem(it) || !needsOrder(it)) return false;
           var ids = it.suppliers || [];
@@ -4178,9 +4249,13 @@
             return ks.part === it.part && ids.indexOf(ks.id) !== -1 && sameStore(ks, sup);
           });
         });
-        if (cross.length) pool = pool.concat(cross);
-      }
-      var rows = pool.map(function (it) {
+        cross.forEach(function (it) {
+          if (pool.some(function (e) { return e.it === it; })) return;
+          pool.push({ it: it, cross: true });
+        });
+      });
+      var rows = pool.map(function (e) {
+        var it = e.it;
         var short = needsOrder(it);
         return {
           item_id: it.id, part: it.part, name: it.name, qty: it.qty, state: it.state,
@@ -4188,32 +4263,31 @@
           goal: orderGoalOf(it), current: orderCurrentOf(it), fill: orderFillOf(it),
           short: short, rest: !short,
           recommend: recommendOf(it),
-          cross_part: it.part !== sup.part
+          cross_part: e.cross && it.part !== primarySup.part
         };
       });
-      /* v33: 이 구매처로 가는 부족한 연동 완제품 → order_as_name 별로 원재료 1줄로 묶는다 */
+      /* v33: 이 매장으로 가는 부족한 연동 완제품 → order_as_name 별로 원재료 1줄로 묶는다 */
       var srcLinked = linkedShort.filter(function (it) {
-        if (it.part !== sup.part) return false;
-        if (sup.virtual) {
+        if (sg.virtual) {
           if (linkedTargetSup(it, supList)) return false;
-          return (normVendorKey(linkedVendorName(it)) || '_unset') === sup._vkey;
+          return (normVendorKey(linkedVendorName(it)) || '_unset') === primarySup._vkey;
         }
         var tgt = linkedTargetSup(it, supList);
-        return !!tgt && tgt.part === sup.part && tgt.id === sup.id;
+        return !!tgt && rowsOfGroup.some(function (r) { return r.part === tgt.part && r.id === tgt.id; });
       });
-      var groups = {}, gOrder = [];
+      var linkedGroups = {}, gOrder = [];
       srcLinked.forEach(function (it) {
         var nm = linkedOrderName(it);
         var gk = nm.toLowerCase();
-        if (!groups[gk]) { groups[gk] = { name: nm, src: [] }; gOrder.push(gk); }
-        groups[gk].src.push(it);
+        if (!linkedGroups[gk]) { linkedGroups[gk] = { name: nm, src: [] }; gOrder.push(gk); }
+        linkedGroups[gk].src.push(it);
       });
       gOrder.forEach(function (gk) {
-        var g = groups[gk];
+        var g = linkedGroups[gk];
         var sources = g.src.map(function (it) { return { item_id: it.id, name: it.name, qty: it.qty, state: it.state }; });
         var kg = linkedKgOf(g.src);
         rows.push({
-          item_id: null, part: sup.part, name: g.name, linked: true,
+          item_id: null, part: primarySup.part, name: g.name, linked: true,
           unit: (g.src[0] && g.src[0].order_unit) ? g.src[0].order_unit : 'kg',
           kg: kg, sources: sources,
           reason: sources.map(function (x) { return x.name + ' ' + orderNum(x.qty); }).join(' · '),
@@ -4223,13 +4297,16 @@
       var shortRows = rows.filter(function (r) { return r.short; });
       if (!shortRows.length) return;
       var list = localStore ? rows : shortRows;
+      /* v46: 같은 매장 안의 같은 이름 품목은 한 줄로 합산 — 추천 합 · 스테퍼 1개 · 메시지 1줄 */
+      list = mergeStoreRows(list);
       list.sort(function (a, b) {
         if (a.short !== b.short) return a.short ? -1 : 1;
         if (a.cross_part !== b.cross_part) return a.cross_part ? 1 : -1;
         return String(a.name).localeCompare(String(b.name));
       });
       out.push({
-        part: sup.part, supplier_id: sup.id, supplier_name: sup.virtual ? (sup.name || t('orderVendorUnset')) : supName(sup),
+        part: primarySup.part, parts: groupParts, supplier_id: primarySup.id,
+        supplier_name: primarySup.virtual ? (primarySup.name || t('orderVendorUnset')) : supName(primarySup),
         items: list,
         order_count: list.filter(rowOrderable).length
       });
@@ -4344,9 +4421,17 @@
     var i = s.indexOf(':');
     var base = i === -1 ? s : s.slice(0, i).trim();
     var cat = i === -1 ? '' : s.slice(i + 1).trim();
-    if (base !== 'kitchen') base = 'barista';
+    if (base !== 'kitchen' && base !== 'baking') base = 'barista';
     return { base: base, cat: cat };
   }
+  /* v46: 레시피 파트 정규화 — baking 은 관리자(role = 'admin' · LIVE)에게만 허용, 그 외에는 barista 로 떨어뜨린다 */
+  function recipePartOf(p) {
+    if (p === 'kitchen') return 'kitchen';
+    if (p === 'baking' && bakingTabVisible()) return 'baking';
+    return 'barista';
+  }
+  /* v46: 베이킹 레시피 문서 여부 (doc_type = 'recipe' · sub_type 이 baking 또는 baking:*) */
+  function isBakingDoc(d) { return !!(d && d.doc_type === 'recipe' && parseRecipeSub(d.sub_type).base === 'baking'); }
   function recipeCatClean(raw) {
     return String(raw == null ? '' : raw).toLowerCase().replace(/:/g, ' ').replace(/\s+/g, ' ').trim();
   }
@@ -4357,7 +4442,7 @@
     return s.replace(/(^|[\s\/\-&])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
   }
   function recipeCategories(part) {
-    var base = part === 'kitchen' ? 'kitchen' : 'barista';
+    var base = part === 'kitchen' ? 'kitchen' : (part === 'baking' ? 'baking' : 'barista');
     var seen = {};
     ((S.data && S.data.docs) || []).forEach(function (d) {
       if (!d || d.doc_type !== 'recipe') return;
@@ -4371,7 +4456,7 @@
     var key = String(sub == null ? '' : sub).trim().toLowerCase();
     var i = key.indexOf(':');
     if (i !== -1) key = key.slice(0, i);
-    return { general: t('manualGeneral'), kitchen: t('manualKitchen'), barista: t('manualBarista'), cashier: t('manualCashier') }[key] || key || '';
+    return { general: t('manualGeneral'), kitchen: t('manualKitchen'), barista: t('manualBarista'), cashier: t('manualCashier'), baking: t('docBaking') }[key] || key || '';
   }
   function docSnippet(d) {
     if (d.doc_type === 'recipe') return docLines(d.ingredients).join(' · ');
@@ -4385,10 +4470,11 @@
       list = list.filter(function (d) { return d.sub_type === S.manualCat; });
     }
     if (type === 'recipe') {
-      var part = S.recipePart === 'kitchen' ? 'kitchen' : 'barista';
+      var part = recipePartOf(S.recipePart);
       var cats = recipeCategories(part);
       var sel = String(S.recipeCat || 'all');
       if (sel !== 'all' && cats.indexOf(sel) === -1) { S.recipeCat = sel = 'all'; }
+      if (!bakingTabVisible()) list = list.filter(function (d) { return !isBakingDoc(d); });
       list = list.filter(function (d) { return parseRecipeSub(d.sub_type).base === part; });
       if (sel !== 'all') list = list.filter(function (d) { return parseRecipeSub(d.sub_type).cat === sel; });
     }
@@ -4541,6 +4627,8 @@
   function isAdminViewUser(u) { return !!(u && (u.role === 'admin' || u.role === 'admin_readonly')); }
   function isAdminView() { return isAdminViewUser(S.me); }
   function canEditNow() { return !!(S.me && (S.me.can_edit != null ? S.me.can_edit === true : S.me.role === 'admin')); }
+  /* v46: 베이킹 레시피 탭 — 실서버(LIVE)에서 role = 'admin' 에게만 보인다. staff · admin_readonly · 데모 모드에서는 숨김 */
+  function bakingTabVisible() { return !!(LIVE && S.me && S.me.role === 'admin'); }
   function applySession(res) {
     S.data = res;
     S.me = res.me;
@@ -5408,7 +5496,7 @@
         photoData: docPhoto(existing) || null, busy: false
       };
     } else {
-      var curPart = S.recipePart === 'kitchen' ? 'kitchen' : 'barista';
+      var curPart = recipePartOf(S.recipePart);
       var curCat = (S.recipeCat && S.recipeCat !== 'all' && recipeCategories(curPart).indexOf(S.recipeCat) !== -1) ? S.recipeCat : '';
       S.modal = {
         type: 'docForm', docType: type, id: null,
@@ -5433,7 +5521,7 @@
     modalFail('');
     if (!title || title.length > 120) return modalFail(t('errDocTitle'));
     if (!body) return modalFail(t('errDocBody'));
-    var recipeBase = m.subType === 'kitchen' ? 'kitchen' : 'barista';
+    var recipeBase = recipePartOf(m.subType);
     var recipeCat = '';
     if (m.docType === 'recipe') {
       var newClean = recipeCatClean(m.newCategory);
@@ -5459,7 +5547,7 @@
       if (res.doc) {
         if (res.doc.doc_type === 'manual' && S.manualCat !== res.doc.sub_type) S.manualCat = MANUAL_CATS.indexOf(res.doc.sub_type) !== -1 ? res.doc.sub_type : 'general';
         if (res.doc.doc_type === 'recipe') {
-          S.recipePart = parseRecipeSub(res.doc.sub_type).base;
+          S.recipePart = recipePartOf(parseRecipeSub(res.doc.sub_type).base);
           S.recipeCat = 'all';
         }
         S.docQuery[res.doc.doc_type === 'recipe' ? 'recipe' : 'manual'] = '';
@@ -6750,8 +6838,8 @@
   function docCardHtml(d) {
     var photo = docPhoto(d);
     var isRecipe = d.doc_type === 'recipe';
-    var sub = isRecipe ? '🥤 ' + docCatLabel(d.sub_type) : '📖 ' + docCatLabel(d.sub_type);
     var rsub = isRecipe ? parseRecipeSub(d.sub_type) : null;
+    var sub = isRecipe ? ((rsub && rsub.base === 'baking' ? '🍞 ' : '🥤 ') + docCatLabel(d.sub_type)) : '📖 ' + docCatLabel(d.sub_type);
     var snippet = docSnippet(d);
     return '<button class="doc-card" data-action="openDoc" data-id="' + esc(d.id) + '">' +
       (photo ? '<img class="doc-thumb" src="' + esc(photo) + '" alt="">' : '') +
@@ -6795,7 +6883,7 @@
     if (!docsReady()) return docsSetupNoticeHtml();
     var mayEdit = canEditNow();
     var q = S.docQuery.recipe || '';
-    var part = S.recipePart === 'kitchen' ? 'kitchen' : 'barista';
+    var part = recipePartOf(S.recipePart);
     var cats = recipeCategories(part);
     if (S.recipeCat !== 'all' && cats.indexOf(S.recipeCat) === -1) S.recipeCat = 'all';
     var catChips = '';
@@ -6810,6 +6898,7 @@
     return '<div class="seg" role="tablist">' +
         '<button class="' + (part === 'barista' ? 'on' : '') + '" data-action="setRecipePart" data-part="barista">' + esc(t('recipeBarista')) + '</button>' +
         '<button class="' + (part === 'kitchen' ? 'on' : '') + '" data-action="setRecipePart" data-part="kitchen">' + esc(t('recipeKitchen')) + '</button>' +
+        (bakingTabVisible() ? '<button class="' + (part === 'baking' ? 'on' : '') + '" data-action="setRecipePart" data-part="baking">' + esc(t('recipeBaking')) + '</button>' : '') +
       '</div>' +
       catChips +
       '<div class="search-box"><span class="search-ic" aria-hidden="true">🔍</span>' +
@@ -7084,7 +7173,8 @@
   }
   function orderCardsForView(orders, part) {
     var mode = sortMode();
-    var list = orders.filter(function (o) { return o.part === part; });
+    /* v46: part 가 없으면(null) 전체 매장 합산 카드 목록 */
+    var list = orders.filter(function (o) { return !part || o.part === part; });
     if (mode === 'az') {
       list.sort(function (a, b) { return cmpAlphabet(a.supplier_name, b.supplier_name) || cmpAlphabet(a.supplier_id, b.supplier_id); });
     } else if (mode === 'need') {
@@ -7122,12 +7212,10 @@
         '</div>' +
         '</section>';
     }
-    function section(part, titleKey) {
-      var list = orderCardsForView(orders, part);
-      var body = list.length ? list.map(card).join('') : '<div class="card empty-box"><p class="muted small">' + esc(t('ordersEmptyDesc')) + '</p></div>';
-      return '<h3 class="sect-title">' + esc(t(titleKey)) + '</h3>' + body;
-    }
-    return section('barista', 'ordersBarista') + section('kitchen', 'ordersKitchen') + section('bakery', 'ordersBakery');
+    /* v46: 파트별 섹션 대신 매장(suppliers.id) 합산 카드 한 목록 — 같은 매장의 barista · kitchen · bakery 를 하나로 합산 */
+    var list = orderCardsForView(orders, null);
+    var body = list.length ? list.map(card).join('') : '<div class="card empty-box"><p class="muted small">' + esc(t('ordersEmptyDesc')) + '</p></div>';
+    return '<h3 class="sect-title">' + esc(t('ordersAll')) + '</h3>' + body;
   }
 
   /* ---------------------------------------------------------------- catalog (v13 · admin only, inside Orders tab) */
@@ -7558,7 +7646,7 @@
     var ingLines = isRecipe ? docLines(d.ingredients) : [];
     var html = '<div class="sheet-head"><h2>' + esc(d.title) + '</h2>' +
         '<button class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
-      '<div class="doc-meta"><span class="pill ' + (isRecipe ? 'orange' : 'gray') + ' sm">' + esc((isRecipe ? '🥤 ' : '📖 ') + docCatLabel(d.sub_type)) + '</span>' +
+      '<div class="doc-meta"><span class="pill ' + (isRecipe ? 'orange' : 'gray') + ' sm">' + esc((isRecipe ? ((rsub && rsub.base === 'baking') ? '🍞 ' : '🥤 ') : '📖 ') + docCatLabel(d.sub_type)) + '</span>' +
         (rsub && rsub.cat ? '<span class="pill cat sm">' + esc(recipeCatLabel(rsub.cat)) + '</span>' : '') +
         (d.updated_at ? '<span>' + esc(fmtDocDate(d.updated_at)) + '</span>' : '') + '</div>' +
       (photo ? '<img class="doc-photo-full" src="' + esc(photo) + '" alt="' + esc(d.title) + '">' : '');
@@ -7580,7 +7668,7 @@
     var heading = isRecipe ? (m.id ? t('docFormEditRecipe') : t('docFormNewRecipe')) : (m.id ? t('docFormEditManual') : t('docFormNewManual'));
     var subField;
     if (isRecipe) {
-      var base = m.subType === 'kitchen' ? 'kitchen' : 'barista';
+      var base = (m.subType === 'kitchen' || (m.subType === 'baking' && bakingTabVisible())) ? m.subType : 'barista';
       var cats = recipeCategories(base);
       var selCat = m.catNew ? '' : String(m.category || '');
       var catChips = '<button type="button" class="fchip ' + (!m.catNew && !selCat ? 'on' : '') + '" data-action="docFormCatPick" data-cat="">' + esc(t('recipeCatNone')) + '</button>' +
@@ -7590,7 +7678,8 @@
         '<button type="button" class="fchip add ' + (m.catNew ? 'on' : '') + '" data-action="docFormCatNew">' + esc(t('recipeCatNew')) + '</button>';
       subField = '<div class="seg sm">' +
         '<button type="button" class="' + (base === 'barista' ? 'on' : '') + '" data-action="docFormSub" data-sub="barista">' + esc(t('recipeBarista')) + '</button>' +
-        '<button type="button" class="' + (base === 'kitchen' ? 'on' : '') + '" data-action="docFormSub" data-sub="kitchen">' + esc(t('recipeKitchen')) + '</button></div>' +
+        '<button type="button" class="' + (base === 'kitchen' ? 'on' : '') + '" data-action="docFormSub" data-sub="kitchen">' + esc(t('recipeKitchen')) + '</button>' +
+        (bakingTabVisible() ? '<button type="button" class="' + (base === 'baking' ? 'on' : '') + '" data-action="docFormSub" data-sub="baking">' + esc(t('recipeBaking')) + '</button>' : '') + '</div>' +
         '<div class="field"><span>' + esc(t('recipeCatLabel')) + '</span>' +
           '<div class="fchip-row" role="group">' + catChips + '</div>' +
           (m.catNew ? '<input type="text" id="m-doc-cat-new" data-doc-field="newCategory" autocomplete="off" maxlength="' + RECIPE_CAT_MAX + '" placeholder="' + esc(t('recipeCatPh')) + '" value="' + esc(m.newCategory || '') + '">' : '') +
@@ -10149,12 +10238,12 @@
         break;
       }
       case 'setManualCat': { var mc = el.getAttribute('data-cat'); S.manualCat = MANUAL_CATS.indexOf(mc) !== -1 ? mc : 'general'; render(); break; }
-      case 'setRecipePart': S.recipePart = el.getAttribute('data-part') === 'kitchen' ? 'kitchen' : 'barista'; S.recipeCat = 'all'; render(); break;
+      case 'setRecipePart': S.recipePart = recipePartOf(el.getAttribute('data-part')); S.recipeCat = 'all'; render(); break;
       case 'setRecipeCat': S.recipeCat = el.getAttribute('data-cat') || 'all'; render(); break;
       case 'openDoc': if (docById(id)) { S.modal = { type: 'docView', id: id }; renderModal(); } break;
       case 'openDocForm': openDocForm(el.getAttribute('data-doc-type'), id || null); break;
       case 'docFormSub': if (S.modal && S.modal.type === 'docForm') {
-        var nsub = el.getAttribute('data-sub') === 'kitchen' ? 'kitchen' : 'barista';
+        var nsub = recipePartOf(el.getAttribute('data-sub'));
         if (S.modal.subType !== nsub) { S.modal.subType = nsub; S.modal.category = ''; S.modal.catNew = false; S.modal.newCategory = ''; }
         renderModal();
       } break;
