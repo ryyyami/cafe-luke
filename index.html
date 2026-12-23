@@ -937,7 +937,13 @@
   .sc-change-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .sc-check { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #D9DADF; background: #fff; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; color: #333; cursor: pointer; white-space: nowrap; }
   .sc-check.on { background: #F0FDF4; border-color: #B4E8C4; color: #15803D; }
-  .sc-check .req-check { width: 16px; height: 16px; font-size: 11px; }
+  /* v45: 반영함 체크 표시 수정 — 켜지면 체크박스 배경을 채워 흰 ✓ 가 보이게 (v44 에서 흰 배경 + 흰 글자로 안 보이던 버그) */
+  .sc-check .req-check { width: 16px; height: 16px; font-size: 11px; background: #fff; color: #fff; }
+  .sc-check.on .req-check { background: #15803D; border-color: #15803D; color: #fff; font-size: 12px; line-height: 1; }
+  /* v45: 수정 요청 마감 안내 · 확정 후에도 수정 요청 가능 안내 */
+  .sc-closed-note { font-size: 11.5px; font-weight: 800; color: #92400E; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 10px; padding: 6px 8px; line-height: 1.4; overflow-wrap: anywhere; }
+  .sc-change-open-hint { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+  .sc-change-btn { width: 100%; min-height: 40px; }
   .sc-phase { font-size: 11.5px; font-weight: 700; color: #8A8F96; line-height: 1.45; }
   .sc-empty { margin: 0; }
   .sc-ro-note, .sc-hint { margin-top: 2px; }
@@ -1275,6 +1281,9 @@
       scAdminDone: 'Handled', scAdminNotDone: 'Open',
       scResolveHint: 'Check this once you have reflected the change. Edit the schedule in the Google Sheet and run sync.',
       scReadonlyNote: 'Read-only — you can view the status only.',
+      scChangeClosed: 'Change requests closed (Sun 12:00 PM)',
+      scErrChangeClosed: 'Change requests closed (Sun 12:00 PM) — you can still tap Looks good.',
+      scChangeOpenHint: 'Changed your mind? You can still request a change until Sun 12:00 PM.',
       scPhaseFriSent: 'Fri notice sent', scPhaseFriPending: 'Fri 15:00 notice scheduled', scPhaseSat: 'Sat reminder',
       scPhaseDue: 'Final notice Sun 12:00', scPhaseLock: 'Auto-lock Sun 15:00', scPhaseLocked: 'Locked',
       scStageFri: 'Fri notice', scStageSat: 'Sat reminder', scStageSun: 'Sun notice',
@@ -1563,6 +1572,9 @@
       scAdminDone: '반영함', scAdminNotDone: '미처리',
       scResolveHint: '수정 요청을 반영한 뒤 체크해 주세요. 실제 근무표는 구글 시트에서 고치고 동기화하면 됩니다.',
       scReadonlyNote: '읽기 전용 — 현황만 볼 수 있어요.',
+      scChangeClosed: '수정 요청 마감 (일 12:00)',
+      scErrChangeClosed: '수정 요청은 일요일 12:00에 마감됐어요. 이대로 괜찮으면 Looks good을 눌러 주세요.',
+      scChangeOpenHint: '일정이 바뀌었으면 일요일 12:00 전까지 수정 요청을 보낼 수 있어요.',
       scPhaseFriSent: '금요일 공지 발송됨', scPhaseFriPending: '금요일 15:00 공지 예정', scPhaseSat: '토요일 리마인더',
       scPhaseDue: '최종 공지 일요일 12:00', scPhaseLock: '자동 확정 일요일 15:00', scPhaseLocked: '자동 확정됨',
       scStageFri: '금요일 공지', scStageSat: '토요일 리마인더', scStageSun: '일요일 공지',
@@ -2291,6 +2303,12 @@
     if (p.length !== 3 || !p[0]) return NaN;
     return Date.UTC(p[0], p[1] - 1, p[2] - 1, 7, 0, 0);
   }
+  /* v45: 수정 요청 마감 = week_start 전날(일요일) 12:00 Asia/Manila (UTC+8) = 그날 04:00 UTC */
+  function scheduleCheckChangeCutoffMs(weekStart) {
+    var p = String(weekStart || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return NaN;
+    return Date.UTC(p[0], p[1] - 1, p[2] - 1, 4, 0, 0);
+  }
   /* 데모 전용 시계 (테스트에서 localStorage 'cafe_luke_demo_now' 로 lock 시각 재현 · 실제 앱에서는 Date.now) */
   function demoNowMs() {
     try { var v = localStorage.getItem('cafe_luke_demo_now'); if (v) { var n = Number(v); if (isFinite(n) && n > 0) return n; } } catch (e) {}
@@ -2308,7 +2326,7 @@
       var r = byId[s.id];
       if (!r) pending++;
       else if (r.status === 'ok') ok++;
-      else if (r.status === 'change_requested') { change++; if (!r.admin_done) unres++; }
+      else if (r.status === 'change_requested') { if (!r.admin_done) { change++; unres++; } }  /* v45: 반영함 처리된 건은 수정 요청 카운트 제외 */
     });
     return { total: roster.length, ok_count: ok, pending_count: pending, change_count: change, change_unresolved_count: unres };
   }
@@ -2812,12 +2830,15 @@
       var scNow = demoNowMs();
       var scWeek = nextWeekStartAt(scNow);
       var scLockedNow = scNow >= scheduleCheckLockMs(scWeek);
+      var scCutoffMs = scheduleCheckChangeCutoffMs(scWeek);
+      var scChangeClosedNow = scNow >= scCutoffMs;
+      var scCutoffIso = new Date(scCutoffMs).toISOString();
       var scAnnRow = demoScAnnouncement(db, scWeek);
       if (isAdmin) {
         var scc = demoScCounts(db, scWeek);
         var scw = (db.schedule_check_weeks || []).filter(function (w) { return w && w.week_start === scWeek; })[0] || {};
         out.schedule_check = {
-          week_start: scWeek, locked: scLockedNow, announcement_id: scAnnRow ? scAnnRow.id : null,
+          week_start: scWeek, locked: scLockedNow, change_closed: scChangeClosedNow, change_cutoff_at: scCutoffIso, announcement_id: scAnnRow ? scAnnRow.id : null,
           total: scc.total, ok_count: scc.ok_count, pending_count: scc.pending_count,
           change_count: scc.change_count, change_unresolved_count: scc.change_unresolved_count,
           friday_sent_at: scw.friday_sent_at || null, saturday_sent_at: scw.saturday_sent_at || null, sunday_sent_at: scw.sunday_sent_at || null,
@@ -2826,7 +2847,7 @@
       } else if (me.role === 'staff') {
         var mySc = (db.schedule_check_responses || []).filter(function (r) { return r && r.week_start === scWeek && r.staff_id === me.id; })[0] || null;
         out.schedule_check = {
-          week_start: scWeek, locked: scLockedNow, announcement_id: scAnnRow ? scAnnRow.id : null, has_announcement: !!scAnnRow,
+          week_start: scWeek, locked: scLockedNow, change_closed: scChangeClosedNow, change_cutoff_at: scCutoffIso, announcement_id: scAnnRow ? scAnnRow.id : null, has_announcement: !!scAnnRow,
           status: mySc ? mySc.status : null, reason: mySc ? (mySc.reason || '') : '', stage: mySc ? mySc.stage : null, updated_at: mySc ? mySc.updated_at : null
         };
       } else {
@@ -3919,6 +3940,8 @@
       var st = String(status == null ? '' : status).trim();
       var rsn = String(reason == null ? '' : reason).trim();
       if (st !== 'ok' && st !== 'change_requested') return { ok: false, error: 'bad_status' };
+      /* v45: 일요일 12:00(change_cutoff) 부터는 수정 요청만 마감 · 'ok' 는 lock 전까지 허용 */
+      if (st === 'change_requested' && nowMs >= scheduleCheckChangeCutoffMs(week)) return { ok: false, error: 'change_closed' };
       if (st === 'change_requested') {
         if (rsn.length < 1 || rsn.length > 1000) return { ok: false, error: 'bad_reason' };
       } else rsn = '';
@@ -3984,10 +4007,13 @@
       var week = weekStart ? String(weekStart) : nextWeekStartAt(nowMs);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || weekMondayOfDay(week) !== week) return { ok: false, error: 'bad_week' };
       var locked = nowMs >= scheduleCheckLockMs(week);
+      var changeCutoffMs = scheduleCheckChangeCutoffMs(week);
+      var changeClosed = nowMs >= changeCutoffMs;
+      var changeCutoffIso = new Date(changeCutoffMs).toISOString();
       var ann = demoScAnnouncement(db, week);
       if (me.role === 'staff') {
         var my = (db.schedule_check_responses || []).filter(function (r) { return r && r.week_start === week && r.staff_id === me.id; })[0] || null;
-        return { ok: true, week_start: week, locked: locked, announcement_id: ann ? ann.id : null,
+        return { ok: true, week_start: week, locked: locked, change_closed: changeClosed, change_cutoff_at: changeCutoffIso, announcement_id: ann ? ann.id : null,
           status: my ? my.status : null, reason: my ? (my.reason || '') : '', stage: my ? my.stage : null, updated_at: my ? my.updated_at : null };
       }
       if (!isAdminViewUser(me)) return { ok: false, error: 'forbidden' };
@@ -4005,10 +4031,10 @@
       rows.forEach(function (x) {
         if (!x.status) cnt.pending++;
         else if (x.status === 'ok') cnt.ok++;
-        else if (x.status === 'change_requested') { cnt.change++; if (!x.admin_done) cnt.change_unresolved++; }
+        else if (x.status === 'change_requested') { if (!x.admin_done) { cnt.change++; cnt.change_unresolved++; } }  /* v45: 반영함 처리된 건은 제외 */
       });
       var wrow = (db.schedule_check_weeks || []).filter(function (w) { return w && w.week_start === week; })[0] || {};
-      return { ok: true, week_start: week, locked: locked, announcement_id: ann ? ann.id : null,
+      return { ok: true, week_start: week, locked: locked, change_closed: changeClosed, change_cutoff_at: changeCutoffIso, announcement_id: ann ? ann.id : null,
         friday_sent_at: wrow.friday_sent_at || null, saturday_sent_at: wrow.saturday_sent_at || null, sunday_sent_at: wrow.sunday_sent_at || null,
         counts: cnt, staff: rows };
     },
@@ -8715,11 +8741,19 @@
       '<span class="sync-alert-desc">' + esc(desc) + '</span></span>' +
       '<span class="sync-alert-go" aria-hidden="true">›</span></button></div>';
   }
+  /* v45: 수정 요청 마감(일요일 12:00) 여부 — 서버 change_closed 우선 · 없으면 change_cutoff_at 으로 계산 */
+  function scChangeClosed(sc) {
+    if (!sc) return false;
+    if (typeof sc.change_closed === 'boolean') return sc.change_closed;
+    var cu = Date.parse(sc.change_cutoff_at || '');
+    return isFinite(cu) ? Date.now() >= cu : false;
+  }
   function scheduleCheckStaffBoxHtml(a) {
     var sc = scState();
     if (!sc || !a || !sc.week_start || a.schedule_week !== sc.week_start) return '';
     var status = sc.status || null;
     var week = sc.week_start;
+    var changeClosed = scChangeClosed(sc);  /* v45: 일 12:00 ~ 15:00 = 수정 요청만 마감 · Looks good 만 가능 */
     var h = '<div class="sc-box" data-sc-week="' + esc(week) + '">';
     if (sc.locked) {
       if (status === 'ok') h += '<div class="sc-result ok">✅ ' + esc(t('scConfirmed')) + '</div>';
@@ -8735,18 +8769,26 @@
       h += '<div class="sc-result change">✏️ ' + esc(t('scChangeRequested')) + '</div>';
       if (sc.reason) h += '<div class="sc-reason-view">' + esc(sc.reason) + '</div>';
     }
-    if (S.sc.editWeek === week) {
+    if (S.sc.editWeek === week && !changeClosed) {
       h += '<textarea id="sc-reason" class="paste-area sc-reason-input" maxlength="1000" data-sc-reason placeholder="' + esc(t('scReasonPh')) + '">' + esc(S.sc.draft || '') + '</textarea>';
       if (S.sc.error) h += '<div class="m-error" id="sc-error">' + esc(S.sc.error) + '</div>';
       h += '<div class="sc-actions"><button type="button" class="btn ghost sm" data-action="scCancelEdit">' + esc(t('cancel')) + '</button>' +
         '<button type="button" class="btn primary sm" id="sc-send" data-action="scSendChange"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scSendBtn')) + '</button></div>';
+    } else if (changeClosed) {
+      /* v45: 일 12:00 ~ 15:00 — Needs changes 버튼·폼 숨김 · Looks good 만 활성 */
+      if (!status || status === 'change_requested') {
+        h += '<div class="sc-actions sc-emph"><button type="button" class="btn primary" data-action="scLooksGood" data-week="' + esc(week) + '"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scLooksGood')) + '</button></div>';
+      }
+      h += '<div class="sc-closed-note">' + esc(t('scChangeClosed')) + '</div>';
     } else if (!status) {
       h += '<div class="sc-actions sc-emph">' +
         '<button type="button" class="btn primary" data-action="scLooksGood" data-week="' + esc(week) + '"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scLooksGood')) + '</button>' +
         '<button type="button" class="btn ghost" data-action="scNeedsChanges" data-week="' + esc(week) + '"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scNeedsChanges')) + '</button>' +
         '</div>';
     } else if (status === 'ok') {
-      h += '<div class="sc-actions"><button type="button" class="btn ghost sm" data-action="scNeedsChanges" data-week="' + esc(week) + '"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scNeedsChanges')) + '</button></div>';
+      /* v45: 이미 Confirmed 여도 일 12:00 전까지는 Needs changes 로 언제든 전환 가능 — 크게 표시 */
+      h += '<div class="sc-change-open-hint">' + esc(t('scChangeOpenHint')) + '</div>' +
+        '<div class="sc-actions"><button type="button" class="btn ghost sc-change-btn" data-action="scNeedsChanges" data-week="' + esc(week) + '"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scNeedsChanges')) + '</button></div>';
     } else {
       h += '<div class="sc-actions">' +
         '<button type="button" class="btn ghost sm" data-action="scLooksGood" data-week="' + esc(week) + '"' + (S.sc.busy ? ' disabled' : '') + '>' + esc(t('scLooksGood')) + '</button>' +
@@ -8887,7 +8929,15 @@
         renderModal();
         return refreshDataQuiet();
       }
-      var msg = (res && res.error === 'bad_reason') ? t('scErrReason') : ((res && res.error === 'forbidden') ? t('scErrForbidden') : t('errGeneric'));
+      if (res && res.error === 'change_closed') {
+        /* v45: 일요일 12:00 이후 수정 요청 차단 */
+        var scClosed = scState(); if (scClosed) scClosed.change_closed = true;
+        S.sc.editWeek = null; S.sc.error = '';
+        toast(t('scChangeClosed'));
+        renderModal();
+        return refreshDataQuiet();
+      }
+      var msg = (res && res.error === 'bad_reason') ? t('scErrReason') : ((res && res.error === 'forbidden') ? t('scErrForbidden') : ((res && res.error === 'change_closed') ? t('scErrChangeClosed') : t('errGeneric')));
       S.sc.error = msg; renderModal(); modalFail(msg);
     }).catch(function (err) {
       S.sc.busy = false;
@@ -10282,6 +10332,7 @@
       case 'scNeedsChanges': {
         var scw2 = el.getAttribute('data-week') || (scState() && scState().week_start);
         if (!scw2) break;
+        if (scChangeClosed(scState())) { toast(t('scChangeClosed')); break; }  /* v45: 일 12:00 이후 수정 요청 불가 */
         S.sc.editWeek = scw2;
         S.sc.draft = (scState() && scState().status === 'change_requested') ? (scState().reason || '') : '';
         S.sc.error = ''; S.sc.busy = false;
