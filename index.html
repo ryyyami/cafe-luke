@@ -356,6 +356,7 @@
   .order-info { flex: 1; min-width: 0; }
   .order-name { font-size: 13.5px; font-weight: 700; }
   .tag-kitchen { font-size: 10px; font-weight: 800; color: #fff; background: #7A7F86; border-radius: 5px; padding: 1px 4px; vertical-align: middle; }
+  .tag-bakery { font-size: 10px; font-weight: 800; color: #fff; background: #B45309; border-radius: 5px; padding: 1px 4px; vertical-align: middle; }
   .order-meta { font-size: 12px; color: #555; margin-top: 2px; }
   .order-meta b { color: var(--orange-dark); font-weight: 800; }
   .order-note { font-size: 11px; color: #8A8F96; margin-top: 2px; line-height: 1.4; }
@@ -939,14 +940,14 @@
       tabSchedule: 'Schedule', tabPayroll: 'Payroll', tabStock: 'Stock', tabOrders: 'Orders', tabStaff: 'Staff',
       thisWeek: 'This week', myShifts: 'My shifts', noMyShifts: 'No shifts for you this week.', today: 'Today', off: 'OFF', dayOff: 'Day Off', timeCol: 'Time', offNone: 'None', dayCount: '{n} on shift',
       noShifts: 'No shifts', weeklyHours: 'Weekly hours by staff', you: 'YOU', changePin: 'Change my PIN',
-      stockPartBarista: 'Barista', stockPartKitchen: 'Kitchen', reported: 'Reported', outLabel: 'Out', lowLabel: 'Low', onlyLabel: 'Only back-up',
+      stockPartBarista: 'Barista', stockPartKitchen: 'Kitchen', stockPartBakery: 'Bakery', reported: 'Reported', outLabel: 'Out', lowLabel: 'Low', onlyLabel: 'Only back-up',
       order: 'Order', needWord: 'to order', itemsWord: 'items',
       pasteBtn: 'Paste chat report', pasteTitle: 'Paste stock chat', pasteDesc: 'Paste lines like “Coffee beans - 4” or “Vanilla powder - no back up”.',
       pasteApply: 'Apply', parsedOk: 'Matched', parsedBad: 'Not matched', nothingParsed: 'Nothing to apply yet.', noItems: 'No items',
       appliedToast: '{n} items updated',
       stateUnknown: 'Not reported', stateOk: 'OK', stateLow: 'Low stock', stateZero: 'Out (0)', stateNoback: 'No back-up', stateOnly: 'Only back-up',
       by: 'by', target: 'Target', viewDay: 'Day', viewWeek: 'Week',
-      ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', recommend: 'Order', kitchenTag: 'Kitchen',
+      ordersBarista: 'Barista orders', ordersKitchen: 'Kitchen orders', ordersBakery: 'Bakery orders', recommend: 'Order', kitchenTag: 'Kitchen', bakeryTag: 'Bakery',
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
       orderKgNeeded: 'kg needed', orderVendorUnset: 'Vendor not set',
       sortLabel: 'Sort', sortAz: 'A–Z', sortDefault: 'Default', sortNeed: 'Low first',
@@ -1012,7 +1013,7 @@
       recipeCatLabel: 'Category (optional)', recipeCatNone: 'None', recipeCatNew: '+ New category', recipeCatPh: 'New category name (e.g. Coffee, Ade)', errDocCat: 'Category name must be 30 characters or fewer.',
       ordersSegOrders: 'Orders', ordersSegCatalog: 'Catalog',
       catalogSearch: 'Search name, store, size, note', catalogAll: 'All',
-      catalogCatBarista: 'Barista', catalogCatKitchen: 'Kitchen', catalogCatSupplies: 'Supplies',
+      catalogCatBarista: 'Barista', catalogCatKitchen: 'Kitchen', catalogCatBakery: 'Bakery', catalogCatSupplies: 'Supplies',
       catalogAdd: 'Add product', catalogEdit: 'Edit', catalogDelete: 'Delete',
       catalogEmpty: 'No products yet.', catalogNoMatch: 'No results found.', catalogNoStore: 'No store listed',
       catalogFormAdd: 'Add product', catalogFormEdit: 'Edit product',
@@ -1027,7 +1028,7 @@
       errCatalogName: 'Please enter a product name.', errCatalogCategory: 'Pick a category.', errCatalogStore: 'Store name is too long.', errCatalogSpec: 'Size / spec is too long.', errCatalogPrice: 'Price is too long.', errCatalogNote: 'Note is too long.',
       invAddBtn: 'Add item', invEditBtn: 'Edit',
       invFormAdd: 'Add item', invFormEdit: 'Edit item',
-      fieldInvPart: 'Part', invPartBarista: 'Barista', invPartKitchen: 'Kitchen',
+      fieldInvPart: 'Part', invPartBarista: 'Barista', invPartKitchen: 'Kitchen', invPartBakery: 'Bakery',
       fieldInvSupplier: 'Supplier', fieldInvName: 'Item name', fieldInvUnit: 'Unit',
       fieldInvThreshold: 'Minimum (order point) qty', fieldInvOrderQty: 'Fixed order qty', fieldInvTarget: 'Weekly target qty',
       fieldInvAliases: 'Aliases (comma separated)',
@@ -1198,14 +1199,14 @@
       tabSchedule: '근무표', tabPayroll: '급여', tabStock: '재고', tabOrders: '발주', tabStaff: '직원',
       thisWeek: '이번 주', myShifts: '내 근무', noMyShifts: '이번 주 내 근무가 없어요.', today: '오늘', off: '휴무', dayOff: '휴무', timeCol: '시간', offNone: '없음', dayCount: '{n}명 근무',
       noShifts: '근무 없음', weeklyHours: '직원별 주간 근무시간', you: '나', changePin: '내 PIN 변경',
-      stockPartBarista: '바리스타', stockPartKitchen: '주방', reported: '입력됨', outLabel: '부족', lowLabel: '적음', onlyLabel: '백업만',
+      stockPartBarista: '바리스타', stockPartKitchen: '주방', stockPartBakery: '베이커리', reported: '입력됨', outLabel: '부족', lowLabel: '적음', onlyLabel: '백업만',
       order: '발주', needWord: '발주 필요', itemsWord: '품목',
       pasteBtn: '채팅 붙여넣기', pasteTitle: '재고 채팅 붙여넣기', pasteDesc: '“Coffee beans - 4”, “Vanilla powder - no back up” 같은 줄을 붙여넣으세요.',
       pasteApply: '적용', parsedOk: '인식됨', parsedBad: '인식 못 함', nothingParsed: '적용할 내용이 없어요.', noItems: '품목 없음',
       appliedToast: '{n}개 품목 저장했어요',
       stateUnknown: '미입력', stateOk: '여유', stateLow: '부족', stateZero: '0 · 여분 없음', stateNoback: 'no back-up', stateOnly: 'only back-up',
       by: '입력', target: '목표', viewDay: '일간', viewWeek: '주간',
-      ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', recommend: '추천', kitchenTag: '주방',
+      ordersBarista: '바리스타 발주', ordersKitchen: '주방 발주', ordersBakery: '베이커리 발주', recommend: '추천', kitchenTag: '주방', bakeryTag: '베이커리',
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
       orderKgNeeded: 'kg 입력 필요', orderVendorUnset: '업체 미지정',
       sortLabel: '정렬', sortAz: 'A–Z', sortDefault: '기본 순', sortNeed: '부족 순',
@@ -1271,7 +1272,7 @@
       recipeCatLabel: '카테고리 (선택)', recipeCatNone: '없음', recipeCatNew: '＋ 새 카테고리', recipeCatPh: '새 카테고리 이름 (예: Coffee, Ade)', errDocCat: '카테고리 이름은 30자 이하로 입력해 주세요.',
       ordersSegOrders: '발주 목록', ordersSegCatalog: '카탈로그',
       catalogSearch: '상품명 · 마트 · 용량 · 메모 검색', catalogAll: '전체',
-      catalogCatBarista: '바리스타', catalogCatKitchen: '주방', catalogCatSupplies: '비품',
+      catalogCatBarista: '바리스타', catalogCatKitchen: '주방', catalogCatBakery: '베이커리', catalogCatSupplies: '비품',
       catalogAdd: '상품 추가', catalogEdit: '수정', catalogDelete: '삭제',
       catalogEmpty: '아직 카탈로그가 비어 있어요.', catalogNoMatch: '검색 결과가 없어요.', catalogNoStore: '구매처 미기재',
       catalogFormAdd: '상품 추가', catalogFormEdit: '상품 수정',
@@ -1286,7 +1287,7 @@
       errCatalogName: '상품명을 입력해 주세요.', errCatalogCategory: '카테고리를 선택해 주세요.', errCatalogStore: '마트/구매처 이름이 너무 길어요.', errCatalogSpec: '용량/규격이 너무 길어요.', errCatalogPrice: '가격이 너무 길어요.', errCatalogNote: '메모가 너무 길어요.',
       invAddBtn: '품목 추가', invEditBtn: '수정',
       invFormAdd: '품목 추가', invFormEdit: '품목 수정',
-      fieldInvPart: '파트', invPartBarista: '바리스타', invPartKitchen: '주방',
+      fieldInvPart: '파트', invPartBarista: '바리스타', invPartKitchen: '주방', invPartBakery: '베이커리',
       fieldInvSupplier: '구매처', fieldInvName: '품목명', fieldInvUnit: '단위',
       fieldInvThreshold: '최소(발주기준) 수량', fieldInvOrderQty: '고정 주문수량', fieldInvTarget: '주간 목표수량',
       fieldInvAliases: '인식 별칭',
@@ -1527,6 +1528,13 @@
   }
   function hourNumText(n) { return String(Math.round(Number(n || 0) * 100) / 100); }
   function shortName(name) { return String(name || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); }
+  /* v41: 전화번호 표시·저장 형식 통일 — 숫자만 11자리면 0000-000-0000 템플릿으로 하이픈을 넣는다.
+     이미 하이픈 등 다른 형식이거나 빈 값은 그대로 둔다. */
+  function formatPhone(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    return /^\d{11}$/.test(s) ? (s.slice(0, 4) + '-' + s.slice(4, 7) + '-' + s.slice(7)) : s;
+  }
   /* 전화번호 → tel: 링크 (숫자와 + 만 남김. 숫자가 없으면 빈 문자열) */
   function telHref(phone) {
     var digits = String(phone == null ? '' : phone).replace(/[^\d+]/g, '');
@@ -2835,7 +2843,7 @@
       var st = db.staff.filter(function (s) { return s.id === staffId; })[0];
       if (!st) return { ok: false, error: 'not_found' };
       var hd = String(hireDate == null ? '' : hireDate).trim();
-      var ph = String(phone == null ? '' : phone).trim();
+      var ph = formatPhone(phone == null ? '' : phone);
       var nt = String(notes == null ? '' : notes).trim();
       if (hd && !/^\d{4}-\d{2}-\d{2}$/.test(hd)) return { ok: false, error: 'bad_hire_date' };
       if (ph.length > 40) return { ok: false, error: 'bad_phone' };
@@ -2976,7 +2984,7 @@
       var me = demo.me(token, db);
       if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
       var part = String(item && item.part == null ? '' : item.part).trim().toLowerCase();
-      if (part !== 'barista' && part !== 'kitchen') return { ok: false, error: 'bad_part' };
+      if (STOCK_PARTS.indexOf(part) === -1) return { ok: false, error: 'bad_part' };
       var supName = String(item && item.supplier_name == null ? '' : item.supplier_name).trim();
       var name = String(item && item.name == null ? '' : item.name).trim();
       var unit = String(item && item.unit == null ? '' : item.unit).trim();
@@ -3743,7 +3751,7 @@
     var out = [];
     items = items || []; suppliers = suppliers || [];
     var supList = suppliers.slice().sort(function (a, b) {
-      if (a.part !== b.part) return a.part === 'barista' ? -1 : 1;
+      if (a.part !== b.part) return partRank(a.part) - partRank(b.part);
       return (a.sort_order || 0) - (b.sort_order || 0);
     });
     /* v33: 부족한 연동 품목 — order_as_vendor 이름에 맞는 구매처가 없으면 가상 카드(같은 업체명끼리 1장)로라도 보여준다 */
@@ -3922,7 +3930,11 @@
 
   /* ---------------------------------------------------------------- docs (manual / recipe) */
   var MANUAL_CATS = ['general', 'kitchen', 'barista', 'cashier'];
-  var CATALOG_CATS = ['barista', 'kitchen', 'supplies'];
+  var CATALOG_CATS = ['barista', 'kitchen', 'bakery', 'supplies'];
+  /* v41: 재고 파트 — barista / kitchen / bakery (순서도 이 순서) */
+  var STOCK_PARTS = ['barista', 'kitchen', 'bakery'];
+  function cleanStockPart(p) { return (p === 'kitchen' || p === 'bakery') ? p : 'barista'; }
+  function partRank(p) { return p === 'barista' ? 1 : (p === 'kitchen' ? 2 : (p === 'bakery' ? 3 : 4)); }
   /* 레시피 소분류: cafe_docs.sub_type 에 'barista:coffee' / 'kitchen:baking' 형태로 저장 (콜론 없으면 카테고리 없음) */
   var RECIPE_CAT_MAX = 30;
   var PHOTO_RE = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -4488,7 +4500,7 @@
     var av = (S.modal && (S.modal.type === 'addStaff' || S.modal.type === 'staffProfile')) ? availOfModal(S.modal) : cleanAvailability();
     return {
       hire_date: hireEl && hireEl.value ? String(hireEl.value).trim() : '',
-      phone: phoneEl && phoneEl.value ? String(phoneEl.value).trim() : '',
+      phone: phoneEl && phoneEl.value ? formatPhone(phoneEl.value) : '',
       notes: notesEl && notesEl.value ? String(notesEl.value).trim() : '',
       positions: pos,
       availability: av
@@ -4504,9 +4516,9 @@
     var m = S.modal; if (!m) return;
     function val(id) { var el = $(id); return el && el.value != null ? String(el.value) : ''; }
     if (m.type === 'addStaff') {
-      m.draft = { name: val('m-name'), role: val('m-role') || 'staff', pin: val('m-pin'), rate: val('m-rate'), hire: val('m-hire'), phone: val('m-phone'), notes: val('m-notes'), availability: cleanAvailability(m.availability) };
+      m.draft = { name: val('m-name'), role: val('m-role') || 'staff', pin: val('m-pin'), rate: val('m-rate'), hire: val('m-hire'), phone: formatPhone(val('m-phone')), notes: val('m-notes'), availability: cleanAvailability(m.availability) };
     } else if (m.type === 'staffProfile') {
-      m.draft = { hire: val('m-hire'), phone: val('m-phone'), notes: val('m-notes'), availability: cleanAvailability(m.availability) };
+      m.draft = { hire: val('m-hire'), phone: formatPhone(val('m-phone')), notes: val('m-notes'), availability: cleanAvailability(m.availability) };
     }
   }
   function togglePosChip(pos) {
@@ -5189,7 +5201,7 @@
     if (!S.me || S.me.role !== 'admin') return;
     var it = id ? findItem(id) : null;
     if (id && !it) return;
-    var part = it ? (it.part === 'kitchen' ? 'kitchen' : 'barista') : (S.stockPart === 'kitchen' ? 'kitchen' : 'barista');
+    var part = it ? cleanStockPart(it.part) : cleanStockPart(S.stockPart);
     var supNameVal = '';
     if (it) {
       var sid = (it.suppliers || [])[0];
@@ -5269,7 +5281,7 @@
   function submitInventoryForm() {
     var m = S.modal; if (!m || m.type !== 'inventoryForm' || m.busy) return;
     if (!S.me || S.me.role !== 'admin') return;
-    var part = m.part === 'kitchen' ? 'kitchen' : 'barista';
+    var part = cleanStockPart(m.part);
     var supEl = $('inv-supplier'), nameEl = $('inv-name'), unitEl = $('inv-unit'), thEl = $('inv-threshold');
     var oqEl = $('inv-order-qty'), tgEl = $('inv-target'), alEl = $('inv-aliases'), btn = $('m-submit');
     var oanEl = $('inv-order-as-name'), oavEl = $('inv-order-as-vendor'), mqEl = $('inv-min-qty'), kgEl = $('inv-order-kg');
@@ -6229,7 +6241,7 @@
   function viewStock() {
     var mayEdit = canEditNow();
     var itemsAll = S.data.items || [];
-    var part = S.stockPart;
+    var part = cleanStockPart(S.stockPart);
     var mode = sortMode();
     var items = itemsAll.filter(function (i) { return i.part === part; });
     var sups = (S.data.suppliers || []).filter(function (s) { return s.part === part; });
@@ -6249,6 +6261,7 @@
     }
     var nBarista = itemsAll.filter(function (i) { return i.part === 'barista'; }).length;
     var nKitchen = itemsAll.filter(function (i) { return i.part === 'kitchen'; }).length;
+    var nBakery = itemsAll.filter(function (i) { return i.part === 'bakery'; }).length;
     var counts = { total: items.length, reported: 0, out: 0, low: 0, only: 0 };
     items.forEach(function (it) {
       if (it.state !== 'unknown') counts.reported++;
@@ -6281,6 +6294,7 @@
     return '<div class="seg" role="tablist">' +
         '<button class="' + (part === 'barista' ? 'on' : '') + '" data-action="setStockPart" data-part="barista">' + esc(t('stockPartBarista')) + ' <small>' + nBarista + '</small></button>' +
         '<button class="' + (part === 'kitchen' ? 'on' : '') + '" data-action="setStockPart" data-part="kitchen">' + esc(t('stockPartKitchen')) + ' <small>' + nKitchen + '</small></button>' +
+        '<button class="' + (part === 'bakery' ? 'on' : '') + '" data-action="setStockPart" data-part="bakery">' + esc(t('stockPartBakery')) + ' <small>' + nBakery + '</small></button>' +
       '</div>' +
       '<section class="card stock-top">' +
         /* v33: 요약 칩 줄(입력됨 · 부족 · 적음 · 백업만) 바로 옆에 정렬 토글 버튼 (기본 A–Z) */
@@ -6504,7 +6518,7 @@
     var canOrder = it.recommend >= 1;
     return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + '">' +
       '<div class="order-info">' +
-        '<div class="order-name">' + (it.cross_part ? '<span class="tag-kitchen">[' + esc(t('kitchenTag')) + ']</span> ' : '') + esc(it.name) + '</div>' +
+        '<div class="order-name">' + (it.cross_part ? '<span class="' + (it.part === 'bakery' ? 'tag-bakery' : 'tag-kitchen') + '">[' + esc(t(it.part === 'bakery' ? 'bakeryTag' : 'kitchenTag')) + ']</span> ' : '') + esc(it.name) + '</div>' +
         '<div class="order-meta">' + orderMetaHtml(it) + '</div>' +
         (notes ? '<div class="order-note">' + esc(notes) + '</div>' : '') +
       '</div>' + orderBadgeHtml(it) + '</div>';
@@ -6597,16 +6611,16 @@
       var body = list.length ? list.map(card).join('') : '<div class="card empty-box"><p class="muted small">' + esc(t('ordersEmptyDesc')) + '</p></div>';
       return '<h3 class="sect-title">' + esc(t(titleKey)) + '</h3>' + body;
     }
-    return section('barista', 'ordersBarista') + section('kitchen', 'ordersKitchen');
+    return section('barista', 'ordersBarista') + section('kitchen', 'ordersKitchen') + section('bakery', 'ordersBakery');
   }
 
   /* ---------------------------------------------------------------- catalog (v13 · admin only, inside Orders tab) */
   function catalogReady() { return !!(S.data && Array.isArray(S.data.catalog)); }
   function catalogCatLabel(c) {
-    return { barista: t('catalogCatBarista'), kitchen: t('catalogCatKitchen'), supplies: t('catalogCatSupplies') }[c] || String(c || '');
+    return { barista: t('catalogCatBarista'), kitchen: t('catalogCatKitchen'), bakery: t('catalogCatBakery'), supplies: t('catalogCatSupplies') }[c] || String(c || '');
   }
   function catalogCatClass(c) {
-    return { barista: 'orange', kitchen: 'gray', supplies: 'green' }[c] || 'gray';
+    return { barista: 'orange', kitchen: 'gray', bakery: 'amber', supplies: 'green' }[c] || 'gray';
   }
   function catalogStoreLabel(store) {
     var s = String(store == null ? '' : store).trim();
@@ -6732,7 +6746,7 @@
     if (st.hire_date || st.phone) {
       hr = '<div class="staff-hr">' +
         (st.hire_date ? '<div class="staff-hr-row"><span class="staff-hr-lb">' + esc(t('hireDate')) + '</span><span class="staff-hr-val">' + esc(st.hire_date) + '</span></div>' : '') +
-        (st.phone ? '<div class="staff-hr-row"><span class="staff-hr-lb">' + esc(t('phoneLabel')) + '</span><span class="staff-hr-val">' + esc(st.phone) + '</span>' +
+        (st.phone ? '<div class="staff-hr-row"><span class="staff-hr-lb">' + esc(t('phoneLabel')) + '</span><span class="staff-hr-val">' + esc(formatPhone(st.phone)) + '</span>' +
           (tel ? '<a class="btn ghost sm staff-call" href="' + esc(tel) + '">' + esc(t('callBtn')) + '</a>' : '') + '</div>' : '') +
       '</div>';
     }
@@ -6867,6 +6881,7 @@
       '<div class="seg sm">' +
         '<button class="' + (m.part === 'barista' ? 'on' : '') + '" data-action="pastePart" data-part="barista">' + esc(t('stockPartBarista')) + '</button>' +
         '<button class="' + (m.part === 'kitchen' ? 'on' : '') + '" data-action="pastePart" data-part="kitchen">' + esc(t('stockPartKitchen')) + '</button>' +
+        '<button class="' + (m.part === 'bakery' ? 'on' : '') + '" data-action="pastePart" data-part="bakery">' + esc(t('stockPartBakery')) + '</button>' +
       '</div>' +
       '<textarea class="paste-area" data-paste-text rows="6" placeholder="Choco syrup - 0&#10;Coffee beans - 4&#10;Vanilla powder - no back up">' + esc(m.text || '') + '</textarea>' +
       '<div id="paste-preview" class="paste-preview"></div>' +
@@ -6885,7 +6900,7 @@
       '</div>' +
       '<div class="field"><span>' + esc(t('fieldRate')) + '</span><input id="m-rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + esc(d.rate != null ? d.rate : '') + '"></div>' +
       '<div class="field"><span>' + esc(t('fieldHireDate')) + '</span><input id="m-hire" type="date" value="' + esc(d.hire != null ? d.hire : '') + '"></div>' +
-      '<div class="field"><span>' + esc(t('fieldPhone')) + '</span><input id="m-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="40" placeholder="' + esc(t('fieldPhonePh')) + '" value="' + esc(d.phone != null ? d.phone : '') + '"></div>' +
+      '<div class="field"><span>' + esc(t('fieldPhone')) + '</span><input id="m-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="40" placeholder="' + esc(t('fieldPhonePh')) + '" value="' + esc(formatPhone(d.phone != null ? d.phone : '')) + '"></div>' +
       posChipsHtml(m.positions) +
       availFieldHtml(availOfModal(m)) +
       '<div class="field"><span>' + esc(t('fieldNotes')) + '</span><textarea id="m-notes" rows="3" placeholder="' + esc(t('fieldNotesPh')) + '">' + esc(d.notes != null ? d.notes : '') + '</textarea></div>' +
@@ -6902,7 +6917,7 @@
     return '<div class="sheet-head"><h2>' + esc(tpl(t('staffProfileTitle'), m.name || st.name || '')) + '</h2>' +
         '<button class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
       '<div class="field"><span>' + esc(t('fieldHireDate')) + '</span><input id="m-hire" type="date" value="' + esc(hireVal) + '"></div>' +
-      '<div class="field"><span>' + esc(t('fieldPhone')) + '</span><input id="m-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="40" placeholder="' + esc(t('fieldPhonePh')) + '" value="' + esc(phoneVal) + '"></div>' +
+      '<div class="field"><span>' + esc(t('fieldPhone')) + '</span><input id="m-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="40" placeholder="' + esc(t('fieldPhonePh')) + '" value="' + esc(formatPhone(phoneVal)) + '"></div>' +
       posChipsHtml(m.positions) +
       availFieldHtml(availOfModal(m, st.availability)) +
       '<div class="field"><span>' + esc(t('fieldNotes')) + '</span><textarea id="m-notes" rows="5" placeholder="' + esc(t('fieldNotesPh')) + '">' + esc(notesVal) + '</textarea></div>' +
@@ -7136,7 +7151,7 @@
   function inventoryFormModalHtml(m) {
     var isEdit = !!m.id;
     var heading = isEdit ? t('invFormEdit') : t('invFormAdd');
-    var part = m.part === 'kitchen' ? 'kitchen' : 'barista';
+    var part = cleanStockPart(m.part);
     var supOpts = inventorySupplierNames(part).map(function (nm) {
       return '<option value="' + esc(nm) + '"></option>';
     }).join('');
@@ -7146,6 +7161,7 @@
         '<div class="seg sm" role="tablist">' +
           '<button type="button" class="' + (part === 'barista' ? 'on' : '') + '" data-action="invFormPart" data-part="barista">' + esc(t('invPartBarista')) + '</button>' +
           '<button type="button" class="' + (part === 'kitchen' ? 'on' : '') + '" data-action="invFormPart" data-part="kitchen">' + esc(t('invPartKitchen')) + '</button>' +
+          '<button type="button" class="' + (part === 'bakery' ? 'on' : '') + '" data-action="invFormPart" data-part="bakery">' + esc(t('invPartBakery')) + '</button>' +
         '</div></div>' +
       '<div class="field"><span>' + esc(t('fieldInvSupplier')) + '</span>' +
         '<input id="inv-supplier" type="text" list="sup-dl" autocomplete="off" maxlength="80" placeholder="' + esc(t('invSupplierPh')) + '" value="' + esc(m.supplier_name || '') + '">' +
@@ -9192,7 +9208,7 @@
         render(); break;
       }
       case 'logout': doLogout(); break;
-      case 'setStockPart': S.stockPart = el.getAttribute('data-part'); render(); break;
+      case 'setStockPart': S.stockPart = cleanStockPart(el.getAttribute('data-part')); render(); break;
       /* v33: 재고 · 발주 정렬 토글 (A–Z 기본 → 기본 순 → 부족 순) — localStorage 기억 */
       case 'cycleSortMode': {
         var smi = SORT_MODES.indexOf(sortMode());
@@ -9210,7 +9226,7 @@
       case 'step': stepItem(id, parseInt(el.getAttribute('data-delta'), 10)); break;
       case 'setState': setItemState(id, el.getAttribute('data-state')); break;
       case 'openPaste': if (!canEditNow()) break; S.modal = { type: 'paste', part: S.stockPart, text: '' }; renderModal(); break;
-      case 'pastePart': if (S.modal) { S.modal.part = el.getAttribute('data-part'); renderModal(); } break;
+      case 'pastePart': if (S.modal) { S.modal.part = cleanStockPart(el.getAttribute('data-part')); renderModal(); } break;
       case 'applyPaste': applyPaste(); break;
       case 'closeModal': S.modal = null; renderModal(); break;
       case 'setPayWeek': S.payWeek = el.getAttribute('data-week'); render(); break;
@@ -9318,7 +9334,7 @@
       case 'invFormPart': {
         if (!S.modal || S.modal.type !== 'inventoryForm') break;
         captureInvDraft();
-        S.modal.part = el.getAttribute('data-part') === 'kitchen' ? 'kitchen' : 'barista';
+        S.modal.part = cleanStockPart(el.getAttribute('data-part'));
         renderModal();
         break;
       }
@@ -9570,6 +9586,13 @@
   }
   function onChange(e) {
     var tg = e.target;
+    if (tg.id === 'm-phone') {
+      /* v41: 전화번호 형식 통일 — blur/change 시 숫자만 11자리면 0000-000-0000 으로 바꿔 보여준다 */
+      var fp = formatPhone(tg.value);
+      if (fp !== tg.value) tg.value = fp;
+      if (S.modal && S.modal.draft) S.modal.draft.phone = fp;
+      return;
+    }
     if (tg.matches && tg.matches('[data-dc-field="date"]')) {
       /* v39: Daily Checklist 날짜 선택기 — 선택한 날짜로 전환 (날짜+타임별 체크/메모 상태 분리) */
       if (S.dc && S.tab === 'checklist' && !S.dc.busy) dcSetDate(tg.value);
