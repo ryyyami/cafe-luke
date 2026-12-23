@@ -852,6 +852,13 @@
   .cr-section { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
   .cr-sec-head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #333; }
   .cr-sec-n { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 999px; background: #F97316; color: #fff; font-size: 9px; font-weight: 800; }
+  /* v49: 전체 직원 일일보고 — 포지션별 그룹 헤더 · 이전 보고 더 보기 토글 */
+  .cr-group { display: flex; flex-direction: column; gap: 5px; max-width: 100%; }
+  .cr-group + .cr-group { margin-top: 4px; }
+  .cr-group-head { display: flex; align-items: center; gap: 5px; padding: 0 2px; }
+  .cr-group-name { font-size: 11.5px; font-weight: 800; color: #444; }
+  .cr-group-n { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 999px; background: #EFEFF2; color: #555; font-size: 9.5px; font-weight: 800; }
+  .cr-more { align-self: flex-start; border: 0; background: transparent; padding: 3px 2px; font: inherit; font-size: 11.5px; font-weight: 800; color: #B45309; cursor: pointer; }
   .cr-list { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
   .cr-card { width: 100%; text-align: left; border: 1px solid #FDE3B0; background: #FFFBF0; border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font: inherit; color: inherit; max-width: 100%; overflow-wrap: anywhere; }
   .cr-card.unread { border-color: #FDBA74; background: #FFF1E3; }
@@ -1052,6 +1059,7 @@
       ordersEmptyTitle: 'Nothing to order right now', ordersEmptyDesc: 'Items reported at or below their threshold will show up here.',
       payrollAll: 'All 4 weeks', hours: 'Hours', rateCol: 'Rate (₱/h)', rateShort: 'Rate', payCol: 'Pay', payrollTotal: 'Total',
       payrollHint: 'Enter hourly rates to calculate pay automatically. Rates are visible to admins only.', setRate: 'Set rate', staffName: 'Staff', noPayroll: 'No hours in this period.',
+      payrollWeekRateHint: 'Hourly rates are saved per week — changing this week never changes earlier weeks.', payrollPickWeek: 'Pick a week above to edit hourly rates.',
       copyPayBtn: '📋 Copy as text', copyPayDone: 'Copied!', copyPayFail: 'Could not copy', copyPayTotal: 'Total', copyPayAllHead: '4 Weeks Total',
       addStaff: 'Add staff', fieldName: 'Name', fieldRole: 'Role', fieldPin: 'PIN (4 digits)', fieldRate: 'Hourly rate ₱ (optional)',
       roleStaff: 'Staff', roleAdmin: 'Admin',
@@ -1282,7 +1290,8 @@
       dcErrRefill: 'Refill memo must be 500 characters or less.',
       crRoleLabel: 'Role', crRoleCashier: 'Cashier', crRoleBarista: 'Barista', crRoleKitchen: 'Kitchen',
       crTitleFmt: '{role} daily report', crRefillMemo: 'Refill memo',
-      crSectionTitle: '✅ Daily checklist reports', crEmpty: 'No checklist reports yet.',
+      crSectionTitle: '✅ All Staff Daily Reports', crEmpty: 'No checklist reports yet.',
+      crMoreFmt: 'Show {n} earlier reports', crLess: 'Show less',
       crCardTitle: 'Cashier daily report', crDuty: 'Staff', crDoneLabel: 'Checked', crChecked: 'Done {done}/{total}',
       crIncomplete: 'Incomplete {n}: {items}', crCarryDone: 'Carried over & done: {items}', crNote: 'Note',
       crSetupToast: 'Cashier report DB setup (SQL) is needed',
@@ -1350,6 +1359,7 @@
       ordersEmptyTitle: '지금 챙길 발주가 없어요', ordersEmptyDesc: '재고가 기준 이하로 보고되면 여기에 구매처별로 모여요.',
       payrollAll: '4주 전체', hours: '근무시간', rateCol: '시급 (₱/h)', rateShort: '시급', payCol: '급여', payrollTotal: '급여 합계',
       payrollHint: '시급을 입력하면 주간 급여가 자동 계산돼요. 시급은 관리자만 볼 수 있어요.', setRate: '시급 입력', staffName: '직원', noPayroll: '이 기간에 근무가 없어요.',
+      payrollWeekRateHint: '시급은 주별로 저장돼요 — 이 주에서 바꿔도 이전 주 시급은 그대로예요.', payrollPickWeek: '위에서 주를 선택하면 시급을 수정할 수 있어요.',
       copyPayBtn: '📋 텍스트로 복사하기', copyPayDone: '복사됐어요!', copyPayFail: '복사하지 못했어요', copyPayTotal: '총합계', copyPayAllHead: '4주 전체',
       addStaff: '직원 추가', fieldName: '이름', fieldRole: '역할', fieldPin: 'PIN (4자리)', fieldRate: '시급 ₱ (선택)',
       roleStaff: '직원', roleAdmin: '관리자',
@@ -1579,7 +1589,8 @@
       dcErrRefill: '리필 메모는 500자 이하로 입력해 주세요.',
       crRoleLabel: '역할', crRoleCashier: '캐셔', crRoleBarista: '바리스타', crRoleKitchen: '키친',
       crTitleFmt: '{role} 일일 보고', crRefillMemo: '리필 메모',
-      crSectionTitle: '✅ 일일 체크리스트 보고', crEmpty: '아직 체크리스트 보고가 없어요.',
+      crSectionTitle: '✅ 전체 직원 일일보고', crEmpty: '아직 체크리스트 보고가 없어요.',
+      crMoreFmt: '이전 보고 {n}건 더 보기', crLess: '접기',
       crCardTitle: '캐셔 일일 보고', crDuty: '담당자', crDoneLabel: '완료', crChecked: '완료 {done}/{total}',
       crIncomplete: '미완료 {n}건: {items}', crCarryDone: '이전 타임 인계 완료: {items}', crNote: '메모',
       crSetupToast: '캐셔 일일 보고 DB 설정(SQL)이 필요해요',
@@ -1653,6 +1664,8 @@
     /* v47: 발주 매장 카드 접기 · '같은 가게 · 나머지 재고' 펼침 상태 (supplier_id 키 · 기본: 카드 펼침 · 나머지 재고 접힘) */
     orderCollapsed: {},
     orderRestExpanded: {},
+    /* v49: 전체 직원 일일보고 — 포지션별 접힘/펼침 상태 (role 키 · 기본 접힘 = 포지션마다 가장 최근 보고 1건만) */
+    reportRoleExpanded: {},
     catalogCat: 'all',
     catalogQuery: '',
     catalogOpen: {},
@@ -1680,7 +1693,15 @@
     });
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  /* v49: 영업일(비즈니스 데이) — 카페의 하루는 07:00 에 시작해 다음 날 07:00 에 끝난다 (Asia/Manila 기준)
+     마닐라 벽시계에서 7시간을 뺀 날짜 = 영업일 (00:00~06:59 는 전날 영업일 · 07:00:00 에 새 영업일로 넘어간다)
+     · todayISO() · cafeTodayISO() 가 이 영업일 — 근무표 오늘 강조/기본 날짜 · Daily Checklist 기본 Report date/Today 버튼/리셋 경계
+     · 월간 달력(일정·퇴사 예정일) · 퇴사 예정일 비교 · 벽시계 마감은 마닐라 달력 날짜(manilaTodayISO) 그대로 */
+  function cafeTodayISO(ms) {
+    var p = manilaParts((ms == null ? Date.now() : ms) - 7 * 3600000);
+    return p.y + '-' + pad2(p.mo) + '-' + pad2(p.d);
+  }
+  function todayISO() { return cafeTodayISO(); }
   function addDays(iso, n) {
     var p = iso.split('-').map(Number);
     var dt = new Date(p[0], p[1] - 1, p[2] + n);
@@ -2234,7 +2255,7 @@
     updateStaffId: function (token, oldId, newId) { return rpc('update_staff_id', { p_token: token, p_old_id: oldId, p_new_id: newId }); },
     updateStaffProfile: function (token, staffId, hireDate, phone, notes, positions, availability, resignDate) { return rpc('update_staff_profile', { p_token: token, p_staff_id: staffId, p_hire_date: hireDate == null ? null : hireDate, p_phone: phone == null ? null : phone, p_notes: notes == null ? null : notes, p_positions: positions == null ? null : positions, p_availability: availability == null ? null : availability, p_resign_date: resignDate == null ? null : resignDate }); },
     deleteStaff: function (token, staffId) { return rpc('delete_staff', { p_token: token, p_staff_id: staffId }); },
-    updateStaffRate: function (token, staffId, rate) { return rpc('update_staff_rate', { p_token: token, p_staff_id: staffId, p_hourly_rate: rate }); },
+    updateStaffRate: function (token, staffId, rate, weekStart) { return rpc('update_staff_rate', { p_token: token, p_staff_id: staffId, p_hourly_rate: rate, p_week_start: weekStart == null ? null : weekStart }); },
     upsertDoc: function (token, doc) {
       return rpc('upsert_cafe_doc', {
         p_token: token, p_id: doc.id || null, p_doc_type: doc.doc_type, p_sub_type: doc.sub_type,
@@ -2544,6 +2565,8 @@
         /* v32: 캐셔 일일 체크리스트 보고 저장소 */
         cashier_reports: [],
         next_cashier_seq: 1,
+        /* v49: 주차별 시급 스냅샷 저장소 (week_start × staff_id) */
+        staff_weekly_rates: [],
         shift_requests: [],
         shift_request_reads: {},
         next_shift_request_id: 1
@@ -2686,6 +2709,11 @@
             /* v32: 캐셔 일일 체크리스트 보고 저장소 (이전 데모 저장분 보정) */
             if (!Array.isArray(db.cashier_reports)) {
               db.cashier_reports = [];
+              this.save(db);
+            }
+            /* v49: 주차별 시급 스냅샷 저장소 (이전 데모 저장분 보정) */
+            if (!Array.isArray(db.staff_weekly_rates)) {
+              db.staff_weekly_rates = [];
               this.save(db);
             }
             if (!db.next_cashier_seq) {
@@ -2961,7 +2989,7 @@
         out.unread_cashier_reports = 0;
       }
       if (me.role === 'staff') {
-        var todayM = manilaTodayISO();
+        var todayM = cafeTodayISO();
         var latestBySlot = {};
         crAll.forEach(function (r) {
           var rr = dcNormRole(r.checklist_role);
@@ -3060,7 +3088,10 @@
           if (me.role === 'admin') so.resign_date = s.resign_date == null ? null : s.resign_date;
           return so;
         });
-        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests);
+        out.staff_weekly_rates = (db.staff_weekly_rates || []).slice().sort(function (a, b) {
+          return String(a.week_start || '').localeCompare(String(b.week_start || '')) || String(a.staff_id || '').localeCompare(String(b.staff_id || ''));
+        }).map(function (r) { return { week_start: r.week_start, staff_id: r.staff_id, hourly_rate: Number(r.hourly_rate || 0), updated_by: r.updated_by == null ? null : r.updated_by, updated_at: r.updated_at }; });
+        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests, out.staff_weekly_rates);
         out.orders = computeOrders(out.items, out.suppliers);
         out.catalog = (db.catalog || []).map(catalogPublicItem);
       }
@@ -3246,16 +3277,29 @@
       demo.save(db);
       return { ok: true, staff_id: staffId };
     },
-    updateStaffRate: function (token, staffId, rate) {
+    updateStaffRate: function (token, staffId, rate, weekStart) {
       var db = demo.load();
       var me = demo.me(token, db);
       if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
       if (rate == null || rate < 0 || rate > 1e5) return { ok: false, error: 'bad_rate' };
       var st = db.staff.filter(function (s) { return s.id === staffId; })[0];
       if (!st) return { ok: false, error: 'not_found' };
-      st.hourly_rate = Math.round(Number(rate) * 100) / 100;
+      var v = Math.round(Number(rate) * 100) / 100;
+      /* v49: 주차 미지정이면 기존과 같은 기본 시급(staff.hourly_rate) 변경 */
+      if (weekStart == null || weekStart === '') {
+        st.hourly_rate = v;
+        demo.save(db);
+        return { ok: true, staff_id: staffId, hourly_rate: st.hourly_rate, week_start: null };
+      }
+      /* v49: 그 주(월요일 정규화) 행만 저장 — 이전 주 행은 그대로 · 이후 주는 행이 없을 때 이 값을 상속 */
+      var wk = weekMondayISO(weekStart);
+      if (!Array.isArray(db.staff_weekly_rates)) db.staff_weekly_rates = [];
+      var hit = null;
+      db.staff_weekly_rates.forEach(function (r) { if (r && r.staff_id === staffId && r.week_start === wk) hit = r; });
+      if (hit) { hit.hourly_rate = v; hit.updated_by = me.id; hit.updated_at = new Date().toISOString(); }
+      else db.staff_weekly_rates.push({ week_start: wk, staff_id: staffId, hourly_rate: v, updated_by: me.id, updated_at: new Date().toISOString() });
       demo.save(db);
-      return { ok: true, staff_id: staffId, hourly_rate: st.hourly_rate };
+      return { ok: true, staff_id: staffId, hourly_rate: v, week_start: wk };
     },
     upsertDoc: function (token, doc) {
       var db = demo.load();
@@ -3981,7 +4025,7 @@
         if (it.done) checked++;
         clean.push(o);
       }
-      var date = /^\d{4}-\d{2}-\d{2}$/.test(String(reportDate || '')) ? String(reportDate) : manilaTodayISO();
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(String(reportDate || '')) ? String(reportDate) : cafeTodayISO();
       db.cashier_reports = db.cashier_reports || [];
       var seq = Number(db.next_cashier_seq || 0) + 1;
       db.next_cashier_seq = seq;
@@ -4424,7 +4468,7 @@
     });
     return coverBy;
   }
-  function computeServerPayroll(weeks, staffList, reqs) {
+  function computeServerPayroll(weeks, staffList, reqs, weeklyRates) {
     var coverBy = coverAdjustMap(reqs, weeks);
     var out = [];
     weeks.forEach(function (w) {
@@ -4446,45 +4490,110 @@
         var hrs = hm[sid] || 0;
         var cov = Math.round((coverBy[w.week_start + '|' + sid] || 0) * 100) / 100;
         var fin = Math.round((hrs + cov) * 100) / 100;
+        /* v49: 주차별 시급(그 주 행 → 이전 주 상속 → 기본 시급) */
+        var wrate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
         out.push({
           week_start: w.week_start, week_label: w.week_label, staff_id: sid, name: st.name,
-          sort_order: st.sort_order, hours: hrs, cover_hours: cov, final_hours: fin, hourly_rate: Number(st.hourly_rate || 0),
-          pay: Math.round(fin * Number(st.hourly_rate || 0) * 100) / 100
+          sort_order: st.sort_order, hours: hrs, cover_hours: cov, final_hours: fin, hourly_rate: wrate,
+          pay: Math.round(fin * wrate * 100) / 100
         });
       });
     });
     return out;
   }
+  /* v49: 주차별 시급 — week_start(월요일)을 기준으로 그 주 행 → week_start 이하 가장 최근 이전 주 행 → 기본 시급(staff.hourly_rate) */
+  function weekMondayISO(iso) {
+    var str = String(iso == null ? '' : iso).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    var q = str.split('-');
+    var t = Date.UTC(Number(q[0]), Number(q[1]) - 1, Number(q[2]));
+    var dow = new Date(t).getUTCDay();
+    var back = (dow + 6) % 7;  /* 월요일 = 0 */
+    return new Date(t - back * 86400000).toISOString().slice(0, 10);
+  }
+  function rateForWeekIn(staffList, weeklyRates, staffId, weekStart) {
+    var base = 0;
+    (staffList || []).forEach(function (st) { if (st && st.id === staffId) base = Number(st.hourly_rate || 0); });
+    if (!weekStart) return base;
+    var best = null;
+    (weeklyRates || []).forEach(function (r) {
+      if (!r || r.staff_id !== staffId) return;
+      var ws = String(r.week_start || '');
+      if (ws && ws <= String(weekStart) && (!best || ws > String(best.week_start))) best = r;
+    });
+    return best ? Number(best.hourly_rate || 0) : base;
+  }
+  function staffWeeklyRates() { return (S.data && Array.isArray(S.data.staff_weekly_rates)) ? S.data.staff_weekly_rates : []; }
+  function rateForWeek(staffId, weekStart) { return rateForWeekIn((S.data && S.data.staff) || [], staffWeeklyRates(), staffId, weekStart); }
+  /* v49: 시급 저장 성공 후 로컬 스냅샷 반영 (그 주 행 upsert · 주차 미지정이면 기본 시급) */
+  function setLocalWeeklyRate(staffId, weekStart, rate) {
+    if (!S.data) return;
+    if (!Array.isArray(S.data.staff_weekly_rates)) S.data.staff_weekly_rates = [];
+    var rows = S.data.staff_weekly_rates, hit = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].staff_id === staffId && rows[i].week_start === weekStart) { hit = rows[i]; break; }
+    }
+    if (hit) { hit.hourly_rate = rate; hit.updated_at = new Date().toISOString(); }
+    else rows.push({ week_start: weekStart, staff_id: staffId, hourly_rate: rate, updated_by: S.me ? S.me.id : null, updated_at: new Date().toISOString() });
+  }
   function computePayroll(period) {
     var allWeeks = S.data.weeks || [];
     var weeks = allWeeks.filter(function (w) { return period === 'all' || w.week_start === period; });
     var staffList = S.data.staff || [];
-    var hm = {};
+    var weeklyRates = staffWeeklyRates();
+    /* v22: 확정된 긴급 커버의 가감 시간(신청자 −, 커버자 +)을 '커버 조정' 열로 합산 */
+    var coverBy = coverAdjustMap(allShiftRequests(), allWeeks);
+    var agg = {}, order = [];
     weeks.forEach(function (w) {
+      var hm = {};
       (w.days || []).forEach(function (d) {
         (d.shifts || []).forEach(function (sh) {
           if (!sh.staff_id) return;
           hm[sh.staff_id] = (hm[sh.staff_id] || 0) + (sh.end - sh.start);
         });
       });
+      var ids = {};
+      Object.keys(hm).forEach(function (sid) { ids[sid] = 1; });
+      Object.keys(coverBy).forEach(function (k) {
+        if (k.indexOf(w.week_start + '|') === 0 && coverBy[k]) ids[k.slice(w.week_start.length + 1)] = 1;
+      });
+      Object.keys(ids).forEach(function (sid) {
+        var st = staffList.filter(function (s) { return s.id === sid; })[0];
+        if (!st) return;
+        var hours = hm[sid] || 0;
+        var cover = Number(coverBy[w.week_start + '|' + sid] || 0);
+        var finalH = Math.round((hours + cover) * 100) / 100;
+        if (hours <= 0 && !cover) return;
+        /* v49: 주차별 시급 — 각 주 근무시간 × 그 주 시급으로 급여 계산 (과거 주는 자기 주 시급 그대로) */
+        var rate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
+        var a = agg[sid];
+        if (!a) {
+          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active };
+          order.push(sid);
+        }
+        a.hours += hours;
+        a.cover_hours += cover;
+        a.final_hours += finalH;
+        a.pay += finalH * rate;
+        if (finalH !== 0 && a.rates.indexOf(rate) === -1) a.rates.push(rate);
+      });
     });
-    /* v22: 확정된 긴급 커버의 가감 시간(신청자 −, 커버자 +)을 '커버 조정' 열로 합산 */
-    var coverBy = coverAdjustMap(allShiftRequests(), allWeeks);
-    var ids = {};
-    Object.keys(hm).forEach(function (sid) { ids[sid] = 1; });
-    Object.keys(coverBy).forEach(function (k) { var sid = k.split('|')[1]; if (coverBy[k]) ids[sid] = 1; });
-    var rows = [];
-    Object.keys(ids).forEach(function (sid) {
-      var st = staffList.filter(function (s) { return s.id === sid; })[0];
-      if (!st) return;
-      var hours = hm[sid] || 0;
-      var cover = 0;
-      weeks.forEach(function (w) { cover += (coverBy[w.week_start + '|' + sid] || 0); });
-      cover = Math.round(cover * 100) / 100;
-      if (hours <= 0 && !cover) return;
-      var finalH = Math.round((hours + cover) * 100) / 100;
-      var rate = Number(st.hourly_rate || 0);
-      rows.push({ staff_id: sid, name: st.name, hours: hours, cover_hours: cover, final_hours: finalH, hourly_rate: rate, is_active: st.is_active, pay: Math.round(finalH * rate * 100) / 100 });
+    var rows = order.map(function (sid) {
+      var a = agg[sid];
+      var rates = a.rates.slice();
+      if (!rates.length) rates.push(rateForWeekIn(staffList, weeklyRates, sid, period === 'all' ? null : period));
+      rates.sort(function (x, y) { return x - y; });
+      var mixed = rates.length > 1;
+      return {
+        staff_id: a.staff_id, name: a.name,
+        hours: Math.round(a.hours * 100) / 100, cover_hours: Math.round(a.cover_hours * 100) / 100,
+        final_hours: Math.round(a.final_hours * 100) / 100,
+        hourly_rate: mixed ? rates[rates.length - 1] : rates[0],
+        rate_text: mixed ? (hourNumText(rates[0]) + '–' + hourNumText(rates[rates.length - 1])) : hourNumText(rates[0]),
+        rate_mixed: mixed,
+        is_active: a.is_active,
+        pay: Math.round(a.pay * 100) / 100
+      };
     });
     rows.sort(function (a, b) { return b.final_hours - a.final_hours || a.name.localeCompare(b.name); });
     return rows;
@@ -4753,6 +4862,7 @@
     S.catalogOpen = {};
     S.orderCollapsed = {};
     S.orderRestExpanded = {};
+    S.reportRoleExpanded = {};
     S.staffSub = 'active';
     S.staffPos = 'all';
     S.modal = null;
@@ -5522,11 +5632,15 @@
     });
   }
   /* v21: 잠금 해제는 별도 버튼 없이 기존 PIN 초기화(update_staff_pin)가 함께 처리한다 (submitPin 성공 시 is_locked=false) */
-  function saveRate(staffId, rate) {
-    api.updateStaffRate(S.token, staffId, rate).then(function (res) {
+  function saveRate(staffId, rate, weekStart) {
+    var wkArg = (weekStart == null || weekStart === '') ? null : String(weekStart);
+    api.updateStaffRate(S.token, staffId, rate, wkArg).then(function (res) {
       if (!res || res.ok !== true) { toast(errorText(res && res.error)); scheduleRender(200); return; }
       var st = (S.data.staff || []).filter(function (s) { return s.id === staffId; })[0];
-      if (st) st.hourly_rate = res.hourly_rate;
+      /* v49: 주차를 지정했으면 그 주 행만 갱신(이전 주 불변) · 주차 미지정이면 기존처럼 기본 시급 */
+      var wk = (res && res.week_start) || wkArg;
+      if (wk) setLocalWeeklyRate(staffId, wk, res.hourly_rate);
+      else if (st) st.hourly_rate = res.hourly_rate;
       scheduleRender(200); toast(t('saved'));
     }).catch(function (e) {
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
@@ -6284,7 +6398,7 @@
   }
   function calCatColor(id) { var c = calCatById(id); return c && c.color ? c.color : '#9AA0A6'; }
   function calCatName(id) { var c = calCatById(id); return c ? c.name : t('calCatNone'); }
-  function calMonthKey() { return (S.calMonth && /^\d{4}-\d{2}$/.test(S.calMonth)) ? S.calMonth : todayISO().slice(0, 7); }
+  function calMonthKey() { return (S.calMonth && /^\d{4}-\d{2}$/.test(S.calMonth)) ? S.calMonth : manilaTodayISO().slice(0, 7); }
   function calShiftMonth(mk, delta) {
     var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7)) - 1 + delta;
     var d = new Date(y, m, 1);
@@ -6312,7 +6426,7 @@
     var dow = (first.getDay() + 6) % 7;
     var daysInMonth = new Date(y, m, 0).getDate();
     var total = Math.ceil((dow + daysInMonth) / 7) * 7;
-    var today = todayISO(), cells = [];
+    var today = manilaTodayISO(), cells = [];  /* v49: 달력 날짜(마닐라 벽시계) 기준 */
     for (var i = 0; i < total; i++) {
       var dt = new Date(y, m - 1, 1 - dow + i);
       var iso = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
@@ -6330,7 +6444,7 @@
      · admin_readonly · staff 는 resign_date 를 받지 않고 이 함수도 빈 배열을 돌려준다 */
   function calResignEvents(cats) {
     if (!S.me || S.me.role !== 'admin') return [];
-    var today = manilaTodayISO();
+    var today = manilaTodayISO();  /* v49: 퇴사 예정일은 달력 날짜(마닐라 벽시계) 기준 그대로 */
     var noteCat = null;
     (cats || []).forEach(function (c) { if (!noteCat && c && c.name === '직원 특이사항') noteCat = c; });
     var out = [];
@@ -6348,14 +6462,14 @@
   }
   function calGoMonth(delta) {
     S.calMonth = calShiftMonth(calMonthKey(), delta);
-    var today = todayISO();
+    var today = manilaTodayISO();
     S.calDay = today.slice(0, 7) === S.calMonth ? today : (S.calMonth + '-01');
     render();
   }
   function viewCalendarMonth() {
     var mk = calMonthKey();
     S.calMonth = mk;
-    var today = todayISO();
+    var today = manilaTodayISO();
     if (!S.calDay || !calIsoValid(S.calDay) || S.calDay.slice(0, 7) !== mk) {
       S.calDay = today.slice(0, 7) === mk ? today : (mk + '-01');
     }
@@ -6586,7 +6700,7 @@
   function calDefaultEventDate() {
     var mk = calMonthKey();
     if (S.calDay && S.calDay.slice(0, 7) === mk) return S.calDay;
-    var today = todayISO();
+    var today = manilaTodayISO();
     return today.slice(0, 7) === mk ? today : (mk + '-01');
   }
   function openCalEventForm(id) {
@@ -7017,6 +7131,8 @@
         '<span>' + esc(wk.week_label) + '</span></button>';
     }).join('') + '<button class="wchip ' + (period === 'all' ? 'on' : '') + '" data-action="setPayWeek" data-week="all"><span>' + esc(t('payrollAll')) + '</span></button>';
     var rows = computePayroll(period);
+    /* v49: 주차별 시급 — 주를 선택한 화면에서만 시급을 바꾼다 (4주 전체는 읽기 전용 요약) */
+    var editWeek = period !== 'all' ? period : null;
     var mayEdit = canEditNow();
     var totalHours = rows.reduce(function (n, r) { return n + r.final_hours; }, 0);
     var totalPay = rows.reduce(function (n, r) { return n + r.pay; }, 0);
@@ -7028,9 +7144,10 @@
       /* v24: 긴 '커버 조정 (Cover +/-)' 라벨 제거 — 2줄 레이아웃
          윗줄: 이름 ··· 총급여 / 아랫줄: 근무시간 · 시급 입력(₱ XX /h) · ±숫자(0 이면 숨김) */
       var deltaHtml = r.cover_hours ? '<span class="pay-delta' + covCls + '">' + esc(hourNumSigned(r.cover_hours)) + '</span>' : '';
-      var rateHtml = mayEdit
-        ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
-        : '<span class="pay-rate-ro">₱ ' + esc(hourNumText(r.hourly_rate || 0)) + ' /h</span>';
+      /* v49: 입력칸에 data-week=선택한 주 — 그 주(week_start)에만 저장되고 이전 주는 바뀌지 않는다 · 4주 전체는 주별 시급 요약 표시 */
+      var rateHtml = (mayEdit && editWeek)
+        ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
+        : '<span class="pay-rate-ro">₱ ' + esc(editWeek ? hourNumText(r.hourly_rate || 0) : (r.rate_text || hourNumText(r.hourly_rate || 0))) + ' /h</span>';
       return '<div class="pay-row">' +
         '<div class="pay-who"><span>' + esc(r.name) + '</span>' + badges + '</div>' +
         '<div class="pay-amt">' + peso(r.pay) + '</div>' +
@@ -7044,7 +7161,7 @@
         '<div class="stat"><span>' + esc(t('hours')) + '</span><b>' + totalHours + '<small>h</small></b></div>' +
         '<div class="stat"><span>' + esc(t('payrollTotal')) + '</span><b>' + peso(totalPay) + '</b></div>' +
       '</section>' +
-      '<p class="hint">' + esc(t('payrollHint')) + '</p>' +
+      '<p class="hint">' + esc(t('payrollHint')) + (mayEdit ? ' ' + esc(t(editWeek ? 'payrollWeekRateHint' : 'payrollPickWeek')) : '') + '</p>' +
       '<section class="card pay-card">' + body + '</section>' +
       (rows.length ? '<button class="btn ghost block pay-copy" data-action="copyPay">' + esc(t('copyPayBtn')) + '</button>' : '');
   }
@@ -9259,6 +9376,23 @@
     html += '</button>';
     return html;
   }
+  /* v49: 전체 직원 일일보고 — 포지션(Cashier · Barista · Kitchen)별 묶음 · 기본 접힘(포지션마다 가장 최근 보고 1건만) */
+  var REPORT_ROLE_ORDER = ['cashier', 'barista', 'kitchen'];
+  function reportRoleExpanded(role) { return !!(S.reportRoleExpanded && S.reportRoleExpanded[role]); }
+  function cashierReportGroupHtml(role, list) {
+    var open = reportRoleExpanded(role);
+    var more = list.length - 1;
+    var cards = open ? list : list.slice(0, 1);
+    var html = '<div class="cr-group" data-role="' + esc(role) + '">' +
+      '<div class="cr-group-head"><span class="cr-group-name">' + esc(checklistRoleLabel(role)) + '</span>' +
+      '<span class="cr-group-n">' + list.length + '</span></div>' +
+      '<div class="cr-list">' + cards.map(crCardHtml).join('') + '</div>';
+    if (more > 0) {
+      html += '<button type="button" class="cr-more" data-action="toggleReportRole" data-role="' + esc(role) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        (open ? '▾ ' + esc(t('crLess')) : '▸ ' + esc(tfmt('crMoreFmt', { n: more }))) + '</button>';
+    }
+    return html + '</div>';
+  }
   function cashierReportsHtml() {
     if (!(S.me && S.me.role === 'admin')) return '';
     var headInner = '<span>' + esc(t('crSectionTitle')) + '</span>';
@@ -9275,7 +9409,15 @@
     var unread = cashierReportUnreadCount();
     var head = '<div class="cr-sec-head">' + headInner + (unread > 0 ? '<span class="cr-sec-n">' + (unread > 99 ? '99+' : unread) + '</span>' : '') + '</div>';
     if (!list.length) return '<div class="cr-section">' + head + '<p class="muted small" style="margin:0">' + esc(t('crEmpty')) + '</p></div>';
-    return '<div class="cr-section">' + head + '<div class="cr-list">' + list.slice(0, 15).map(crCardHtml).join('') + '</div></div>';
+    /* v49: 역할(포지션)별로 묶고 — 접힌 상태에서는 포지션마다 가장 최근 보고 1건만 · 펼치면 이전 보고 전체 */
+    var groups = {};
+    list.forEach(function (r) {
+      var role = dcNormRole(r && r.checklist_role);
+      (groups[role] = groups[role] || []).push(r);
+    });
+    var bodyHtml = REPORT_ROLE_ORDER.filter(function (role) { return groups[role] && groups[role].length; })
+      .map(function (role) { return cashierReportGroupHtml(role, groups[role]); }).join('');
+    return '<div class="cr-section">' + head + bodyHtml + '</div>';
   }
   function cashierReportDetailHtml(m) {
     var r = allCashierReports().filter(function (x) { return x && x.id === m.id; })[0];
@@ -9331,19 +9473,19 @@
   /* v39: 날짜 선택기 범위 — 오늘(마닐라) 포함 최근 14일 · 미래 날짜는 막는다 */
   var CASHIER_DATE_BACK_DAYS = 14;
   function manilaDateAddISO(iso, days) {
-    var p = String(iso || manilaTodayISO()).split('-');
+    var p = String(iso || cafeTodayISO()).split('-');
     var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) + (Number(days) || 0) * 86400000);
     return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
   }
-  function cashierMinDateISO() { return manilaDateAddISO(manilaTodayISO(), -CASHIER_DATE_BACK_DAYS); }
+  function cashierMinDateISO() { return manilaDateAddISO(cafeTodayISO(), -CASHIER_DATE_BACK_DAYS); }
   function dcNormDate(iso) {
     var s = String(iso == null ? '' : iso).trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return manilaTodayISO();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return cafeTodayISO();
     var p = s.split('-');
     var t = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
     var d = new Date(t);
-    if (isNaN(t) || d.getUTCFullYear() !== Number(p[0]) || d.getUTCMonth() !== Number(p[1]) - 1 || d.getUTCDate() !== Number(p[2])) return manilaTodayISO();
-    var today = manilaTodayISO();
+    if (isNaN(t) || d.getUTCFullYear() !== Number(p[0]) || d.getUTCMonth() !== Number(p[1]) - 1 || d.getUTCDate() !== Number(p[2])) return cafeTodayISO();
+    var today = cafeTodayISO();
     if (s > today) return today;
     var min = cashierMinDateISO();
     if (s < min) return min;
@@ -9381,7 +9523,7 @@
         checked_count: state.checked_count, total_count: state.total_count, staff_on_duty: state.staff_on_duty
       };
     }
-    if (!cashierShiftStates() && date === manilaTodayISO()) {
+    if (!cashierShiftStates() && date === cafeTodayISO()) {
       var t = myTodaySlotInfo(slot, rl);
       if (t) return t;
       var ms = myCashierSlots();
@@ -9415,8 +9557,8 @@
   }
   function dcState(m) {
     if (!m.slots) m.slots = {};
-    var key = dcStateKey(m.reportDate || manilaTodayISO(), m.slot, m.role);
-    if (!m.slots[key]) m.slots[key] = dcSeedState(m.reportDate || manilaTodayISO(), m.slot, m.role);
+    var key = dcStateKey(m.reportDate || cafeTodayISO(), m.slot, m.role);
+    if (!m.slots[key]) m.slots[key] = dcSeedState(m.reportDate || cafeTodayISO(), m.slot, m.role);
     return m.slots[key];
   }
   /* v39/v48: 이미 제출된 날짜+역할+타임 보고의 체크·메모·담당자·리필 메모 상태를 불러와 이어서 누적 체크 (메모·담당자·리필 메모는 본인 보고일 때만) */
@@ -9508,13 +9650,13 @@
       return out;
     }
     /* 구서버(v37 이하) 폴백 — 날짜별 상태가 없으므로 오늘 화면에서만 기존 pending_cashier_carryover 사용 */
-    if (targetDate !== manilaTodayISO()) return [];
+    if (targetDate !== cafeTodayISO()) return [];
     var list = pendingCashierCarryover();
     if (!list.length) return [];
     var src = list[0] || {};
     var srcShift = src.source_shift || src.from_shift;
     var srcDate = String(src.report_date || '');
-    if (srcDate >= manilaTodayISO()) {
+    if (srcDate >= cafeTodayISO()) {
       if (cashierSlotOrder(slot) <= cashierSlotOrder(srcShift)) return [];
     }
     var res = [];
@@ -9549,18 +9691,18 @@
   }
   function dcCheckedCount(m) {
     var st = dcState(m), role = dcNormRole(m.role), items = dcSlotItems(m.slot, role);
-    var carr = role === 'cashier' ? dcCarryItemsFor(m.reportDate || manilaTodayISO(), m.slot, role) : [], n = 0;
+    var carr = role === 'cashier' ? dcCarryItemsFor(m.reportDate || cafeTodayISO(), m.slot, role) : [], n = 0;
     for (var i = 0; i < items.length; i++) if (st.base[i]) n++;
     for (var j = 0; j < carr.length; j++) if (st.carry[j]) n++;
     return n;
   }
   function dcTotalCount(m) {
     var role = dcNormRole(m.role);
-    return dcSlotItems(m.slot, role).length + (role === 'cashier' ? dcCarryItemsFor(m.reportDate || manilaTodayISO(), m.slot, role).length : 0);
+    return dcSlotItems(m.slot, role).length + (role === 'cashier' ? dcCarryItemsFor(m.reportDate || cafeTodayISO(), m.slot, role).length : 0);
   }
   function dcBuildItems(m) {
     var st = dcState(m), out = [], role = dcNormRole(m.role);
-    var carr = role === 'cashier' ? dcCarryItemsFor(m.reportDate || manilaTodayISO(), m.slot, role) : [];
+    var carr = role === 'cashier' ? dcCarryItemsFor(m.reportDate || cafeTodayISO(), m.slot, role) : [];
     var items = dcSlotItems(m.slot, role);
     for (var j = 0; j < carr.length; j++) out.push({ label: carr[j].label, done: !!st.carry[j], carry_from: carr[j].from_shift });
     for (var i = 0; i < items.length; i++) out.push({ label: items[i].label, done: !!st.base[i] });
@@ -9581,13 +9723,13 @@
       var role0 = dcDefaultRoleForUser();
       var sl = dcDefaultSlotForRole(role0);
       var slots = {};
-      S.dc = { role: role0, slot: sl, reportDate: manilaTodayISO(), slots: slots, duty: String((S.me && S.me.name) || ''), confirm: false, busy: false, error: '' };
+      S.dc = { role: role0, slot: sl, reportDate: cafeTodayISO(), slots: slots, duty: String((S.me && S.me.name) || ''), confirm: false, busy: false, error: '' };
       var st0 = dcState(S.dc);
       if (st0 && st0.duty) S.dc.duty = st0.duty;
     }
     if (CHECKLIST_ROLES.indexOf(S.dc.role) === -1) S.dc.role = dcDefaultRoleForUser();
     if (dcSlotsForRole(S.dc.role).indexOf(S.dc.slot) === -1) S.dc.slot = dcDefaultSlotForRole(S.dc.role);
-    if (!S.dc.reportDate) S.dc.reportDate = manilaTodayISO();
+    if (!S.dc.reportDate) S.dc.reportDate = cafeTodayISO();
     S.dc.reportDate = dcNormDate(S.dc.reportDate);
     return S.dc;
   }
@@ -9603,7 +9745,7 @@
     var roleSlots = dcSlotsForRole(role);
     var slot = roleSlots.indexOf(m.slot) !== -1 ? m.slot : dcDefaultSlotForRole(role);
     m.slot = slot;
-    var todayIso = manilaTodayISO();
+    var todayIso = cafeTodayISO();
     var date = dcNormDate(m.reportDate || todayIso);
     m.reportDate = date;
     var isToday = date === todayIso;
@@ -9704,7 +9846,7 @@
     var refill = role === 'kitchen' ? String(dcState(m).refill || '').trim() : '';
     if (refill.length > 500) { m.error = t('dcErrRefill'); m.confirm = false; render(); modalFail(t('dcErrRefill')); return; }
     var slot = m.slot;
-    var reportDate = dcNormDate(m.reportDate || manilaTodayISO());
+    var reportDate = dcNormDate(m.reportDate || cafeTodayISO());
     var items = dcBuildItems(m);
     m.busy = true; m.error = '';
     render();
@@ -9722,7 +9864,7 @@
           total_count: (res && res.total_count != null) ? res.total_count : items.length,
           staff_on_duty: (res && res.staff_on_duty) || duty || String(S.me.name || '')
         };
-        if (reportDate === manilaTodayISO()) {
+        if (reportDate === cafeTodayISO()) {
           var arr = ((S.data && Array.isArray(S.data.my_today_cashier_slots)) ? S.data.my_today_cashier_slots : []).filter(function (x) { return x && !(dcRoleOfState(x) === role && x.shift_slot === slot); });
           arr.push(info);
           if (S.data) S.data.my_today_cashier_slots = arr;
@@ -10322,8 +10464,8 @@
         if (smode === 'month') {
           if (!isAdminView()) break;  /* v28: staff 는 월간 불가 (토글도 없음) */
           S.scheduleMode = 'month';
-          if (!S.calMonth) S.calMonth = todayISO().slice(0, 7);
-          if (!S.calDay) S.calDay = todayISO();
+          if (!S.calMonth) S.calMonth = manilaTodayISO().slice(0, 7);
+          if (!S.calDay) S.calDay = manilaTodayISO();
         } else {
           S.scheduleMode = smode === 'week' ? 'week' : 'day';
         }
@@ -10547,17 +10689,17 @@
       }
       case 'dcPrevDate': {
         if (!S.dc || S.dc.busy) break;
-        dcSetDate(manilaDateAddISO(S.dc.reportDate || manilaTodayISO(), -1));
+        dcSetDate(manilaDateAddISO(S.dc.reportDate || cafeTodayISO(), -1));
         break;
       }
       case 'dcNextDate': {
         if (!S.dc || S.dc.busy) break;
-        dcSetDate(manilaDateAddISO(S.dc.reportDate || manilaTodayISO(), 1));
+        dcSetDate(manilaDateAddISO(S.dc.reportDate || cafeTodayISO(), 1));
         break;
       }
       case 'dcToday': {
         if (!S.dc || S.dc.busy) break;
-        dcSetDate(manilaTodayISO());
+        dcSetDate(cafeTodayISO());
         break;
       }
       case 'dcToggleBase': {
@@ -10596,6 +10738,15 @@
         if (!(S.me && S.me.role === 'admin') || !id) break;
         S.modal = { type: 'cashierReportView', id: id };
         renderModal();
+        break;
+      }
+      case 'toggleReportRole': {
+        /* v49: 포지션별 이전 보고 접기/펼치기 — 상태는 S.reportRoleExpanded 에 보관 (다시 그려도 유지) */
+        if (!(S.me && S.me.role === 'admin')) break;
+        var trRole = dcNormRole(el.getAttribute('data-role'));
+        if (!S.reportRoleExpanded) S.reportRoleExpanded = {};
+        S.reportRoleExpanded[trRole] = !S.reportRoleExpanded[trRole];
+        if (S.modal && S.modal.type === 'bell') renderModal();
         break;
       }
       case 'backToBell': openBellAt('notifications'); break;
@@ -10689,7 +10840,7 @@
       /* v28: 관리자 전용 월간 달력 — 월 이동 · 날짜/카테고리 선택 · 카테고리/일정 관리 */
       case 'calPrevMonth': calGoMonth(-1); break;
       case 'calNextMonth': calGoMonth(1); break;
-      case 'calToday': S.calMonth = todayISO().slice(0, 7); S.calDay = todayISO(); render(); break;
+      case 'calToday': S.calMonth = manilaTodayISO().slice(0, 7); S.calDay = manilaTodayISO(); render(); break;
       case 'calPickDay': {
         var cday = String(el.getAttribute('data-day') || '');
         if (!calIsoValid(cday)) break;
@@ -10815,7 +10966,7 @@
       var rateRaw = tg.value.trim();
       var rate = rateRaw === '' ? 0 : Number(rateRaw);
       if (!(rate >= 0) || rate > 1e5) { toast(t('errRate')); return; }
-      saveRate(tg.getAttribute('data-staff-id'), rate);
+      saveRate(tg.getAttribute('data-staff-id'), rate, tg.getAttribute('data-week'));
     } else if (tg.matches && tg.matches('[data-doc-field]')) {
       if (S.modal && S.modal.type === 'docForm') {
         var field = tg.getAttribute('data-doc-field');
