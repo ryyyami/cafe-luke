@@ -540,6 +540,9 @@
   .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 17, 17, .48); z-index: 60; animation: fade .15s ease; }
   .modal-sheet { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: min(560px, 100%); max-height: 88vh; overflow-y: auto; overflow-x: hidden; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); z-index: 61; display: flex; flex-direction: column; gap: 12px; animation: rise .2s ease; }
   .modal-sheet:focus { outline: none; }
+  /* v60: .modal-sheet(flex column + max-height:88vh + overflow-y:auto) 안에서 기본 flex-shrink:1 이면 내용이 88vh 를 넘을 때
+     overflow-x:hidden(→ overflow-y:auto · 자동 min-height:0)인 .req-list 가 0px 로 접혀 카드가 통째로 사라졌다 → 모든 직접 자식은 줄어들지 않고 시트가 스크롤된다 */
+  .modal-sheet > * { flex-shrink: 0; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes rise { from { transform: translate(-50%, 24px); opacity: .6; } to { transform: translate(-50%, 0); opacity: 1; } }
   .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -674,7 +677,7 @@
   .sync-alert-card.stock-alert-card .sync-alert-title { color: #92400E; }
   .sync-alert-card.stock-alert-card .sync-alert-desc { color: #78350F; }
   .sync-alert-card.stock-alert-card .sync-alert-go { color: #B45309; }
-  .req-list { display: flex; flex-direction: column; gap: 8px; max-width: 100%; overflow-x: hidden; }
+  .req-list { display: flex; flex-direction: column; gap: 8px; max-width: 100%; overflow-x: hidden; flex-shrink: 0; }
   .req-card { border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #9AA0A6; background: var(--bg); max-width: 100%; overflow-x: hidden; overflow-wrap: anywhere; }
   .req-card.cover { background: #FFF5F0; border-left-color: #E11D48; }
   .req-card.swap { background: #F2F6FC; border-left-color: #3B82F6; }
@@ -1326,6 +1329,7 @@
       reqSt_pending: 'Waiting', reqSt_accepted: 'Waiting for admin approval', reqSt_approved_pending_sheet: 'Approved · waiting for sheet',
       reqSt_applied: 'Applied to sheet', reqSt_mismatch: 'Sheet mismatch warning', reqSt_rejected: 'Rejected', reqSt_declined: 'Declined',
       reqSt_cancelled: 'Cancelled', reqSt_superseded: 'Matched to another candidate', reqSt_confirmed: 'Confirmed', reqSt_expired: 'Expired',
+      reqSt_adminPending: 'Waiting for coworker', adminPendingHint: 'Waiting for the coworker to accept. Once they accept, it moves to Received for your approval.',
       actAccept: 'Accept', actDecline: 'Decline', actCancel: 'Cancel request', actApprove: 'Approve', actReject: 'Reject',
       reqReasonLabel: 'Reason',
       adminApproveHint: 'Approving does not change the app schedule. Edit the Google Sheet, then run sheet sync — if it matches it becomes Applied, otherwise a mismatch warning shows.',
@@ -1660,6 +1664,7 @@
       reqSt_pending: '대기 중', reqSt_accepted: '관리자 승인 대기', reqSt_approved_pending_sheet: '승인됨 · 시트 반영 대기',
       reqSt_applied: '반영 완료', reqSt_mismatch: '시트 불일치 경고', reqSt_rejected: '반려됨', reqSt_declined: '거절됨',
       reqSt_cancelled: '취소됨', reqSt_superseded: '다른 후보 매칭 · 자동 취소', reqSt_confirmed: '확정', reqSt_expired: '만료됨',
+      reqSt_adminPending: '상대방 수락 대기', adminPendingHint: '아직 상대방이 수락하지 않았어요. 수락하면 받은 요청으로 옮겨져요.',
       actAccept: '수락', actDecline: '거절', actCancel: '신청 취소', actApprove: '승인', actReject: '반려',
       reqReasonLabel: '사유',
       adminApproveHint: '승인해도 앱 스케줄은 바뀌지 않아요. 구글 시트에 반영한 뒤 시트 동기화를 누르면, 일치하면 반영 완료로 바뀌고 다르면 불일치 경고가 떠요.',
@@ -6604,6 +6609,7 @@
       var tap = '';
       if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
       else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
+      else tap = adminBlockReqTap(d.iso, sh);  /* v60: 관리자 — 요청 배지/블록 탭 → 알림 모달 해당 탭 직행 */
       /* v25: YOU 배지를 이름 줄에서 빼고 블록 우측 하단으로 (이름이 전체 폭 사용 · 1시간 블록은 tt-1h) */
       var shortCls = (mine && (sh.end - sh.start) <= 1) ? ' tt-1h' : '';
       /* v35: 실시간 시간 줄이 있을 때만 블록에 start/end(시간 축 k) + 지금 근무중(data-now) 표시 */
@@ -6633,6 +6639,7 @@
         var tap = '';
         if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
         else if (incomingReqFor(dd.iso, sh)) tap = ' data-action="openBell"';
+        else tap = adminBlockReqTap(dd.iso, sh);  /* v60: 관리자 — 요청 배지/블록 탭 → 알림 모달 해당 탭 직행 */
         return '<div class="wk-block' + (mine ? ' mine' : '') + '" style="background:' + blockColorOf(sh) + '" title="' + esc(aria) + '"' + tap + '>' +
           '<span class="wk-b-name"><span class="wk-b-name-text">' + esc(sh.name) + '</span></span>' +
           '<span class="wk-b-meta">' + esc(shiftMetaText(sh)) + '</span>' + blockReqBadgeHtml(dd.iso, sh) +
@@ -9174,6 +9181,28 @@
     return '<span class="blk-badge ' + (isCover ? 'cover' : (isDraft ? 'draft' : (isDayOff ? 'dayoff' : 'swap'))) + '">' + esc(txt) + '</span>';
   }
   var ACTIVE_REQ_STATUS = { pending: 1, accepted: 1, approved_pending_sheet: 1, mismatch: 1, confirmed: 1 };
+  /* v60: 관리자 근무표 블록/요청 배지 탭 → 🔔 알림 모달의 해당 탭으로 바로 이동
+     · 직원끼리 합의된 accepted 등 → '받은 요청'(승인/반려) · 아직 pending → '승인 대기' */
+  function adminReqForBlock(dayIso, sh) {
+    var list = allShiftRequests().filter(function (r) {
+      if (!r || !ACTIVE_REQ_STATUS[r.status]) return false;
+      var onReq = r.day_iso === dayIso && r.pos === sh.pos && r.start_idx === sh.start && r.end_idx === sh.end;
+      var onTgt = r.target_day_iso === dayIso && r.pos === sh.pos && r.target_start_idx === sh.start && r.target_end_idx === sh.end;
+      return onReq || onTgt;
+    });
+    if (!list.length) return null;
+    list.sort(function (a, b) {
+      function sc(r) { return r.status === 'pending' ? 0 : (r.status === 'accepted' ? 1 : 2); }
+      return sc(a) - sc(b) || String(b.created_at || '').localeCompare(String(a.created_at || '')) || (b.id - a.id);
+    });
+    return list[0];
+  }
+  function adminBlockReqTap(dayIso, sh) {
+    if (!isAdminView()) return '';
+    var ar = adminReqForBlock(dayIso, sh);
+    if (!ar) return '';
+    return ' data-action="openBellTab" data-tab="' + (ar.status === 'pending' ? 'approve' : 'incoming') + '"';
+  }
 
   /* ----- 관리자 승인 전/후 비교 (시간대별 인원 · 오픈/마감 공백 · 총 근무시간/급여 변화) ----- */
   function shiftCounts(shifts, dayIso, pos) {
@@ -10618,24 +10647,30 @@
   }
 
   /* ----- 🔔 알림 모달 ----- */
+  /* v60: 관리자 화면 탭 2개 — '받은 요청'(직원끼리 합의 완료 → 승인/기록) · '승인 대기'(직원끼리 아직 합의 중 = pending).
+     직원 화면은 기존 그대로 '받은 요청'(내가 수락할 차례) · '내 신청' */
   function inBellTab(tab, r) {
     var me = S.me;
     if (!r) return false;
+    if (isAdminViewUser(me)) {
+      if (tab === 'incoming') {
+        if (r.kind === 'shift_swap' || r.kind === 'day_off_swap' || r.kind === 'draft_adjustment') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
+        return ['confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
+      }
+      if (tab === 'approve') {
+        return (r.kind === 'shift_swap' || r.kind === 'day_off_swap' || r.kind === 'cover') && r.status === 'pending';
+      }
+      return false;
+    }
     if (tab === 'incoming') return r.status === 'pending' && r.target_id === me.id;
     if (tab === 'mine') return r.requester_id === me.id;
-    if (isAdminViewUser(me)) {
-      if (r.kind === 'shift_swap' || r.kind === 'day_off_swap') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
-      /* v23: 1차 스케줄 수정 요청 —— 승인 대기 탭에 바로 노출 */
-      if (r.kind === 'draft_adjustment') return ['accepted', 'approved_pending_sheet', 'mismatch', 'applied', 'rejected'].indexOf(r.status) !== -1;
-      return ['confirmed', 'declined', 'expired'].indexOf(r.status) !== -1;
-    }
     return false;
   }
   function bellItems(tab) {
     var arr = allShiftRequests().filter(function (r) { return inBellTab(tab, r); });
     arr.sort(function (a, b) {
-      if (tab === 'approve') {
-        var rank = { accepted: 0, mismatch: 1, approved_pending_sheet: 2, confirmed: 3, declined: 4, expired: 4, applied: 5, rejected: 6 };
+      if (isAdminView() && (tab === 'incoming' || tab === 'approve')) {
+        var rank = tab === 'approve' ? { pending: 0 } : { accepted: 0, mismatch: 1, approved_pending_sheet: 2, confirmed: 3, declined: 4, expired: 4, applied: 5, rejected: 6 };
         var ra = rank[a.status] == null ? 9 : rank[a.status], rb = rank[b.status] == null ? 9 : rank[b.status];
         if (ra !== rb) return ra - rb;
       }
@@ -10657,13 +10692,16 @@
     var kindIcon = isCover ? '🚑 ' : (isDraft ? '📝 ' : (isDayOff ? '📆 ' : '🔁 '));
     var kindLbl = isCover ? (t('reqKindCover') + ' · ' + coverTypeLabel(r.cover_type)) : (isDraft ? t('reqKindDraft') : (isDayOff ? t('reqKindDayOff') : t('reqKindSwap')));
     var stCls = reqStatusCls(r);
+    var adminPending = isAdminView() && r.status === 'pending';
+    var stTxt = adminPending ? t('reqSt_adminPending') : reqStatusLabel(r.status);
     var html = '<div class="req-card ' + kindCls + '">';
     html += '<div class="req-card-head"><span class="req-kind ' + kindCls + '">' +
       kindIcon + esc(kindLbl) + '</span>' +
-      '<span class="pill sm ' + stCls + '">' + esc(reqStatusLabel(r.status)) + '</span></div>';
+      '<span class="pill sm ' + stCls + '">' + esc(stTxt) + '</span></div>';
     html += '<div class="req-card-when"><b>' + esc(reqDayLabel(r.day_iso)) + '</b> · ' + esc(r.pos) + ' · ' + esc(shiftRangeText(r.start_idx, r.end_idx)) + '</div>';
     html += '<div class="req-card-who">' + esc(reqWhoText(r)) + (isCover && r.cover_hours ? ' · ' + esc(hourNumText(r.cover_hours)) + 'h' : '') + '</div>';
     if (r.reason != null) html += '<div class="req-card-reason"><em>' + esc(t('reqReasonLabel')) + '</em> ' + esc(r.reason) + '</div>';
+    if (adminPending) html += '<div class="req-note">' + esc(t('adminPendingHint')) + '</div>';
     if (isDraft) {
       if (isAdminView() && (r.status === 'accepted' || r.status === 'approved_pending_sheet' || r.status === 'mismatch')) {
         html += '<div class="req-note' + (r.status === 'mismatch' ? ' warn' : '') + '">' +
@@ -10691,7 +10729,8 @@
         '<button type="button" class="btn primary sm" data-action="respondReq" data-id="' + r.id + '" data-accept="1">' + esc(t('actAccept')) + '</button></div>';
     } else if (tab === 'mine' && r.requester_id === S.me.id && (r.status === 'pending' || ((r.kind === 'shift_swap' || isDayOff || isDraft) && r.status === 'accepted'))) {
       acts = '<div class="req-actions"><button type="button" class="btn ghost sm" data-action="cancelReq" data-id="' + r.id + '">' + esc(t('actCancel')) + '</button></div>';
-    } else if (tab === 'approve' && canEditNow() && (r.kind === 'shift_swap' || isDayOff || isDraft) && r.status === 'accepted') {
+    } else if (isAdminView() && canEditNow() && (r.kind === 'shift_swap' || isDayOff || isDraft) && r.status === 'accepted') {
+      /* v60: 관리자 승인/반려 버튼은 합의가 끝난 accepted 카드(받은 요청 탭)에만 — pending 카드에는 버튼 없음 */
       acts = '<div class="req-actions"><button type="button" class="btn danger-ghost sm" data-action="decideReq" data-id="' + r.id + '" data-approve="0">' + esc(t('actReject')) + '</button>' +
         '<button type="button" class="btn primary sm" data-action="decideReq" data-id="' + r.id + '" data-approve="1">' + esc(t('actApprove')) + '</button></div>';
     }
@@ -10720,8 +10759,9 @@
       var alertsOnly = syncAlertsHtml() + stockAlertHtml();
       return head + alertsOnly + pushBannerHtml() + (alertsOnly ? '' : '<p class="muted small" style="margin:0">' + esc(t('bellEmpty')) + '</p>') + foot;
     }
+    /* v60: 관리자 화면은 '받은 요청' | '승인 대기' 2탭만 (내 신청 탭 제거 · 기본은 받은 요청) */
     var defs = isAdminView()
-      ? [['approve', 'bellTabApprove'], ['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']]
+      ? [['incoming', 'bellTabIncoming'], ['approve', 'bellTabApprove']]
       : [['incoming', 'bellTabIncoming'], ['mine', 'bellTabMine']];
     var tab = m.tab || defs[0][0];
     if (!defs.some(function (x) { return x[0] === tab; })) tab = defs[0][0];
@@ -10740,11 +10780,13 @@
     return head + syncAlertsHtml() + stockAlertHtml() + cashierReportsHtml() + pushBannerHtml() + tabs + body + missing + foot;
   }
   function openBell() { openBellAt('notifications'); }
-  function openBellAt(mainTab) {
+  function openBellAt(mainTab, reqTab) {
     if (!S.me) return;
-    var isAdmin = isAdminView();
     var mtab = mainTab === 'announcements' ? 'announcements' : 'notifications';
-    S.modal = { type: 'bell', tab: isAdmin ? 'approve' : 'incoming', mainTab: mtab };
+    /* v60: 기본 탭은 항상 'incoming' — 관리자는 '받은 요청'(승인/반려할 accepted)이 먼저 보인다
+       reqTab 으로 특정 탭 직행 가능 (관리자: 'incoming' | 'approve' · 그 외에는 무시) */
+    var wantTab = (reqTab && isAdminView() && (reqTab === 'incoming' || reqTab === 'approve')) ? reqTab : 'incoming';
+    S.modal = { type: 'bell', tab: wantTab, mainTab: mtab };
     syncAppBadge(bellUnreadTotal());
     if (!shiftReqReady()) { S.modal.missing = true; renderModal(); return; }
     renderModal();
@@ -11909,6 +11951,7 @@
       case 'cancelRestore': cancelRestoreModal(); break;
       /* v22: 근무 변경 · 긴급 커버 · 🔔 알림 */
       case 'openBell': openBell(); break;
+      case 'openBellTab': openBellAt('notifications', el.getAttribute('data-tab')); break;  /* v60: 근무표 요청 배지/블록 탭 → 해당 탭 직행 */
       case 'enablePush': enablePush(); break;
       case 'disablePush': disablePush(); break;
       /* v25: 발주 필요 요약 카드 → 재고 탭 > 발주 목록 서브탭으로 이동 (v50: 별도 발주 탭 통합) */
