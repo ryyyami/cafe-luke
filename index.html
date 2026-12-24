@@ -8244,12 +8244,13 @@
     '<path d="M20.4 6.6v8.2a1.8 1.8 0 0 1-1.8 1.8h-6.4L8 20.4v-3.8H5.4a1.8 1.8 0 0 1-1.8-1.8V6.6a1.8 1.8 0 0 1 1.8-1.8h13.2a1.8 1.8 0 0 1 1.8 1.8Z"/>' +
     '<circle cx="8.4" cy="10.7" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10.7" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="10.7" r="1" fill="currentColor" stroke="none"/></svg>';
   function staffQuickLaunchHtml() {
-    /* v55: 한 줄 6열 아이콘 전용(라벨 없음) · aria-label/title · 커스텀 스킴은 target 없음 · https 만 새 탭 */
+    /* v55: 한 줄 6열 아이콘 전용(라벨 없음) · aria-label/title · 커스텀 스킴은 target 없음 · https 만 새 탭
+       v56: 3개 링크 교체 — 매장관리(Hejhome) shortcuts://run-shortcut?name=Hejhome · 원격 PC https://remotedesktop.google.com/access · 구글맵 https://maps.app.goo.gl/3BmZWCfPFrwvEUaG8?g_st=ic */
     var items = [
       { key: 'cctv', label: 'quickCctv', href: 'dmss://', svg: QUICK_CCTV_SVG },
-      { key: 'store', label: 'quickStore', href: 'goqual://', svg: QUICK_REMOTE_SVG },
-      { key: 'pc', label: 'quickRemotePc', href: 'crd://', svg: QUICK_MONITOR_SVG },
-      { key: 'maps', label: 'quickGoogleMaps', href: 'https://business.google.com/reviews', ext: true, svg: QUICK_PIN_SVG },
+      { key: 'store', label: 'quickStore', href: 'shortcuts://run-shortcut?name=Hejhome', svg: QUICK_REMOTE_SVG },
+      { key: 'pc', label: 'quickRemotePc', href: 'https://remotedesktop.google.com/access', ext: true, svg: QUICK_MONITOR_SVG },
+      { key: 'maps', label: 'quickGoogleMaps', href: 'https://maps.app.goo.gl/3BmZWCfPFrwvEUaG8?g_st=ic', ext: true, svg: QUICK_PIN_SVG },
       { key: 'biz', label: 'quickBusinessSuite', href: 'fb-biz://', svg: QUICK_STORE_SVG },
       { key: 'msg', label: 'quickFbMessage', href: 'fb-messenger://', svg: QUICK_CHAT_SVG }
     ];
