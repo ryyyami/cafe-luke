@@ -7411,7 +7411,7 @@
       var grid = timetableHtml(d, isMine);
       /* v57: 일간 헤더의 'N명 근무' 자리 — 주 관리자(role === 'admin')에게만 구글 시트 '스케쥴' 열기 '수정' 버튼으로 교체 · admin_readonly·staff 는 기존 카운트 유지 */
       var dayCountOrEdit = (S.me && S.me.role === 'admin')
-        ? '<a class="tt-edit-btn" href="https://docs.google.com/spreadsheets/d/14jB4joQwjDozNxTqc388ZhbgBNJbF_c66H4DIoArDOw/edit" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('schedEditAria')) + '" title="' + esc(t('schedEditAria')) + '">' + SCHED_EDIT_ICON_SVG + '<span>' + esc(t('schedEditBtn')) + '</span></a>'
+        ? '<a class="tt-edit-btn" href="googlesheets://docs.google.com/spreadsheets/d/14jB4joQwjDozNxTqc388ZhbgBNJbF_c66H4DIoArDOw/edit" aria-label="' + esc(t('schedEditAria')) + '" title="' + esc(t('schedEditAria')) + '">' + SCHED_EDIT_ICON_SVG + '<span>' + esc(t('schedEditBtn')) + '</span></a>'
         : '<span class="tt-count">' + esc(tpl(t('dayCount'), String(Object.keys(workingNames).length))) + '</span>';
       zone = '<div class="day-strip">' + dayTabs + '</div>' +
         '<section class="card day-card tt-card">' +
@@ -8324,7 +8324,8 @@
           '<div class="staff-meta">' + (showActive ? esc(t('active')) : esc(t('blocked'))) + ' · ' + esc(t('rateShort')) + ' ' + peso(st.hourly_rate) + '/h</div>' +
         '</div>' +
         '<span class="pill ' + (showActive ? 'green' : 'red') + '">' + (showActive ? esc(t('activeTag')) : esc(t('blockedTag'))) + '</span>' +
-      '</div>' + posHtml + availMiniHtml(st.availability) + hr + notes +
+      /* v58: 바깥 직원 카드에서 7×24 가능시간 미니 그리드 숨김 (모달 안 편집기는 그대로) */
+      '</div>' + posHtml + hr + notes +
       '<div class="staff-actions' + (ownerQuick ? ' owner-actions' : '') + '">' + actions + '</div>' +
       (ownerQuick ? staffQuickLaunchHtml() : '') + '</div>';
   }
