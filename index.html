@@ -613,6 +613,17 @@
   .sync-box { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; background: #fff; }
   .sync-box-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #333; }
   .sync-box-line span { color: var(--muted); font-weight: 600; }
+  /* v53: 최근 동기화 로그 접기/펼치기 — 기본 접힘(헤더에 건수 · 최신 상태 요약만) · 헤더를 탭하면 목록 펼침 */
+  .sync-log-toggle { width: 100%; display: flex; align-items: center; gap: 8px; margin: 6px 0 0; padding: 9px 11px; background: #FAFAFB; border: 1px solid var(--line); border-radius: 13px; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sync-log-toggle:active { background: #F1F2F4; }
+  .sync-log-chev { font-size: 12px; line-height: 1; color: #8A8F96; width: 12px; flex: 0 0 auto; }
+  .sync-log-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sync-log-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .sync-log-lb { font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .sync-log-n { font-size: 10px; font-weight: 800; color: #6B7078; background: #EEEEF1; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  .sync-log-sub { font-size: 11px; font-weight: 600; color: #8A8F96; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sync-log-body { margin-top: 7px; }
+  .sync-log-sect { display: flex; flex-direction: column; min-width: 0; }
 
   /* ---------- v22 shift requests · cover · bell ---------- */
   .bell-btn { position: relative; font-size: 17px; line-height: 1; }
@@ -1235,7 +1246,7 @@
       syncStatusPending: 'Sync requested', syncIssueCount: '{n} issues', syncSetupNeeded: 'Sheet sync DB setup (SQL) is needed',
       syncSetupToast: 'Sheet sync DB setup (SQL) is needed', syncSetupDesc: 'Run the Cafe Luke v20 SQL file once in the Supabase SQL Editor and sheet sync will work. Every other screen keeps working normally.',
       syncNowBtn: 'Request sync now', syncNowBusy: 'Requesting…', syncNowDone: 'Sync requested · applies within 5 minutes', syncPendingN: '{n} pending',
-      syncLogsTitle: 'Recent sync logs', syncLogsEmpty: 'No sync logs yet.', syncVersionsTitle: 'Version history by week', syncVersionsEmpty: 'No versions saved yet.',
+      syncLogsTitle: 'Recent sync logs', syncLogsEmpty: 'No sync logs yet.', syncLogsCount: '{n} logs', syncLogLatest: 'Latest', syncVersionsTitle: 'Version history by week', syncVersionsEmpty: 'No versions saved yet.',
       syncRestoreBtn: 'Restore this version', syncRestoreTitle: 'Restore this version?',
       syncRestoreDesc: 'This replaces the {week} schedule with the v{no} snapshot ({kind}, {when}). The current schedule is saved as a snapshot first, and a new restore version is added. The sheet will re-sync on its next run.',
       syncRestoreConfirm: 'Restore', syncRestoredToast: 'Schedule restored', syncRestoreNoChange: 'Already identical — nothing changed',
@@ -1568,7 +1579,7 @@
       syncStatusPending: '동기화 요청됨', syncIssueCount: '문제 {n}건', syncSetupNeeded: '시트 동기화 DB 설정(SQL)이 필요해요',
       syncSetupToast: '시트 동기화 DB 설정(SQL)이 필요해요', syncSetupDesc: 'Supabase SQL Editor에서 Cafe Luke v20 SQL 파일을 한 번 실행하면 시트 동기화를 쓸 수 있어요. 다른 화면은 그대로 잘 동작해요.',
       syncNowBtn: '지금 동기화 요청', syncNowBusy: '요청 중…', syncNowDone: '동기화 요청을 보냈어요 · 최대 5분 안에 반영돼요', syncPendingN: '대기 {n}건',
-      syncLogsTitle: '최근 동기화 로그', syncLogsEmpty: '최근 동기화 로그가 없어요', syncVersionsTitle: '주차별 변경 이력', syncVersionsEmpty: '저장된 버전이 없어요',
+      syncLogsTitle: '최근 동기화 로그', syncLogsEmpty: '최근 동기화 로그가 없어요', syncLogsCount: '{n}건', syncLogLatest: '최신', syncVersionsTitle: '주차별 변경 이력', syncVersionsEmpty: '저장된 버전이 없어요',
       syncRestoreBtn: '이 버전으로 복원', syncRestoreTitle: '이 버전으로 복원할까요?',
       syncRestoreDesc: '{week} 근무표를 v{no} 스냅샷({kind} · {when})으로 되돌려요. 지금 근무표는 먼저 스냅샷으로 보관되고, 복원 버전이 새로 쌓여요. 다음 자동 동기화 때 시트 내용으로 다시 맞춰질 수 있어요.',
       syncRestoreConfirm: '복원', syncRestoredToast: '근무표를 복원했어요', syncRestoreNoChange: '이미 같은 상태예요 (변경 없음)',
@@ -1809,6 +1820,8 @@
     orderRestExpanded: {},
     /* v49: 전체 직원 일일보고 — 포지션별 접힘/펼침 상태 (role 키 · 기본 접힘 = 포지션마다 가장 최근 보고 1건만) */
     reportRoleExpanded: {},
+    /* v53: 최근 동기화 로그 접기/펼치기 (기본 접힘 · sync 모달을 다시 그려도 유지) */
+    syncLogOpen: false,
     catalogCat: 'all',
     catalogQuery: '',
     catalogOpen: {},
@@ -5279,6 +5292,7 @@
     S.orderCollapsed = {};
     S.orderRestExpanded = {};
     S.reportRoleExpanded = {};
+    S.syncLogOpen = false;  /* v53: 최근 동기화 로그는 로그인 시 항상 접힘부터 */
     S.staffSub = 'active';
     S.staffPos = 'all';
     S.modal = null;
@@ -5320,7 +5334,7 @@
     chain.then(function () { S.booting = false; render(); }).catch(function () { S.booting = false; render(); });
   }
   function handleUnauthorized() {
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {};
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {}; S.syncLogOpen = false;
     S.sc = { editWeek: null, draft: '', error: '', busy: false }; S.scData = null;  /* v44 */
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
@@ -5331,7 +5345,7 @@
   }
   function doLogout() {
     var tk = S.token;
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {};
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {}; S.syncLogOpen = false;
     S.sc = { editWeek: null, draft: '', error: '', busy: false }; S.scData = null;  /* v44 */
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
@@ -6744,6 +6758,35 @@
       (canEditNow() ? '<div class="sync-row-actions"><button type="button" class="btn ghost sm" data-action="askRestore" data-id="' + esc(v.id) + '">' + esc(t('syncRestoreBtn')) + '</button></div>' : '') +
       '</div>';
   }
+  /* v53: 최근 동기화 로그 섹션 — 기본 접힘.
+     헤더에는 로그 건수 · 최신 로그의 상태 pill · 최신 시각(+보이는 경고 건수)만 깔끔하게 요약하고,
+     헤더를 탭하면(S.syncLogOpen) 목록이 펼쳐진다. COVERAGE_GAP 은 헤더 경고 건수에서도 제외(v51). */
+  function syncLogsSectionHtml(logs) {
+    if (!logs.length) {
+      return '<h3 class="sync-sect">' + esc(t('syncLogsTitle')) + '</h3>' +
+        '<p class="muted small" style="margin:0">' + esc(t('syncLogsEmpty')) + '</p>';
+    }
+    var open = !!S.syncLogOpen;
+    var latest = logs[0] || {};
+    var meta = syncStatusMeta(latest.status);
+    var vis = syncVisibleIssues(latest.issues);  /* v51: COVERAGE_GAP 제외 */
+    var warnN = vis.filter(function (it) { return it && it.severity === 'warn'; }).length;
+    var subBits = [];
+    if (latest.created_at) subBits.push(t('syncLogLatest') + ' ' + fmtSyncTime(latest.created_at));
+    if (warnN > 0) subBits.push(tfmt('syncWarnings', { n: warnN }));
+    var head = '<button type="button" class="sync-log-toggle" data-action="toggleSyncLog" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="sync-log-body">' +
+      '<span class="sync-log-chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>' +
+      '<span class="sync-log-main">' +
+        '<span class="sync-log-top"><span class="sync-log-lb">' + esc(t('syncLogsTitle')) + '</span>' +
+          '<span class="sync-log-n">' + esc(tfmt('syncLogsCount', { n: logs.length })) + '</span></span>' +
+        (subBits.length ? '<span class="sync-log-sub">' + esc(subBits.join(' · ')) + '</span>' : '') +
+      '</span>' +
+      '<span class="pill ' + meta.cls + ' sm">' + esc(meta.label) + '</span>' +
+      '</button>';
+    return '<div class="sync-log-sect">' + head +
+      (open ? '<div class="sync-list sync-log-body" id="sync-log-body">' + logs.map(syncLogRowHtml).join('') + '</div>' : '') +
+      '</div>';
+  }
   function syncModalHtml(m) {
     var head = '<div class="sheet-head"><h2>' + esc(t('syncTitle')) + '</h2>' +
       '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
@@ -6780,9 +6823,7 @@
           '<div class="sync-row-meta">' + esc(fmtSyncTime(p.requested_at)) + (p.requested_by_name ? ' · ' + esc(p.requested_by_name) : '') + '</div></div>';
       }).join('') + '</div>';
     }
-    html += '<h3 class="sync-sect">' + esc(t('syncLogsTitle')) + '</h3>';
-    html += logs.length ? '<div class="sync-list">' + logs.map(syncLogRowHtml).join('') + '</div>'
-      : '<p class="muted small" style="margin:0">' + esc(t('syncLogsEmpty')) + '</p>';
+    html += syncLogsSectionHtml(logs);  /* v53: 접기/펼치기(기본 접힘) */
     html += '<h3 class="sync-sect">' + esc(t('syncVersionsTitle')) + '</h3>';
     html += versions.length ? '<div class="sync-list">' + versions.map(syncVersionRowHtml).join('') + '</div>'
       : '<p class="muted small" style="margin:0">' + esc(t('syncVersionsEmpty')) + '</p>';
@@ -11769,6 +11810,13 @@
       case 'doDeleteInventory': doDeleteInventory(id); break;
       case 'openSync': openSyncModal(); break;
       case 'reloadSync': if (S.modal && S.modal.type === 'sync') { S.modal.loading = true; S.modal.err = ''; renderModal(); loadSyncAdmin(); } break;
+      case 'toggleSyncLog': {
+        /* v53: 최근 동기화 로그 접기/펼치기 — S.syncLogOpen 에 보관 (모달을 다시 그려도 유지 · 기본 접힘) */
+        if (!S.modal || S.modal.type !== 'sync') break;
+        S.syncLogOpen = !S.syncLogOpen;
+        renderModal();
+        break;
+      }
       case 'requestSync': requestSyncNow(); break;
       case 'askRestore': askRestoreVersion(id); break;
       case 'doRestore': doRestoreVersion(id); break;
