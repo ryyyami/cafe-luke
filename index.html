@@ -6806,7 +6806,6 @@
     var cfg = d.config || {};
     var win = d.window || {};
     var logs = d.logs || [];
-    var versions = d.versions || [];
     var pending = d.pending || [];
     var html = head;
     html += '<div class="sync-box">' +
@@ -6824,9 +6823,8 @@
       }).join('') + '</div>';
     }
     html += syncLogsSectionHtml(logs);  /* v53: 접기/펼치기(기본 접힘) */
-    html += '<h3 class="sync-sect">' + esc(t('syncVersionsTitle')) + '</h3>';
-    html += versions.length ? '<div class="sync-list">' + versions.map(syncVersionRowHtml).join('') + '</div>'
-      : '<p class="muted small" style="margin:0">' + esc(t('syncVersionsEmpty')) + '</p>';
+    /* v54: 버전 이력 섹션(제목 · 버전 목록 · 복원 버튼)은 모달에서 숨긴다.
+       스냅샷 저장(schedule_versions)은 서버에서 조용히 계속 돌아가고, 모달은 깔끔하게 유지한다. */
     html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
     return html;
   }
