@@ -443,6 +443,11 @@
   /* v40: 포지션 관리 행·모달 */
   .pos-manage-row { display: flex; justify-content: flex-end; margin: -2px 2px 6px; }
   .pos-manage-btn { padding: 5px 10px; font-size: 12px; min-height: 0; line-height: 1.25; }
+  /* v59: Staff 탭 상단 한 줄 배치 — 왼쪽 ⚙️ 포지션 관리(soft ghost) · 오른쪽 ＋ 직원 추가(black primary) 같은 높이·라운드 */
+  .staff-top-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; margin: 0; }
+  .staff-top-row.single { grid-template-columns: minmax(0, 1fr); }
+  .staff-top-row > .btn { width: 100%; min-width: 0; min-height: 46px; padding: 0 10px; border-radius: 14px; font-size: 13.5px; line-height: 1.2; white-space: nowrap; }
+  .staff-top-row > .pos-manage-btn { min-height: 46px; padding: 0 10px; font-size: 13.5px; line-height: 1.2; border-radius: 14px; }
   .pos-manage-sect { font-size: 12px; font-weight: 800; color: #6B7280; margin: 12px 0 6px; }
   .pos-manage-list { display: flex; flex-direction: column; gap: 6px; }
   .pos-manage-item { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: #fff; min-width: 0; }
@@ -8347,9 +8352,15 @@
       ['all'].concat(posSlugs).map(function (p) {
         return '<button type="button" class="fchip' + (pos === p ? ' on' : '') + '" data-action="setStaffPos" data-pos="' + p + '">' + esc(p === 'all' ? t('staffPosAll') : staffPosLabel(p)) + '</button>';
       }).join('') + '</div>';
-    /* v40: 관리자(admin) 전용 포지션 관리 버튼 — admin_readonly · staff 에는 숨김 */
+    /* v40: 관리자(admin) 전용 포지션 관리 버튼 — admin_readonly · staff 에는 숨김
+       v59: ⚙️ 포지션 관리(왼쪽) + ＋ 직원 추가(오른쪽) 한 줄(staff-top-row · 2열 그리드)로 배치.
+       재직 중(active) 탭에서만 두 버튼이 함께 나오고, 퇴사자 탭에서는 포지션 관리 버튼 하나만 한 줄 전체 */
+    var posManageBtn = '<button type="button" class="btn ghost sm pos-manage-btn" data-action="openStaffPosManage">⚙️ ' + esc(t('staffPosManageBtn')) + '</button>';
+    var addStaffBtn = sub === 'active'
+      ? '<button type="button" class="btn primary block add-staff-btn" data-action="openAddStaff">＋ ' + esc(t('addStaff')) + '</button>'
+      : '';
     var posManage = canEditNow()
-      ? '<div class="pos-manage-row"><button type="button" class="btn ghost sm pos-manage-btn" data-action="openStaffPosManage">⚙️ ' + esc(t('staffPosManageBtn')) + '</button></div>'
+      ? '<div class="staff-top-row' + (addStaffBtn ? '' : ' single') + '">' + posManageBtn + addStaffBtn + '</div>'
       : '';
     /* v55: 최상단 고정 관리자(role === 'admin') 본인 카드 — S.me.id 와 일치하는 직원 행을 맨 위로 옮기고 6종 바로가기 내장
        · 나머지 직원 A–Z · admin · staff 하단 고정은 v48 그대로 · admin_readonly · staff 에는 적용/노출하지 않는다 */
@@ -8367,7 +8378,6 @@
       ? '<div class="staff-list">' + ownerHtml + cards + '</div>'
       : '<div class="card empty-box"><p class="muted small" style="margin:0">' + esc(emptyMsg) + '</p></div>';
     return seg + chips + posManage +
-      (sub === 'active' && canEditNow() ? '<button class="btn primary block" data-action="openAddStaff">＋ ' + esc(t('addStaff')) + '</button>' : '') +
       body +
       '<p class="hint">' + esc(t(sub === 'former' ? 'staffFormerHint' : 'staffHint')) + '</p>';
   }
