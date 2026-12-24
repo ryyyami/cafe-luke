@@ -200,6 +200,9 @@
   .tt-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 2px; }
   .tt-day { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .tt-count { font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .tt-edit-btn { display: inline-flex; align-items: center; gap: 4px; align-self: center; flex: 0 0 auto; min-height: 32px; padding: 0 11px 0 9px; border-radius: 999px; border: 1px solid var(--line); background: #F1F1F3; color: #222; font-size: 12px; font-weight: 800; line-height: 1; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .tt-edit-btn:active { background: #E4E4E8; }
+  .tt-edit-ic { width: 14px; height: 14px; display: block; flex: 0 0 auto; color: currentColor; pointer-events: none; }
   .off-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 8px 2px 10px; }
   .off-label { font-size: 10.5px; font-weight: 800; color: var(--muted); margin-right: 2px; letter-spacing: .05em; text-transform: uppercase; }
   .off-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 6px; border-radius: 999px; background: #F1F1F3; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: #333; }
@@ -1130,7 +1133,7 @@
       logout: 'Log out', loading: 'Loading…', saved: 'Saved', saveFailed: 'Could not save', sessionExpired: 'Session ended. Please log in again.',
       close: 'Close', cancel: 'Cancel', save: 'Save',
       tabSchedule: 'Schedule', tabPayroll: 'Payroll', tabStock: 'Stock', tabOrders: 'Orders', tabStaff: 'Staff',
-      thisWeek: 'This week', myShifts: 'My shifts', noMyShifts: 'No shifts for you this week.', today: 'Today', off: 'OFF', dayOff: 'Day Off', timeCol: 'Time', offNone: 'None', dayCount: '{n} on shift',
+      thisWeek: 'This week', myShifts: 'My shifts', noMyShifts: 'No shifts for you this week.', today: 'Today', off: 'OFF', dayOff: 'Day Off', timeCol: 'Time', offNone: 'None', dayCount: '{n} on shift', schedEditBtn: 'Edit', schedEditAria: 'Edit schedule in Google Sheets',
       noShifts: 'No shifts', weeklyHours: 'Weekly hours by staff', you: 'YOU', changePin: 'Change my PIN',
       stockPartBarista: 'Barista', stockPartKitchen: 'Kitchen', stockPartBakery: 'Bakery', reported: 'Reported', outLabel: 'Out', lowLabel: 'Low', onlyLabel: 'Only back-up',
       order: 'Order', needWord: 'to order', itemsWord: 'items',
@@ -1172,7 +1175,7 @@
       pinChanged: 'PIN updated', staffAdded: 'Staff added', renamedToast: 'Name updated',
       staffHint: '“Deactivate” blocks login and moves the staff to the Former tab. Hire date, phone and notes are kept.',
       staffInfoBtn: 'Info / Notes', staffProfileTitle: 'Staff info · {name}',
-      quickLaunchLabel: 'Quick launch', quickCctv: 'CCTV (DMSS)', quickStore: 'Store (Hejhome)', quickRemotePc: 'Remote PC', quickGoogleMaps: 'Google Maps Reviews', quickBusinessSuite: 'Business Suite', quickFbMessage: 'FB Message (Messenger)',
+      quickLaunchLabel: 'Quick launch', quickCctv: 'CCTV (DMSS)', quickStore: 'Store (Hejhome)', quickRemotePc: 'Remote PC', quickGoogleMaps: 'Google Maps', quickBusinessSuite: 'Business Suite', quickFbMessage: 'FB Message (Messenger)',
       hireDate: 'Hired', phoneLabel: 'Phone', callBtn: '📞 Call',
       fieldHireDate: 'Hire date (optional)', fieldPhone: 'Phone (optional)', fieldNotes: 'Notes (optional)',
       fieldPhonePh: 'e.g. 0917-XXX-XXXX', fieldNotesPh: 'Written notice, reminders, special notes…',
@@ -1464,7 +1467,7 @@
       logout: '로그아웃', loading: '불러오는 중…', saved: '저장했어요', saveFailed: '저장하지 못했어요', sessionExpired: '세션이 끊겼어요. 다시 로그인해 주세요.',
       close: '닫기', cancel: '취소', save: '저장',
       tabSchedule: '근무표', tabPayroll: '급여', tabStock: '재고', tabOrders: '발주', tabStaff: '직원',
-      thisWeek: '이번 주', myShifts: '내 근무', noMyShifts: '이번 주 내 근무가 없어요.', today: '오늘', off: '휴무', dayOff: '휴무', timeCol: '시간', offNone: '없음', dayCount: '{n}명 근무',
+      thisWeek: '이번 주', myShifts: '내 근무', noMyShifts: '이번 주 내 근무가 없어요.', today: '오늘', off: '휴무', dayOff: '휴무', timeCol: '시간', offNone: '없음', dayCount: '{n}명 근무', schedEditBtn: '수정', schedEditAria: '구글 시트에서 근무표 수정',
       noShifts: '근무 없음', weeklyHours: '직원별 주간 근무시간', you: '나', changePin: '내 PIN 변경',
       stockPartBarista: '바리스타', stockPartKitchen: '주방', stockPartBakery: '베이커리', reported: '입력됨', outLabel: '부족', lowLabel: '적음', onlyLabel: '백업만',
       order: '발주', needWord: '발주 필요', itemsWord: '품목',
@@ -1506,7 +1509,7 @@
       pinChanged: 'PIN을 바꿨어요', staffAdded: '직원을 추가했어요', renamedToast: '이름을 바꿨어요',
       staffHint: '“퇴사 처리”는 로그인을 막고 퇴사자 탭으로 옮겨요. 입사일·전화번호·메모는 그대로 보관돼요.',
       staffInfoBtn: '정보 / 메모', staffProfileTitle: '직원 정보 · {name}',
-      quickLaunchLabel: '빠른 실행', quickCctv: 'CCTV (DMSS)', quickStore: '매장관리 (Hejhome)', quickRemotePc: '원격 PC', quickGoogleMaps: '구글맵 리뷰', quickBusinessSuite: '비즈니스 스윗', quickFbMessage: '페북 메시지 (Messenger)',
+      quickLaunchLabel: '빠른 실행', quickCctv: 'CCTV (DMSS)', quickStore: '매장관리 (Hejhome)', quickRemotePc: '원격 PC', quickGoogleMaps: '구글맵', quickBusinessSuite: '비즈니스 스윗', quickFbMessage: '페북 메시지 (Messenger)',
       hireDate: '입사일', phoneLabel: '전화번호', callBtn: '📞 전화',
       fieldHireDate: '입사일 (선택)', fieldPhone: '전화번호 (선택)', fieldNotes: '메모 (선택)',
       fieldPhonePh: '예: 0917-XXX-XXXX', fieldNotesPh: 'Written Notice, 특이사항 등',
@@ -7304,6 +7307,9 @@
   }
 
   /* ---------------------------------------------------------------- view: schedule */
+  /* v57: Schedule 일간 헤더 '수정' 버튼 — 모노크롬 연필 outline 아이콘(앱 stroke 스타일) */
+  var SCHED_EDIT_ICON_SVG = '<svg class="tt-edit-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   function viewSchedule() {
     var weeks = S.data.weeks || [];
     if (!weeks.length) return '<div class="card empty-box"><p class="muted">No schedule data</p></div>';
@@ -7403,10 +7409,14 @@
       var workingNames = {};
       (d.shifts || []).forEach(function (sh) { if (sh.name) workingNames[sh.name] = 1; });
       var grid = timetableHtml(d, isMine);
+      /* v57: 일간 헤더의 'N명 근무' 자리 — 주 관리자(role === 'admin')에게만 구글 시트 '스케쥴' 열기 '수정' 버튼으로 교체 · admin_readonly·staff 는 기존 카운트 유지 */
+      var dayCountOrEdit = (S.me && S.me.role === 'admin')
+        ? '<a class="tt-edit-btn" href="https://docs.google.com/spreadsheets/d/14jB4joQwjDozNxTqc388ZhbgBNJbF_c66H4DIoArDOw/edit" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('schedEditAria')) + '" title="' + esc(t('schedEditAria')) + '">' + SCHED_EDIT_ICON_SVG + '<span>' + esc(t('schedEditBtn')) + '</span></a>'
+        : '<span class="tt-count">' + esc(tpl(t('dayCount'), String(Object.keys(workingNames).length))) + '</span>';
       zone = '<div class="day-strip">' + dayTabs + '</div>' +
         '<section class="card day-card tt-card">' +
           '<div class="tt-title-row"><h2 class="tt-day">' + esc(d.full) + (d.iso === today ? '<span class="pill orange">' + esc(t('today')) + '</span>' : '') + '</h2>' +
-            '<span class="tt-count">' + esc(tpl(t('dayCount'), String(Object.keys(workingNames).length))) + '</span></div>' +
+            dayCountOrEdit + '</div>' +
           '<div class="off-strip">' + offStripHtml(d) + '</div>' +
           (grid || '<p class="muted small">' + esc(t('noShifts')) + '</p>') +
         '</section>';
@@ -8245,11 +8255,12 @@
     '<circle cx="8.4" cy="10.7" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10.7" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="10.7" r="1" fill="currentColor" stroke="none"/></svg>';
   function staffQuickLaunchHtml() {
     /* v55: 한 줄 6열 아이콘 전용(라벨 없음) · aria-label/title · 커스텀 스킴은 target 없음 · https 만 새 탭
-       v56: 3개 링크 교체 — 매장관리(Hejhome) shortcuts://run-shortcut?name=Hejhome · 원격 PC https://remotedesktop.google.com/access · 구글맵 https://maps.app.goo.gl/3BmZWCfPFrwvEUaG8?g_st=ic */
+       v56: 3개 링크 교체 — 매장관리(Hejhome) shortcuts://run-shortcut?name=Hejhome · 원격 PC https://remotedesktop.google.com/access · 구글맵 https://maps.app.goo.gl/3BmZWCfPFrwvEUaG8?g_st=ic
+       v57: 원격 PC 링크에 Google 계정 인덱스 ?authuser=2 추가(사파리에서 확인한 두 번째 계정) · 구글맵 라벨 '구글맵'/'Google Maps' */
     var items = [
       { key: 'cctv', label: 'quickCctv', href: 'dmss://', svg: QUICK_CCTV_SVG },
       { key: 'store', label: 'quickStore', href: 'shortcuts://run-shortcut?name=Hejhome', svg: QUICK_REMOTE_SVG },
-      { key: 'pc', label: 'quickRemotePc', href: 'https://remotedesktop.google.com/access', ext: true, svg: QUICK_MONITOR_SVG },
+      { key: 'pc', label: 'quickRemotePc', href: 'https://remotedesktop.google.com/access?authuser=2', ext: true, svg: QUICK_MONITOR_SVG },
       { key: 'maps', label: 'quickGoogleMaps', href: 'https://maps.app.goo.gl/3BmZWCfPFrwvEUaG8?g_st=ic', ext: true, svg: QUICK_PIN_SVG },
       { key: 'biz', label: 'quickBusinessSuite', href: 'fb-biz://', svg: QUICK_STORE_SVG },
       { key: 'msg', label: 'quickFbMessage', href: 'fb-messenger://', svg: QUICK_CHAT_SVG }
