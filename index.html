@@ -973,6 +973,33 @@
   .order-qty-rec { font-size: 11px; font-weight: 700; color: #8A8F96; white-space: nowrap; }
   .order-qty-reset { border: 1px solid var(--line); background: #fff; color: #555; border-radius: 999px; font-size: 10.5px; font-weight: 700; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
   .order-row.is-overridden .order-name { color: var(--ink, #111827); }
+  /* v63: 발주 → 선택 품목 재고 일괄 +추가 (체크박스 · 임시저장 배지/초기화 · 전체 선택/해제 · 확인 모달) */
+  .order-check { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid #D0D3D8; background: #fff; color: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .order-check svg { width: 17px; height: 17px; opacity: 0; }
+  .order-check.is-on { background: var(--orange); border-color: var(--orange); }
+  .order-check.is-on svg { opacity: 1; }
+  .order-check:disabled, .order-check.is-off { background: #F1F2F4; border-color: #E4E5E9; color: #C9CCD2; cursor: default; }
+  .order-row.is-picked { background: #FFF7ED; }
+  .order-row.linked.is-picked { background: #FFF1DF; }
+  .order-manual { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 999px; padding: 2px 7px; }
+  .order-pickbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 14px; border-top: 1px solid var(--line); background: #FCFCFD; flex-wrap: wrap; }
+  .order-pick-btns { display: flex; align-items: center; gap: 6px; }
+  .order-pick-all, .order-pick-none, .order-draft-clear { border: 1px solid var(--line); background: #fff; color: #4B5563; border-radius: 999px; font-size: 11px; font-weight: 800; padding: 5px 10px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .order-pick-all:active, .order-pick-none:active, .order-draft-clear:active { background: #F1F2F4; }
+  .order-pick-all:disabled { opacity: .45; cursor: default; }
+  .order-draft-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #B45309; background: #FFF3E6; border: 1px solid #FCD9B6; border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+  .order-draft-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #F97316; }
+  .order-draft-clear { color: #6B7280; }
+  .order-add-row { margin: 10px 14px 0; }
+  .order-card .order-add-row .order-stock-add { width: 100%; min-height: 44px; font-size: 13px; }
+  .order-add-desc { margin: 0 0 8px; font-size: 12.5px; color: #6B7280; font-weight: 600; line-height: 1.45; }
+  .order-add-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+  .order-add-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+  .order-add-item:first-child { border-top: 0; }
+  .order-add-item .oa-name { font-size: 13px; font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+  .order-add-item .oa-change { font-size: 12px; color: #4B5563; font-weight: 700; white-space: nowrap; }
+  .order-add-item .oa-change b { color: var(--orange-dark); font-weight: 800; }
+  .order-add-item.is-fail .oa-change { color: #B91C1C; }
   .inv-link-sec { border: 1px dashed #E2DFDA; background: #FFFCF8; border-radius: 14px; padding: 11px 11px 12px; display: flex; flex-direction: column; gap: 8px; }
   .inv-link-title { font-size: 12.5px; font-weight: 800; color: #92400E; }
   .inv-link-hint { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
@@ -1182,6 +1209,10 @@
       orderNow: 'Now', orderEnough: 'Enough', orderNoneLeft: 'None left', orderUnit: '', orderRestLabel: 'Same store · other stock',
       orderKgNeeded: 'kg needed', orderVendorUnset: 'Vendor not set',
       orderQtyLabel: 'Order quantity', orderQtyMinus: 'Decrease', orderQtyPlus: 'Increase', orderQtyReset: 'Reset',
+      orderPickLabel: 'Select for stock add', orderPickAll: 'Select all', orderPickNone: 'Clear selection', orderDraftBadge: 'Draft saved', orderDraftClear: 'Reset',
+      orderAddBtn: 'Add {n} selected to stock', orderAddTitle: 'Add to stock', orderAddDesc: '{name} · Add {n} selected items to stock', orderAddConfirm: 'Add to stock', orderAddBusy: 'Adding…',
+      orderAddDone: 'Added {n} items to stock', orderAddPartial: 'Added {ok} · {fail} failed', orderAddFail: 'Some items could not be added',
+      orderManualNote: 'Update manually',
       orderCollapseAll: 'Collapse all', orderExpandAll: 'Expand all', orderSummaryFmt: '{need} short · {total} total',
       sortLabel: 'Sort', sortAz: 'A–Z', sortDefault: 'Default', sortNeed: 'Low first',
       copyOrderBtn: '📋 Copy order', copyOrderDone: 'Order message copied!', copyOrderNone: 'Nothing to copy — no items to order.',
@@ -1517,6 +1548,10 @@
       orderNow: '현재', orderEnough: '여유', orderNoneLeft: '여분 없음', orderUnit: '개', orderRestLabel: '같은 가게 · 나머지 재고',
       orderKgNeeded: 'kg 입력 필요', orderVendorUnset: '업체 미지정',
       orderQtyLabel: '주문 수량', orderQtyMinus: '줄이기', orderQtyPlus: '늘리기', orderQtyReset: '복원',
+      orderPickLabel: '재고 추가 선택', orderPickAll: '전체 선택', orderPickNone: '선택 해제', orderDraftBadge: '임시저장됨', orderDraftClear: '초기화',
+      orderAddBtn: '선택 {n}개 재고에 +추가', orderAddTitle: '재고에 +추가', orderAddDesc: '{name} · 선택한 {n}개 품목을 재고에 더해요', orderAddConfirm: '재고에 반영', orderAddBusy: '반영 중…',
+      orderAddDone: '{n}개 품목 재고에 추가했어요', orderAddPartial: '{ok}개 반영 · {fail}개 실패', orderAddFail: '재고에 반영하지 못했어요',
+      orderManualNote: '수동 반영 필요',
       orderCollapseAll: '모두 접기', orderExpandAll: '모두 펼치기', orderSummaryFmt: '부족 {need} · 전체 {total}',
       sortLabel: '정렬', sortAz: 'A–Z', sortDefault: '기본 순', sortNeed: '부족 순',
       copyOrderBtn: '📋 주문 메시지 복사', copyOrderDone: '주문 메시지 복사됐어요!', copyOrderNone: '복사할 주문 품목이 없어요',
@@ -1865,6 +1900,8 @@
     reelsLabel: 'all',
     /* v42: 발주 수량 직접 조절(- / + 스테퍼) — part/supplier_id:item_id → 주문 수량 (클라이언트 상태만 · DB 저장 없음) */
     orderQtyOverrides: {},
+    /* v63: 발주 → 재고 일괄 +추가 — 구매처별 체크 선택 · 조절 수량 임시저장(draft · localStorage 영속) { supId: { sel: {rowKey:1}, qty: {qtyKey:n} } } */
+    orderDraft: {},
     /* v47: 발주 매장 카드 접기 · '같은 가게 · 나머지 재고' 펼침 상태 (supplier_id 키 · 기본: 카드 펼침 · 나머지 재고 접힘) */
     orderCollapsed: {},
     orderRestExpanded: {},
@@ -1910,8 +1947,9 @@
   function todayISO() { return cafeTodayISO(); }
   function addDays(iso, n) {
     var p = iso.split('-').map(Number);
-    var dt = new Date(p[0], p[1] - 1, p[2] + n);
-    return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+    /* v63: 날짜 계산도 기기 시간대와 무관하게 UTC 달력 연산 (Asia/Manila 고정 정책) */
+    var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+    return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
   }
   function fmtTime(s) { return String(s || '').replace(/~/g, '–'); }
   function peso(n) {
@@ -2624,9 +2662,10 @@
   /* ---------------------------------------------------------------- v22 demo shift-request helpers */
   function demoShiftTs(dayIso, idx) {
     var p = String(dayIso || '').split('-').map(Number);
-    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime() + (7 + Number(idx)) * 3600000;
+    /* v63: 시프트 시각은 기기 시간대와 무관하게 Asia/Manila (UTC+8) 벽시계 기준 */
+    return Date.UTC(p[0], p[1] - 1, p[2]) - 8 * 3600000 + (7 + Number(idx)) * 3600000;
   }
-  function demoManilaToday() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function demoManilaToday() { return manilaTodayISO(); }  /* v63: 기기 시간대와 무관하게 Asia/Manila 날짜 */
   /* ----- v44 주간 근무표 확인 헬퍼 ----- */
   /* 다음 주 월요일 = (date_trunc('week', 마닐라 오늘) + 7일) · 금/토/일 모두 같은 다음 주 월요일 */
   function manilaTodayAt(ms) { var p = manilaParts(ms); return p.y + '-' + pad2(p.mo) + '-' + pad2(p.d); }
@@ -2692,15 +2731,16 @@
   function weekMondayOfDay(iso) {
     var p = String(iso || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return null;
-    var d = new Date(p[0], p[1] - 1, p[2]);
-    var off = (d.getDay() + 6) % 7;
-    var m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - off);
-    return m.getFullYear() + '-' + pad2(m.getMonth() + 1) + '-' + pad2(m.getDate());
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    var off = (d.getUTCDay() + 6) % 7;
+    var m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - off));
+    return m.getUTCFullYear() + '-' + pad2(m.getUTCMonth() + 1) + '-' + pad2(m.getUTCDate());
   }
   function dayStartMs(iso) {
     var p = String(iso || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return NaN;
-    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime();
+    /* v63: 하루의 시작 = Asia/Manila (UTC+8) 자정 — 기기 시간대와 무관 */
+    return Date.UTC(p[0], p[1] - 1, p[2]) - 8 * 3600000;
   }
   function draftDeadlineMs(dayIso) {
     var ws = weekMondayOfDay(dayIso);
@@ -5233,9 +5273,11 @@
   }
   function fmtDocDate(iso) {
     if (!iso) return '';
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+    var ms = new Date(iso).getTime();
+    if (isNaN(ms)) return String(iso).slice(0, 10);
+    /* v63: 기기 시간대와 무관하게 Asia/Manila (UTC+8) 고정 표시 */
+    var p = manilaParts(ms);
+    return p.y + '.' + pad2(p.mo) + '.' + pad2(p.d);
   }
   /* 사진 업로드 → <canvas> 로 최대 800px · JPEG quality 0.72 로 압축 (1장 ~50-80KB) */
   function fitPhotoDims(w, h) {
@@ -5394,6 +5436,10 @@
     S.orderRestExpanded = {};
     S.reportRoleExpanded = {};
     S.syncLogOpen = false;  /* v53: 최근 동기화 로그는 로그인 시 항상 접힘부터 */
+    /* v63: 구매처별 발주 임시저장(draft) 복원 — admin 만 · localStorage 에 저장된 체크 선택 + 조절 수량 */
+    S.orderQtyOverrides = {};
+    S.orderDraft = {};
+    if (canEditNow()) orderDraftLoad();
     S.staffSub = 'active';
     S.staffPos = 'all';
     S.modal = null;
@@ -5435,7 +5481,7 @@
     chain.then(function () { S.booting = false; render(); }).catch(function () { S.booting = false; render(); });
   }
   function handleUnauthorized() {
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {}; S.syncLogOpen = false;
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderDraft = {}; S.orderCollapsed = {}; S.orderRestExpanded = {}; S.syncLogOpen = false;
     S.sc = { editWeek: null, draft: '', error: '', busy: false }; S.scData = null;  /* v44 */
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
@@ -5446,7 +5492,7 @@
   }
   function doLogout() {
     var tk = S.token;
-    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderCollapsed = {}; S.orderRestExpanded = {}; S.syncLogOpen = false;
+    S.token = null; S.me = null; S.data = null; S.modal = null; S.dc = null; S.dcSubmitted = {}; S.orderQtyOverrides = {}; S.orderDraft = {}; S.orderCollapsed = {}; S.orderRestExpanded = {}; S.syncLogOpen = false;
     S.sc = { editWeek: null, draft: '', error: '', busy: false }; S.scData = null;  /* v44 */
     S.lang = 'en'; S.pushOn = false; S._pushBusy = false;
     S.login = { id: '', step: 'id', pin: '', error: '', busy: false, shake: false };
@@ -6742,9 +6788,11 @@
   }
   function fmtSyncTime(iso) {
     if (!iso) return '';
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).slice(0, 16);
-    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var ms = new Date(iso).getTime();
+    if (isNaN(ms)) return String(iso).slice(0, 16);
+    /* v63: 기기 시간대와 무관하게 Asia/Manila (UTC+8) 고정 표시 */
+    var p = manilaParts(ms);
+    return p.mo + '/' + p.d + ' ' + pad2(p.h) + ':' + pad2(p.mi);
   }
   function syncKindLabel(kind) {
     if (kind === 'baseline') return t('syncKindBaseline');
@@ -6952,8 +7000,8 @@
   function calIsoValid(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return false;
     var p = String(iso).split('-').map(Number);
-    var d = new Date(p[0], p[1] - 1, p[2]);
-    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && p[2] >= 1 && p[2] <= 31 && d.getDate() === p[2];
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && p[2] >= 1 && p[2] <= 31 && d.getUTCDate() === p[2];
   }
   function calendarReady() { return !!(S.data && Array.isArray(S.data.calendar_categories) && Array.isArray(S.data.calendar_events)); }
   function calendarCategories() { return (S.data && Array.isArray(S.data.calendar_categories)) ? S.data.calendar_categories : []; }
@@ -6974,8 +7022,8 @@
   function calMonthKey() { return (S.calMonth && /^\d{4}-\d{2}$/.test(S.calMonth)) ? S.calMonth : manilaTodayISO().slice(0, 7); }
   function calShiftMonth(mk, delta) {
     var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7)) - 1 + delta;
-    var d = new Date(y, m, 1);
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+    var d = new Date(Date.UTC(y, m, 1));
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1);
   }
   function calDowNames() {
     return [t('calDowMon'), t('calDowTue'), t('calDowWed'), t('calDowThu'), t('calDowFri'), t('calDowSat'), t('calDowSun')];
@@ -6988,22 +7036,22 @@
   function calDayLabel(iso) {
     var p = String(iso || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return String(iso || '');
-    var dow = (new Date(p[0], p[1] - 1, p[2]).getDay() + 6) % 7;
+    var dow = (new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay() + 6) % 7;
     if (S.lang === 'ko') return p[1] + '월 ' + p[2] + '일 (' + calDowNames()[dow] + ')';
     return calDowNames()[dow] + ', ' + CAL_MONTHS_EN[p[1] - 1] + ' ' + p[2];
   }
   /* 월간 달력 셀 — 기존 근무표 시작 요일과 같은 월요일(MON~SUN) 시작 */
   function calMonthCells(mk) {
     var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7));
-    var first = new Date(y, m - 1, 1);
-    var dow = (first.getDay() + 6) % 7;
-    var daysInMonth = new Date(y, m, 0).getDate();
+    var first = new Date(Date.UTC(y, m - 1, 1));
+    var dow = (first.getUTCDay() + 6) % 7;
+    var daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
     var total = Math.ceil((dow + daysInMonth) / 7) * 7;
     var today = manilaTodayISO(), cells = [];  /* v49: 달력 날짜(마닐라 벽시계) 기준 */
     for (var i = 0; i < total; i++) {
-      var dt = new Date(y, m - 1, 1 - dow + i);
-      var iso = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
-      cells.push({ iso: iso, day: dt.getDate(), inMonth: dt.getMonth() === m - 1, today: iso === today });
+      var dt = new Date(Date.UTC(y, m - 1, 1 - dow + i));
+      var iso = dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+      cells.push({ iso: iso, day: dt.getUTCDate(), inMonth: dt.getUTCMonth() === m - 1, today: iso === today });
     }
     return cells;
   }
@@ -7990,12 +8038,308 @@
     var k = orderQtyKey(part, supId, itemId);
     if (next === orderQtyBase(it)) delete S.orderQtyOverrides[k];
     else S.orderQtyOverrides[k] = next;
+    orderDraftSyncQty(supId, k, next === orderQtyBase(it) ? null : next);
     render();
   }
   function resetOrderQty(part, supId, itemId) {
     if (!canEditNow()) return;
     if (S.orderQtyOverrides) delete S.orderQtyOverrides[orderQtyKey(part, supId, itemId)];
+    orderDraftSyncQty(supId, orderQtyKey(part, supId, itemId), null);
     render();
+  }
+  /* ---------------------------------------------------------------- v63: 발주 → 선택 품목 재고 일괄 +추가 (체크 선택 · draft localStorage 영속 · 확인 모달 · update_inventory_batch 재사용) */
+  var ORDER_DRAFT_KEY = 'cafe_luke_order_draft_v1';
+  var ORDER_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  function orderDraftRead() {
+    try {
+      var raw = localStorage.getItem(ORDER_DRAFT_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function orderDraftWriteAll() {
+    try { localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(S.orderDraft || {})); } catch (e) {}
+  }
+  function orderDraftEntry(supId, create) {
+    if (!S.orderDraft) S.orderDraft = {};
+    var d = S.orderDraft[supId];
+    if (!d && create) d = S.orderDraft[supId] = { sel: {}, qty: {} };
+    if (d) { if (!d.sel) d.sel = {}; if (!d.qty) d.qty = {}; }
+    return d || null;
+  }
+  function orderDraftPrune(supId) {
+    var d = S.orderDraft && S.orderDraft[supId];
+    if (!d) return;
+    if (!Object.keys(d.sel || {}).length && !Object.keys(d.qty || {}).length) delete S.orderDraft[supId];
+  }
+  function orderDraftLoad() {
+    var store = orderDraftRead();
+    S.orderDraft = {};
+    S.orderQtyOverrides = {};
+    Object.keys(store).forEach(function (supId) {
+      var d0 = store[supId];
+      if (!d0 || typeof d0 !== 'object') return;
+      var d = { sel: {}, qty: {} };
+      if (d0.sel && typeof d0.sel === 'object') {
+        Object.keys(d0.sel).forEach(function (k) { if (d0.sel[k]) d.sel[k] = 1; });
+      }
+      if (d0.qty && typeof d0.qty === 'object') {
+        Object.keys(d0.qty).forEach(function (k) {
+          var v = Number(d0.qty[k]);
+          if (!isFinite(v) || v < 0 || k.indexOf('/' + supId + ':') === -1) return;
+          d.qty[k] = v; S.orderQtyOverrides[k] = v;
+        });
+      }
+      if (Object.keys(d.sel).length || Object.keys(d.qty).length) S.orderDraft[supId] = d;
+    });
+  }
+  function orderDraftHas(supId) {
+    var d = S.orderDraft && S.orderDraft[supId];
+    return !!(d && (Object.keys(d.sel || {}).length || Object.keys(d.qty || {}).length));
+  }
+  function orderDraftSyncQty(supId, qtyKey, next) {
+    var d = orderDraftEntry(supId, next != null);
+    if (!d) return;
+    if (next == null) delete d.qty[qtyKey]; else d.qty[qtyKey] = next;
+    orderDraftPrune(supId);
+    orderDraftWriteAll();
+  }
+  function orderDraftRemoveRow(supId, rowKey) {
+    var d = S.orderDraft && S.orderDraft[supId];
+    if (d) { if (d.sel) delete d.sel[rowKey]; if (d.qty) delete d.qty[rowKey]; }
+    if (S.orderQtyOverrides) delete S.orderQtyOverrides[rowKey];
+  }
+  function orderDraftClear(supId) {
+    if (S.orderDraft) delete S.orderDraft[supId];
+    if (S.orderQtyOverrides) Object.keys(S.orderQtyOverrides).forEach(function (k) {
+      if (k.indexOf('/' + supId + ':') !== -1) delete S.orderQtyOverrides[k];
+    });
+    orderDraftWriteAll();
+  }
+  function orderDraftRowKey(o, it) {
+    return it.linked ? ('L:' + String(it.name == null ? '' : it.name).trim().toLowerCase()) : orderQtyKey(o.part, o.supplier_id, it.item_id);
+  }
+  function orderDraftPicked(o, it) {
+    var d = S.orderDraft && S.orderDraft[o.supplier_id];
+    return !!(d && d.sel && d.sel[orderDraftRowKey(o, it)]);
+  }
+  function orderCardBySup(supId) {
+    var orders = computeOrders(S.data.items || [], S.data.suppliers || []);
+    return orders.filter(function (x) { return x.supplier_id === supId; })[0] || null;
+  }
+  /* 연동 줄(원재료 이름) → 실제 inventory_items 행 찾기 — 이름 정규화 일치 · 같은 매장 우선 · 애매하면 null(수동 반영) */
+  function orderNormName(s) {
+    return String(s == null ? '' : s).replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]+/g, ' ').trim().replace(/\s+/g, ' ');
+  }
+  function orderLinkedTargetOf(o, it) {
+    var want = orderNormName(it && it.name);
+    if (!want) return null;
+    var cands = (S.data.items || []).filter(function (x) { return x && !isLinkedItem(x) && orderNormName(x.name) === want; });
+    if (!cands.length) return null;
+    var same = cands.filter(function (x) { return (x.suppliers || []).indexOf(o.supplier_id) !== -1; });
+    if (same.length === 1) return same[0];
+    if (same.length > 1) return null;
+    return cands.length === 1 ? cands[0] : null;
+  }
+  /* 체크한 줄이 재고에 더해질 수 있는지 — 가능하면 { item, add, unit, linked }, 아니면 null (수동/비활성) */
+  function orderAddInfo(o, it) {
+    if (!o || !it || it.merged) return null;
+    if (it.linked) {
+      var tgt = orderLinkedTargetOf(o, it);
+      var kg = (it.kg != null && it.kg !== '' && isFinite(Number(it.kg))) ? Number(it.kg) : 0;
+      if (!tgt || kg <= 0) return null;
+      return { item: tgt, add: kg, unit: it.unit || 'kg', linked: true };
+    }
+    var eff = orderQtyOf(o, it);
+    if (!(eff >= 1)) return null;
+    var hit = null;
+    (S.data.items || []).forEach(function (x) { if (x && x.id === it.item_id) hit = x; });
+    if (!hit) return null;
+    return { item: hit, add: eff, unit: it.unit || '', linked: false };
+  }
+  function orderPickableRows(o, restOpen) {
+    return (o.items || []).filter(function (it) { return (it.short || restOpen) && !!orderAddInfo(o, it); });
+  }
+  function orderPickedPlans(o) {
+    var out = [];
+    if (!canEditNow() || !o) return out;
+    (o.items || []).forEach(function (it) {
+      if (!orderDraftPicked(o, it)) return;
+      var info = orderAddInfo(o, it);
+      if (!info) return;
+      var curRaw = info.item.qty;
+      var cur = (curRaw == null || curRaw === '' || !isFinite(Number(curRaw))) ? null : Number(curRaw);
+      var next = Math.round(((cur == null ? 0 : cur) + info.add) * 100) / 100;
+      out.push({ rowKey: orderDraftRowKey(o, it), item_id: info.item.id, name: info.item.name || it.name, cur: cur, add: info.add, next: next, unit: info.unit || t('orderUnit'), linked: info.linked });
+    });
+    return out;
+  }
+  function orderPickedCount(o) { return orderPickedPlans(o).length; }
+  function orderCheckHtml(o, it, info) {
+    if (!canEditNow()) return '';
+    var picked = !!info && orderDraftPicked(o, it);
+    var label = t('orderPickLabel') + ' · ' + it.name;
+    if (!info) {
+      return '<button type="button" class="order-check is-off" role="checkbox" aria-checked="false" aria-disabled="true" disabled aria-label="' + esc(label) + '">' + ORDER_CHECK_SVG + '</button>';
+    }
+    return '<button type="button" class="order-check' + (picked ? ' is-on' : '') + '" role="checkbox" aria-checked="' + (picked ? 'true' : 'false') + '" aria-label="' + esc(label) + '" data-action="toggleOrderPick" data-sup="' + esc(o.supplier_id) + '" data-row="' + esc(orderDraftRowKey(o, it)) + '">' + ORDER_CHECK_SVG + '</button>';
+  }
+  function toggleOrderPick(supId, rowKey) {
+    if (!canEditNow() || !supId || !rowKey) return;
+    var o = orderCardBySup(supId);
+    if (!o) return;
+    var hit = null;
+    o.items.forEach(function (it) { if (orderDraftRowKey(o, it) === rowKey) hit = it; });
+    if (!hit || !orderAddInfo(o, hit)) return;
+    var d = orderDraftEntry(supId, true);
+    if (d.sel[rowKey]) delete d.sel[rowKey]; else d.sel[rowKey] = 1;
+    orderDraftPrune(supId);
+    orderDraftWriteAll();
+    render();
+  }
+  function orderPickAll(supId) {
+    if (!canEditNow()) return;
+    var o = orderCardBySup(supId);
+    if (!o) return;
+    var rows = orderPickableRows(o, orderRestIsOpen(supId));
+    if (!rows.length) return;
+    var d = orderDraftEntry(supId, true);
+    rows.forEach(function (it) { d.sel[orderDraftRowKey(o, it)] = 1; });
+    orderDraftWriteAll();
+    render();
+  }
+  function orderPickNone(supId) {
+    if (!canEditNow()) return;
+    var d = S.orderDraft && S.orderDraft[supId];
+    if (!d) return;
+    d.sel = {};
+    orderDraftPrune(supId);
+    orderDraftWriteAll();
+    render();
+  }
+  function orderDraftReset(supId) {
+    if (!canEditNow()) return;
+    orderDraftClear(supId);
+    render();
+  }
+  function orderDraftDropStale(supId) {
+    var d = S.orderDraft && S.orderDraft[supId];
+    if (!d) return;
+    var o = orderCardBySup(supId);
+    if (!o) return;
+    var ok = {};
+    orderPickableRows(o, true).forEach(function (it) { ok[orderDraftRowKey(o, it)] = 1; });
+    Object.keys(d.sel || {}).forEach(function (k) { if (!ok[k]) delete d.sel[k]; });
+    orderDraftPrune(supId);
+  }
+  function orderPickBarHtml(o, restOpen) {
+    if (!canEditNow()) return '';
+    var has = orderDraftHas(o.supplier_id);
+    var pickable = orderPickableRows(o, restOpen).length;
+    var draftBits = has ? '<span class="order-draft-badge" data-draft-badge>' + esc(t('orderDraftBadge')) + '</span>' +
+      '<button type="button" class="order-draft-clear" data-action="orderDraftClear" data-sup="' + esc(o.supplier_id) + '">' + esc(t('orderDraftClear')) + '</button>' : '';
+    return '<div class="order-pickbar">' +
+      '<div class="order-pick-btns">' +
+        '<button type="button" class="order-pick-all" data-action="orderPickAll" data-sup="' + esc(o.supplier_id) + '"' + (pickable ? '' : ' disabled') + '>' + esc(t('orderPickAll')) + '</button>' +
+        '<button type="button" class="order-pick-none" data-action="orderPickNone" data-sup="' + esc(o.supplier_id) + '">' + esc(t('orderPickNone')) + '</button>' +
+      '</div>' + draftBits + '</div>';
+  }
+  function orderStockAddBtnHtml(o) {
+    if (!canEditNow()) return '';
+    var n = orderPickedCount(o);
+    return '<div class="order-add-row">' +
+      '<button type="button" class="btn primary block order-stock-add" data-action="askOrderStockAdd" data-sup="' + esc(o.supplier_id) + '"' + (n > 0 ? '' : ' disabled') + '>' + esc(tfmt('orderAddBtn', { n: n })) + '</button></div>';
+  }
+  function askOrderStockAdd(supId) {
+    if (!canEditNow()) return;
+    var o = orderCardBySup(supId);
+    if (!o) return;
+    var plans = orderPickedPlans(o);
+    if (!plans.length) return;
+    S.modal = { type: 'orderStockAdd', supId: supId, supLabel: supName({ id: o.supplier_id, name: o.supplier_name }), rows: plans, busy: false, error: '', result: null };
+    renderModal();
+  }
+  function doOrderStockAdd() {
+    var m = S.modal;
+    if (!m || m.type !== 'orderStockAdd' || !canEditNow()) return;
+    if (m.result) { S.modal = null; renderModal(); render(); return; }
+    if (m.busy) return;
+    var rows = m.rows || [];
+    if (!rows.length) return;
+    m.busy = true; m.error = '';
+    renderModal();
+    var updates = rows.map(function (r) {
+      return { item_id: r.item_id, qty: r.next, state: null, raw: 'order add +' + orderNum(r.add) };
+    });
+    Promise.resolve().then(function () { return api.updateInventoryBatch(S.token, updates); }).then(function (res) {
+      var mm = S.modal;
+      if (!mm || mm.type !== 'orderStockAdd') return;
+      mm.busy = false;
+      if (res && res.error === 'unauthorized') { handleUnauthorized(); return; }
+      if (!res || res.ok !== true) { mm.error = t('errGeneric') + (res && res.error ? ' (' + res.error + ')' : ''); renderModal(); return; }
+      var results = (res && Array.isArray(res.results)) ? res.results : [];
+      var okRows = [], failRows = [];
+      rows.forEach(function (r, i) {
+        var rr = results[i] || {};
+        if (rr && rr.ok === true) okRows.push({ r: r, out: rr.item || {} });
+        else failRows.push({ r: r, err: (rr && rr.error) || 'error' });
+      });
+      okRows.forEach(function (x) {
+        (S.data.items || []).forEach(function (it) {
+          if (!it || it.id !== x.r.item_id) return;
+          if (x.out.qty !== undefined) it.qty = x.out.qty;
+          if (x.out.state) it.state = x.out.state;
+          if (x.out.updated_at) it.updated_at = x.out.updated_at;
+          if (x.out.updated_by_name) it.updated_by_name = x.out.updated_by_name;
+        });
+        orderDraftRemoveRow(mm.supId, x.r.rowKey);
+      });
+      if (okRows.length) orderDraftDropStale(mm.supId);
+      orderDraftPrune(mm.supId);
+      orderDraftWriteAll();
+      if (!okRows.length) {
+        mm.error = t('orderAddFail') + ': ' + failRows.map(function (f) { return f.r.name + ' (' + f.err + ')'; }).join(', ');
+        renderModal();
+        return;
+      }
+      if (!failRows.length) {
+        S.modal = null; renderModal(); render();
+        toast(tfmt('orderAddDone', { n: okRows.length }));
+        return;
+      }
+      mm.error = t('orderAddFail') + ': ' + failRows.map(function (f) { return f.r.name + ' (' + f.err + ')'; }).join(', ');
+      mm.rows = failRows.map(function (f) { return f.r; });
+      mm.result = { ok: okRows.length, fail: failRows.length };
+      renderModal(); render();
+      toast(tfmt('orderAddPartial', { ok: okRows.length, fail: failRows.length }));
+    }).catch(function (err) {
+      var mm = S.modal;
+      if (!mm || mm.type !== 'orderStockAdd') return;
+      mm.busy = false;
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      mm.error = (err && err.message === 'network') ? 'Network error' : (t('errGeneric') + (err && err.message ? ' (' + err.message + ')' : ''));
+      renderModal();
+    });
+  }
+  function orderStockAddModalHtml(m) {
+    var rows = m.rows || [];
+    var head = '<div class="sheet-head"><h2>' + esc(t('orderAddTitle')) + '</h2>' +
+      '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>';
+    var body = '<p class="order-add-desc">' + esc(tfmt('orderAddDesc', { name: m.supLabel || '', n: rows.length })) + '</p>' +
+      '<div class="order-add-list">' + rows.map(function (r) {
+        var curTxt = r.cur == null ? t('stateUnknown') : (orderNum(r.cur) + (r.unit || ''));
+        return '<div class="order-add-item">' +
+          '<div class="oa-name">' + esc(r.name) + '</div>' +
+          '<div class="oa-change">' + esc(curTxt + ' → ' + orderNum(r.next) + (r.unit || '')) + ' <b>' + esc('+' + orderNum(r.add) + (r.unit || '')) + '</b></div>' +
+        '</div>';
+      }).join('') + '</div>';
+    var errHtml = '<div class="m-error" id="m-error">' + esc(m.error || '') + '</div>';
+    if (m.result) {
+      return head + body + errHtml + '<div class="modal-actions"><button type="button" class="btn primary" data-action="doOrderStockAdd">' + esc(t('close')) + '</button></div>';
+    }
+    return head + body + errHtml +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="doOrderStockAdd"' + (m.busy ? ' disabled' : '') + '>' + esc(m.busy ? t('orderAddBusy') : t('orderAddConfirm')) + '</button></div>';
   }
   function orderMetaHtml(it) {
     if (it.current == null) return esc(t('stateUnknown'));
@@ -8020,11 +8364,16 @@
   }
   function orderRowHtml(it, o) {
     if (it.linked) {
-      /* v33: 완제품 → 원재료 연동 줄 — 원재료명 + 사유(부족한 완제품 이름·수량) + kg 배지/입력 필요 */
-      return '<div class="order-row linked">' +
+      /* v33: 완제품 → 원재료 연동 줄 — 원재료명 + 사유(부족한 완제품 이름·수량) + kg 배지/입력 필요
+         v63: 대상 원재료가 실제 inventory_items 행과 이름이 맞으면 체크박스(그 품목 재고에 +kg), 아니면 '수동 반영 필요' */
+      var lInfo = o ? orderAddInfo(o, it) : null;
+      var lPicked = !!(lInfo && orderDraftPicked(o, it));
+      return (lPicked ? '<div class="order-row linked is-picked">' : '<div class="order-row linked">') +
+        (o ? orderCheckHtml(o, it, lInfo) : '') +
         '<div class="order-info">' +
           '<div class="order-name">' + esc(it.name) + '</div>' +
           '<div class="order-meta order-reason">' + esc(it.reason || '') + (it.note ? ' · ' + esc(it.note) : '') + '</div>' +
+          (o && canEditNow() && !lInfo ? '<div class="order-manual">' + esc(t('orderManualNote')) + '</div>' : '') +
         '</div>' + orderBadgeHtml(it) + '</div>';
     }
     var notes = [it.alt_note].map(supText).filter(Boolean).join(' · ');
@@ -8032,11 +8381,16 @@
     var eff = o ? orderQtyOf(o, it) : orderQtyBase(it);
     var canOrder = eff >= 1;
     var over = !!(o && orderQtyIsOverridden(o, it));
-    return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + (over ? ' is-overridden' : '') + '">' +
+    /* v63: 체크박스 — 기본 미체크 · 주문 수량 0 이거나 합산(merged) 줄은 비활성 */
+    var aInfo = o ? orderAddInfo(o, it) : null;
+    var aPicked = !!(aInfo && orderDraftPicked(o, it));
+    return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + (over ? ' is-overridden' : '') + (aPicked ? ' is-picked' : '') + '">' +
+      (o ? orderCheckHtml(o, it, aInfo) : '') +
       '<div class="order-info">' +
         '<div class="order-name">' + (it.cross_part ? '<span class="' + (it.part === 'bakery' ? 'tag-bakery' : 'tag-kitchen') + '">[' + esc(t(it.part === 'bakery' ? 'bakeryTag' : 'kitchenTag')) + ']</span> ' : '') + esc(it.name) + '</div>' +
         '<div class="order-meta">' + orderMetaHtml(it) + '</div>' +
         (notes ? '<div class="order-note">' + esc(notes) + '</div>' : '') +
+        (o && canEditNow() && it.merged ? '<div class="order-manual">' + esc(t('orderManualNote')) + '</div>' : '') +
         (o ? orderQtyStepHtml(o, it) : '') +
       '</div>' + orderBadgeHtml(it) + '</div>';
   }
@@ -8152,7 +8506,10 @@
         '<div class="order-side"><span class="pill orange">' + effCount + ' ' + esc(t('itemsWord')) + '</span>' +
           '<span class="chev' + (collapsed ? '' : ' up') + '" aria-hidden="true">›</span></div></div>';
       if (collapsed) return '<section class="card order-card is-collapsed">' + headHtml + '</section>';
-      return '<section class="card order-card">' + headHtml +
+      /* v63: 관리자(role === 'admin') 전용 — 체크박스 선택/전체 선택·해제/임시저장 배지·초기화 · 카드 하단 선택 품목 재고 +추가 버튼 */
+      var pickBar = canViber ? orderPickBarHtml(o, restOpen) : '';
+      var addRow = canViber ? orderStockAddBtnHtml(o) : '';
+      return '<section class="card order-card">' + headHtml + pickBar +
         orderRows.map(rowHtml).join('') +
         (restRows.length ? '<button type="button" class="order-rest-toggle" data-action="toggleOrderRest" data-sup="' + esc(o.supplier_id) + '" aria-expanded="' + (restOpen ? 'true' : 'false') + '">' +
             '<span class="order-rest-chev" aria-hidden="true">' + (restOpen ? '▾' : '▸') + '</span>' +
@@ -8160,6 +8517,7 @@
             '<span class="order-rest-n">' + restRows.length + ' ' + esc(t('itemsWord')) + '</span>' +
           '</button>' +
           (restOpen ? '<div class="order-rest-body">' + restRows.map(rowHtml).join('') + '</div>' : '') : '') +
+        addRow +
         '<div class="order-actions' + (canViber ? '' : ' one') + '">' +
           '<button class="btn ghost block order-copy" data-action="copyOrder" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderBtn')) + '</button>' +
           (canViber ? '<button class="btn primary order-viber" data-action="copyOrderViber" data-part="' + esc(o.part) + '" data-sup="' + esc(o.supplier_id) + '"' + (canCopy ? '' : ' disabled') + '>' + esc(t('copyOrderViberBtn')) + '</button>' : '') +
@@ -8931,6 +9289,7 @@
     else if (m.type === 'confirmReelsDelete') inner = confirmReelsDeleteHtml(m);  /* v51 */
     else if (m.type === 'reelsLabels') inner = reelsLabelsModalHtml(m);  /* v51 */
     else if (m.type === 'payHours') inner = payHoursModalHtml(m);  /* v52 */
+    else if (m.type === 'orderStockAdd') inner = orderStockAddModalHtml(m);  /* v63 */
     else if (m.type === 'confirmReelsLabelDelete') inner = confirmReelsLabelDeleteHtml(m);  /* v51 */
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
     var sheet = root.querySelector ? root.querySelector('.modal-sheet') : null;
@@ -9060,13 +9419,14 @@
   function shiftTsMs(dayIso, idx) {
     var p = String(dayIso || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return NaN;
-    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime() + (7 + Number(idx)) * 3600000;
+    /* v63: 시프트 시각은 기기 시간대와 무관하게 Asia/Manila (UTC+8) 벽시계 기준 */
+    return Date.UTC(p[0], p[1] - 1, p[2]) - 8 * 3600000 + (7 + Number(idx)) * 3600000;
   }
   function shiftRangeText(start, end) { return schedHourText(start) + '–' + schedHourText(end); }
   function reqDayLabel(iso) {
     var p = String(iso || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return String(iso || '');
-    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(p[0], p[1] - 1, p[2]).getDay()];
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
     return p[1] + '/' + p[2] + ' ' + wd;
   }
   function hourNumSigned(h) { var v = Math.round(Number(h || 0) * 100) / 100; return (v > 0 ? '+' : '') + hourNumText(v) + 'h'; }
@@ -9105,10 +9465,11 @@
     return m + 'm';
   }
   function fmtDeadlineAt(ms) {
-    var d = new Date(ms);
-    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
-    var h = d.getHours(), ap = h < 12 ? 'AM' : 'PM', h12 = h % 12; if (h12 === 0) h12 = 12;
-    return wd + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + h12 + ':' + pad2(d.getMinutes()) + ' ' + ap;
+    /* v63: 기기 시간대와 무관하게 Asia/Manila (UTC+8) 고정 표시 */
+    var p = manilaParts(ms);
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()];
+    var h = p.h, ap = h < 12 ? 'AM' : 'PM', h12 = h % 12; if (h12 === 0) h12 = 12;
+    return wd + ' ' + p.mo + '/' + p.d + ' ' + h12 + ':' + pad2(p.mi) + ' ' + ap;
   }
   function draftIsNextWeek(dayIso) {
     var cur = weekMondayOfDay(todayISO()), wk = weekMondayOfDay(dayIso);
@@ -9627,9 +9988,11 @@
   }
   function fmtAnnWhen(iso) {
     if (!iso) return '';
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace('T', ' ');
-    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var ms = new Date(iso).getTime();
+    if (isNaN(ms)) return String(iso).slice(0, 16).replace('T', ' ');
+    /* v63: 기기 시간대와 무관하게 Asia/Manila (UTC+8) 고정 표시 */
+    var p = manilaParts(ms);
+    return p.y + '.' + pad2(p.mo) + '.' + pad2(p.d) + ' ' + pad2(p.h) + ':' + pad2(p.mi);
   }
   function annActiveStaff() {
     var list = (S.data && Array.isArray(S.data.staff)) ? S.data.staff : [];
@@ -11876,7 +12239,17 @@
       case 'openPaste': if (!canEditNow()) break; S.modal = { type: 'paste', part: S.stockPart, text: '' }; renderModal(); break;
       case 'pastePart': if (S.modal) { S.modal.part = cleanStockPart(el.getAttribute('data-part')); renderModal(); } break;
       case 'applyPaste': applyPaste(); break;
-      case 'closeModal': S.modal = null; renderModal(); break;
+      case 'closeModal':
+        /* v63: 재고 반영 요청이 진행 중일 때는 바깥 탭·✕ 로 닫지 않는다 (이중 반영 방지) */
+        if (S.modal && S.modal.type === 'orderStockAdd' && S.modal.busy) break;
+        S.modal = null; renderModal(); break;
+      /* v63: 발주 → 선택 품목 재고 일괄 +추가 */
+      case 'toggleOrderPick': toggleOrderPick(el.getAttribute('data-sup'), el.getAttribute('data-row')); break;
+      case 'orderPickAll': orderPickAll(el.getAttribute('data-sup')); break;
+      case 'orderPickNone': orderPickNone(el.getAttribute('data-sup')); break;
+      case 'orderDraftClear': orderDraftReset(el.getAttribute('data-sup')); break;
+      case 'askOrderStockAdd': askOrderStockAdd(el.getAttribute('data-sup')); break;
+      case 'doOrderStockAdd': doOrderStockAdd(); break;
       case 'setPayWeek': S.payWeek = el.getAttribute('data-week'); render(); break;
       case 'copyPay': copyPayroll(); break;
       /* v52: 급여 실근무시간 수동 오버라이드 (admin 전용) */
@@ -12416,7 +12789,7 @@
   }
   function onKeydown(e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'login-id') { e.preventDefault && e.preventDefault(); loginContinue(); return; }
-    if (e.key === 'Escape' && S.modal) { S.modal = null; renderModal(); }
+    if (e.key === 'Escape' && S.modal && !(S.modal.type === 'orderStockAdd' && S.modal.busy)) { S.modal = null; renderModal(); }
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
       var tglEl = e.target.closest('[data-action="toggleOrderStore"]');
       if (tglEl) {
@@ -12469,6 +12842,11 @@
 
   /* v22: 읽기 전용 i18n 사전 (문자열 확인용 · 언어 전환 기능 아님 — 언어는 역할로 고정) */
   window.CAFE_LUKE_I18N = I18N;
+  /* v63: 시각·날짜 표시는 기기 시간대와 무관하게 Asia/Manila (UTC+8) 고정 — 회귀 테스트용 읽기 전용 헬퍼 노출 */
+  window.CAFE_LUKE_TIME = {
+    manilaParts: manilaParts, fmtDocDate: fmtDocDate, fmtSyncTime: fmtSyncTime, fmtAnnWhen: fmtAnnWhen, fmtDeadlineAt: fmtDeadlineAt,
+    shiftTsMs: shiftTsMs, dayStartMs: dayStartMs, weekMondayOfDay: weekMondayOfDay, addDays: addDays
+  };
 
   boot();
 })();
