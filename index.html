@@ -3057,6 +3057,8 @@
       order_as_name: it.order_as_name == null ? '' : it.order_as_name,
       order_as_vendor: it.order_as_vendor == null ? '' : it.order_as_vendor,
       order_unit: it.order_unit == null ? '' : it.order_unit,
+      order_mode: it.order_mode == null ? 'auto' : it.order_mode,
+      order_as_extra: it.order_as_extra == null ? [] : it.order_as_extra,
       qty: it.qty, state: it.state, updated_at: it.updated_at, updated_by_name: it.updated_by_name, sort_order: it.sort_order
     };
     if (isAdmin) o.order_price = it.order_price == null ? null : it.order_price;
@@ -4634,11 +4636,21 @@
   var api = LIVE ? liveApi : demoApi;
 
   /* ---------------------------------------------------------------- derived logic */
+  /* v62: 발주 모드 — auto(기본 · 기존 규칙 그대로) | reorder(남은 수량이 기준 이하일 때만 고정 주문수량) | weekly(잔여량 무관 매주 고정 주문) */
+  function orderModeOf(it) {
+    var m = String(it && it.order_mode || 'auto').toLowerCase();
+    return (m === 'reorder' || m === 'weekly') ? m : 'auto';
+  }
   function needsOrder(it) {
+    var mode = orderModeOf(it);
+    /* v62: weekly(매주 고정 구매 품목 등)는 남은 수량과 무관하게 항상 발주 대상 */
+    if (mode === 'weekly') return true;
     if (it.qty == null) return false;
     var st = it.state || 'unknown';
     if (st === 'zero' || st === 'noback' || st === 'only') return true;
     var thr = Number(it.threshold) || 0;
+    /* v62: reorder 는 기준 이하일 때만 발주 (target 은 보지 않는다) */
+    if (mode === 'reorder') return Number(it.qty) <= thr;
     /* v33: 완제품 → 원재료 연동 품목(order_as_name 있음)은 기준 "미만" — 기준 5면 0~4 에서 발주 */
     if (isLinkedItem(it) ? (Number(it.qty) < thr) : (Number(it.qty) <= thr)) return true;
     if (it.target != null && it.qty < Number(it.target)) return true;
@@ -4653,23 +4665,51 @@
   function normVendorKey(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
   function rowOrderable(r) { return r.linked ? true : r.recommend >= 1; }
   /* 연동 품목이 향하는 구매처 — order_as_vendor 이름 일치(같은 파트 우선). 비어 있으면 품목의 첫 구매처. 없으면 null(가상 카드) */
-  function linkedTargetSup(it, suppliers) {
-    var v = normVendorKey(linkedVendorName(it));
+  function linkedTargetSupFor(part, vendor, fallbackItem, suppliers) {
+    var v = normVendorKey(vendor);
     if (v) {
       var same = null, other = null;
       (suppliers || []).forEach(function (s) {
         if (normVendorKey(supName(s)) !== v) return;
-        if (s.part === it.part && !same) same = s;
+        if (s.part === part && !same) same = s;
         if (!other) other = s;
       });
       return same || other || null;
     }
-    var ids = it.suppliers || [];
+    var ids = (fallbackItem && fallbackItem.suppliers) || [];
     for (var i = 0; i < ids.length; i++) {
-      var hit = (suppliers || []).filter(function (s) { return s.part === it.part && s.id === ids[i]; })[0];
+      var hit = (suppliers || []).filter(function (s) { return s.part === part && s.id === ids[i]; })[0];
       if (hit) return hit;
     }
     return null;
+  }
+  function linkedTargetSup(it, suppliers) { return linkedTargetSupFor(it.part, linkedVendorName(it), it, suppliers); }
+  /* v62: 완제품 → 원재료 1:N 연동 — order_as_extra = [{ name, vendor, unit, qty }] (예: 치킨팝 → 튀김가루 2 · 치킨가루 1) */
+  function linkedExtrasOf(it) {
+    var ex = it && it.order_as_extra;
+    if (ex == null || ex === '') return [];
+    if (typeof ex === 'string') { try { ex = JSON.parse(ex); } catch (e) { return []; } }
+    if (!Array.isArray(ex)) return [];
+    var out = [];
+    ex.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      var name = String(x.name == null ? '' : x.name).trim();
+      if (!name) return;
+      var q = (x.qty != null && x.qty !== '' && isFinite(Number(x.qty)) && Number(x.qty) > 0) ? Number(x.qty) : null;
+      out.push({ name: name, vendor: String(x.vendor == null ? '' : x.vendor).trim(), unit: String(x.unit == null ? '' : x.unit).trim(), qty: q, note: String(x.note == null ? '' : x.note).trim() });
+    });
+    return out;
+  }
+  /* 완제품 1개가 부족할 때 발주할 원재료 목록 — primary(order_as_name …) + extras(order_as_extra) */
+  function linkedDemandsOf(it) {
+    var out = [];
+    var pn = linkedOrderName(it);
+    var pq = (it.order_qty != null && it.order_qty !== '' && isFinite(Number(it.order_qty)) && Number(it.order_qty) > 0) ? Number(it.order_qty) : null;
+    if (pn) out.push({ item: it, name: pn, vendor: linkedVendorName(it), unit: String(it.order_unit == null ? '' : it.order_unit).trim(), qty: pq, note: '' });
+    linkedExtrasOf(it).forEach(function (x) {
+      out.push({ item: it, name: x.name, vendor: x.vendor || linkedVendorName(it), unit: x.unit, qty: x.qty, note: x.note });
+    });
+    return out;
   }
   /* 발주 계산 (v12 확정 규칙 + v33 완제품→원재료 연동 + v42 현지 전체 품목 통일):
      · target 이 있는 품목(주방 품목 등): 추천 = max(0, target − 현재), no back up 은 현재 0
@@ -4703,6 +4743,10 @@
   function recommendOf(it) {
     var cur = orderCurrentOf(it);
     var oq = (it.order_qty != null && it.order_qty !== '' && isFinite(Number(it.order_qty)) && Number(it.order_qty) > 0) ? Number(it.order_qty) : null;
+    var mode = orderModeOf(it);
+    /* v62: weekly = 매주 고정 주문수량 · reorder = 기준에 걸렸을 때만 고정 주문수량 (안 걸리면 0 — '가는 김에 채우기' 없음) */
+    if (mode === 'weekly') return oq != null ? oq : 1;
+    if (mode === 'reorder') return needsOrder(it) ? (oq != null ? oq : 1) : 0;
     if (hasTargetOf(it)) {
       var fill = cur == null ? null : Math.max(0, Number(it.target) - cur);
       if (fill != null && fill >= 1) return fill;
@@ -4715,10 +4759,11 @@
     if (oq != null && cur != null) return Math.max(0, oq - cur);
     return 0;
   }
+  /* v62: 연동 발주 요구(demand)들의 수량 합 — 기존엔 연동 품목의 order_qty(kg) 합이었다 */
   function linkedKgOf(sources) {
     var total = 0, any = false;
-    (sources || []).forEach(function (it) {
-      var q = (it.order_qty != null && it.order_qty !== '' && isFinite(Number(it.order_qty))) ? Number(it.order_qty) : 0;
+    (sources || []).forEach(function (d) {
+      var q = (d && d.qty != null && isFinite(Number(d.qty))) ? Number(d.qty) : 0;
       if (q > 0) { total += q; any = true; }
     });
     return any ? Math.round(total * 100) / 100 : null;
@@ -4781,16 +4826,21 @@
       if (a.part !== b.part) return partRank(a.part) - partRank(b.part);
       return (a.sort_order || 0) - (b.sort_order || 0);
     });
-    /* v33: 부족한 연동 품목 — order_as_vendor 이름에 맞는 구매처가 없으면 가상 카드(같은 업체명끼리 1장)로라도 보여준다 */
-    var linkedShort = items.filter(function (it) { return isLinkedItem(it) && needsOrder(it); });
+    /* v33: 부족한 연동 품목 — order_as_vendor 이름에 맞는 구매처가 없으면 가상 카드(같은 업체명끼리 1장)로라도 보여준다
+       v62: 완제품 1개 → 원재료 여러 개(order_as_extra) 연동 — linkedDemands 로 펼친다 (예: 치킨팝 → 닭가슴살 2.5kg + 튀김가루 2 + 치킨가루 1) */
+    var linkedDemands = [];
+    items.forEach(function (it) {
+      if (!isLinkedItem(it) || !needsOrder(it)) return;
+      linkedDemands = linkedDemands.concat(linkedDemandsOf(it));
+    });
     var virtualByKey = {}, virtualList = [];
-    linkedShort.forEach(function (it) {
-      if (linkedTargetSup(it, supList)) return;
-      var vname = linkedVendorName(it);
-      var key = it.part + '::' + (normVendorKey(vname) || '_unset');
+    linkedDemands.forEach(function (d) {
+      if (linkedTargetSupFor(d.item.part, d.vendor, d.item, supList)) return;
+      var vname = d.vendor;
+      var key = d.item.part + '::' + (normVendorKey(vname) || '_unset');
       if (virtualByKey[key]) return;
       virtualByKey[key] = {
-        part: it.part, id: 'linked_' + (normVendorKey(vname).replace(/[^a-z0-9]+/g, '_') || 'vendor'),
+        part: d.item.part, id: 'linked_' + (normVendorKey(vname).replace(/[^a-z0-9]+/g, '_') || 'vendor'),
         name: vname, where: null, sort_order: 9999, virtual: true, _vkey: normVendorKey(vname) || '_unset'
       };
       virtualList.push(virtualByKey[key]);
@@ -4849,30 +4899,31 @@
           cross_part: e.cross && it.part !== primarySup.part
         };
       });
-      /* v33: 이 매장으로 가는 부족한 연동 완제품 → order_as_name 별로 원재료 1줄로 묶는다 */
-      var srcLinked = linkedShort.filter(function (it) {
+      /* v33: 이 매장으로 가는 부족한 연동 완제품 → 원재료 이름별로 1줄로 묶는다 (v62: 보조 원재료 order_as_extra 포함) */
+      var srcLinked = linkedDemands.filter(function (d) {
         if (sg.virtual) {
-          if (linkedTargetSup(it, supList)) return false;
-          return (normVendorKey(linkedVendorName(it)) || '_unset') === primarySup._vkey;
+          if (linkedTargetSupFor(d.item.part, d.vendor, d.item, supList)) return false;
+          return (normVendorKey(d.vendor) || '_unset') === primarySup._vkey;
         }
-        var tgt = linkedTargetSup(it, supList);
+        var tgt = linkedTargetSupFor(d.item.part, d.vendor, d.item, supList);
         return !!tgt && rowsOfGroup.some(function (r) { return r.part === tgt.part && r.id === tgt.id; });
       });
       var linkedGroups = {}, gOrder = [];
-      srcLinked.forEach(function (it) {
-        var nm = linkedOrderName(it);
+      srcLinked.forEach(function (d) {
+        var nm = d.name;
         var gk = nm.toLowerCase();
-        if (!linkedGroups[gk]) { linkedGroups[gk] = { name: nm, src: [] }; gOrder.push(gk); }
-        linkedGroups[gk].src.push(it);
+        if (!linkedGroups[gk]) { linkedGroups[gk] = { name: nm, src: [], note: '' }; gOrder.push(gk); }
+        linkedGroups[gk].src.push(d);
+        if (!linkedGroups[gk].note && d.note) linkedGroups[gk].note = d.note;
       });
       gOrder.forEach(function (gk) {
         var g = linkedGroups[gk];
-        var sources = g.src.map(function (it) { return { item_id: it.id, name: it.name, qty: it.qty, state: it.state }; });
+        var sources = g.src.map(function (d) { return { item_id: d.item.id, name: d.item.name, qty: d.item.qty, state: d.item.state }; });
         var kg = linkedKgOf(g.src);
         rows.push({
           item_id: null, part: primarySup.part, name: g.name, linked: true,
-          unit: (g.src[0] && g.src[0].order_unit) ? g.src[0].order_unit : 'kg',
-          kg: kg, sources: sources,
+          unit: (g.src[0] && g.src[0].unit) ? g.src[0].unit : 'kg',
+          kg: kg, sources: sources, note: g.note || null,
           reason: sources.map(function (x) { return x.name + ' ' + orderNum(x.qty); }).join(' · '),
           short: true, rest: false, recommend: kg == null ? 0 : kg, cross_part: false
         });
@@ -7477,6 +7528,17 @@
   function ruleText(it) {
     var ko = S.lang === 'ko';
     var unit = it.unit || '';
+    var mode = orderModeOf(it);
+    /* v62: reorder = '기준 이하 → N개 주문' · weekly = '매주 고정 주문 N' */
+    if (mode === 'weekly' || mode === 'reorder') {
+      var u = unit || t('orderUnit');
+      var q = (it.order_qty != null && it.order_qty !== '' && isFinite(Number(it.order_qty))) ? (orderNum(it.order_qty) + u) : '';
+      if (mode === 'weekly') return ko ? ('매주 고정 주문' + (q ? ' ' + q : '')) : ('Weekly fixed order' + (q ? ' ' + q : ''));
+      var th = Number(it.threshold) || 0;
+      var oqTxt = q || (ko ? '1' + u : '1');
+      if (th > 0) return ko ? ('기준 ' + th + u + ' 이하 → ' + oqTxt + ' 주문') : ('≤ ' + th + (unit ? ' ' + unit : '') + ' → order ' + oqTxt);
+      return ko ? ('0이면 ' + oqTxt + ' 주문') : ('Order ' + oqTxt + ' at 0');
+    }
     var bits = [];
     if (it.target != null) bits.push((ko ? '목표 ' : 'Target ') + it.target + unit);
     /* v33: 연동 품목은 기준 "미만"(<) — 기준 5면 4 이하일 때 발주 */
@@ -7495,7 +7557,12 @@
     var qtyVal = it.qty == null ? '' : String(it.qty);
     var bits = [];
     if (it.alt_note) bits.push(esc(supText(it.alt_note)));
-    if (isLinkedItem(it) && it.order_as_name) bits.push(esc((S.lang === 'ko' ? '원재료 발주 → ' : 'Order as → ') + String(it.order_as_name).trim() + (it.order_as_vendor ? ' · ' + String(it.order_as_vendor).trim() : '')));
+    if (isLinkedItem(it) && it.order_as_name) {
+      var lk = String(it.order_as_name).trim() + (it.order_as_vendor ? ' · ' + String(it.order_as_vendor).trim() : '');
+      var exs = linkedExtrasOf(it).map(function (x) { return x.name + (x.qty != null ? ' ' + orderNum(x.qty) : ''); });
+      if (exs.length) lk += ' + ' + exs.join(' + ');
+      bits.push(esc((S.lang === 'ko' ? '원재료 발주 → ' : 'Order as → ') + lk));
+    }
     if (it.urgent_text && it.qty != null && it.qty <= Number(it.urgent_max)) bits.push('<b class="warn-text">' + esc(supText(it.urgent_text)) + '</b>');
     if (it.updated_by_name) bits.push(esc(t('by')) + ' ' + esc(it.updated_by_name));
     /* v24: 헷더 행 = 품목명(왼쪽) · ✏️ 수정(오른쪽 끝 = 수량 스테퍼 오른쪽 끝선과 정렬) / 아래 행 = 상태·메모·퀵칩 + 스테퍼
@@ -7942,8 +8009,10 @@
      v33 연동 원재료 줄: kg 있으면 +N kg, 없으면 "kg 입력 필요" */
   function orderBadgeHtml(it) {
     if (it.linked) {
-      if (it.kg != null && it.kg > 0) return '<span class="order-badge kg">+' + esc(orderNum(it.kg) + ' ' + (it.unit || 'kg')) + '</span>';
-      return '<span class="order-badge need-kg">' + esc(t('orderKgNeeded')) + '</span>';
+      var lu = it.unit || 'kg';
+      if (it.kg != null && it.kg > 0) return '<span class="order-badge kg">+' + esc(orderNum(it.kg) + ' ' + lu) + '</span>';
+      if (lu === 'kg') return '<span class="order-badge need-kg">' + esc(t('orderKgNeeded')) + '</span>';
+      return '';
     }
     if (it.recommend >= 1) return '<span class="order-badge">+' + esc(orderNum(it.recommend) + (it.unit || t('orderUnit'))) + '</span>';
     if (it.current != null) return '<span class="order-badge rest">' + esc(t('orderEnough')) + '</span>';
@@ -7955,7 +8024,7 @@
       return '<div class="order-row linked">' +
         '<div class="order-info">' +
           '<div class="order-name">' + esc(it.name) + '</div>' +
-          '<div class="order-meta order-reason">' + esc(it.reason || '') + '</div>' +
+          '<div class="order-meta order-reason">' + esc(it.reason || '') + (it.note ? ' · ' + esc(it.note) : '') + '</div>' +
         '</div>' + orderBadgeHtml(it) + '</div>';
     }
     var notes = [it.alt_note].map(supText).filter(Boolean).join(' · ');
@@ -7977,6 +8046,8 @@
     /* v42: 직접 조절한 주문 수량(orderQtyOf)을 그대로 사용 — 0 이면 줄 자체가 빠진다 */
     var lines = o.items.filter(function (it) { return orderRowOrderable(o, it); }).map(function (it) {
       if (it.linked) {
+        /* v62: 단위가 kg 이 아닌 보조 원재료(튀김가루 등)는 '2 Frying Mix' 처럼 일반 품목과 같은 형식 */
+        if ((it.unit || 'kg') !== 'kg') return (it.kg != null && it.kg > 0) ? (orderNum(it.kg) + ' ' + it.name) : ('___ ' + it.name);
         var kgTxt = (it.kg != null && it.kg > 0) ? orderNum(it.kg) : '___';
         return it.name + ' (' + kgTxt + ' kg)';
       }
@@ -9519,7 +9590,8 @@
   function lowStockItems() {
     if (!isAdminView()) return [];
     var items = (S.data && Array.isArray(S.data.items)) ? S.data.items : [];
-    return items.filter(function (it) { return !!it && needsOrder(it); });
+    /* v62: weekly(매주 고정 구매) 품목은 '재고 부족' 알림에서 제외 — 발주 목록에만 항상 뜬다 */
+    return items.filter(function (it) { return !!it && orderModeOf(it) !== 'weekly' && needsOrder(it); });
   }
   function stockAlertHtml() {
     var low = lowStockItems();
