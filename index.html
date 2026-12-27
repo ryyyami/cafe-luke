@@ -982,6 +982,9 @@
   .order-row.is-picked { background: #FFF7ED; }
   .order-row.linked.is-picked { background: #FFF1DF; }
   .order-manual { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 999px; padding: 2px 7px; }
+  /* v65: 발주 목록 품목명 위 주간 사용량 배지 — '주 5½~6개' · '2주 1개' · '월 1개' · '매주 7kg' · '목표 6' */
+  .order-usage { display: inline-block; max-width: 100%; margin: 0 0 3px; padding: 1px 7px; border-radius: 999px; background: #FFF3E6; border: 1px solid #FCD9B6; color: #B45309; font-size: 10.5px; font-weight: 800; line-height: 1.55; letter-spacing: .01em; white-space: normal; overflow-wrap: anywhere; box-sizing: border-box; }
+  .order-row.linked .order-usage { background: #FEF3C7; border-color: #FDE68A; color: #92400E; }
   .order-pickbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 14px; border-top: 1px solid var(--line); background: #FCFCFD; flex-wrap: wrap; }
   .order-pick-btns { display: flex; align-items: center; gap: 6px; }
   .order-pick-all, .order-pick-none, .order-draft-clear { border: 1px solid var(--line); background: #fff; color: #4B5563; border-radius: 999px; font-size: 11px; font-weight: 800; padding: 5px 10px; cursor: pointer; white-space: nowrap; font-family: inherit; }
@@ -1217,6 +1220,7 @@
       orderAddBtn: 'Add {n} selected to stock', orderAddTitle: 'Add to stock', orderAddDesc: '{name} · Add {n} selected items to stock', orderAddConfirm: 'Add to stock', orderAddBusy: 'Adding…',
       orderAddDone: 'Added {n} items to stock', orderAddPartial: 'Added {ok} · {fail} failed', orderAddFail: 'Some items could not be added',
       orderManualNote: 'Update manually',
+      orderUsageLabel: 'Weekly usage',
       orderCollapseAll: 'Collapse all', orderExpandAll: 'Expand all', orderSummaryFmt: '{need} short · {total} total',
       sortLabel: 'Sort', sortAz: 'A–Z', sortDefault: 'Default', sortNeed: 'Low first',
       copyOrderBtn: '📋 Copy order', copyOrderDone: 'Order message copied!', copyOrderNone: 'Nothing to copy — no items to order.',
@@ -1557,6 +1561,7 @@
       orderAddBtn: '선택 {n}개 재고에 +추가', orderAddTitle: '재고에 +추가', orderAddDesc: '{name} · 선택한 {n}개 품목을 재고에 더해요', orderAddConfirm: '재고에 반영', orderAddBusy: '반영 중…',
       orderAddDone: '{n}개 품목 재고에 추가했어요', orderAddPartial: '{ok}개 반영 · {fail}개 실패', orderAddFail: '재고에 반영하지 못했어요',
       orderManualNote: '수동 반영 필요',
+      orderUsageLabel: '주간 사용량',
       orderCollapseAll: '모두 접기', orderExpandAll: '모두 펼치기', orderSummaryFmt: '부족 {need} · 전체 {total}',
       sortLabel: '정렬', sortAz: 'A–Z', sortDefault: '기본 순', sortNeed: '부족 순',
       copyOrderBtn: '📋 주문 메시지 복사', copyOrderDone: '주문 메시지 복사됐어요!', copyOrderNone: '복사할 주문 품목이 없어요',
@@ -4939,6 +4944,7 @@
         return {
           item_id: it.id, part: it.part, name: it.name, qty: it.qty, state: it.state,
           threshold: it.threshold, target: it.target, order_qty: it.order_qty, unit: it.unit, note: it.note, alt_note: it.alt_note,
+          order_mode: orderModeOf(it),  /* v65: 발주 줄 위 주간 사용량 표시에 사용 */
           goal: orderGoalOf(it), current: orderCurrentOf(it), fill: orderFillOf(it),
           short: short, rest: !short,
           recommend: recommendOf(it),
@@ -8368,6 +8374,115 @@
     if (it.current != null) return '<span class="order-badge rest">' + esc(t('orderEnough')) + '</span>';
     return '';
   }
+  /* ---------------------------------------------------------------- v65: 발주 목록 주간 사용량 (품목명 위 작은 표시)
+     기량님 요청: "어플에 발주란에 한주에 몇개 필요한지 위에 적어줄래?" · "품목마다"
+     · 표시 전용 — 주문 수량 · 체크박스 · 임시저장(draft) · 복사 메시지 · DB 는 건드리지 않는다. SQL 변경 없음.
+     · 우선순위 (앞일수록 우선 · 품목마다 하나만)
+       1) note 의 사용량 — '1주 12개 사용' → '주 12개' · '1주 5½~6개 사용' → '주 5½~6개' · '2주 1개 사용' → '2주 1개'
+          '1달 1개 사용' → '월 1개' · '주 1팩 소모' → '주 1팩' · '1주 10판(5판 2번) 사용' → '주 10판(5판 2번)' · '1주 1kg 사용' → '주 1kg'
+       2) order_mode = 'weekly' — note 꼬리('매주 고정 · 흰양파 3~4kg (하한 3kg)')에서 수량을 먼저 읽고,
+          없으면 order_qty + unit → '매주 3~4kg' · '매주 1송이' · '매주 7kg'
+       3) order_mode = 'auto' + target(주간 목표 수량) → '목표 6'
+       4) reorder 인데 note 에 사용량이 없거나 Parsley · Bay Leaf 처럼 수량 미기재 → 비워 둔다 (지어내지 않음)
+     · 완제품 → 원재료 연동(linked) 줄: 원재료를 부르는 완제품이 weekly(치킨팝)면 그 줄의 주문 kg/단위 → '매주 2.5kg' · '매주 2pack'
+       아니면 완제품 note 의 화살표 앞 사용량('닭다리살 10봉지 → …' · '햄버거 스테이크 9봉지 → …') → '주 10봉지' (pcs 같은 포장 규격은 제외)
+     · 합산(merged · Cooking Oil 등) 줄: 합쳐진 원본 품목들의 표시값을 중복 없이 ' · ' 로 잇는다 */
+  var ORDER_USAGE_NOTE_RE = /(^|[·\s(])(\d{1,2}\s*(?:주|달|개월)|주|한\s*달)\s+([^\s·]+(?:\s*\([^)]*\))?)\s*(?:사용|소모|필요)/;
+  var ORDER_USAGE_WEEKLY_RE = /(\d+(?:\.\d+)?(?:\s*[~～]\s*\d+(?:\.\d+)?)?\s*(?:kg|pcs|봉지|봉|개|팩|판|박스|송이))/i;
+  var ORDER_USAGE_PACK_RE = /(\d+(?:\.\d+)?(?:\s*[~～]\s*\d+(?:\.\d+)?)?\s*(?:봉지|봉|개|팩|판|송이))/;
+  function orderUsagePeriod(p) {
+    var s = String(p == null ? '' : p).replace(/\s+/g, '');
+    if (s === '주' || s === '1주') return '주';
+    if (s === '달' || s === '1달' || s === '한달' || s === '1개월') return '월';
+    return s.replace('개월', '달');
+  }
+  /* note 의 사용량 문구 → '주 12개' · '2주 1개' · '월 1개' · '주 1팩' (없으면 '') */
+  function orderUsageFromNote(note) {
+    var m = String(note == null ? '' : note).match(ORDER_USAGE_NOTE_RE);
+    if (!m) return '';
+    return orderUsagePeriod(m[2]) + ' ' + m[3].replace(/\s+/g, ' ').trim();
+  }
+  /* weekly 품목 note 꼬리에서 수량만 — '매주 고정 · 흰양파 3~4kg (하한 3kg)' → '3~4kg' */
+  function orderUsageWeeklyTail(note) {
+    var s = String(note == null ? '' : note);
+    var i = s.lastIndexOf('·');
+    if (i === -1) return '';
+    var tail = s.slice(i + 1).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    var m = tail.match(ORDER_USAGE_WEEKLY_RE);
+    return m ? m[1].replace(/\s+/g, '') : '';
+  }
+  /* 완제품 note 의 화살표 앞 사용량 — '닭다리살 10봉지 → …' → '10봉지' · '오리엔탈 (2~3개) → …' → '' */
+  function orderUsageSourcePack(note) {
+    var s = String(note == null ? '' : note);
+    var i = s.indexOf('→');
+    if (i === -1) return '';
+    var head = s.slice(0, i).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    var m = head.match(ORDER_USAGE_PACK_RE);
+    return m ? m[1].replace(/\s+/g, '') : '';
+  }
+  /* 재고 품목(원본) 하나의 주간 사용량 문구 — 우선순위: note 사용량 → weekly → auto target → 없음 */
+  function orderUsageOfItem(it) {
+    if (!it) return '';
+    var ko = S.lang === 'ko';
+    var fromNote = orderUsageFromNote(it.note);
+    if (fromNote) return fromNote;
+    var mode = orderModeOf(it);
+    if (mode === 'weekly') {
+      var tail = orderUsageWeeklyTail(it.note);
+      if (tail) return (ko ? '매주 ' : 'Weekly ') + tail;
+      var q = (it.order_qty != null && it.order_qty !== '' && isFinite(Number(it.order_qty)) && Number(it.order_qty) > 0) ? Number(it.order_qty) : null;
+      if (q != null) return (ko ? '매주 ' : 'Weekly ') + orderNum(q) + (it.unit || t('orderUnit'));
+      return '';
+    }
+    if (mode === 'auto' && hasTargetOf(it)) return (ko ? '목표 ' : 'Target ') + orderNum(it.target) + (it.unit || '');
+    return '';
+  }
+  function orderUsageRawItem(s) {
+    if (!s || !s.item_id) return null;
+    var list = (S.data && S.data.items) || [];
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (x && x.id === s.item_id && (!s.part || x.part === s.part)) return x;
+    }
+    return null;
+  }
+  /* 발주 줄(계산된 row) 하나의 주간 사용량 문구 — linked · merged · 일반 줄 처리 */
+  function orderUsageText(it) {
+    if (!it) return '';
+    var ko = S.lang === 'ko';
+    var srcs = it.sources || [];
+    if (it.linked) {
+      var weeklySrc = false;
+      for (var i = 0; i < srcs.length; i++) {
+        var si = orderUsageRawItem(srcs[i]);
+        if (si && orderModeOf(si) === 'weekly') { weeklySrc = true; break; }
+      }
+      if (weeklySrc && it.kg != null && it.kg > 0) return (ko ? '매주 ' : 'Weekly ') + orderNum(it.kg) + (it.unit || 'kg');
+      for (var j = 0; j < srcs.length; j++) {
+        var sj = orderUsageRawItem(srcs[j]);
+        if (!sj) continue;
+        var tx = orderUsageFromNote(sj.note);
+        if (!tx) { var pk = orderUsageSourcePack(sj.note); if (pk) tx = (ko ? '주 ' : 'wk ') + pk; }
+        if (tx) return tx;
+      }
+      return '';
+    }
+    if (it.merged) {
+      var seen = {}, out = [];
+      srcs.forEach(function (s) {
+        var sm = orderUsageRawItem(s);
+        var t2 = sm ? orderUsageOfItem(sm) : '';
+        if (t2 && !seen[t2]) { seen[t2] = 1; out.push(t2); }
+      });
+      return out.join(' · ');
+    }
+    return orderUsageOfItem(it);
+  }
+  function orderUsageHtml(it) {
+    var tx = orderUsageText(it);
+    if (!tx) return '';
+    return '<div class="order-usage" aria-label="' + esc(t('orderUsageLabel') + ' · ' + it.name) + '">' + esc(tx) + '</div>';
+  }
   function orderRowHtml(it, o) {
     if (it.linked) {
       /* v33: 완제품 → 원재료 연동 줄 — 원재료명 + 사유(부족한 완제품 이름·수량) + kg 배지/입력 필요
@@ -8377,6 +8492,7 @@
       return (lPicked ? '<div class="order-row linked is-picked">' : '<div class="order-row linked">') +
         (o ? orderCheckHtml(o, it, lInfo) : '') +
         '<div class="order-info">' +
+          orderUsageHtml(it) +
           '<div class="order-name">' + esc(it.name) + '</div>' +
           '<div class="order-meta order-reason">' + esc(it.reason || '') + (it.note ? ' · ' + esc(it.note) : '') + '</div>' +
           (o && canEditNow() && !lInfo ? '<div class="order-manual">' + esc(t('orderManualNote')) + '</div>' : '') +
@@ -8393,6 +8509,7 @@
     return '<div class="order-row' + (it.short ? '' : ' is-rest') + (canOrder ? '' : ' is-enough') + (over ? ' is-overridden' : '') + (aPicked ? ' is-picked' : '') + '">' +
       (o ? orderCheckHtml(o, it, aInfo) : '') +
       '<div class="order-info">' +
+        orderUsageHtml(it) +
         '<div class="order-name">' + (it.cross_part ? '<span class="' + (it.part === 'bakery' ? 'tag-bakery' : 'tag-kitchen') + '">[' + esc(t(it.part === 'bakery' ? 'bakeryTag' : 'kitchenTag')) + ']</span> ' : '') + esc(it.name) + '</div>' +
         '<div class="order-meta">' + orderMetaHtml(it) + '</div>' +
         (notes ? '<div class="order-note">' + esc(notes) + '</div>' : '') +
@@ -12858,6 +12975,10 @@
   window.CAFE_LUKE_TIME = {
     manilaParts: manilaParts, fmtDocDate: fmtDocDate, fmtSyncTime: fmtSyncTime, fmtAnnWhen: fmtAnnWhen, fmtDeadlineAt: fmtDeadlineAt,
     shiftTsMs: shiftTsMs, dayStartMs: dayStartMs, weekMondayOfDay: weekMondayOfDay, addDays: addDays
+  };
+  /* v65: 발주 목록 주간 사용량 파서 — 회귀 테스트용 읽기 전용 헬퍼 노출 (표시 전용 · DB 저장 없음) */
+  window.CAFE_LUKE_USAGE = {
+    fromNote: orderUsageFromNote, weeklyTail: orderUsageWeeklyTail, sourcePack: orderUsageSourcePack, ofItem: orderUsageOfItem, text: orderUsageText
   };
 
   boot();
