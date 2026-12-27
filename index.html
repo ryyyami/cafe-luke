@@ -1092,6 +1092,10 @@
   .reels-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .reels-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #1D4ED8; text-decoration: none; background: rgba(255,255,255,.9); border: 1px solid rgba(29,78,216,.2); border-radius: 999px; padding: 5px 10px; }
   .reels-link:active { opacity: .7; }
+  /* v64: 🎬 Reels 상단 바로가기 바 — 📂 드라이브 Reels · 📸 인스타 릴스(새 탭) · 🎬 업로드 체크리스트(pickle:// 미니앱) · 360px 갤럭시에서 줄바꿈 · 가로 넘침 0 */
+  .reels-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+  .reels-shortcuts .reels-shortcut { flex: 0 1 auto; min-width: 0; max-width: 100%; min-height: 34px; padding: 6px 11px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .reels-shortcuts .reels-shortcut-checklist { color: #C2410C; border-color: rgba(249,115,22,.35); background: #FFF7ED; }
   .reels-card-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
   .reels-empty { border: 0; box-shadow: none; }
   .reels-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
@@ -1511,6 +1515,7 @@
       reelsBadgeUploaded: 'Uploaded', reelsBadgePending: 'Pending',
       reelsShootLabel: 'Shoot', reelsUploadLabel: 'Upload', reelsUploadDone: 'Uploaded',
       reelsSourceLink: 'Source video', reelsDriveLink: 'Drive upload', reelsEditBtn: 'Edit',
+      reelsShortcutsLabel: 'Reels shortcuts', reelsShortcutDrive: '📂 Drive Reels', reelsShortcutIg: '📸 Instagram Reels', reelsShortcutChecklist: '🎬 Upload checklist', reelsShortcutChecklistTitle: 'Open the Cafe Luke Reels Checklist mini-app',
       reelsMarkUploaded: 'Mark uploaded', reelsMarkPending: 'Mark not uploaded',
       reelsToastUploaded: 'Marked as uploaded', reelsToastPending: 'Marked as pending',
       reelsEmpty: 'No Reels projects yet. Tap “New project” to add the first one.',
@@ -1849,6 +1854,7 @@
       reelsBadgeUploaded: '업로드 완료', reelsBadgePending: '미업로드',
       reelsShootLabel: '촬영', reelsUploadLabel: '업로드', reelsUploadDone: '업로드 완료',
       reelsSourceLink: '원본 영상', reelsDriveLink: '드라이브 업로드', reelsEditBtn: '수정',
+      reelsShortcutsLabel: '릴스 바로가기', reelsShortcutDrive: '📂 드라이브 Reels', reelsShortcutIg: '📸 인스타 릴스', reelsShortcutChecklist: '🎬 업로드 체크리스트', reelsShortcutChecklistTitle: 'Cafe Luke 릴스 체크리스트 미니앱 열기',
       reelsMarkUploaded: '업로드 완료로 표시', reelsMarkPending: '미업로드로 되돌리기',
       reelsToastUploaded: '업로드 완료로 표시했어요', reelsToastPending: '미업로드로 되돌렸어요',
       reelsEmpty: '아직 릴스 프로젝트가 없어요. “프로젝트 추가”로 첫 프로젝트를 넣어 보세요.',
@@ -11668,9 +11674,15 @@
     '</div>';
     var cards = list.length ? list.map(reelsCardHtml).join('')
       : '<div class="card empty-box reels-empty"><p class="muted small">' + esc(t((S.reelsLabel && S.reelsLabel !== 'all') ? 'reelsEmptyFilter' : 'reelsEmpty')) + '</p></div>';
+    var shortcutsHtml = '<div class="reels-shortcuts" aria-label="' + esc(t('reelsShortcutsLabel')) + '">' +
+      '<a class="reels-link reels-shortcut reels-shortcut-drive" href="https://drive.google.com/drive/folders/1xPQ4f-1w_x8_7lnIUbjzbRF2pvyaQP2P" target="_blank" rel="noopener">' + esc(t('reelsShortcutDrive')) + '</a>' +
+      '<a class="reels-link reels-shortcut reels-shortcut-ig" href="https://www.instagram.com/cafeluke_official/reels/" target="_blank" rel="noopener">' + esc(t('reelsShortcutIg')) + '</a>' +
+      '<a class="reels-link reels-shortcut reels-shortcut-checklist" href="pickle://mini-app?id=6ab2e7e8-9117-45dc-864c-1b779e4a10f6" title="' + esc(t('reelsShortcutChecklistTitle')) + '">' + esc(t('reelsShortcutChecklist')) + '</a>' +
+      '</div>';
     return '<div class="reels-page">' +
       '<div class="reels-head"><h1 class="reels-h1">🎬 ' + esc(t('tabReels')) + '</h1>' +
         '<span class="reels-stat">' + esc(tfmt('reelsStat', { done: done, total: all.length })) + '</span></div>' +
+      shortcutsHtml +
       '<button type="button" class="btn primary block reels-add-btn" data-action="openReelsProject">+ ' + esc(t('reelsAddProject')) + '</button>' +
       filterHtml +
       '<div class="reels-list" id="reels-list">' + cards + '</div>' +
