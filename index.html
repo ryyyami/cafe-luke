@@ -369,6 +369,23 @@
   .payh-auto { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
   .payh-auto b { color: #111; font-weight: 800; }
   .payh-reset { align-self: center; border: 0; background: transparent; color: #6B7078; font-size: 12px; font-weight: 700; padding: 4px 8px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  /* v67: 급여계산기 지각 · 초과근무 30분 조정 — 직원 행 아래 [지각 − 0h +] [초과 − 0h +] + 실근무 결과 줄 (360px 2열 · 좁으면 자동 1열) */
+  .pay-adj { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .pay-adj-ctl { flex: 1 1 120px; min-width: 0; display: flex; align-items: center; gap: 3px; padding: 2px 3px 2px 8px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); }
+  .pay-adj-ctl.on.is-late { border-color: #F3C4C4; background: #FEF2F2; }
+  .pay-adj-ctl.on.is-ot { border-color: #9FD8B4; background: #EFF8F2; }
+  .pay-adj-lbl { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 800; color: #555; white-space: nowrap; }
+  .pay-adj-val { flex: 0 0 auto; min-width: 26px; text-align: center; font-size: 12.5px; font-weight: 800; color: #111; white-space: nowrap; }
+  .pay-adj-btn { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #111; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pay-adj-btn.plus { border-color: #111; background: #111; color: #fff; }
+  .pay-adj-btn:disabled { opacity: .3; }
+  .pay-adj-sum { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; min-width: 0; font-size: 11.5px; line-height: 1.45; color: #8A8F96; }
+  .pay-adj-final { font-size: 12.5px; font-weight: 800; color: #111; white-space: nowrap; }
+  .pay-adj-eq { min-width: 0; overflow-wrap: anywhere; }
+  .pay-adj-reset { margin-left: auto; border: 0; background: transparent; padding: 2px 0 2px 6px; font: inherit; font-size: 11.5px; font-weight: 700; color: #6B7078; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+  .pay-adj-note { grid-column: 1 / -1; justify-self: start; max-width: 100%; display: inline-flex; gap: 3px; align-items: baseline; border: 0; background: transparent; padding: 0; font: inherit; font-size: 11.5px; font-weight: 700; color: #6B7078; text-align: left; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pay-adj-note.empty { color: #A0A4AA; font-weight: 600; text-decoration: underline dotted #C3C7CC; text-underline-offset: 2px; }
+  .pay-adj-note.ro { cursor: default; }
 
   /* ---------- Orders ---------- */
   .sect-title { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--muted); margin: 6px 2px -4px; text-transform: uppercase; }
@@ -1233,6 +1250,9 @@
       payrollWeekRateHint: 'Hourly rates are saved per week — changing this week never changes earlier weeks.', payrollPickWeek: 'Pick a week above to edit hourly rates.',
       copyPayBtn: '📋 Copy as text', copyPayDone: 'Copied!', copyPayFail: 'Could not copy', copyPayTotal: 'Total', copyPayAllHead: '4 Weeks Total',
       payOvrTag: 'manual', payHoursTitle: 'Edit worked hours', payHoursField: 'Actual hours worked', payHoursAutoRef: 'Schedule auto', payHoursNote: 'Memo (optional)', payHoursNotePh: 'e.g. covered shift, left early', payHoursReset: '↺ Reset to auto', payHoursResetDone: 'Reverted to schedule hours', errPayHours: 'Enter hours between 0 and 168.',
+      /* v67: 급여계산기 지각 · 초과근무 30분 조정 */
+      payAdjLate: 'Late', payAdjOT: 'OT', payAdjFinal: 'Worked', payAdjMemo: '＋ Memo', payAdjMinus30: '−30 min', payAdjPlus30: '+30 min', payAdjReset: '↺ Reset', payAdjNoteTitle: 'Late · OT memo', payAdjNoteField: 'Memo (optional)', payAdjNotePh: 'e.g. 12/29 late 30m · stayed 1h longer', payAdjState: 'Late / OT', payAdjSqlNeeded: 'Run the Cafe Luke v67 SQL in Supabase SQL Editor first.', errPayAdj: 'Late and OT adjust in 30-minute steps only.', payrollAdjHint: 'Late and OT adjust in 30-minute steps (admin · selected week).',
+      payCopyBase: 'base', payCopyManual: 'manual',
       addStaff: 'Add staff', fieldName: 'Name', fieldRole: 'Role', fieldPin: 'PIN (4 digits)', fieldRate: 'Hourly rate ₱ (optional)',
       roleStaff: 'Staff', roleAdmin: 'Admin',
       active: 'Active', blocked: 'Former', activeTag: 'Active', blockedTag: 'Former', resetPin: '🔑 Account', deleteBtn: 'Delete', meWord: 'ME', renameBtn: 'Rename',
@@ -1574,6 +1594,9 @@
       payrollWeekRateHint: '시급은 주별로 저장돼요 — 이 주에서 바꿔도 이전 주 시급은 그대로예요.', payrollPickWeek: '위에서 주를 선택하면 시급을 수정할 수 있어요.',
       copyPayBtn: '📋 텍스트로 복사하기', copyPayDone: '복사됐어요!', copyPayFail: '복사하지 못했어요', copyPayTotal: '총합계', copyPayAllHead: '4주 전체',
       payOvrTag: '수동', payHoursTitle: '실근무시간 수정', payHoursField: '실제 근무시간', payHoursAutoRef: '근무표 자동 계산', payHoursNote: '메모 (선택)', payHoursNotePh: '예: 대타 · 조기 퇴근', payHoursReset: '↺ 자동으로 되돌리기', payHoursResetDone: '근무표 자동 시간으로 되돌렸어요', errPayHours: '0~168 사이의 시간을 입력해 주세요.',
+      /* v67: 급여계산기 지각 · 초과근무 30분 조정 */
+      payAdjLate: '지각', payAdjOT: '초과', payAdjFinal: '실근무', payAdjMemo: '＋ 메모', payAdjMinus30: '30분 줄이기', payAdjPlus30: '30분 늘리기', payAdjReset: '↺ 초기화', payAdjNoteTitle: '지각 · 초과근무 메모', payAdjNoteField: '메모 (선택)', payAdjNotePh: '예: 12/29 지각 30분 · 토요일 1시간 연장', payAdjState: '지각 / 초과', payAdjSqlNeeded: 'Cafe Luke v67 SQL을 Supabase SQL Editor에서 먼저 실행해 주세요.', errPayAdj: '지각 · 초과근무는 30분 단위로만 조정할 수 있어요.', payrollAdjHint: '지각 · 초과는 30분 단위로 조정돼요 (관리자 · 주 선택 화면).',
+      payCopyBase: '기본', payCopyManual: '수동',
       addStaff: '직원 추가', fieldName: '이름', fieldRole: '역할', fieldPin: 'PIN (4자리)', fieldRate: '시급 ₱ (선택)',
       roleStaff: '직원', roleAdmin: '관리자',
       active: '재직 중', blocked: '퇴사자', activeTag: '활성', blockedTag: '퇴사', resetPin: '🔑 계정 변경', deleteBtn: '삭제', meWord: '나', renameBtn: '이름 변경',
@@ -2519,6 +2542,8 @@
     deleteStaff: function (token, staffId) { return rpc('delete_staff', { p_token: token, p_staff_id: staffId }); },
     updateStaffRate: function (token, staffId, rate, weekStart) { return rpc('update_staff_rate', { p_token: token, p_staff_id: staffId, p_hourly_rate: rate, p_week_start: weekStart == null ? null : weekStart }); },
     upsertStaffWeeklyHours: function (token, staffId, weekStart, hours, note) { return rpc('upsert_staff_weekly_hours', { p_token: token, p_staff_id: staffId, p_week_start: weekStart, p_hours: hours == null ? null : hours, p_note: note == null ? null : note }); },
+    /* v67: 급여 지각 · 초과근무 30분 조정 (admin 전용 · 절대값 late_min / ot_min = 분) */
+    upsertStaffWeeklyAdjustment: function (token, staffId, weekStart, lateMin, otMin, note) { return rpc('upsert_staff_weekly_adjustment', { p_token: token, p_staff_id: staffId, p_week_start: weekStart, p_late_min: lateMin == null ? 0 : lateMin, p_ot_min: otMin == null ? 0 : otMin, p_note: note == null ? null : note }); },
     upsertDoc: function (token, doc) {
       return rpc('upsert_cafe_doc', {
         p_token: token, p_id: doc.id || null, p_doc_type: doc.doc_type, p_sub_type: doc.sub_type,
@@ -2802,7 +2827,7 @@
   var demo = {
     fresh: function () {
       var db = {
-        demoVersion: 28,
+        demoVersion: 29,
         staff: DEMO_SEED.staff.map(function (s, si) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
@@ -2851,6 +2876,8 @@
         staff_weekly_rates: [],
         /* v52: 주간 실근무시간 수동 오버라이드 저장소 (week_start × staff_id) */
         staff_weekly_hours: [],
+        /* v67: 급여계산기 지각 · 초과근무 30분 조정 저장소 (week_start × staff_id · late_min · ot_min · note) */
+        staff_weekly_adjustments: [],
         /* v51: 🎬 Reels 저장소 — 라벨 · 프로젝트 */
         reels_labels: [],
         reels_projects: [],
@@ -3022,6 +3049,12 @@
             if (!db.demoVersion || db.demoVersion < 28) {
               if (!Array.isArray(db.staff_weekly_hours)) db.staff_weekly_hours = [];
               db.demoVersion = 28;
+              this.save(db);
+            }
+            /* v67: 급여 지각 · 초과근무 조정 저장소 (이전 데모 저장분 보정 — demoVersion 29) */
+            if (!db.demoVersion || db.demoVersion < 29) {
+              if (!Array.isArray(db.staff_weekly_adjustments)) db.staff_weekly_adjustments = [];
+              db.demoVersion = 29;
               this.save(db);
             }
             if (!db.next_cashier_seq) {
@@ -3445,7 +3478,11 @@
         out.staff_weekly_hours = (db.staff_weekly_hours || []).slice().sort(function (a, b) {
           return String(a.week_start || '').localeCompare(String(b.week_start || '')) || String(a.staff_id || '').localeCompare(String(b.staff_id || ''));
         }).map(function (h) { return { week_start: h.week_start, staff_id: h.staff_id, hours: Number(h.hours), note: h.note == null ? null : h.note }; });
-        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests, out.staff_weekly_rates, out.staff_weekly_hours);
+        /* v67: 주간 지각 · 초과근무 조정 (admin · admin_readonly 조회 전용 · staff 응답에는 키 자체가 없음) */
+        out.staff_weekly_adjustments = (db.staff_weekly_adjustments || []).slice().sort(function (a, b) {
+          return String(a.week_start || '').localeCompare(String(b.week_start || '')) || String(a.staff_id || '').localeCompare(String(b.staff_id || ''));
+        }).map(function (x) { return { week_start: x.week_start, staff_id: x.staff_id, late_min: Number(x.late_min || 0), ot_min: Number(x.ot_min || 0), note: x.note == null ? null : x.note }; });
+        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests, out.staff_weekly_rates, out.staff_weekly_hours, out.staff_weekly_adjustments);
         out.orders = computeOrders(out.items, out.suppliers);
         out.catalog = (db.catalog || []).map(catalogPublicItem);
       }
@@ -3681,6 +3718,32 @@
       if (idx !== -1) db.staff_weekly_hours[idx] = row; else db.staff_weekly_hours.push(row);
       demo.save(db);
       return { ok: true, staff_id: staffId, week_start: wk, hours: h, note: nt };
+    },
+    upsertStaffWeeklyAdjustment: function (token, staffId, weekStart, lateMin, otMin, note) {
+      /* v67: 급여 지각 · 초과근무 30분 조정 — admin 전용 · 절대값(분) · 30분 배수만 · 0/0/빈 메모면 행 삭제 */
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };  /* admin_readonly · staff forbidden */
+      if (!weekStart) return { ok: false, error: 'bad_week' };
+      var st = db.staff.filter(function (s) { return s.id === staffId; })[0];
+      if (!st) return { ok: false, error: 'not_found' };
+      var wk = weekMondayISO(weekStart);
+      var l = Number(lateMin == null ? 0 : lateMin), o = Number(otMin == null ? 0 : otMin);
+      if (!isFinite(l) || !isFinite(o) || l < 0 || o < 0 || l > 10080 || o > 10080 || Math.round(l) !== l || Math.round(o) !== o || (l % 30) !== 0 || (o % 30) !== 0) return { ok: false, error: 'bad_adj' };
+      var nt = note == null ? '' : String(note).trim().slice(0, 120);
+      nt = nt ? nt : null;
+      if (!Array.isArray(db.staff_weekly_adjustments)) db.staff_weekly_adjustments = [];
+      var idx = -1;
+      db.staff_weekly_adjustments.forEach(function (r, i) { if (r && r.staff_id === staffId && r.week_start === wk) idx = i; });
+      if (l === 0 && o === 0 && !nt) {
+        if (idx !== -1) db.staff_weekly_adjustments.splice(idx, 1);
+        demo.save(db);
+        return { ok: true, staff_id: staffId, week_start: wk, late_min: 0, ot_min: 0, note: null };
+      }
+      var row = { week_start: wk, staff_id: staffId, late_min: l, ot_min: o, note: nt, updated_by: me.id, updated_at: new Date().toISOString() };
+      if (idx !== -1) db.staff_weekly_adjustments[idx] = row; else db.staff_weekly_adjustments.push(row);
+      demo.save(db);
+      return { ok: true, staff_id: staffId, week_start: wk, late_min: l, ot_min: o, note: nt };
     },
     upsertDoc: function (token, doc) {
       var db = demo.load();
@@ -5037,7 +5100,7 @@
     }
     return false;
   }
-  function computeServerPayroll(weeks, staffList, reqs, weeklyRates, weeklyHours) {
+  function computeServerPayroll(weeks, staffList, reqs, weeklyRates, weeklyHours, weeklyAdjs) {
     var coverBy = coverAdjustMap(reqs, weeks);
     var out = [];
     weeks.forEach(function (w) {
@@ -5063,14 +5126,19 @@
         /* v52: 그 주 실근무시간 수동 오버라이드가 있으면 자동 계산 대신 그 시간으로 급여 계산 */
         var ov = null;
         (weeklyHours || []).forEach(function (h) { if (h && h.staff_id === sid && h.week_start === w.week_start && h.hours != null) ov = h; });
-        var fin = ov ? Math.round(Number(ov.hours) * 100) / 100 : autoH;
+        var baseH = ov ? Math.round(Number(ov.hours) * 100) / 100 : autoH;
+        /* v67: 지각(late_min) 은 빼고 초과근무(ot_min) 는 더한 실근무시간 (30분 단위 · 0 미만은 0) */
+        var wa = null;
+        (weeklyAdjs || []).forEach(function (a) { if (a && a.staff_id === sid && a.week_start === w.week_start) wa = a; });
+        var lateMin = wa ? Number(wa.late_min || 0) : 0, otMin = wa ? Number(wa.ot_min || 0) : 0;
+        var fin = Math.max(0, Math.round((baseH + (otMin - lateMin) / 60) * 100) / 100);
         /* v49: 주차별 시급(그 주 행 → 이전 주 상속 → 기본 시급) */
         var wrate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
         out.push({
           week_start: w.week_start, week_label: w.week_label, staff_id: sid, name: st.name,
           sort_order: st.sort_order, hours: hrs, cover_hours: cov, auto_hours: autoH, final_hours: fin,
-          override_hours: ov ? fin : null, override_note: ov ? (ov.note == null ? null : ov.note) : null,
-          is_hours_overridden: !!ov, hourly_rate: wrate,
+          override_hours: ov ? baseH : null, override_note: ov ? (ov.note == null ? null : ov.note) : null,
+          is_hours_overridden: !!ov, late_min: lateMin, ot_min: otMin, adj_note: (wa && wa.note != null) ? wa.note : null, hourly_rate: wrate,
           pay: Math.round(fin * wrate * 100) / 100
         });
       });
@@ -5132,6 +5200,38 @@
     var row = { week_start: weekStart, staff_id: staffId, hours: hours, note: note == null ? null : note };
     if (idx !== -1) rows[idx] = row; else rows.push(row);
   }
+  /* ---------------------------------------------------------------- v67: 급여계산기 지각 · 초과근무 30분 조정 (staff_weekly_adjustments)
+     기량님 요청 "30분 단위로 지각하거나 초과근무하는것도 넣을 수 있음 좋겠어 어플에" — 급여계산기(Payroll) 카드 전용 (Schedule 근무표 · 시트 동기화는 그대로)
+     · week_start × staff_id 한 행에 late_min · ot_min (분 · 30분 배수) · note (관리자 메모)
+     · 실근무 final_hours = max(0, v52 수동 실근무시간 또는 근무표 자동 계산 − 지각 + 초과)
+     · admin 만 수정 (upsert_staff_weekly_adjustment) · admin_readonly 는 조회만 · staff 에게는 내려오지 않는다 (get_app_data admin 분기) */
+  var PAY_ADJ_STEP_MIN = 30;
+  var PAY_ADJ_MAX_MIN = 10080;
+  function staffWeeklyAdjs() { return (S.data && Array.isArray(S.data.staff_weekly_adjustments)) ? S.data.staff_weekly_adjustments : []; }
+  function payAdjFor(staffId, weekStart) {
+    var rows = staffWeeklyAdjs();
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].staff_id === staffId && rows[i].week_start === weekStart) {
+        return { late_min: Number(rows[i].late_min || 0), ot_min: Number(rows[i].ot_min || 0), note: rows[i].note == null ? null : String(rows[i].note) };
+      }
+    }
+    return { late_min: 0, ot_min: 0, note: null };
+  }
+  function setLocalWeeklyAdj(staffId, weekStart, lateMin, otMin, note) {
+    if (!S.data) return;
+    if (!Array.isArray(S.data.staff_weekly_adjustments)) S.data.staff_weekly_adjustments = [];
+    var rows = S.data.staff_weekly_adjustments, idx = -1;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].staff_id === staffId && rows[i].week_start === weekStart) { idx = i; break; }
+    }
+    var l = Math.max(0, Math.round(Number(lateMin || 0)));
+    var o = Math.max(0, Math.round(Number(otMin || 0)));
+    var nt = note == null ? null : String(note).trim().slice(0, 120);
+    if (!nt) nt = null;
+    if (l === 0 && o === 0 && !nt) { if (idx !== -1) rows.splice(idx, 1); return; }
+    var row = { week_start: weekStart, staff_id: staffId, late_min: l, ot_min: o, note: nt };
+    if (idx !== -1) rows[idx] = row; else rows.push(row);
+  }
   function computePayroll(period) {
     var allWeeks = S.data.weeks || [];
     var weeks = allWeeks.filter(function (w) { return period === 'all' || w.week_start === period; });
@@ -5163,21 +5263,29 @@
         /* v52: 그 주 실근무시간 수동 오버라이드가 있으면 자동 계산 대신 그 시간으로 급여 계산 */
         var ov = hoursOverrideFor(sid, w.week_start);
         var overridden = !!(ov && ov.hours != null);
-        var finalH = overridden ? Math.round(Number(ov.hours) * 100) / 100 : autoH;
+        var baseH = overridden ? Math.round(Number(ov.hours) * 100) / 100 : autoH;
+        /* v67: 지각(late_min) 은 빼고 초과근무(ot_min) 는 더한 실근무 — 30분 단위 조정 · 0 미만은 0 */
+        var wadj = payAdjFor(sid, w.week_start);
+        var lateMin = wadj.late_min, otMin = wadj.ot_min;
+        var finalH = Math.max(0, Math.round((baseH + (otMin - lateMin) / 60) * 100) / 100);
         if (hours <= 0 && !cover && !overridden) return;
         /* v49: 주차별 시급 — 각 주 근무시간 × 그 주 시급으로 급여 계산 (과거 주는 자기 주 시급 그대로) */
         var rate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
         var a = agg[sid];
         if (!a) {
-          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, auto_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active, is_hours_overridden: false, override_hours: null, override_note: null };
+          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, auto_hours: 0, base_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active, is_hours_overridden: false, override_hours: null, override_note: null, late_min: 0, ot_min: 0, adj_notes: [] };
           order.push(sid);
         }
         a.hours += hours;
         a.cover_hours += cover;
         a.auto_hours += autoH;
+        a.base_hours += baseH;
         a.final_hours += finalH;
         a.pay += finalH * rate;
-        if (overridden) { a.is_hours_overridden = true; a.override_hours = finalH; a.override_note = ov.note == null ? null : ov.note; }
+        a.late_min += lateMin;
+        a.ot_min += otMin;
+        if (wadj.note) a.adj_notes.push(wadj.note);
+        if (overridden) { a.is_hours_overridden = true; a.override_hours = baseH; a.override_note = ov.note == null ? null : ov.note; }
         if (finalH !== 0 && a.rates.indexOf(rate) === -1) a.rates.push(rate);
       });
     });
@@ -5191,7 +5299,10 @@
         staff_id: a.staff_id, name: a.name,
         hours: Math.round(a.hours * 100) / 100, cover_hours: Math.round(a.cover_hours * 100) / 100,
         auto_hours: Math.round(a.auto_hours * 100) / 100,
+        base_hours: Math.round(a.base_hours * 100) / 100,
         final_hours: Math.round(a.final_hours * 100) / 100,
+        late_min: a.late_min, ot_min: a.ot_min,
+        adj_note: a.adj_notes.length ? (period === 'all' ? a.adj_notes.join(' · ') : a.adj_notes[0]) : null,
         override_hours: (a.is_hours_overridden && period !== 'all') ? a.override_hours : null,
         override_note: (a.is_hours_overridden && period !== 'all') ? a.override_note : null,
         is_hours_overridden: a.is_hours_overridden,
@@ -7831,6 +7942,31 @@
   }
 
   /* ---------------------------------------------------------------- view: payroll */
+  /* v67: 급여계산기 지각 · 초과근무 30분 조정 — 직원 행 조정 컨트롤 (admin · 주 선택 화면) */
+  function payAdjCtlHtml(r, editWeek, kind, labelKey, minutes) {
+    var attrs = ' data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" data-kind="' + kind + '"';
+    return '<div class="pay-adj-ctl' + (minutes ? (' on is-' + kind) : '') + '">' +
+      '<span class="pay-adj-lbl">' + esc(t(labelKey)) + '</span>' +
+      '<button type="button" class="pay-adj-btn minus" data-action="payAdjStep"' + attrs + ' data-delta="-' + PAY_ADJ_STEP_MIN + '"' + (minutes <= 0 ? ' disabled' : '') + ' aria-label="' + esc(t(labelKey) + ' ' + t('payAdjMinus30') + ' · ' + r.name) + '">−</button>' +
+      '<span class="pay-adj-val">' + esc(hourNumText(minutes / 60)) + 'h</span>' +
+      '<button type="button" class="pay-adj-btn plus" data-action="payAdjStep"' + attrs + ' data-delta="' + PAY_ADJ_STEP_MIN + '"' + (minutes >= PAY_ADJ_MAX_MIN ? ' disabled' : '') + ' aria-label="' + esc(t(labelKey) + ' ' + t('payAdjPlus30') + ' · ' + r.name) + '">+</button>' +
+    '</div>';
+  }
+  /* 실근무 계산식 조각 — 단일 주: 기본(또는 수동) ±커버 + 초과 − 지각 · 4주 전체: 기본（수동 포함） 합계 + 초과 − 지각 */
+  function payAdjEqParts(r, editWeek) {
+    var parts = [];
+    if (!editWeek) {
+      parts.push((r.is_hours_overridden ? t('payOvrTag') : t('payCopyBase')) + ' ' + hourNumText(r.base_hours) + 'h');
+    } else if (r.is_hours_overridden) {
+      parts.push(t('payOvrTag') + ' ' + hourNumText(r.override_hours != null ? r.override_hours : r.base_hours) + 'h');
+    } else {
+      parts.push(t('payCopyBase') + ' ' + hourNumText(r.hours) + 'h');
+      if (r.cover_hours) parts.push(t('payCopyCover') + ' ' + hourNumSigned(r.cover_hours));
+    }
+    if (r.ot_min) parts.push('+ ' + t('payAdjOT') + ' ' + hourNumText(r.ot_min / 60) + 'h');
+    if (r.late_min) parts.push('− ' + t('payAdjLate') + ' ' + hourNumText(r.late_min / 60) + 'h');
+    return parts;
+  }
   function viewPayroll() {
     var weeks = S.data.weeks || [];
     var period = S.payWeek || 'all';
@@ -7856,7 +7992,8 @@
       var ovr = !!(editWeek && r.is_hours_overridden);
       var deltaHtml = r.cover_hours ? '<span class="pay-delta' + covCls + '">' + esc(hourNumSigned(r.cover_hours)) + '</span>' : '';
       if (ovr) deltaHtml = '';
-      var hrsNum = ovr ? r.final_hours : r.hours;
+      /* v67: 수동 실근무시간 행은 조정 전 기준 시간(override_hours)을 보여준다 — 조정 후 실근무는 아래 결과 줄에 */
+      var hrsNum = ovr ? (r.override_hours != null ? r.override_hours : r.base_hours) : r.hours;
       var hrsCore = '<span class="pay-hrs">' + esc(hourNumText(hrsNum)) + 'h</span>' + (ovr ? '<i class="pay-ovr-tag">' + esc(t('payOvrTag')) + '</i>' : '');
       var hrsHtml = canEditHours
         ? '<button type="button" class="pay-hrs-btn' + (ovr ? ' is-ovr' : '') + '" data-action="openHoursEdit" data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(t('payHoursTitle') + ' · ' + r.name) + '">' + hrsCore + '</button>'
@@ -7865,12 +8002,36 @@
       var rateHtml = (mayEdit && editWeek)
         ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
         : '<span class="pay-rate-ro">₱ ' + esc(editWeek ? hourNumText(r.hourly_rate || 0) : (r.rate_text || hourNumText(r.hourly_rate || 0))) + ' /h</span>';
+      /* v67: 지각 · 초과근무 30분 조정 — 주 선택 화면(admin)에서만 버튼 · 나머지는 결과 줄·메모만 읽기 전용 */
+      var lateMin = Number(r.late_min || 0), otMin = Number(r.ot_min || 0);
+      var hasAdj = lateMin > 0 || otMin > 0;
+      var adjNoteTxt = r.adj_note ? String(r.adj_note) : '';
+      var showAdjInfo = canEditHours || hasAdj || !!adjNoteTxt;
+      var adjHtml = '', sumHtml = '', noteHtml = '';
+      if (showAdjInfo) {
+        var eqParts = payAdjEqParts(r, editWeek);
+        sumHtml = '<div class="pay-adj-sum">' +
+          '<b class="pay-adj-final">' + esc(t('payAdjFinal') + ' ' + hourNumText(r.final_hours) + 'h') + '</b>' +
+          (eqParts.length > 1 ? '<span class="pay-adj-eq">= ' + esc(eqParts.join(' ')) + '</span>' : '') +
+          (canEditHours && hasAdj ? '<button type="button" class="pay-adj-reset" data-action="payAdjReset" data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(t('payAdjReset') + ' · ' + r.name) + '">' + esc(t('payAdjReset')) + '</button>' : '') +
+        '</div>';
+        if (canEditHours) {
+          adjHtml = '<div class="pay-adj" role="group" aria-label="' + esc(t('payAdjLate') + ' · ' + t('payAdjOT') + ' · ' + r.name) + '">' +
+            payAdjCtlHtml(r, editWeek, 'late', 'payAdjLate', lateMin) +
+            payAdjCtlHtml(r, editWeek, 'ot', 'payAdjOT', otMin) +
+          '</div>';
+          noteHtml = '<button type="button" class="pay-adj-note' + (adjNoteTxt ? '' : ' empty') + '" data-action="openPayAdjNote" data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(t('payAdjNoteTitle') + ' · ' + r.name) + '">' + esc(adjNoteTxt ? '📝 ' + adjNoteTxt : t('payAdjMemo')) + '</button>';
+        } else if (adjNoteTxt) {
+          noteHtml = '<div class="pay-adj-note ro">' + esc('📝 ' + adjNoteTxt) + '</div>';
+        }
+      }
       return '<div class="pay-row">' +
         '<div class="pay-who"><span>' + esc(r.name) + '</span>' + badges + '</div>' +
         '<div class="pay-amt">' + peso(r.pay) + '</div>' +
         '<div class="pay-sub">' + hrsHtml +
           rateHtml + deltaHtml +
         '</div>' +
+        adjHtml + sumHtml + noteHtml +
       '</div>';
     }).join('') : '<p class="muted small" style="padding:12px 0">' + esc(t('noPayroll')) + '</p>';
     return '<div class="week-strip">' + chips + '</div>' +
@@ -7878,7 +8039,7 @@
         '<div class="stat"><span>' + esc(t('hours')) + '</span><b>' + totalHours + '<small>h</small></b></div>' +
         '<div class="stat"><span>' + esc(t('payrollTotal')) + '</span><b>' + peso(totalPay) + '</b></div>' +
       '</section>' +
-      '<p class="hint">' + esc(t('payrollHint')) + (mayEdit ? ' ' + esc(t(editWeek ? 'payrollWeekRateHint' : 'payrollPickWeek')) : '') + '</p>' +
+      '<p class="hint">' + esc(t('payrollHint')) + (mayEdit ? ' ' + esc(t(editWeek ? 'payrollWeekRateHint' : 'payrollPickWeek')) : '') + (canEditHours ? ' ' + esc(t('payrollAdjHint')) : '') + '</p>' +
       '<section class="card pay-card">' + body + '</section>' +
       (rows.length ? '<button class="btn ghost block pay-copy" data-action="copyPay">' + esc(t('copyPayBtn')) + '</button>' : '');
   }
@@ -7894,6 +8055,12 @@
       total += Number(r.pay || 0);
       /* v22: 확정 커버가 있으면 최종 시간과 커버 조정을 함께 표기 */
       var hrs = r.final_hours != null ? r.final_hours : r.hours;
+      /* v67: 지각 · 초과근무 조정이 있으면 계산식을 함께 표기 — '기본 48h + 커버 +2h + 초과 1h − 지각 0.5h = 48.5h' */
+      if (r.late_min || r.ot_min) {
+        var eq = payAdjEqParts(r, p === 'all' ? null : p).join(' ');
+        lines.push(r.name + '(' + eq + ' = ' + hourNumText(hrs) + 'h) ' + cleanPeso(r.pay));
+        return;
+      }
       /* v52: 수동 입력한 실근무시간은 복사 텍스트에도 '· 수동' 으로 표시 */
       var ovrTag = r.is_hours_overridden ? ' · ' + t('payOvrTag') : '';
       var covTag = (!r.is_hours_overridden && r.cover_hours) ? ' · ' + t('payCopyCover') + ' ' + hourNumSigned(r.cover_hours) : '';
@@ -8015,6 +8182,147 @@
       m.busy = false; if (btn) btn.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
       modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+
+  /* v67: 급여계산기 지각 · 초과근무 30분 조정 — admin 전용 저장 흐름
+     · 누를 때마다 화면은 바로 반영(optimistic) → staff+week 키별 체인으로 순서대로 저장 (연타해도 마지막 값이 서버에 남는다)
+     · 실패하면 마지막으로 서버 확인된 값(payAdjSnap)으로 되돌리고 토스트 · v67 SQL 전 상태면 'SQL 먼저 실행' 안내 (화면은 깨지지 않음) */
+  var payAdjChains = {}, payAdjSnap = {}, payAdjSeq = {};
+  function payAdjKey(staffId, weekStart) { return String(staffId) + '|' + String(weekStart); }
+  function payAdjEnqueue(staffId, weekStart, task) {
+    var key = payAdjKey(staffId, weekStart);
+    var prev = payAdjChains[key] || Promise.resolve();
+    var p = prev.then(task, task);
+    payAdjChains[key] = p.then(function () {}, function () {});
+    return p;
+  }
+  function payAdjSqlMissing(msg) { return /Could not find the function|PGRST202|does not exist/i.test(String(msg || '')); }
+  function payAdjStep(staffId, weekStart, kind, delta) {
+    if (!(S.me && S.me.role === 'admin')) return;  /* v67: admin 만 — admin_readonly · staff 는 조정 불가 */
+    if (!staffId || !weekStart || weekStart === 'all' || !delta) return;
+    var cur = payAdjFor(staffId, weekStart);
+    var nextLate = cur.late_min, nextOt = cur.ot_min;
+    if (kind === 'late') nextLate = Math.max(0, Math.min(PAY_ADJ_MAX_MIN, cur.late_min + delta));
+    else if (kind === 'ot') nextOt = Math.max(0, Math.min(PAY_ADJ_MAX_MIN, cur.ot_min + delta));
+    else return;
+    if (nextLate === cur.late_min && nextOt === cur.ot_min) return;
+    var key = payAdjKey(staffId, weekStart);
+    if (!payAdjSnap[key]) payAdjSnap[key] = cur;  /* 서버 확인값 — 실패 시 되돌릴 값 */
+    setLocalWeeklyAdj(staffId, weekStart, nextLate, nextOt, cur.note);
+    render();
+    payAdjSave(staffId, weekStart);
+  }
+  function payAdjReset(staffId, weekStart) {
+    if (!(S.me && S.me.role === 'admin')) return;
+    if (!staffId || !weekStart || weekStart === 'all') return;
+    var cur = payAdjFor(staffId, weekStart);
+    if (!cur.late_min && !cur.ot_min && !cur.note) return;
+    var key = payAdjKey(staffId, weekStart);
+    if (!payAdjSnap[key]) payAdjSnap[key] = cur;
+    setLocalWeeklyAdj(staffId, weekStart, 0, 0, null);
+    render();
+    payAdjSave(staffId, weekStart);
+  }
+  function payAdjSave(staffId, weekStart) {
+    var key = payAdjKey(staffId, weekStart);
+    var seq = payAdjSeq[key] = (payAdjSeq[key] || 0) + 1;
+    return payAdjEnqueue(staffId, weekStart, function () {
+      var cur = payAdjFor(staffId, weekStart);
+      return Promise.resolve().then(function () {
+        return api.upsertStaffWeeklyAdjustment(S.token, staffId, weekStart, cur.late_min, cur.ot_min, cur.note);
+      }).then(function (res) {
+        if (!res || res.ok !== true) {
+          var e = new Error((res && res.error) || 'fail');
+          e.appCode = (res && res.error) || 'fail';
+          throw e;
+        }
+        if (payAdjSeq[key] === seq) payAdjSnap[key] = { late_min: Number(res.late_min) || 0, ot_min: Number(res.ot_min) || 0, note: res.note == null ? null : res.note };
+        return res;
+      });
+    }).catch(function (err) {
+      if (payAdjSeq[key] !== seq) return;  /* 더 새로운 변경이 줄 서 있으면 그 저장이 최신값을 다시 보낸다 */
+      var snap = payAdjSnap[key];
+      if (snap) setLocalWeeklyAdj(staffId, weekStart, snap.late_min, snap.ot_min, snap.note);
+      payAdjSnap[key] = null;
+      render();
+      if (err && err.message === 'unauthorized') { handleUnauthorized(); return; }
+      var raw = String((err && (err.appCode || err.message)) || '');
+      if (payAdjSqlMissing(raw)) toast(t('payAdjSqlNeeded'));
+      else if (err && err.message === 'network') toast('Network error');
+      else if (err && err.appCode === 'bad_adj') toast(t('errPayAdj'));
+      else toast(t('errGeneric'));
+    });
+  }
+  /* v67: 지각 · 초과근무 메모 시트 (선택 — 예: '12/29 지각 30분') */
+  function payAdjNoteModalHtml(m) {
+    return '<div class="sheet-head"><h2>' + esc(t('payAdjNoteTitle')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="payh-who"><b>' + esc(m.name || '') + '</b><span>' + esc(m.weekLabel || m.weekStart || '') + '</span></div>' +
+      '<p class="payh-auto">' + esc(t('payAdjState')) + ' <b>' + esc(t('payAdjLate') + ' ' + hourNumText(m.lateMin / 60) + 'h · ' + t('payAdjOT') + ' ' + hourNumText(m.otMin / 60) + 'h') + '</b></p>' +
+      '<div class="field"><span>' + esc(t('payAdjNoteField')) + '</span>' +
+        '<input id="payadj-note" type="text" maxlength="120" autocomplete="off" placeholder="' + esc(t('payAdjNotePh')) + '" value="' + esc(m.note || '') + '"></div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn primary" id="m-submit" data-action="submitPayAdjNote">' + esc(t('save')) + '</button></div>';
+  }
+  function openPayAdjNoteModal(staffId, weekStart) {
+    if (!(S.me && S.me.role === 'admin')) return;
+    if (!staffId || !weekStart || weekStart === 'all') return;
+    var rs = computePayroll(weekStart).filter(function (x) { return x.staff_id === staffId; })[0];
+    if (!rs) return;
+    var wk = weekByStart(weekStart);
+    var cur = payAdjFor(staffId, weekStart);
+    S.modal = {
+      type: 'payAdjNote', staffId: staffId, name: rs.name,
+      weekStart: weekStart, weekLabel: wk ? wk.week_label : weekStart,
+      lateMin: cur.late_min, otMin: cur.ot_min, note: cur.note || '', busy: false
+    };
+    renderModal();
+  }
+  function submitPayAdjNote() {
+    var m = S.modal; if (!m || m.type !== 'payAdjNote' || m.busy) return;
+    if (!(S.me && S.me.role === 'admin')) return;
+    var el = $('payadj-note'), btn = $('m-submit');
+    var note = el ? String(el.value || '').trim().slice(0, 120) : '';
+    modalFail('');
+    var cur = payAdjFor(m.staffId, m.weekStart);
+    var prevNote = cur.note;
+    if ((note || null) === (prevNote || null)) { S.modal = null; renderModal(); return; }
+    var key = payAdjKey(m.staffId, m.weekStart);
+    if (!payAdjSnap[key]) payAdjSnap[key] = cur;
+    var seq = payAdjSeq[key] = (payAdjSeq[key] || 0) + 1;
+    setLocalWeeklyAdj(m.staffId, m.weekStart, cur.late_min, cur.ot_min, note || null);
+    m.busy = true; if (btn) btn.disabled = true;
+    payAdjEnqueue(m.staffId, m.weekStart, function () {
+      var now = payAdjFor(m.staffId, m.weekStart);
+      return Promise.resolve().then(function () {
+        return api.upsertStaffWeeklyAdjustment(S.token, m.staffId, m.weekStart, now.late_min, now.ot_min, now.note);
+      }).then(function (res) {
+        if (!res || res.ok !== true) {
+          var e = new Error((res && res.error) || 'fail');
+          e.appCode = (res && res.error) || 'fail';
+          throw e;
+        }
+        if (payAdjSeq[key] === seq) payAdjSnap[key] = { late_min: Number(res.late_min) || 0, ot_min: Number(res.ot_min) || 0, note: res.note == null ? null : res.note };
+        return res;
+      });
+    }).then(function () {
+      m.busy = false;
+      S.modal = null; renderModal(); render();
+      toast(t('saved'));
+    }, function (e) {
+      m.busy = false; if (btn) btn.disabled = false;
+      if (payAdjSeq[key] === seq) {
+        setLocalWeeklyAdj(m.staffId, m.weekStart, cur.late_min, cur.ot_min, prevNote);
+        payAdjSnap[key] = null;
+        render();
+      }
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      var raw = String((e && (e.appCode || e.message)) || '');
+      if (payAdjSqlMissing(raw)) return modalFail(t('payAdjSqlNeeded'));
+      modalFail(e && e.message === 'network' ? 'Network error' : (e && e.appCode === 'bad_adj' ? t('errPayAdj') : t('errGeneric')));
     });
   }
 
@@ -9441,6 +9749,7 @@
     else if (m.type === 'confirmReelsDelete') inner = confirmReelsDeleteHtml(m);  /* v51 */
     else if (m.type === 'reelsLabels') inner = reelsLabelsModalHtml(m);  /* v51 */
     else if (m.type === 'payHours') inner = payHoursModalHtml(m);  /* v52 */
+    else if (m.type === 'payAdjNote') inner = payAdjNoteModalHtml(m);  /* v67 */
     else if (m.type === 'orderStockAdd') inner = orderStockAddModalHtml(m);  /* v63 */
     else if (m.type === 'confirmReelsLabelDelete') inner = confirmReelsLabelDeleteHtml(m);  /* v51 */
     root.innerHTML = '<div class="modal-backdrop" data-action="closeModal"></div><div class="modal-sheet" tabindex="-1" role="dialog" aria-modal="true">' + inner + '</div>';
@@ -9465,8 +9774,8 @@
       if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
         try { document.activeElement.blur(); } catch (e3) {}
       }
-    } else if (m.type === 'payHours') {
-      /* v52: 실근무시간 수정 시트도 열자마자 숫자 키보드가 올라오지 않게 시트에만 포커스 */
+    } else if (m.type === 'payHours' || m.type === 'payAdjNote') {
+      /* v52 · v67: 실근무시간 수정 · 지각/초과근무 메모 시트도 열자마자 숫자 키보드가 올라오지 않게 시트에만 포커스 */
       if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e4) { try { sheet.focus(); } catch (e5) {} } }
       if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
         try { document.activeElement.blur(); } catch (e6) {}
@@ -12414,6 +12723,11 @@
       case 'openHoursEdit': openHoursEditModal(el.getAttribute('data-staff-id'), el.getAttribute('data-week')); break;
       case 'submitPayHours': submitPayHours(); break;
       case 'resetPayHours': resetPayHours(); break;
+      /* v67: 급여계산기 지각 · 초과근무 30분 조정 (admin 전용) */
+      case 'payAdjStep': payAdjStep(el.getAttribute('data-staff-id'), el.getAttribute('data-week'), el.getAttribute('data-kind'), parseInt(el.getAttribute('data-delta'), 10) || 0); break;
+      case 'payAdjReset': payAdjReset(el.getAttribute('data-staff-id'), el.getAttribute('data-week')); break;
+      case 'openPayAdjNote': openPayAdjNoteModal(el.getAttribute('data-staff-id'), el.getAttribute('data-week')); break;
+      case 'submitPayAdjNote': submitPayAdjNote(); break;
       case 'copyOrder': copyOrder(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
       case 'copyOrderViber': copyOrderViber(el.getAttribute('data-part'), el.getAttribute('data-sup')); break;
       /* v42: 발주 수량 직접 조절 (− / + · 추천값 복원) */
