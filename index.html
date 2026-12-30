@@ -676,7 +676,7 @@
   .sync-log-sub { font-size: 11px; font-weight: 600; color: #8A8F96; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sync-log-body { margin-top: 7px; }
   .sync-log-sect { display: flex; flex-direction: column; min-width: 0; }
-  /* v69: 시트 동기화 충돌 · '이대로 진행 (오키)' 패널 (동기화 모달 상단) */
+  /* v69: 시트 동기화 충돌 · '이대로 진행' 패널 (동기화 모달 상단) */
   .sync-conflict-panel { display: flex; flex-direction: column; gap: 6px; border: 1px solid #FDBA74; background: #FFF7ED; border-radius: 13px; padding: 10px 11px; min-width: 0; }
   .sync-conflict-panel.is-applied { border-color: #FDE68A; background: #FFFBEB; }
   .sync-conflict-head { font-size: 12.5px; font-weight: 800; color: #9A3412; line-height: 1.45; overflow-wrap: anywhere; }
@@ -1388,10 +1388,10 @@
       syncWindow: 'Sync window', syncDisabled: 'Sheet sync is disabled in the DB config.', syncOutOfWindow: 'Outside the sync window.', syncBadWeek: 'Not a Monday week.', errNotFound: 'Not found',
       syncBy: 'by', syncRows: '{n} rows', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: 'OFF {n}', syncWarnings: '{n} warnings', syncWarnMore: '{n} more', syncReload: 'Reload',
       syncRequestLine: 'Manual sync request', syncNoPending: 'No requests waiting',
-      /* v69: 시트 동기화 충돌 — 그대로 반영 + 확인 알림 · '이대로 진행 (오키)' */
+      /* v69: 시트 동기화 충돌 — 그대로 반영 + 확인 알림 · '이대로 진행' */
       syncConflictAsk: "{reason}로 충돌했어요. 그래도 이대로 진행할까요?",
       syncConflictApplied: "충돌이 있었지만 그대로 반영했어요: {reason}",
-      syncConflictOverrideBtn: 'Proceed as is (OK)', syncConflictAckBtn: 'OK (confirm)',
+      syncConflictOverrideBtn: 'Apply anyway', syncConflictAckBtn: 'Confirm',  /* v70: 버튼 라벨에서 캐주얼 문구 제거 — 전문적으로 */
       syncConflictDoneToast: 'Applied anyway — conflicts ignored', syncConflictQueuedToast: 'Force-apply requested — applies at the next sync',
       syncConflictHard: 'This error cannot be overridden (sheet layout / empty week)', syncConflictFailed: 'Could not apply as is',
       syncConflictSqlNeeded: 'Run the Cafe Luke v69 SQL first',
@@ -1745,10 +1745,10 @@
       syncWindow: '동기화 창', syncDisabled: 'DB 설정에서 시트 동기화가 꺼져 있어요.', syncOutOfWindow: '동기화 허용 주차 밖이에요.', syncBadWeek: '월요일 주차가 아니에요.', errNotFound: '찾을 수 없어요',
       syncBy: '담당', syncRows: '{n}행', syncDiffAdded: '+{n}', syncDiffRemoved: '−{n}', syncDiffChanged: '~{n}', syncDiffOff: '휴무 {n}', syncWarnings: '경고 {n}건', syncWarnMore: '외 {n}건', syncReload: '다시 불러오기',
       syncRequestLine: '수동 동기화 요청', syncNoPending: '대기 중인 요청이 없어요',
-      /* v69: 시트 동기화 충돌 — 그대로 반영 + 확인 알림 · '이대로 진행 (오키)' */
+      /* v69: 시트 동기화 충돌 — 그대로 반영 + 확인 알림 · '이대로 진행' */
       syncConflictAsk: '{reason}로 충돌했어요. 그래도 이대로 진행할까요?',
       syncConflictApplied: '{reason}로 충돌이 있었지만 그대로 반영했어요.',
-      syncConflictOverrideBtn: '이대로 진행 (오키)', syncConflictAckBtn: '확인 (오키)',
+      syncConflictOverrideBtn: '이대로 진행', syncConflictAckBtn: '확인',  /* v70: 버튼 라벨에서 캐주얼 문구 제거 — 전문적으로 */
       syncConflictDoneToast: '충돌 무시하고 반영했어요', syncConflictQueuedToast: '강제 반영 요청됨 — 다음 동기화 때 적용돼요',
       syncConflictHard: '자동으로 넘길 수 없는 오류예요 (시트 레이아웃 · 빈 주차)', syncConflictFailed: '이대로 반영하지 못했어요',
       syncConflictSqlNeeded: 'Cafe Luke v69 SQL 을 먼저 실행해 주세요',
@@ -2658,7 +2658,7 @@
     getScheduleSyncAdmin: function (token, weekStart) { return rpc('get_schedule_sync_admin', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     requestScheduleSync: function (token, weekStart, force) {
       var body = { p_token: token, p_week_start: weekStart == null ? null : weekStart };
-      if (force) body.p_force = true;  /* v69: '이대로 진행 (오키)' 강제 반영 요청 — v68 SQL 에는 p_force 인자가 없어서 보낼 때만 붙인다 */
+      if (force) body.p_force = true;  /* v69: '이대로 진행' 강제 반영 요청 — v68 SQL 에는 p_force 인자가 없어서 보낼 때만 붙인다 */
       return rpc('request_schedule_sync', body);
     },
     /* v69: blocked 로그에 보관된 스냅샷(payload)을 관리자가 한 번에 강제 반영 — admin 전용 (admin_readonly · staff forbidden) */
@@ -5895,7 +5895,7 @@
       toast(t('errGeneric')); renderModal();
     });
   }
-  /* v69: '이대로 진행 (오키)' — blocked 로그에 보관된 스냅샷(payload)을 즉시 강제 반영.
+  /* v69: '이대로 진행' — blocked 로그에 보관된 스냅샷(payload)을 즉시 강제 반영.
      payload 가 없으면(v68 시절 blocked 로그 · SQL 미적용) 강제 반영 요청 큐(p_force=true)로 넘긴다. */
   function doOverrideSync(logId) {
     var m = S.modal;
@@ -7116,7 +7116,7 @@
   function syncVisibleIssues(issues) {
     return (issues || []).filter(function (it) { return it && !isCoverageGapIssue(it); });
   }
-  /* v69: 시트 동기화 충돌 — 그대로 반영 + 확인 알림 · '이대로 진행 (오키)'
+  /* v69: 시트 동기화 충돌 — 그대로 반영 + 확인 알림 · '이대로 진행'
      · 소프트 충돌(원래 차단되던 항목): UNKNOWN_STAFF · SHIFT_TOO_SHORT · OVERLAP_STAFF · NON_CONTIGUOUS · EMPTY_DAY
      · 확인 필요 경고: SHIFT_TOO_LONG — 둘 다 같은 목록으로 표시한다
      · 하드 가드(BAD_LAYOUT · BAD_POSITION · BAD_NAME · EMPTY_WEEK 등)는 이 목록에 없다 → '이대로 진행' 버튼 없음 */
@@ -7170,8 +7170,8 @@
     });
   }
   /* 주차별 최신 로그 기준 진행 중인 충돌 목록 (admin 전용)
-     · blocked + 소프트 오류만(하드 오류 없음) → mode 'blocked' → "…로 충돌했어요. 그래도 이대로 진행할까요?" + [이대로 진행 (오키)]
-     · ok/no_change + 충돌·확인 필요 항목 → mode 'applied' → "…로 충돌이 있었지만 그대로 반영했어요." + [확인 (오키)] */
+     · blocked + 소프트 오류만(하드 오류 없음) → mode 'blocked' → "…로 충돌했어요. 그래도 이대로 진행할까요?" + [이대로 진행]
+     · ok/no_change + 충돌·확인 필요 항목 → mode 'applied' → "…로 충돌이 있었지만 그대로 반영했어요." + [확인] */
   function syncConflictItems(logs) {
     if (!(S.me && S.me.role === 'admin')) return [];
     var out = [], seen = {};
@@ -7332,7 +7332,7 @@
     var logs = d.logs || [];
     var pending = d.pending || [];
     var html = head;
-    /* v69: 진행 중인 충돌(차단 = 이대로 진행 (오키) · 반영됨 = 확인 (오키)) — 주차별 최신 로그 기준 */
+    /* v69: 진행 중인 충돌(차단 = 이대로 진행 · 반영됨 = 확인) — 주차별 최신 로그 기준 */
     var syncConflicts = syncConflictItems(logs);
     if (syncConflicts.length) html += syncConflicts.slice(0, 3).map(syncConflictPanelHtml).join('');
     html += '<div class="sync-box">' +
@@ -10192,7 +10192,7 @@
           seenWeeks[x.week_start] = 1;
           out.push({ kind: 'sync_error', week_start: x.week_start, status: x.status, error_code: x.error_code || '', issue_count: x.issue_count || 0, created_at: x.created_at || '' });
         } else if ((x.status === 'ok' || x.status === 'no_change') && (x.conflict_count || 0) > 0 && !syncConflictAcked(x.week_start, x.conflict_count)) {
-          /* v69: 충돌이 있었지만 그대로 반영됨 — 확인 필요 알림 (확인 (오키) 로 닫을 때까지) */
+          /* v69: 충돌이 있었지만 그대로 반영됨 — 확인 필요 알림 (확인 버튼으로 닫을 때까지) */
           seenWeeks[x.week_start] = 1;
           out.push({ kind: 'sync_conflict', week_start: x.week_start, conflict_count: x.conflict_count, created_at: x.created_at || '' });
         }
@@ -10750,7 +10750,7 @@
         '<span class="sync-alert-go" aria-hidden="true">›</span></button>';
     }
     if (a.kind === 'sync_conflict') {
-      /* v69: 충돌이 있었지만 그대로 반영됨 — 눌러서 동기화 모달에서 충돌 확인 (확인 (오키) 로 닫기) */
+      /* v69: 충돌이 있었지만 그대로 반영됨 — 눌러서 동기화 모달에서 충돌 확인 (확인 버튼으로 닫기) */
       var cbits = [];
       if (a.week_start) cbits.push(a.week_start);
       cbits.push(t('syncAlertAppliedTag'));
@@ -13264,7 +13264,8 @@
       }
       case 'requestSync': requestSyncNow(); break;
       case 'overrideSync': doOverrideSync(el.getAttribute('data-log-id')); break;
-      case 'ackSyncConflict': ackSyncConflict(el.getAttribute('data-week'), el.getAttribute('data-count')); if (S.modal && S.modal.type === 'sync') renderModal(); break;
+      /* v70: 확인 → render() 로 헤더 🔔 배지 · 앱 아이콘 배지(bellUnreadTotal → syncAppBadge)까지 즉시 갱신 (예전엔 모달만 다시 그려서 배지가 1로 남았다) */
+      case 'ackSyncConflict': ackSyncConflict(el.getAttribute('data-week'), el.getAttribute('data-count')); render(); if (S.modal && S.modal.type === 'sync') renderModal(); break;
       case 'askRestore': askRestoreVersion(id); break;
       case 'doRestore': doRestoreVersion(id); break;
       case 'cancelRestore': cancelRestoreModal(); break;
