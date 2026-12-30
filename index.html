@@ -717,6 +717,10 @@
   .sync-alert-title { font-size: 12.5px; font-weight: 800; color: #9A3412; line-height: 1.3; }
   .sync-alert-desc { font-size: 11.5px; font-weight: 600; color: #7C2D12; line-height: 1.4; overflow-wrap: anywhere; }
   .sync-alert-go { flex: 0 0 auto; font-size: 16px; font-weight: 800; color: #C2410C; line-height: 1.1; }
+  /* v71: 🔔 '시트 동기화 확인 필요' 카드 — 오른쪽 [확인] 버튼 한 번으로 그 자리에서 닫는다 (카드 본문은 눌러서 상세) */
+  .sync-alert-card-ack { align-items: center; }
+  .sync-alert-card-ack .sync-alert-main { align-self: center; }
+  .sync-alert-ack-btn { flex: 0 0 auto; align-self: center; white-space: nowrap; min-height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
   .sync-alert-card.stock-alert-card { border-color: #FDE3B0; background: #FFFBF0; }
   .sync-alert-card.stock-alert-card .sync-alert-title { color: #92400E; }
   .sync-alert-card.stock-alert-card .sync-alert-desc { color: #78350F; }
@@ -1395,6 +1399,8 @@
       syncConflictDoneToast: 'Applied anyway — conflicts ignored', syncConflictQueuedToast: 'Force-apply requested — applies at the next sync',
       syncConflictHard: 'This error cannot be overridden (sheet layout / empty week)', syncConflictFailed: 'Could not apply as is',
       syncConflictSqlNeeded: 'Run the Cafe Luke v69 SQL first',
+      syncConflictAppliedSummary: '{week} · {n} conflicts were applied as-is.',
+      syncConflictDetailRotated: 'The detailed log has rolled past the latest 50 entries — item details are unavailable. Tap Confirm to close this notice.',
       syncConfirmNeeded: 'Check needed', syncConflictsN: '{n} conflicts', syncAlertConflictTitle: 'Sheet sync — check needed', syncAlertAppliedTag: 'Applied · check needed',
       syncReasonUnknown: "Unknown name '{name}'", syncReasonTooLong: "Shift over 8h '{name}'", syncReasonTooShort: "Shift under 2h '{name}'",
       syncReasonOverlap: "Overlapping shifts '{name}'", syncReasonNonContig: "Same position twice '{name}'", syncReasonEmptyDay: 'Empty day {day}',
@@ -1752,6 +1758,8 @@
       syncConflictDoneToast: '충돌 무시하고 반영했어요', syncConflictQueuedToast: '강제 반영 요청됨 — 다음 동기화 때 적용돼요',
       syncConflictHard: '자동으로 넘길 수 없는 오류예요 (시트 레이아웃 · 빈 주차)', syncConflictFailed: '이대로 반영하지 못했어요',
       syncConflictSqlNeeded: 'Cafe Luke v69 SQL 을 먼저 실행해 주세요',
+      syncConflictAppliedSummary: '{week} · 충돌 {n}건이 있었지만 그대로 반영했어요.',
+      syncConflictDetailRotated: '상세 로그가 최근 50건 밖으로 밀려나 항목별 내용은 볼 수 없어요. 확인을 누르면 이 알림이 닫혀요.',
       syncConfirmNeeded: '확인 필요', syncConflictsN: '충돌 {n}건', syncAlertConflictTitle: '시트 동기화 확인 필요', syncAlertAppliedTag: '반영됨 · 확인 필요',
       syncReasonUnknown: "미등록 이름 '{name}'", syncReasonTooLong: "8시간 초과 근무 '{name}'", syncReasonTooShort: "2시간 미만 근무 '{name}'",
       syncReasonOverlap: "겹치는 근무 '{name}'", syncReasonNonContig: "같은 포지션 두 번 '{name}'", syncReasonEmptyDay: '빈 날 {day}',
@@ -7174,7 +7182,8 @@
      · ok/no_change + 충돌·확인 필요 항목 → mode 'applied' → "…로 충돌이 있었지만 그대로 반영했어요." + [확인] */
   function syncConflictItems(logs) {
     if (!(S.me && S.me.role === 'admin')) return [];
-    var out = [], seen = {};
+    var out = [], seen = {}, logWeeks = {};
+    (logs || []).forEach(function (l) { if (l) logWeeks[l.week_start || '-'] = 1; });
     syncSortedLogs(logs).forEach(function (l) {
       if (!l) return;
       var wk = l.week_start || '-';
@@ -7192,18 +7201,39 @@
         if (!syncConflictAcked(l.week_start || '', conflicts.length)) out.push({ mode: 'applied', log: l, conflicts: conflicts, week_start: l.week_start || '', count: conflicts.length });
       }
     });
+    /* v71: 최근 로그 50건(logs) 밖으로 밀려난 주차 — 로그가 없어도 get_app_data 의 schedule_sync.by_week · last 가
+       아직 확인하지 않은 '반영됨 · 충돌 N건' 이면 요약 패널(log: null)로 붙여 [확인] 으로 닫을 수 있게 한다 */
+    var sum = syncSummary();
+    if (sum) {
+      var extra = Array.isArray(sum.by_week) ? sum.by_week.slice() : [];
+      if (sum.last) extra.push(sum.last);
+      extra.forEach(function (x) {
+        if (!x) return;
+        var wk = x.week_start || '';
+        if (!wk || logWeeks[wk] || seen[wk]) return;
+        if (x.status !== 'ok' && x.status !== 'no_change') return;
+        var cnt = Number(x.conflict_count) || 0;
+        if (cnt <= 0 || syncConflictAcked(wk, cnt)) return;
+        seen[wk] = 1;
+        out.push({ mode: 'applied', log: null, conflicts: [], week_start: wk, count: cnt, created_at: x.created_at || '' });
+      });
+    }
     return out;
   }
   function syncConflictPanelHtml(c) {
     var isBlocked = c.mode === 'blocked';
+    /* v71: 로그가 50건 밖으로 밀려난 주차 — 로그 항목(conflicts)이 없으니 주차 · 건수만 보여 주는 요약 패널 */
+    var isSummary = !c.log;
     var reason = syncConflictReasonText(c.conflicts);
-    var title = isBlocked ? tfmt('syncConflictAsk', { reason: reason }) : tfmt('syncConflictApplied', { reason: reason });
-    var lim = c.conflicts.slice(0, 4).map(function (it) {
+    var title = isSummary ? tfmt('syncConflictAppliedSummary', { week: c.week_start || '', n: c.count || 0 })
+      : (isBlocked ? tfmt('syncConflictAsk', { reason: reason }) : tfmt('syncConflictApplied', { reason: reason }));
+    var lim = isSummary ? '<div class="sync-conflict-item">' + esc(t('syncConflictDetailRotated')) + '</div>'
+      : c.conflicts.slice(0, 4).map(function (it) {
       return '<div class="sync-conflict-item">' + esc(syncConflictReason(it)) +
         (it.day_iso ? ' · ' + esc(String(it.day_iso).slice(5)) : '') + (it.pos ? ' ' + esc(it.pos) : '') +
         (it.message && syncConflictCode(it) === 'OVERLAP_STAFF' ? ' — ' + esc(it.message) : '') + '</div>';
     }).join('');
-    if (c.conflicts.length > 4) lim += '<div class="sync-conflict-item">… ' + (c.conflicts.length - 4) + '</div>';
+    if (!isSummary && c.conflicts.length > 4) lim += '<div class="sync-conflict-item">… ' + (c.conflicts.length - 4) + '</div>';
     var actions = isBlocked
       ? '<button type="button" class="btn primary sm sync-conflict-ok" data-action="overrideSync" data-log-id="' + esc(c.log.id) + '"' + (S.modal && S.modal.overrideBusy ? ' disabled' : '') + '>' + esc(t('syncConflictOverrideBtn')) + '</button>'
       : '<button type="button" class="btn ghost sm" data-action="ackSyncConflict" data-week="' + esc(c.week_start) + '" data-count="' + esc(c.count) + '">' + esc(t('syncConflictAckBtn')) + '</button>';
@@ -10750,17 +10780,19 @@
         '<span class="sync-alert-go" aria-hidden="true">›</span></button>';
     }
     if (a.kind === 'sync_conflict') {
-      /* v69: 충돌이 있었지만 그대로 반영됨 — 눌러서 동기화 모달에서 충돌 확인 (확인 버튼으로 닫기) */
+      /* v71: 충돌이 있었지만 그대로 반영됨 — 카드 본문을 누르면 동기화 모달(openSync),
+         오른쪽 [확인] 버튼은 그 자리에서 바로 닫는다 (ackSyncConflict · 버튼이 가장 가까운 [data-action] 이라 openSync 로 번지지 않는다) */
       var cbits = [];
       if (a.week_start) cbits.push(a.week_start);
       cbits.push(t('syncAlertAppliedTag'));
       cbits.push(tfmt('syncConflictsN', { n: a.conflict_count || 1 }));
       cbits.push(t('syncAlertTap'));
-      return '<button type="button" class="sync-alert-card" data-action="openSync">' +
+      return '<div class="sync-alert-card sync-alert-card-ack" role="button" tabindex="0" data-action="openSync">' +
         '<span class="sync-alert-ic" aria-hidden="true">⚠️</span>' +
         '<span class="sync-alert-main"><span class="sync-alert-title">' + esc(t('syncAlertConflictTitle')) + '</span>' +
         '<span class="sync-alert-desc">' + esc(cbits.join(' · ')) + '</span></span>' +
-        '<span class="sync-alert-go" aria-hidden="true">›</span></button>';
+        '<button type="button" class="btn primary sm sync-alert-ack-btn" data-action="ackSyncConflict" data-week="' + esc(a.week_start || '') + '" data-count="' + esc(a.conflict_count || 1) + '">' + esc(t('syncConflictAckBtn')) + '</button>' +
+        '</div>';
     }
     var r = a.req;
     var desc = t('syncAlertMismatch') + ' · ' + reqWhoText(r) + ' · ' + reqDayLabel(r.day_iso) + ' ' + r.pos + ' ' + shiftRangeText(r.start_idx, r.end_idx) + ' · ' + t('syncAlertTap');
@@ -13264,8 +13296,9 @@
       }
       case 'requestSync': requestSyncNow(); break;
       case 'overrideSync': doOverrideSync(el.getAttribute('data-log-id')); break;
-      /* v70: 확인 → render() 로 헤더 🔔 배지 · 앱 아이콘 배지(bellUnreadTotal → syncAppBadge)까지 즉시 갱신 (예전엔 모달만 다시 그려서 배지가 1로 남았다) */
-      case 'ackSyncConflict': ackSyncConflict(el.getAttribute('data-week'), el.getAttribute('data-count')); render(); if (S.modal && S.modal.type === 'sync') renderModal(); break;
+      /* v71: [확인] 한 번으로 — 주차+건수 ack 저장 → render() (헤더 🔔 배지 · 앱 아이콘 배지 0) → 열려 있는 모달(bell · sync)까지 다시 그려 카드/패널이 그 자리에서 사라진다.
+         🔔 알림 카드 안 [확인] 은 가장 가까운 [data-action] 이라 카드 본문(openSync)으로 번지지 않는다. */
+      case 'ackSyncConflict': ackSyncConflict(el.getAttribute('data-week'), el.getAttribute('data-count')); render(); if (S.modal) renderModal(); break;
       case 'askRestore': askRestoreVersion(id); break;
       case 'doRestore': doRestoreVersion(id); break;
       case 'cancelRestore': cancelRestoreModal(); break;
@@ -13645,6 +13678,13 @@
         if (!S.orderCollapsed) S.orderCollapsed = {};
         S.orderCollapsed[ksup] = !S.orderCollapsed[ksup];
         render();
+        return;
+      }
+      /* v71: div[role=button] 카드(🔔 시트 동기화 확인 필요)도 키보드 Enter/Space 로 열 수 있게 (안쪽 실제 버튼은 기본 동작에 맡긴다) */
+      var keyAct = e.target.closest('[data-action]');
+      if (keyAct && keyAct.getAttribute('role') === 'button') {
+        e.preventDefault && e.preventDefault();
+        onClick({ target: keyAct });
         return;
       }
     }
