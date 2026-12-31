@@ -1214,6 +1214,24 @@
     .wk-b-meta { font-size: 8px; }
     .me-name { display: none; }
   }
+
+  /* ===== v73: in-app schedule editor · pay type (hourly/daily) · CSV backup ===== */
+  .sched-editor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 2px 0 4px; }
+  .sched-editor .btn { min-width: 0; min-height: 40px; padding: 0 4px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 12px; }
+  .sched-editor-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
+  .sched-editor-meta b { color: var(--orange-dark); font-weight: 800; }
+  .wchip.add { border-style: dashed; border-color: var(--orange); color: var(--orange-dark); background: #FFF7ED; }
+  .wk-add-btn { flex: 0 0 auto; border: 1px solid var(--line); background: #F1F1F3; color: #222; border-radius: 999px; height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .off-edit-btn { flex: 0 0 auto; border: 1px dashed #C9CBD1; background: #fff; color: #555; border-radius: 999px; height: 24px; padding: 0 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .shift-form-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .shift-form-2col .field { margin: 0; min-width: 0; }
+  .shift-form-summary { margin: 2px 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: #222; }
+  .pay-type-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #FFF1E6; color: var(--orange-dark); border: 1px solid #FBD5B5; white-space: nowrap; }
+  .pay-daily-hint { font-size: 11px; color: var(--muted); margin: 2px 0 0; line-height: 1.4; }
+  .off-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .off-chip-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; height: 38px; padding: 0 12px; font-size: 13px; font-weight: 800; color: #333; cursor: pointer; }
+  .off-chip-btn.on { background: #111; color: #fff; border-color: #111; }
+  .shift-del-btn { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -1288,6 +1306,21 @@
       /* v68: 보너스 / 공제 (₱) + 시트 AU · AV 연동 */
       payAdjBonusTitle: 'Bonus / Deduct ₱', payAdjBonusField: 'Bonus (+) · Deduction (−) amount (₱)', payAdjBonusHint: 'Enter 500 for a bonus or -300 for a deduction (max ±₱100,000).', payAdjBonusMinus: '−₱100', payAdjBonusPlus: '+₱100', payAdjBonusEdit: 'Type amount', payAdjBonusWord: 'bonus', payAdjDeductWord: 'deduct', payAdjSheetTag: '📊 Sheet', errPayAdjBonus: 'Bonus/deduction must be between −₱100,000 and ₱100,000.', payCopyBonus: 'bonus', payCopyDeduct: 'deduct',
       payCopyBase: 'base', payCopyManual: 'manual',
+      /* v73: in-app schedule editor · CSV backup · hourly/daily pay type */
+      schedAddBtn: '＋ Shift', schedAddShift: '＋ Add shift', schedEditShift: 'Edit shift',
+      schedShiftDay: 'Day', schedShiftPos: 'Position', schedShiftStaff: 'Staff', schedShiftStart: 'Start', schedShiftEnd: 'End', schedShiftPickStaff: 'Select staff',
+      schedShiftSaved: 'Shift saved', schedShiftDeleted: 'Shift deleted', schedShiftDelete: 'Delete shift', schedShiftDeleteTitle: 'Delete this shift?', schedShiftDeleteDesc: 'The shift is removed from the schedule.', schedShiftDeleteBtn: 'Delete',
+      errShiftStaff: 'Select a staff member.', errShiftTime: 'End time must be after the start time.', errShiftOverlap: 'This staff already has an overlapping shift that day.', errShiftDup: 'This staff already has the same shift that day.', errShiftBad: 'Check the shift details.',
+      schedCopyLast: '📋 Copy last week', schedCopyLastTitle: 'Copy last week', schedCopyLastDesc: 'Copy {from} into {to}?', schedCopyDone: 'Copied {n} shifts', schedCopyNone: 'No shifts to copy from last week', schedCopyExists: '{to} already has {n} shifts. Replace them?', schedCopyReplace: 'Replace', schedCopyBtn: 'Copy', schedCopyNextChip: '＋ Next week', schedCopyNextTitle: 'Create next week', schedCopyNextDesc: 'Copy {to} into the new week {from}?',
+      schedPublish: '📤 Publish', schedPublishTitle: 'Publish schedule', schedPublishDesc: 'Publish {week}? Every active staff gets a notice and a push alert.', schedPublishBtn: 'Publish', schedPublishDone: 'Published · {n} notified', schedPublished: 'Published', schedPublishSql: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
+      schedBackup: '⬇ CSV backup', schedBackupDone: 'CSV backup downloaded', schedBackupFail: 'Could not create the backup file',
+      schedOffEdit: 'Edit day off', schedOffTitle: 'Day off · {day}', schedOffDesc: 'Select the staff off that day.', schedOffSaved: 'Day off saved',
+      schedSqlNeeded: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
+      payTypeLabel: 'Pay type', payTypeHourly: 'Hourly', payTypeDaily: 'Daily', payHourlyRate: 'Hourly rate (₱/h)', payDailyRate: 'Daily rate (₱/day)', payTypeSaved: 'Pay type saved',
+      payDailyWord: 'Daily', payDayUnit: 'd', payExtraWord: 'extra', payPerDay: '/day', payDailyTag: 'Daily',
+      payDailyHint: 'Daily pay = days worked × daily rate + extra hours × (daily rate ÷ 8) + bonus/deduction.',
+      errDailyRate: 'Daily rate must be between 0 and 100,000.',
+      schedSqlNoFn: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
       addStaff: 'Add staff', fieldName: 'Name', fieldRole: 'Role', fieldPin: 'PIN (4 digits)', fieldRate: 'Hourly rate ₱ (optional)',
       roleStaff: 'Staff', roleAdmin: 'Admin',
       active: 'Active', blocked: 'Former', activeTag: 'Active', blockedTag: 'Former', resetPin: '🔑 Account', deleteBtn: 'Delete', meWord: 'ME', renameBtn: 'Rename',
@@ -1649,6 +1682,21 @@
       /* v68: 보너스 / 공제 (₱) + 시트 AU · AV 연동 */
       payAdjBonusTitle: '보너스/공제 ₱', payAdjBonusField: '보너스 (+) · 공제 (−) 금액 (₱)', payAdjBonusHint: '보너스는 500 · 공제는 -300 처럼 적어 주세요 (최대 ±₱100,000).', payAdjBonusMinus: '₱100 빼기', payAdjBonusPlus: '₱100 더하기', payAdjBonusEdit: '금액 직접 입력', payAdjBonusWord: '보너스', payAdjDeductWord: '공제', payAdjSheetTag: '📊 시트', errPayAdjBonus: '보너스/공제는 −₱100,000 ~ ₱100,000 사이 금액만 넣을 수 있어요.', payCopyBonus: '보너스', payCopyDeduct: '공제',
       payCopyBase: '기본', payCopyManual: '수동',
+      /* v73: 앱 내 근무표 편집 · CSV 백업 · 시급/일급 */
+      schedAddBtn: '＋ 근무', schedAddShift: '＋ 근무 추가', schedEditShift: '근무 수정',
+      schedShiftDay: '요일', schedShiftPos: '포지션', schedShiftStaff: '직원', schedShiftStart: '시작', schedShiftEnd: '종료', schedShiftPickStaff: '직원 선택',
+      schedShiftSaved: '근무를 저장했어요', schedShiftDeleted: '근무를 삭제했어요', schedShiftDelete: '근무 삭제', schedShiftDeleteTitle: '이 근무를 삭제할까요?', schedShiftDeleteDesc: '근무표에서 이 근무가 빠져요.', schedShiftDeleteBtn: '삭제',
+      errShiftStaff: '직원을 선택해 주세요.', errShiftTime: '종료 시간이 시작 시간보다 뒤여야 해요.', errShiftOverlap: '그 날 같은 직원에게 이미 겹치는 근무가 있어요.', errShiftDup: '그 날 같은 직원에게 이미 같은 근무가 있어요.', errShiftBad: '근무 내용을 확인해 주세요.',
+      schedCopyLast: '📋 지난주 복사', schedCopyLastTitle: '지난주 복사', schedCopyLastDesc: '{from} 근무표를 {to} 로 복사할까요?', schedCopyDone: '근무 {n}개를 복사했어요', schedCopyNone: '지난주에 복사할 근무표가 없어요', schedCopyExists: '{to} 에 이미 근무 {n}개가 있어요. 덮어쓸까요?', schedCopyReplace: '덮어쓰기', schedCopyBtn: '복사', schedCopyNextChip: '＋ 다음 주', schedCopyNextTitle: '다음 주 만들기', schedCopyNextDesc: '{from} 근무표를 그대로 다음 주({to})로 복사해서 만들까요?',
+      schedPublish: '📤 게시', schedPublishTitle: '근무표 게시', schedPublishDesc: '{week} 근무표를 게시할까요? 전체 재직 직원에게 공지와 푸시 알림이 가요.', schedPublishBtn: '게시', schedPublishDone: '게시했어요 · {n}명에게 알림', schedPublished: '게시됨', schedPublishSql: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
+      schedBackup: '⬇ CSV 백업', schedBackupDone: 'CSV 백업을 내려받았어요', schedBackupFail: '백업 파일을 만들지 못했어요',
+      schedOffEdit: '휴무 편집', schedOffTitle: '휴무 · {day}', schedOffDesc: '그 날 쉬는 직원을 선택해 주세요.', schedOffSaved: '휴무를 저장했어요',
+      schedSqlNeeded: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
+      payTypeLabel: '급여 기준', payTypeHourly: '시급', payTypeDaily: '일급', payHourlyRate: '시급 (₱/h)', payDailyRate: '일급 (₱/일)', payTypeSaved: '급여 기준을 저장했어요',
+      payDailyWord: '일급', payDayUnit: '일', payExtraWord: '추가', payPerDay: '/일', payDailyTag: '일급',
+      payDailyHint: '일급 = 근무일수 × 일급 + 추가 시간 × (일급 ÷ 8) + 보너스/공제',
+      errDailyRate: '일급은 0 ~ 100,000 사이로 입력해 주세요.',
+      schedSqlNoFn: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
       addStaff: '직원 추가', fieldName: '이름', fieldRole: '역할', fieldPin: 'PIN (4자리)', fieldRate: '시급 ₱ (선택)',
       roleStaff: '직원', roleAdmin: '관리자',
       active: '재직 중', blocked: '퇴사자', activeTag: '활성', blockedTag: '퇴사', resetPin: '🔑 계정 변경', deleteBtn: '삭제', meWord: '나', renameBtn: '이름 변경',
@@ -2611,6 +2659,13 @@
     upsertStaffWeeklyHours: function (token, staffId, weekStart, hours, note) { return rpc('upsert_staff_weekly_hours', { p_token: token, p_staff_id: staffId, p_week_start: weekStart, p_hours: hours == null ? null : hours, p_note: note == null ? null : note }); },
     /* v67 · v68: 급여 지각 · 초과근무 · 보너스/공제 조정 (admin 전용 · late_min / ot_min = 분 · bonus_php = ₱) */
     upsertStaffWeeklyAdjustment: function (token, staffId, weekStart, lateMin, otMin, note, bonusPhp) { return rpc('upsert_staff_weekly_adjustment', { p_token: token, p_staff_id: staffId, p_week_start: weekStart, p_late_min: lateMin == null ? 0 : lateMin, p_ot_min: otMin == null ? 0 : otMin, p_note: note == null ? null : note, p_bonus_php: bonusPhp == null ? 0 : bonusPhp }); },
+    /* v73: 앱 내 근무표 편집 · 게시 · 급여 기준(시급/일급) — 모두 admin 전용 RPC (admin_readonly · staff 는 서버에서 forbidden) */
+    saveScheduleShift: function (token, s) { return rpc('admin_save_schedule_shift', { p_token: token, p_id: s.id == null ? null : Number(s.id), p_day_iso: s.day_iso, p_pos: s.pos, p_start_idx: s.start_idx, p_end_idx: s.end_idx, p_staff_id: s.staff_id }); },
+    deleteScheduleShift: function (token, id) { return rpc('admin_delete_schedule_shift', { p_token: token, p_id: id == null ? null : Number(id) }); },
+    setScheduleDayOff: function (token, dayIso, offText) { return rpc('admin_set_schedule_dayoff', { p_token: token, p_day_iso: dayIso, p_off_text: offText == null ? null : offText }); },
+    copyScheduleWeek: function (token, fromWeek, toWeek, overwrite) { return rpc('admin_copy_schedule_week', { p_token: token, p_from_week: fromWeek, p_to_week: toWeek, p_overwrite: !!overwrite }); },
+    publishScheduleWeek: function (token, weekStart) { return rpc('admin_publish_schedule_week', { p_token: token, p_week_start: weekStart }); },
+    setStaffPayType: function (token, staffId, payType, dailyRate) { return rpc('admin_set_staff_pay_type', { p_token: token, p_staff_id: staffId, p_pay_type: payType, p_daily_rate: dailyRate == null ? null : dailyRate }); },
     upsertDoc: function (token, doc) {
       return rpc('upsert_cafe_doc', {
         p_token: token, p_id: doc.id || null, p_doc_type: doc.doc_type, p_sub_type: doc.sub_type,
@@ -2904,6 +2959,7 @@
         staff: DEMO_SEED.staff.map(function (s, si) {
           return {
             id: s.id, name: s.name, role: s.role, hourly_rate: Number(s.hourly_rate || 0),
+            pay_type: s.pay_type === 'daily' ? 'daily' : 'hourly', daily_rate: s.daily_rate == null ? null : Number(s.daily_rate),  /* v73 */
             hire_date: s.hire_date || null, phone: s.phone || null, notes: s.notes || null,
             resign_date: s.resign_date || null,  /* v43: 퇴사 예정일 (nullable · 기본 null) */
             positions: cleanStaffPositions(s.positions),
@@ -2956,7 +3012,11 @@
         reels_projects: [],
         shift_requests: [],
         shift_request_reads: {},
-        next_shift_request_id: 1
+        next_shift_request_id: 1,
+        /* v73: 앱 내 근무표 편집 저장소 — weeks(시프트 id 포함) · 게시 기록 · 시프트 id 시퀀스 */
+        weeks: demoSeedWeeks(),
+        schedule_publishes: [],
+        next_shift_seq: 0
       };
       var stock = DEMO_SEED.demoStock || {};
       Object.keys(stock).forEach(function (id) {
@@ -3130,6 +3190,18 @@
               db.demoVersion = 29;
               this.save(db);
             }
+            /* v73: 급여 기준(pay_type · daily_rate) + 앱 내 근무표 편집 저장소(weeks · schedule_publishes) — demoVersion 30 */
+            if (!db.demoVersion || db.demoVersion < 30) {
+              (db.staff || []).forEach(function (s) {
+                if (s.pay_type !== 'daily') s.pay_type = 'hourly';
+                if (!Object.prototype.hasOwnProperty.call(s, 'daily_rate')) s.daily_rate = null;
+              });
+              db.weeks = demoSeedWeeks();
+              db.next_shift_seq = 0;
+              if (!Array.isArray(db.schedule_publishes)) db.schedule_publishes = [];
+              db.demoVersion = 30;
+              this.save(db);
+            }
             if (!db.next_cashier_seq) {
               db.next_cashier_seq = 1;
               this.save(db);
@@ -3245,6 +3317,82 @@
     demo.save(db);
     return { ok: true, item: { id: itemId, qty: q, state: st, updated_at: it.updated_at, updated_by_name: me.name } };
   }
+  /* ---------------------------------------------------------------- v73 demo schedule editing (mirrors SQL admin_* RPCs) */
+  var DEMO_WEEK_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DEMO_DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function demoParseIso(iso) { var p = String(iso || '').split('-').map(Number); if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null; return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+  function demoWeekLabel(ws) {
+    var a = demoParseIso(ws), b = demoParseIso(addDays(ws, 6));
+    if (!a || !b) return '';
+    if (a.getUTCMonth() === b.getUTCMonth()) return DEMO_WEEK_MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + ' – ' + b.getUTCDate();
+    return DEMO_WEEK_MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + ' – ' + DEMO_WEEK_MON[b.getUTCMonth()] + ' ' + b.getUTCDate();
+  }
+  function demoWeekRange(ws) {
+    var a = demoParseIso(ws), b = demoParseIso(addDays(ws, 6));
+    if (!a || !b) return '';
+    if (a.getUTCFullYear() === b.getUTCFullYear()) return DEMO_WEEK_MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + ' – ' + DEMO_WEEK_MON[b.getUTCMonth()] + ' ' + b.getUTCDate() + ', ' + a.getUTCFullYear();
+    return DEMO_WEEK_MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + ', ' + a.getUTCFullYear() + ' – ' + DEMO_WEEK_MON[b.getUTCMonth()] + ' ' + b.getUTCDate() + ', ' + b.getUTCFullYear();
+  }
+  function demoDayFields(iso) {
+    var d = demoParseIso(iso); if (!d) return { short: '', md: '', full: '' };
+    var sh = DEMO_DOW[d.getUTCDay()];
+    return { short: sh, md: (d.getUTCMonth() + 1) + '/' + d.getUTCDate(), full: sh + ', ' + DEMO_WEEK_MON[d.getUTCMonth()] + ' ' + d.getUTCDate() };
+  }
+  function demoShiftTimeStr(start, end) { return pad2(schedHour(start)) + ':00~' + pad2(schedHour(end)) + ':00'; }
+  function demoSeedWeeks() {
+    return (DEMO_SEED.weeks || []).map(function (w, wi) {
+      return { week_start: w.week_start, week_label: w.week_label, week_range: w.week_range,
+        days: (w.days || []).map(function (d, di) {
+          return { iso: d.iso, short: d.short, md: d.md, full: d.full, off: d.off || '',
+            shifts: (d.shifts || []).map(function (sh, si) {
+              return { id: 'w' + wi + 'd' + di + 's' + si, pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: sh.name, staff_id: sh.staff_id || null };
+            }) };
+        }) };
+    });
+  }
+  function demoWeeksOf(db) {
+    if (!Array.isArray(db.weeks) || !db.weeks.length) db.weeks = demoSeedWeeks();
+    return db.weeks;
+  }
+  function demoNextShiftId(db) { var n = (db.next_shift_seq || 0) + 1; db.next_shift_seq = n; return 'wnew' + n; }
+  function demoWeekIndexByStart(db, ws) { var weeks = demoWeeksOf(db); for (var i = 0; i < weeks.length; i++) if (weeks[i].week_start === ws) return i; return -1; }
+  function demoWeekByDay(db, dayIso) { var weeks = demoWeeksOf(db); for (var i = 0; i < weeks.length; i++) { if (dayIso >= weeks[i].week_start && dayIso <= addDays(weeks[i].week_start, 6)) return weeks[i]; } return null; }
+  function demoResortDay(week, dayIso) {
+    var day = (week.days || []).filter(function (d) { return d.iso === dayIso; })[0]; if (!day) return;
+    var rank = { 'Back-Up': 1, 'Cashier': 2, 'Barista': 3, 'Kitchen': 4 };
+    day.shifts.sort(function (a, b) {
+      return ((rank[a.pos] || 9) - (rank[b.pos] || 9)) || (a.start - b.start) || (a.end - b.end)
+        || String(a.name || '').toLowerCase().localeCompare(String(b.name || '').toLowerCase())
+        || String(a.name || '').localeCompare(String(b.name || '')) || String(a.id).localeCompare(String(b.id));
+    });
+  }
+  function demoEnsureWeek(db, ws) {
+    var weeks = demoWeeksOf(db), i = demoWeekIndexByStart(db, ws);
+    if (i !== -1) return weeks[i];
+    var wk = { week_start: ws, week_label: demoWeekLabel(ws), week_range: demoWeekRange(ws), days: [] };
+    weeks.push(wk);
+    weeks.sort(function (a, b) { return String(a.week_start).localeCompare(String(b.week_start)); });
+    return wk;
+  }
+  function demoEnsureDay(week, iso) {
+    var d = (week.days || []).filter(function (x) { return x.iso === iso; })[0];
+    if (!d) { var f = demoDayFields(iso); d = { iso: iso, short: f.short, md: f.md, full: f.full, off: '', shifts: [] }; week.days.push(d); week.days.sort(function (a, b) { return a.iso.localeCompare(b.iso); }); }
+    return d;
+  }
+  function demoPruneWeek(db, ws) {
+    var weeks = demoWeeksOf(db), i = demoWeekIndexByStart(db, ws); if (i === -1) return;
+    weeks[i].days = (weeks[i].days || []).filter(function (d) { return (d.shifts || []).length > 0; });
+    if (!weeks[i].days.length) weeks.splice(i, 1);
+  }
+  function demoFindShift(db, shiftId) {
+    var weeks = demoWeeksOf(db);
+    for (var wi = 0; wi < weeks.length; wi++) for (var di = 0; di < (weeks[wi].days || []).length; di++) {
+      var day = weeks[wi].days[di];
+      for (var si = 0; si < (day.shifts || []).length; si++) if (String(day.shifts[si].id) === String(shiftId)) return { week: weeks[wi], day: day, shift: day.shifts[si], si: si };
+    }
+    return null;
+  }
+
   var demoApi = {
     login: function (id, pin) {
       var db = demo.load();
@@ -3289,7 +3437,7 @@
       function resolveId(sid) { var seen = 0; while (sid && alias[sid] && seen++ < 20) sid = alias[sid]; return sid; }
       db.staff.forEach(function (s) { nameById[s.id] = s.name; if (s.color) colorById[s.id] = s.color; });
       var staffColors = db.staff.filter(function (s) { return s.color; }).map(function (s) { return { id: s.id, name: s.name, color: s.color }; });
-      var weeksOut = DEMO_SEED.weeks.map(function (w) {
+      var weeksOut = demoWeeksOf(db).map(function (w) {  /* v73: 앱에서 편집한 근무표(db.weeks) */
         return {
           week_start: w.week_start, week_label: w.week_label, week_range: w.week_range,
           days: (w.days || []).map(function (d) {
@@ -3298,12 +3446,12 @@
               shifts: (d.shifts || []).map(function (sh) {
                 var sid = resolveId(sh.staff_id);
                 if (sid && nameById[sid]) {
-                  return { pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: nameById[sid], staff_id: sid, color: colorById[sid] || null };
+                  return { id: sh.id, pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: nameById[sid], staff_id: sid, color: colorById[sid] || null };
                 }
                 if (sid) {
-                  return { pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: sh.name, staff_id: null, color: null };
+                  return { id: sh.id, pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: sh.name, staff_id: null, color: null };
                 }
-                return sh;
+                return { id: sh.id, pos: sh.pos, time: sh.time, start: sh.start, end: sh.end, name: sh.name, staff_id: sh.staff_id || null, color: (sh.staff_id && colorById[sh.staff_id]) || null };
               })
             };
           })
@@ -3539,7 +3687,7 @@
       if (isAdmin) {
         out.staff = db.staff.map(function (s) {
           var locked = !!(s.locked_until && (s.locked_until === 'infinity' || new Date(s.locked_until).getTime() > Date.now()));
-          var so = { id: s.id, name: s.name, role: s.role, color: s.color || null, hourly_rate: Number(s.hourly_rate || 0), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions, demoStaffPosSlugs(db)), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
+          var so = { id: s.id, name: s.name, role: s.role, color: s.color || null, hourly_rate: Number(s.hourly_rate || 0), pay_type: s.pay_type === 'daily' ? 'daily' : 'hourly', daily_rate: s.daily_rate == null ? null : Number(s.daily_rate), hire_date: s.hire_date == null ? null : s.hire_date, phone: s.phone == null ? null : s.phone, notes: s.notes == null ? null : s.notes, positions: cleanStaffPositions(s.positions, demoStaffPosSlugs(db)), availability: cleanAvailability(s.availability), is_active: s.is_active, is_locked: locked, failed_attempts: Number(s.failed_attempts || 0), sort_order: s.sort_order, created_at: s.created_at };
           /* v43: resign_date 는 admin(량키)에게만 노출 — admin_readonly · staff 응답에는 키 자체가 없다 (SQL get_app_data 와 동일) */
           if (me.role === 'admin') so.resign_date = s.resign_date == null ? null : s.resign_date;
           return so;
@@ -3555,11 +3703,146 @@
         out.staff_weekly_adjustments = (db.staff_weekly_adjustments || []).slice().sort(function (a, b) {
           return String(a.week_start || '').localeCompare(String(b.week_start || '')) || String(a.staff_id || '').localeCompare(String(b.staff_id || ''));
         }).map(function (x) { return { week_start: x.week_start, staff_id: x.staff_id, late_min: Number(x.late_min || 0), ot_min: Number(x.ot_min || 0), bonus_php: Math.round(Number(x.bonus_php || 0) * 100) / 100, note: x.note == null ? null : x.note, source: x.source === 'sheet' ? 'sheet' : 'app' }; });
-        out.payroll = computeServerPayroll(DEMO_SEED.weeks, db.staff, out.shift_requests, out.staff_weekly_rates, out.staff_weekly_hours, out.staff_weekly_adjustments);
+        out.payroll = computeServerPayroll(demoWeeksOf(db), db.staff, out.shift_requests, out.staff_weekly_rates, out.staff_weekly_hours, out.staff_weekly_adjustments);
+        out.schedule_publishes = (db.schedule_publishes || []).slice().sort(function (a, b) { return String(a.week_start).localeCompare(String(b.week_start)); }).map(function (p) { return { week_start: p.week_start, published_at: p.published_at, shift_count: Number(p.shift_count || 0), published_by_name: nameById[p.published_by] || null }; });
         out.orders = computeOrders(out.items, out.suppliers);
         out.catalog = (db.catalog || []).map(catalogPublicItem);
       }
       return out;
+    },
+    /* v73: 앱 내 근무표 편집 (데모) — Supabase admin_* RPC 와 같은 규칙 */
+    saveScheduleShift: function (token, sh) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var pos = String(sh.pos || '');
+      if (['Back-Up', 'Cashier', 'Barista', 'Kitchen'].indexOf(pos) === -1) return { ok: false, error: 'bad_pos' };
+      var st = db.staff.filter(function (x) { return x.id === sh.staff_id; })[0];
+      if (!st) return { ok: false, error: 'bad_staff' };
+      var si = Number(sh.start_idx), ei = Number(sh.end_idx);
+      if (!(si >= 0 && ei <= 24 && ei > si)) return { ok: false, error: 'bad_time' };
+      var dayIso = String(sh.day_iso || '');
+      if (!demoParseIso(dayIso)) return { ok: false, error: 'bad_day' };
+      var ws = weekMondayOfDay(dayIso);
+      var old = null;
+      if (sh.id != null) { old = demoFindShift(db, sh.id); if (!old) return { ok: false, error: 'not_found' }; }
+      var targetWeek = demoEnsureWeek(db, ws);
+      var targetDay = demoEnsureDay(targetWeek, dayIso);
+      var others = targetDay.shifts.filter(function (x) { return !old || String(x.id) !== String(old.shift.id); });
+      for (var i = 0; i < others.length; i++) {
+        var x = others[i];
+        if (x.staff_id !== st.id) continue;
+        if (x.start < ei && x.end > si) return { ok: false, error: 'overlap' };
+        if (x.pos === pos && x.start === si && x.end === ei) return { ok: false, error: 'duplicate' };
+      }
+      var nid = old ? old.shift.id : demoNextShiftId(db);
+      if (old) {
+        old.day.shifts.splice(old.si, 1);
+        if (old.week !== targetWeek) demoPruneWeek(db, old.week.week_start);
+        else old.week.days = old.week.days.filter(function (d) { return d !== old.day || d.shifts.length > 0; });
+      }
+      targetDay.shifts.push({ id: nid, pos: pos, time: demoShiftTimeStr(si, ei), start: si, end: ei, name: st.name, staff_id: st.id });
+      demoResortDay(targetWeek, dayIso);
+      demo.save(db);
+      return { ok: true, id: nid, week_start: ws, day_iso: dayIso };
+    },
+    deleteScheduleShift: function (token, shiftId) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var f = demoFindShift(db, shiftId);
+      if (!f) return { ok: false, error: 'not_found' };
+      var ws = f.week.week_start, iso = f.day.iso;
+      f.day.shifts.splice(f.si, 1);
+      demoPruneWeek(db, ws);
+      demo.save(db);
+      return { ok: true, id: shiftId, week_start: ws, day_iso: iso };
+    },
+    setScheduleDayOff: function (token, dayIso, offText) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var wk = demoWeekByDay(db, String(dayIso || ''));
+      if (!wk) return { ok: false, error: 'no_day' };
+      var day = wk.days.filter(function (d) { return d.iso === dayIso; })[0];
+      if (!day) return { ok: false, error: 'no_day' };
+      var txt = String(offText == null ? '' : offText).trim().slice(0, 200);
+      day.off = txt;
+      demo.save(db);
+      return { ok: true, week_start: wk.week_start, day_iso: dayIso, off_text: txt || null };
+    },
+    copyScheduleWeek: function (token, fromWeek, toWeek, overwrite) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var from = String(fromWeek || ''), to = String(toWeek || '');
+      if (!demoParseIso(from) || !demoParseIso(to)) return { ok: false, error: 'bad_week' };
+      if (from === to) return { ok: false, error: 'same_week' };
+      var weeks = demoWeeksOf(db);
+      var srcIdx = demoWeekIndexByStart(db, from);
+      var src = srcIdx === -1 ? null : weeks[srcIdx];
+      if (!src || !(src.days || []).length) return { ok: false, error: 'no_source' };
+      var dstIdx = demoWeekIndexByStart(db, to);
+      var dstCount = 0;
+      if (dstIdx !== -1) dstCount = (weeks[dstIdx].days || []).reduce(function (n, d) { return n + (d.shifts || []).length; }, 0);
+      if (dstCount > 0 && !overwrite) return { ok: false, error: 'exists', count: dstCount, to_week: to };
+      if (dstIdx !== -1) weeks.splice(dstIdx, 1);
+      var diffDays = Math.round((demoParseIso(to) - demoParseIso(from)) / 86400000);
+      var nw = { week_start: to, week_label: demoWeekLabel(to), week_range: demoWeekRange(to), days: [] };
+      var copied = 0;
+      (src.days || []).forEach(function (d) {
+        var niso = addDays(d.iso, diffDays), f = demoDayFields(niso);
+        nw.days.push({ iso: niso, short: f.short, md: f.md, full: f.full, off: d.off || '',
+          shifts: (d.shifts || []).map(function (x) { copied++; return { id: demoNextShiftId(db), pos: x.pos, time: x.time, start: x.start, end: x.end, name: x.name, staff_id: x.staff_id || null }; }) });
+      });
+      weeks.push(nw);
+      weeks.sort(function (a, b) { return String(a.week_start).localeCompare(String(b.week_start)); });
+      demo.save(db);
+      return { ok: true, from_week: from, to_week: to, copied: copied, week_label: nw.week_label, week_range: nw.week_range };
+    },
+    publishScheduleWeek: function (token, weekStart) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var ws = String(weekStart || '');
+      if (!demoParseIso(ws)) return { ok: false, error: 'bad_week' };
+      var wi = demoWeekIndexByStart(db, ws);
+      var wk = wi === -1 ? null : demoWeeksOf(db)[wi];
+      var count = wk ? (wk.days || []).reduce(function (n, d) { return n + (d.shifts || []).length; }, 0) : 0;
+      if (!count) return { ok: false, error: 'empty_week', week_start: ws };
+      if (!Array.isArray(db.schedule_publishes)) db.schedule_publishes = [];
+      if (!Array.isArray(db.announcements)) db.announcements = [];
+      var nowIso = new Date().toISOString();
+      var label = wk.week_label || demoWeekLabel(ws), range = wk.week_range || demoWeekRange(ws);
+      var pub = db.schedule_publishes.filter(function (p) { return p && p.week_start === ws; })[0];
+      if (!pub) { pub = { week_start: ws }; db.schedule_publishes.push(pub); }
+      pub.published_at = nowIso; pub.published_by = me.id; pub.shift_count = count;
+      var recipients = (db.staff || []).filter(function (x) { return x && x.is_active !== false && !isResignedNow(x); }).map(function (x) { return x.id; });
+      var aid = 'ann-pub-' + ws + '-' + Date.now();
+      var title = '📅 주간 근무표 게시 · ' + label;
+      var body = range + ' 근무표가 게시되었어요. 앱의 Schedule 탭에서 내 근무를 확인해 주세요.';
+      db.announcements.push({ id: aid, title: title, body: body, kind: 'general', schedule_week: ws, target_groups: ['all'], target_staff_ids: [], recipient_staff_ids: recipients, created_by: me.id, created_at: nowIso });
+      demo.save(db);
+      return { ok: true, week_start: ws, week_label: label, week_range: range, shift_count: count, recipient_count: recipients.length, push_queued: 0, announcement_id: aid, published_at: nowIso };
+    },
+    setStaffPayType: function (token, staffId, payType, dailyRate) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me || me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var pt = String(payType || '').trim().toLowerCase();
+      if (pt !== 'hourly' && pt !== 'daily') return { ok: false, error: 'bad_pay_type' };
+      var st = db.staff.filter(function (x) { return x.id === staffId; })[0];
+      if (!st) return { ok: false, error: 'not_found' };
+      var rate = st.daily_rate == null ? null : Number(st.daily_rate);
+      if (dailyRate != null) {
+        var n = Number(dailyRate);
+        if (!(n >= 0) || n > 100000) return { ok: false, error: 'bad_rate' };
+        rate = Math.round(n * 100) / 100;
+      }
+      st.pay_type = pt;
+      st.daily_rate = rate == null ? null : rate;
+      demo.save(db);
+      return { ok: true, staff_id: staffId, pay_type: pt, daily_rate: st.daily_rate };
     },
     updateInventory: function (token, itemId, qty, state) {
       return demoUpdateInventory(token, itemId, qty, state);
@@ -5153,40 +5436,37 @@
     });
     return coverBy;
   }
-  /* ---------------------------------------------------------------- v66 / v72: 급여계산기 제외 직원
-     v66 (2026-12-27) 기량님 요청 "급여계산기에서 두 직원 제외해줘" → 해시 2개 제외
-     v72 (2026-12-30) 기량님 요청 "월급정산표에 징키 다시 추가해줘" → 해시 1개만 제외 유지 · 나머지 1명 복구
-     · Payroll(급여계산기) 전용 제외 — Schedule · Staff · 근무표 등 다른 화면 데이터는 그대로
-       (정규화 기준은 예전 SQL 주간 근무표 확인 제외와 같게 trim + 소문자 — 단 v72 는 앱 급여계산기만 되돌렸고
-        서버 SQL 주간 근무표 확인 제외는 그대로다 · schema.sql 변경 없음)
-     · 공개 저장소(cafe-luke-app)에 직원 실명을 적지 않는 규칙(v52 공개 코드 PII 0) 때문에 이름/id 원문 대신
-       FNV-1a 32bit 해시로만 비교한다 (id 또는 name 을 trim + 소문자로 바꿔 정확히 일치하면 제외)
-     · viewPayroll 목록/카드 · 총 근무시간/총 급여 합계 · payrollCopyText('📋 텍스트로 복사하기') 모두
-       computePayroll 결과를 쓰므로 여기서 빠지면 전부 빠진다. DB/SQL 변경 없음. */
-  var PAYROLL_EXCLUDED_HASHES = [2150934372];
-  function payrollExcludeHash(v) {
-    var s = String(v == null ? '' : v).trim().toLowerCase(), h = 2166136261;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    return h >>> 0;
-  }
-  function isPayrollExcluded(st) {
-    if (!st) return false;
-    var keys = [st.id, st.name];
-    for (var i = 0; i < keys.length; i++) {
-      var k = String(keys[i] == null ? '' : keys[i]).trim().toLowerCase();
-      if (k && PAYROLL_EXCLUDED_HASHES.indexOf(payrollExcludeHash(k)) !== -1) return true;
-    }
-    return false;
+  /* ---------------------------------------------------------------- v73: 급여 기준 (시급 hourly | 일급 daily)
+     · 2026-12-31 기량님 지시: v66·v72 의 급여계산기 제외 목록(해시 2명) 제거 — 전 직원 급여 포함,
+       일급 직원은 pay_type 'daily' · daily_rate 는 v73 SQL(비공개) 에서 설정 (공개 코드에 실명 0)
+     · staff.pay_type ('hourly' 기본값 · 'daily') · staff.daily_rate (일급 ₱/일) — v73 SQL 적용 전에는 두 키가 없어도
+       모두 hourly 로 동작한다 (앱이 죽지 않음 · 급여 숫자 변화 0)
+     · 시급 pay = greatest(0, 실근무 × 시급 + 보너스/공제)  (기존 그대로)
+     · 일급 pay = greatest(0, 근무일수 × 일급단가 + (실근무 − 근무표 시간) × (일급단가 / 8) + 보너스/공제)
+       — SQL get_app_data payroll 과 같은 식 (adj_hours = 실근무 − 근무표 시간: 커버 · 수동 · 초과 − 지각)
+     · 공개 저장소 PII 0 규칙(v52) 그대로 — 실명 하드코딩 없음 */
+  function staffPayTypeOf(st) { return (st && st.pay_type === 'daily') ? 'daily' : 'hourly'; }
+  function staffDailyRateOf(st) { var v = Number(st && st.daily_rate != null ? st.daily_rate : 0); return (isFinite(v) && v > 0) ? v : 0; }
+  /* v73: 직원 이름 A–Z 정렬 (대소문자 무시 · 한글/영문 혼합) — Staff 탭 · 급여 · 근무표 편집 선택 · CSV 백업 공통 */
+  function staffNameCmp(a, b) {
+    var na = String(a && a.name || '').trim(), nb = String(b && b.name || '').trim();
+    var r = 0;
+    try { r = na.localeCompare(nb, undefined, { sensitivity: 'base', numeric: true }); }
+    catch (e) { var la = na.toLowerCase(), lb = nb.toLowerCase(); r = la < lb ? -1 : (la > lb ? 1 : 0); }
+    if (r) return r;
+    return String(a && a.id || '').localeCompare(String(b && b.id || ''));
   }
   function computeServerPayroll(weeks, staffList, reqs, weeklyRates, weeklyHours, weeklyAdjs) {
     var coverBy = coverAdjustMap(reqs, weeks);
     var out = [];
     weeks.forEach(function (w) {
-      var hm = {};
+      var hm = {}, dm = {};
       (w.days || []).forEach(function (d) {
         (d.shifts || []).forEach(function (sh) {
           if (!sh.staff_id) return;
           hm[sh.staff_id] = (hm[sh.staff_id] || 0) + (sh.end - sh.start);
+          if (!dm[sh.staff_id]) dm[sh.staff_id] = {};
+          dm[sh.staff_id][d.iso] = 1;
         });
       });
       var ids = {};
@@ -5197,8 +5477,8 @@
       Object.keys(ids).forEach(function (sid) {
         var st = staffList.filter(function (s) { return s.id === sid; })[0];
         if (!st) return;
-        if (isPayrollExcluded(st)) return;  /* v66/v72: 급여계산기 제외 직원 — isPayrollExcluded 참고 (Payroll 전용) */
         var hrs = hm[sid] || 0;
+        var days = dm[sid] ? Object.keys(dm[sid]).length : 0;   /* v73: 그 주 근무일수 (일급) */
         var cov = Math.round((coverBy[w.week_start + '|' + sid] || 0) * 100) / 100;
         var autoH = Math.round((hrs + cov) * 100) / 100;
         /* v52: 그 주 실근무시간 수동 오버라이드가 있으면 자동 계산 대신 그 시간으로 급여 계산 */
@@ -5210,17 +5490,24 @@
         (weeklyAdjs || []).forEach(function (a) { if (a && a.staff_id === sid && a.week_start === w.week_start) wa = a; });
         var lateMin = wa ? Number(wa.late_min || 0) : 0, otMin = wa ? Number(wa.ot_min || 0) : 0;
         var fin = Math.max(0, Math.round((baseH + (otMin - lateMin) / 60) * 100) / 100);
-        /* v68: 보너스/공제 (₱ · +보너스 · −공제) — pay = greatest(0, 실근무 × 시급 + bonus_php) */
+        /* v68: 보너스/공제 (₱ · +보너스 · −공제) */
         var bonus = wa ? Math.round(Number(wa.bonus_php || 0) * 100) / 100 : 0;
         /* v49: 주차별 시급(그 주 행 → 이전 주 상속 → 기본 시급) */
         var wrate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
+        /* v73: 급여 기준 — daily 면 근무일수 × 일급 + 추가/부족 시간 × (일급 / 8) + 보너스/공제 */
+        var ptype = staffPayTypeOf(st), drate = staffDailyRateOf(st);
+        var adjH = Math.round((fin - hrs) * 100) / 100;
+        var pay = ptype === 'daily'
+          ? Math.max(0, Math.round((days * drate + adjH * (drate / 8) + bonus) * 100) / 100)
+          : Math.max(0, Math.round((fin * wrate + bonus) * 100) / 100);
         out.push({
           week_start: w.week_start, week_label: w.week_label, staff_id: sid, name: st.name,
           sort_order: st.sort_order, hours: hrs, cover_hours: cov, auto_hours: autoH, final_hours: fin,
           override_hours: ov ? baseH : null, override_note: ov ? (ov.note == null ? null : ov.note) : null,
           is_hours_overridden: !!ov, late_min: lateMin, ot_min: otMin, bonus_php: bonus,
           adj_note: (wa && wa.note != null) ? wa.note : null, adj_source: wa ? (wa.source === 'sheet' ? 'sheet' : 'app') : null, hourly_rate: wrate,
-          pay: Math.max(0, Math.round((fin * wrate + bonus) * 100) / 100)
+          pay_type: ptype, daily_rate: drate, days_worked: days, adj_hours: adjH,
+          pay: pay
         });
       });
     });
@@ -5327,11 +5614,13 @@
     var coverBy = coverAdjustMap(allShiftRequests(), allWeeks);
     var agg = {}, order = [];
     weeks.forEach(function (w) {
-      var hm = {};
+      var hm = {}, dm = {};
       (w.days || []).forEach(function (d) {
         (d.shifts || []).forEach(function (sh) {
           if (!sh.staff_id) return;
           hm[sh.staff_id] = (hm[sh.staff_id] || 0) + (sh.end - sh.start);
+          if (!dm[sh.staff_id]) dm[sh.staff_id] = {};
+          dm[sh.staff_id][d.iso] = 1;   /* v73: 일급 — 그 주 근무일수 */
         });
       });
       var ids = {};
@@ -5342,8 +5631,8 @@
       Object.keys(ids).forEach(function (sid) {
         var st = staffList.filter(function (s) { return s.id === sid; })[0];
         if (!st) return;
-        if (isPayrollExcluded(st)) return;  /* v66/v72: 급여계산기 제외 직원 — isPayrollExcluded 참고 (Payroll 전용) */
         var hours = hm[sid] || 0;
+        var days = dm[sid] ? Object.keys(dm[sid]).length : 0;   /* v73: 근무일수 */
         var cover = Number(coverBy[w.week_start + '|' + sid] || 0);
         var autoH = Math.round((hours + cover) * 100) / 100;
         /* v52: 그 주 실근무시간 수동 오버라이드가 있으면 자동 계산 대신 그 시간으로 급여 계산 */
@@ -5353,16 +5642,21 @@
         /* v67: 지각(late_min) 은 빼고 초과근무(ot_min) 는 더한 실근무 — 30분 단위 조정 · 0 미만은 0 */
         var wadj = payAdjFor(sid, w.week_start);
         var lateMin = wadj.late_min, otMin = wadj.ot_min;
-        /* v68: 보너스/공제 (₱ · +보너스 · −공제) — 시트 수식 =((AS+AU)*AT)+AV 와 같은 순서 */
+        /* v68: 보너스/공제 (₱ · +보너스 · −공제) */
         var wbonus = payBonusRound(wadj.bonus_php);
         var finalH = Math.max(0, Math.round((baseH + (otMin - lateMin) / 60) * 100) / 100);
         if (hours <= 0 && !cover && !overridden && !lateMin && !otMin && !wbonus) return;
         /* v49: 주차별 시급 — 각 주 근무시간 × 그 주 시급으로 급여 계산 (과거 주는 자기 주 시급 그대로) */
         var rate = rateForWeekIn(staffList, weeklyRates, sid, w.week_start);
-        var payW = Math.max(0, Math.round((finalH * rate + wbonus) * 100) / 100);
+        /* v73: 급여 기준 — 시급(기존) | 일급(근무일수 × 일급 + 추가/부족 시간 × 일급/8) + 보너스/공제 */
+        var ptype = staffPayTypeOf(st), drate = staffDailyRateOf(st);
+        var adjH = Math.round((finalH - hours) * 100) / 100;
+        var payW = ptype === 'daily'
+          ? Math.max(0, Math.round((days * drate + adjH * (drate / 8) + wbonus) * 100) / 100)
+          : Math.max(0, Math.round((finalH * rate + wbonus) * 100) / 100);
         var a = agg[sid];
         if (!a) {
-          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, auto_hours: 0, base_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active, is_hours_overridden: false, override_hours: null, override_note: null, late_min: 0, ot_min: 0, bonus_php: 0, has_sheet: false, adj_notes: [] };
+          a = agg[sid] = { staff_id: sid, name: st.name, hours: 0, cover_hours: 0, auto_hours: 0, base_hours: 0, final_hours: 0, pay: 0, rates: [], is_active: st.is_active, is_hours_overridden: false, override_hours: null, override_note: null, late_min: 0, ot_min: 0, bonus_php: 0, has_sheet: false, adj_notes: [], pay_type: ptype, daily_rate: drate, days_worked: 0, adj_hours: 0 };
           order.push(sid);
         }
         a.hours += hours;
@@ -5370,6 +5664,8 @@
         a.auto_hours += autoH;
         a.base_hours += baseH;
         a.final_hours += finalH;
+        a.days_worked += days;
+        a.adj_hours += adjH;
         a.pay += payW;
         a.late_min += lateMin;
         a.ot_min += otMin;
@@ -5402,11 +5698,16 @@
         hourly_rate: mixed ? rates[rates.length - 1] : rates[0],
         rate_text: mixed ? (hourNumText(rates[0]) + '–' + hourNumText(rates[rates.length - 1])) : hourNumText(rates[0]),
         rate_mixed: mixed,
+        pay_type: a.pay_type,
+        daily_rate: a.daily_rate,
+        days_worked: a.days_worked,
+        adj_hours: Math.round(a.adj_hours * 100) / 100,
         is_active: a.is_active,
         pay: Math.round(a.pay * 100) / 100
       };
     });
-    rows.sort(function (a, b) { return b.final_hours - a.final_hours || a.name.localeCompare(b.name); });
+    /* v73: 직원 순서는 이름 A–Z (기량님 지시 — 예전에는 근무시간 많은 순) */
+    rows.sort(function (a, b) { return staffNameCmp(a, b); });
     return rows;
   }
   function weekByStart(ws) {
@@ -6381,11 +6682,34 @@
     var hrErr = hrFieldsError(hr);
     if (hrErr) return modalFail(hrErr);
     if (btn) btn.disabled = true;
+    /* v73: 급여 기준(시급/일급) · 단가 — v73 SQL 전이면 조용히 건너뛰고 직원 정보는 그대로 저장 */
+    var payType = m.payType === 'daily' ? 'daily' : 'hourly';
+    var payRateEl = $('m-payrate');
+    var payRateRaw = payRateEl ? String(payRateEl.value == null ? '' : payRateEl.value).trim() : '';
+    var payRate = payRateRaw === '' ? 0 : Number(payRateRaw);
+    if (!(payRate >= 0) || payRate > 1e5) return modalFail(t(payType === 'daily' ? 'errDailyRate' : 'errRate'));
     api.updateStaffProfile(S.token, m.targetId, hr.hire_date, hr.phone, hr.notes, hr.positions, hr.availability, hr.resign_date).then(function (res) {
       if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(errorText(res && res.error)); }
       var st = (S.data.staff || []).filter(function (s) { return s.id === m.targetId; })[0];
       if (st) { st.hire_date = res.hire_date; st.phone = res.phone; st.notes = res.notes; if (Array.isArray(res.positions)) st.positions = cleanStaffPositions(res.positions); if (res.availability != null) st.availability = cleanAvailability(res.availability); if (Object.prototype.hasOwnProperty.call(res, 'resign_date')) st.resign_date = res.resign_date == null ? null : res.resign_date; }
-      S.modal = null; renderModal(); render(); toast(t('staffProfileSaved'));
+      var payChain = api.setStaffPayType(S.token, m.targetId, payType, payType === 'daily' ? payRate : null).then(function (pres) {
+        if (pres && pres.ok === true && st) { st.pay_type = pres.pay_type === 'daily' ? 'daily' : 'hourly'; st.daily_rate = pres.daily_rate == null ? null : Number(pres.daily_rate); }
+      }).catch(function (e2) {
+        if (e2 && e2.message === 'unauthorized') throw e2;
+        /* v73 SQL 미적용(PGRST202) · 네트워크 오류는 무시 — 직원 정보 저장은 이미 성공 */
+      });
+      if (payType === 'hourly' && st && Math.abs(Number(st.hourly_rate || 0) - payRate) > 1e-9) {
+        payChain = payChain.then(function () {
+          return api.updateStaffRate(S.token, m.targetId, payRate, null).then(function (rres) { if (rres && rres.ok === true && st) st.hourly_rate = Number(rres.hourly_rate); }).catch(function () {});
+        });
+      }
+      payChain.then(function () {
+        S.modal = null; renderModal(); render(); toast(t('staffProfileSaved'));
+      }).catch(function (e3) {
+        if (btn) btn.disabled = false;
+        if (e3 && e3.message === 'unauthorized') { handleUnauthorized(); return; }
+        S.modal = null; renderModal(); render(); toast(t('staffProfileSaved'));
+      });
     }).catch(function (e) {
       if (btn) btn.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
@@ -6544,6 +6868,19 @@
     }).catch(function (e) {
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
       toast(t('saveFailed'));
+    });
+  }
+  /* v73: 급여 카드에서 일급 직원의 일급(₱/일)을 바로 수정 — admin_set_staff_pay_type (pay_type 'daily' 유지 · daily_rate 만 변경) */
+  function saveDailyRate(staffId, rate) {
+    api.setStaffPayType(S.token, staffId, 'daily', rate).then(function (res) {
+      if (!res || res.ok !== true) { toast(res && res.error === 'bad_rate' ? t('errDailyRate') : errorText(res && res.error)); scheduleRender(200); return; }
+      var st = (S.data.staff || []).filter(function (s) { return s.id === staffId; })[0];
+      if (st) { st.pay_type = 'daily'; st.daily_rate = res.daily_rate == null ? rate : Number(res.daily_rate); }
+      scheduleRender(200); toast(t('saved'));
+    }).catch(function (e) {
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('schedSqlNoFn')); scheduleRender(200); return; }
+      toast(t('saveFailed')); scheduleRender(200);
     });
   }
   // 입력창 blur(change) 직후 곧바로 전체를 다시 그리면 그 사이 눌린 탭 클릭이 사라지므로 약간 늦춘다
@@ -7005,7 +7342,8 @@
     var offs = offNamesOf(d);
     return '<span class="off-label">' + esc(t('dayOff')) + '</span>' + (offs.length
       ? offs.map(function (n) { return '<span class="off-chip"><span class="dot-sm" style="background:' + staffColor(n) + '"></span>' + esc(n) + '</span>'; }).join('')
-      : '<span class="off-none">' + esc(t('offNone')) + '</span>');
+      : '<span class="off-none">' + esc(t('offNone')) + '</span>') +
+      (canEditNow() && d.iso ? '<button type="button" class="off-edit-btn" data-action="openOffEdit" data-day="' + esc(d.iso) + '" aria-label="' + esc(t('schedOffEdit')) + '">✎ ' + esc(t('schedOffEdit')) + '</button>' : '');
   }
   function schedPositions(day) {
     var extra = [];
@@ -7051,7 +7389,11 @@
       var mine = isMine(sh);
       var aria = sh.pos + ' · ' + sh.name + ', ' + schedHourText(sh.start) + '–' + schedHourText(sh.end) + ' (' + (sh.end - sh.start) + 'h)';
       var tap = '';
-      if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
+      if (canEditNow() && sh.id != null) {
+        /* v73: 관리자 — 요청이 걸린 블록은 알림 탭으로(v60), 그 외 블록은 그 자리에서 근무 수정 */
+        tap = adminBlockReqTap(d.iso, sh) || (' data-action="openShiftEdit" data-id="' + esc(sh.id) + '"');
+      }
+      else if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(d.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
       else if (incomingReqFor(d.iso, sh)) tap = ' data-action="openBell"';
       else tap = adminBlockReqTap(d.iso, sh);  /* v60: 관리자 — 요청 배지/블록 탭 → 알림 모달 해당 탭 직행 */
       /* v25: YOU 배지를 이름 줄에서 빼고 블록 우측 하단으로 (이름이 전체 폭 사용 · 1시간 블록은 tt-1h) */
@@ -7081,7 +7423,8 @@
         var mine = isMine(sh);
         var aria = sh.pos + ' · ' + sh.name + ', ' + fmtTime(sh.time) + ' (' + (sh.end - sh.start) + 'h)';
         var tap = '';
-        if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
+        if (canEditNow() && sh.id != null) tap = adminBlockReqTap(dd.iso, sh) || (' data-action="openShiftEdit" data-id="' + esc(sh.id) + '"');
+        else if (mine && !isReadonly()) tap = ' data-action="openReqNew" data-day="' + esc(dd.iso) + '" data-pos="' + esc(sh.pos) + '" data-start="' + sh.start + '" data-end="' + sh.end + '"';
         else if (incomingReqFor(dd.iso, sh)) tap = ' data-action="openBell"';
         else tap = adminBlockReqTap(dd.iso, sh);  /* v60: 관리자 — 요청 배지/블록 탭 → 알림 모달 해당 탭 직행 */
         return '<div class="wk-block' + (mine ? ' mine' : '') + '" style="background:' + blockColorOf(sh) + '" title="' + esc(aria) + '"' + tap + '>' +
@@ -7096,8 +7439,10 @@
 
   /* ---------------------------------------------------------------- v20 sheet sync (admin · LIVE only) */
   /* v24: admin_readonly 도 동기화 상태·이력 조회는 가능 (버튼은 viewSchedule 툴바 한 곳만 유지) */
-  function syncAdminAvailable() { return !!(LIVE && isAdminView()); }
-  function syncSummary() { return (S.data && S.data.schedule_sync) ? S.data.schedule_sync : null; }
+  /* v73: 구글 시트 동기화 연결 끊김 — 버튼 · 모달 · 알림 · 주차 경고 모두 비활성 (서버도 v73 SQL 에서 enabled = false)
+     · 아래 sync* 헬퍼는 과거 로그/테스트 호환용으로만 남아 있고 화면에는 아무것도 그리지 않는다 */
+  function syncAdminAvailable() { return false; }
+  function syncSummary() { return null; }
   function syncStatusMeta(status) {
     if (status === 'ok') return { cls: 'green', label: t('syncStatusOk') };
     if (status === 'no_change') return { cls: 'gray', label: t('syncStatusNoChange') };
@@ -7139,18 +7484,7 @@
     return bits.join(' · ');
   }
   /* v25: 근무표 상단 '● 시트 동기화' 상태 박스 제거 — 시트 동기화 알림은 🔔 모달(syncAlertItems)로 통합 */
-  function syncWeekWarnFlag(ws) {
-    if (!(S.me && S.me.role === 'admin')) return '';
-    var sum = syncSummary();
-    if (!sum || !Array.isArray(sum.by_week)) return '';
-    for (var i = 0; i < sum.by_week.length; i++) {
-      var x = sum.by_week[i];
-      if (x.week_start === ws && (x.status === 'blocked' || x.status === 'error')) {
-        return '<span class="wchip-warn" title="' + esc(t('syncStatusBlocked')) + '">!</span>';
-      }
-    }
-    return '';
-  }
+  function syncWeekWarnFlag(ws) { return ''; }  /* v73: 시트 동기화 종료 — 주차 경고 배지 없음 */
   /* v51: 시트 동기화 이슈 중 COVERAGE_GAP(빈 시간대 참고 경고)은 화면 · 경고 건수에서 완전히 숨긴다
      · 구버전 Apps Script · 예전 동기화 로그에 남아 있어도 앱에서는 0건 (code 또는 message 로 판정) */
   function isCoverageGapIssue(it) {
@@ -7910,8 +8244,16 @@
       var on = wk.week_start === w.week_start;
       var cur = inWeek(today, wk);
       return '<button class="wchip ' + (on ? 'on' : '') + '" data-action="setWeek" data-week="' + esc(wk.week_start) + '">' +
-        '<span>' + esc(wk.week_label) + '</span>' + (cur ? '<em>' + esc(t('thisWeek')) + '</em>' : '') + syncWeekWarnFlag(wk.week_start) + '</button>';
+        '<span>' + esc(wk.week_label) + '</span>' + (cur ? '<em>' + esc(t('thisWeek')) + '</em>' : '') + '</button>';
     }).join('');
+    /* v73: 관리자 — 마지막 주 다음 주가 아직 없으면 '＋ 다음 주' 칩 (마지막 주를 그대로 복사해 새 주 만들기) */
+    if (canEditNow()) {
+      var latestStart = weeks.reduce(function (m, wk) { return (!m || wk.week_start > m) ? wk.week_start : m; }, null);
+      var nextStart = latestStart ? addDays(latestStart, 7) : null;
+      if (nextStart && !weeks.some(function (wk) { return wk.week_start === nextStart; })) {
+        weekChips += '<button class="wchip add" data-action="copyToNextWeek" data-week="' + esc(nextStart) + '" data-from="' + esc(latestStart) + '">' + esc(t('schedCopyNextChip')) + '</button>';
+      }
+    }
 
     var my = [];
     (w.days || []).forEach(function (dd) {
@@ -7962,10 +8304,11 @@
       '<button class="' + (S.scheduleMode === 'week' ? 'on' : '') + '" data-action="setSchedMode" data-mode="week">' + esc(t('viewWeek')) + '</button>' +
       (canMonth ? '<button class="' + (S.scheduleMode === 'month' ? 'on' : '') + '" data-action="setSchedMode" data-mode="month">' + esc(t('viewMonth')) + '</button>' : '') +
       '</div>';
-    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간(관리자는 월간까지) 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '시트 동기화 / 이력' 버튼
-       v25: 읽기 전용 Admin(admin_readonly)은 오른쪽 버튼 없음 (시트 동기화 버튼 · 알림 경고 숨김) */
-    var schedRightBtn = (S.me.role === 'admin')
-      ? '<button class="btn ghost sm sched-req-btn" data-action="openSync">' + SYNC_ICON_SVG + esc(t('syncBadge')) + '</button>'
+    /* v22: 근무표 두 번째 줄 툴바 — 왼쪽 일간/주간(관리자는 월간까지) 토글 · 오른쪽 직원 '요청' 버튼 / 관리자 '＋ 근무' 버튼
+       v25: 읽기 전용 Admin(admin_readonly)은 오른쪽 버튼 없음
+       v73: 관리자의 '시트 동기화' 버튼 제거 → 앱 안에서 바로 근무 추가(openShiftAdd) · 편집은 블록 탭 */
+    var schedRightBtn = canEditNow()
+      ? '<button class="btn primary sm sched-req-btn" data-action="openShiftAdd" data-day="' + esc(S.dayIso || '') + '">' + esc(t('schedAddBtn')) + '</button>'
       : (S.me.role === 'staff'
         ? '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>'
         : '');
@@ -7982,7 +8325,8 @@
       zone = (w.days || []).map(function (dd) {
         var blocks = weekBlocksHtml(dd, isMine);
         return '<section class="card day-card week-card ' + (dd.iso === today ? 'is-today' : '') + '">' +
-          '<div class="day-head"><h2>' + esc(dd.full) + '</h2>' + (dd.iso === today ? '<span class="pill orange">' + esc(t('today')) + '</span>' : '') + '</div>' +
+          '<div class="day-head"><h2>' + esc(dd.full) + '</h2>' + (dd.iso === today ? '<span class="pill orange">' + esc(t('today')) + '</span>' : '') +
+            (canEditNow() ? '<button type="button" class="wk-add-btn" data-action="openShiftAdd" data-day="' + esc(dd.iso) + '" aria-label="' + esc(t('schedAddShift')) + '">＋</button>' : '') + '</div>' +
           '<div class="off-strip">' + offStripHtml(dd) + '</div>' +
           (blocks || '<p class="muted small">' + esc(t('noShifts')) + '</p>') +
         '</section>';
@@ -7991,9 +8335,10 @@
       var workingNames = {};
       (d.shifts || []).forEach(function (sh) { if (sh.name) workingNames[sh.name] = 1; });
       var grid = timetableHtml(d, isMine);
-      /* v57: 일간 헤더의 'N명 근무' 자리 — 주 관리자(role === 'admin')에게만 구글 시트 '스케쥴' 열기 '수정' 버튼으로 교체 · admin_readonly·staff 는 기존 카운트 유지 */
-      var dayCountOrEdit = (S.me && S.me.role === 'admin')
-        ? '<a class="tt-edit-btn" href="googlesheets://docs.google.com/spreadsheets/d/14jB4joQwjDozNxTqc388ZhbgBNJbF_c66H4DIoArDOw/edit" aria-label="' + esc(t('schedEditAria')) + '" title="' + esc(t('schedEditAria')) + '">' + SCHED_EDIT_ICON_SVG + '<span>' + esc(t('schedEditBtn')) + '</span></a>'
+      /* v57: 일간 헤더의 'N명 근무' 자리 — 관리자에게는 '＋ 근무 추가' 버튼 · admin_readonly·staff 는 기존 카운트 유지
+         v73: 구글 시트 '수정' 링크 제거 → 앱 안에서 근무 추가(openShiftAdd) */
+      var dayCountOrEdit = canEditNow()
+        ? '<button type="button" class="tt-edit-btn" data-action="openShiftAdd" data-day="' + esc(d.iso) + '" aria-label="' + esc(t('schedAddShift')) + '">' + esc(t('schedAddShift')) + '</button>'
         : '<span class="tt-count">' + esc(tpl(t('dayCount'), String(Object.keys(workingNames).length))) + '</span>';
       zone = '<div class="day-strip">' + dayTabs + '</div>' +
         '<section class="card day-card tt-card">' +
@@ -8006,9 +8351,373 @@
 
     /* v25: 상단 '● 시트 동기화' 상태 박스 제거 — 동기화 차단/오류·승인 불일치는 헤더 🔔 알림으로만 알린다
        1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
+    /* v73: 관리자용 앱 내 근무표 편집 바 — 지난주 복사 · 게시 · CSV 백업 (+ 게시 시각) */
+    var editorBar = canEditNow() ? schedEditorBarHtml(w) : '';
     return schedToolbar +
       '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
+      editorBar +
       zone + myCard + payrollCard + pinLink;
+  }
+
+
+  /* ================================================================ v73: 앱 내 근무표 편집 (관리자 · 구글 시트 없이)
+     · 근무 추가/수정/삭제: admin_save_schedule_shift · admin_delete_schedule_shift
+     · 휴무 편집: admin_set_schedule_dayoff · 지난주/다음 주 복사: admin_copy_schedule_week
+     · 게시: admin_publish_schedule_week (게시 기록 + 전체 재직 직원 공지 + 푸시) · CSV 백업: 브라우저에서 파일 생성
+     · 모두 canEditNow() (role = 'admin') 전용 · admin_readonly · staff 는 버튼 자체가 없다
+     · v73 SQL 전이면 RPC 가 PGRST202 → 토스트로 SQL 안내만 하고 앱은 그대로 동작한다 */
+  function tplKV(str, map) {
+    var out = String(str == null ? '' : str);
+    Object.keys(map || {}).forEach(function (k) { out = out.split('{' + k + '}').join(String(map[k] == null ? '' : map[k])); });
+    return out;
+  }
+  function schedPublishedAt(weekStart) {
+    var pubs = (S.data && Array.isArray(S.data.schedule_publishes)) ? S.data.schedule_publishes : [];
+    var hit = pubs.filter(function (p) { return p && p.week_start === weekStart; })[0];
+    return hit && hit.published_at ? hit.published_at : null;
+  }
+  function schedEditorBarHtml(w) {
+    var pubAt = schedPublishedAt(w.week_start);
+    return '<div class="sched-editor">' +
+      '<button type="button" class="btn ghost sm" data-action="copyLastWeek">' + esc(t('schedCopyLast')) + '</button>' +
+      '<button type="button" class="btn ghost sm" data-action="openPublish">' + esc(t('schedPublish')) + '</button>' +
+      '<button type="button" class="btn ghost sm" data-action="backupCsv">' + esc(t('schedBackup')) + '</button>' +
+      '<div class="sched-editor-meta"><span>' + esc(w.week_range || '') + '</span>' +
+        (pubAt ? '<span><b>' + esc(t('schedPublished')) + '</b> · ' + esc(fmtSyncTime(pubAt)) + '</span>' : '') +
+      '</div>' +
+    '</div>';
+  }
+  function findShiftById(id) {
+    var weeks = S.data.weeks || [];
+    for (var i = 0; i < weeks.length; i++) {
+      var days = weeks[i].days || [];
+      for (var j = 0; j < days.length; j++) {
+        var shs = days[j].shifts || [];
+        for (var k = 0; k < shs.length; k++) if (String(shs[k].id) === String(id)) return { week: weeks[i], day: days[j], shift: shs[k] };
+      }
+    }
+    return null;
+  }
+  function openShiftAdd(dayIso) {
+    if (!canEditNow()) return;
+    var weeks = S.data.weeks || [];
+    var w = weekByStart(S.weekStart) || weeks[0];
+    if (!w) return;
+    var iso = (dayIso && (w.days || []).some(function (x) { return x.iso === dayIso; })) ? dayIso : (w.days[0] ? w.days[0].iso : null);
+    if (!iso) return;
+    S.modal = { type: 'shiftForm', mode: 'add', id: null, weekStart: w.week_start, dayIso: iso, pos: 'Cashier', start_idx: 0, end_idx: 8, staff_id: '' };
+    renderModal();
+  }
+  function openShiftEdit(shiftId) {
+    if (!canEditNow()) return;
+    var hit = findShiftById(shiftId);
+    if (!hit) return;
+    var sh = hit.shift;
+    S.modal = { type: 'shiftForm', mode: 'edit', id: sh.id, weekStart: hit.week.week_start, dayIso: hit.day.iso, pos: sh.pos, start_idx: Number(sh.start), end_idx: Number(sh.end), staff_id: sh.staff_id || '' };
+    renderModal();
+  }
+  function shiftFormModalHtml(m) {
+    var w = weekByStart(m.weekStart);
+    var days = (w && w.days) ? w.days : [];
+    var staff = (S.data.staff || []).filter(function (x) { return x.is_active !== false || x.id === m.staff_id; }).slice().sort(staffNameCmp);
+    var dayOpts = days.map(function (dd) {
+      return '<option value="' + esc(dd.iso) + '"' + (dd.iso === m.dayIso ? ' selected' : '') + '>' + esc((dd.short || '') + ' ' + (dd.md || '')) + '</option>';
+    }).join('');
+    var posOpts = SCHED_POSITIONS.map(function (p) { return '<option value="' + esc(p) + '"' + (p === m.pos ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('');
+    var staffOpts = '<option value="">' + esc(t('schedShiftPickStaff')) + '</option>' + staff.map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (x.id === m.staff_id ? ' selected' : '') + '>' + esc(x.name) + '</option>';
+    }).join('');
+    var startOpts = '', endOpts = '';
+    for (var k = 0; k < 24; k++) startOpts += '<option value="' + k + '"' + (k === Number(m.start_idx) ? ' selected' : '') + '>' + esc(schedHourText(k)) + '</option>';
+    for (var e = 1; e <= 24; e++) endOpts += '<option value="' + e + '"' + (e === Number(m.end_idx) ? ' selected' : '') + '>' + esc(schedHourText(e)) + '</option>';
+    var ddHit = days.filter(function (x) { return x.iso === m.dayIso; })[0];
+    var stHit = staff.filter(function (x) { return x.id === m.staff_id; })[0];
+    var hrs = Math.max(0, Number(m.end_idx) - Number(m.start_idx));
+    var sumTxt = (ddHit ? (ddHit.short + ' ' + ddHit.md) : (m.dayIso || '')) + ' · ' + m.pos + ' · ' + schedHourText(m.start_idx) + '–' + schedHourText(m.end_idx) + ' (' + hrs + 'h)' + (stHit ? ' · ' + stHit.name : '');
+    return '<div class="sheet-head"><h2>' + esc(t(m.mode === 'edit' ? 'schedEditShift' : 'schedAddShift')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="shift-form-summary" id="shift-form-summary">' + esc(sumTxt) + '</div>' +
+      '<div class="shift-form-2col">' +
+        '<div class="field"><span>' + esc(t('schedShiftDay')) + '</span><select id="sf-day">' + dayOpts + '</select></div>' +
+        '<div class="field"><span>' + esc(t('schedShiftPos')) + '</span><select id="sf-pos">' + posOpts + '</select></div>' +
+      '</div>' +
+      '<div class="field"><span>' + esc(t('schedShiftStaff')) + '</span><select id="sf-staff">' + staffOpts + '</select></div>' +
+      '<div class="shift-form-2col">' +
+        '<div class="field"><span>' + esc(t('schedShiftStart')) + '</span><select id="sf-start">' + startOpts + '</select></div>' +
+        '<div class="field"><span>' + esc(t('schedShiftEnd')) + '</span><select id="sf-end">' + endOpts + '</select></div>' +
+      '</div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      (m.mode === 'edit' ? '<button type="button" class="btn danger-solid block shift-del-btn" data-action="askDeleteShift" data-id="' + esc(m.id) + '">' + esc(t('schedShiftDelete')) + '</button>' : '') +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="submitShiftForm">' + esc(t('save')) + '</button></div>';
+  }
+  /* v73: 근무 폼 요약 줄 실시간 갱신 — 요일 · 포지션 · 직원 · 시작/종료 를 바꾸면 맨 위 요약이 바로 따라 바뀐다 */
+  function refreshShiftSummary() {
+    var el = $('shift-form-summary'); var m = S.modal;
+    if (!el || !m || m.type !== 'shiftForm') return;
+    var dayEl = $('sf-day'), posEl = $('sf-pos'), staffEl = $('sf-staff'), sEl = $('sf-start'), eEl = $('sf-end');
+    var dayIso = (dayEl && dayEl.value) || m.dayIso, pos = (posEl && posEl.value) || m.pos;
+    var si = Number(sEl && sEl.value !== '' ? sEl.value : m.start_idx), ei = Number(eEl && eEl.value !== '' ? eEl.value : m.end_idx);
+    var w = weekByStart(m.weekStart);
+    var ddHit = ((w && w.days) || []).filter(function (x) { return x.iso === dayIso; })[0];
+    var stId = staffEl ? staffEl.value : '';
+    var stHit = (S.data.staff || []).filter(function (x) { return x.id === stId; })[0];
+    var hrs = Math.max(0, ei - si);
+    el.textContent = (ddHit ? (ddHit.short + ' ' + ddHit.md) : (dayIso || '')) + ' · ' + pos + ' · ' + schedHourText(si) + '–' + schedHourText(ei) + ' (' + hrs + 'h)' + (stHit ? ' · ' + stHit.name : '');
+  }
+  function shiftErrText(code) {
+    switch (code) {
+      case 'bad_staff': return t('errShiftStaff');
+      case 'bad_time': return t('errShiftTime');
+      case 'overlap': return t('errShiftOverlap');
+      case 'duplicate': return t('errShiftDup');
+      case 'not_found': return t('errShiftBad');
+      case 'unauthorized': return t('sessionExpired');
+      default: return t('errShiftBad');
+    }
+  }
+  function submitShiftForm() {
+    var m = S.modal; if (!m || m.type !== 'shiftForm' || !canEditNow()) return;
+    var dayEl = $('sf-day'), posEl = $('sf-pos'), staffEl = $('sf-staff'), sEl = $('sf-start'), eEl = $('sf-end'), btn = $('m-submit');
+    var dayIso = (dayEl && dayEl.value) || m.dayIso, pos = (posEl && posEl.value) || m.pos;
+    var staffId = staffEl ? staffEl.value : '';
+    var si = Number(sEl && sEl.value !== '' ? sEl.value : m.start_idx), ei = Number(eEl && eEl.value !== '' ? eEl.value : m.end_idx);
+    modalFail('');
+    if (!staffId) return modalFail(t('errShiftStaff'));
+    if (!(si >= 0 && ei <= 24 && ei > si)) return modalFail(t('errShiftTime'));
+    if (btn) btn.disabled = true;
+    api.saveScheduleShift(S.token, { id: m.id, day_iso: dayIso, pos: pos, start_idx: si, end_idx: ei, staff_id: staffId }).then(function (res) {
+      if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(shiftErrText(res && res.error)); }
+      if (dayIso && dayIso !== m.dayIso) S.dayIso = dayIso;
+      S.modal = null; renderModal();
+      toast(t('schedShiftSaved'));
+      refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { modalFail(t('schedSqlNoFn')); return; }
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  function askDeleteShift(shiftId) {
+    if (!canEditNow()) return;
+    var hit = findShiftById(shiftId); if (!hit) return;
+    var sh = hit.shift;
+    S.modal = { type: 'confirmShiftDelete', id: sh.id, label: (hit.day.short || '') + ' ' + (hit.day.md || '') + ' · ' + sh.pos + ' · ' + fmtTime(sh.time) + ' · ' + sh.name };
+    renderModal();
+  }
+  function confirmShiftDeleteHtml(m) {
+    return '<div class="confirm-body"><h2>' + esc(t('schedShiftDeleteTitle')) + '</h2><p>' + esc(m.label || '') + '</p><p>' + esc(t('schedShiftDeleteDesc')) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn danger-solid" id="m-submit" data-action="doDeleteShift" data-id="' + esc(m.id) + '">' + esc(t('schedShiftDeleteBtn')) + '</button></div>';
+  }
+  function doDeleteShift(shiftId, btn) {
+    if (!canEditNow()) return;
+    if (btn) btn.disabled = true;
+    api.deleteScheduleShift(S.token, shiftId).then(function (res) {
+      if (!res || res.ok !== true) { if (btn) btn.disabled = false; toast(errorText(res && res.error)); return; }
+      S.modal = null; renderModal();
+      toast(t('schedShiftDeleted'));
+      refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('schedSqlNoFn')); return; }
+      toast(t('saveFailed'));
+    });
+  }
+  function countWeekShifts(w) {
+    var n = 0; if (w) (w.days || []).forEach(function (d) { n += (d.shifts || []).length; });
+    return n;
+  }
+  function copyLastWeek() {
+    if (!canEditNow()) return;
+    var w = weekByStart(S.weekStart); if (!w) return;
+    var from = addDays(w.week_start, -7);
+    var src = weekByStart(from);
+    if (countWeekShifts(src) === 0) { toast(t('schedCopyNone')); return; }
+    var dstCount = countWeekShifts(w);
+    S.modal = { type: 'confirmCopyWeek', from: from, to: w.week_start, fromLabel: (src && src.week_label) || from, toLabel: w.week_label || w.week_start, overwrite: dstCount > 0, count: dstCount };
+    renderModal();
+  }
+  function copyToNextWeek(nextStart, fromStart) {
+    if (!canEditNow()) return;
+    var src = weekByStart(fromStart);
+    if (countWeekShifts(src) === 0) { toast(t('schedCopyNone')); return; }
+    S.modal = { type: 'confirmCopyWeek', from: fromStart, to: nextStart, fromLabel: (src && src.week_label) || fromStart, toLabel: demoWeekLabel(nextStart) || nextStart, overwrite: false, count: 0, next: true };
+    renderModal();
+  }
+  function confirmCopyWeekHtml(m) {
+    var desc = m.overwrite
+      ? tplKV(t('schedCopyExists'), { to: m.toLabel, n: m.count })
+      : tplKV(m.next ? t('schedCopyNextDesc') : t('schedCopyLastDesc'), { from: m.fromLabel, to: m.toLabel });
+    return '<div class="confirm-body"><h2>' + esc(t(m.next ? 'schedCopyNextTitle' : 'schedCopyLastTitle')) + '</h2><p>' + esc(desc) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="doCopyWeek">' + esc(t(m.overwrite ? 'schedCopyReplace' : 'schedCopyBtn')) + '</button></div>';
+  }
+  function doCopyWeek(btn) {
+    var m = S.modal; if (!m || m.type !== 'confirmCopyWeek' || !canEditNow()) return;
+    if (btn) btn.disabled = true;
+    api.copyScheduleWeek(S.token, m.from, m.to, !!m.overwrite).then(function (res) {
+      if (!res || res.ok !== true) {
+        if (btn) btn.disabled = false;
+        if (res && res.error === 'exists') { m.overwrite = true; m.count = res.count || 0; renderModal(); return; }
+        toast(res && res.error === 'no_source' ? t('schedCopyNone') : errorText(res && res.error));
+        return;
+      }
+      S.weekStart = res.to_week || m.to;
+      S.payWeek = S.weekStart;
+      S.dayIso = null;
+      S.modal = null; renderModal();
+      toast(tpl(t('schedCopyDone'), String(res.copied || 0)));
+      refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('schedSqlNoFn')); return; }
+      toast(t('saveFailed'));
+    });
+  }
+  function openPublishConfirm() {
+    if (!canEditNow()) return;
+    var w = weekByStart(S.weekStart); if (!w) return;
+    if (countWeekShifts(w) === 0) { toast(t('noShifts')); return; }
+    S.modal = { type: 'confirmPublish', weekStart: w.week_start, weekLabel: w.week_label || w.week_start };
+    renderModal();
+  }
+  function confirmPublishHtml(m) {
+    return '<div class="confirm-body"><h2>' + esc(t('schedPublishTitle')) + '</h2><p>' + esc(tplKV(t('schedPublishDesc'), { week: m.weekLabel })) + '</p></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="doPublish">' + esc(t('schedPublishBtn')) + '</button></div>';
+  }
+  function doPublish(btn) {
+    var m = S.modal; if (!m || m.type !== 'confirmPublish' || !canEditNow()) return;
+    if (btn) btn.disabled = true;
+    api.publishScheduleWeek(S.token, m.weekStart).then(function (res) {
+      if (!res || res.ok !== true) { if (btn) btn.disabled = false; toast(res && res.error === 'empty_week' ? t('noShifts') : errorText(res && res.error)); return; }
+      S.modal = null; renderModal();
+      toast(tpl(t('schedPublishDone'), String(res.recipient_count || 0)));
+      refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('schedSqlNoFn')); return; }
+      toast(t('saveFailed'));
+    });
+  }
+  /* 휴무 편집 — 그 날 쉬는 직원 선택 (재직 직원 · 이름 A–Z) → admin_set_schedule_dayoff */
+  function openOffEdit(dayIso) {
+    if (!canEditNow() || !dayIso) return;
+    var dd = null;
+    (S.data.weeks || []).some(function (w) { return (w.days || []).some(function (x) { if (x.iso === dayIso) { dd = x; return true; } return false; }); });
+    if (!dd) return;
+    var offs = offNamesOf(dd), sel = {};
+    (S.data.staff || []).forEach(function (x) {
+      var nm = String(x.name || '').trim().toLowerCase();
+      if (nm && offs.some(function (o) { return String(o).trim().toLowerCase() === nm; })) sel[x.id] = true;
+    });
+    S.modal = { type: 'offEdit', dayIso: dayIso, sel: sel, error: '' };
+    renderModal();
+  }
+  function offEditModalHtml(m) {
+    var dd = null;
+    (S.data.weeks || []).some(function (w) { return (w.days || []).some(function (x) { if (x.iso === m.dayIso) { dd = x; return true; } return false; }); });
+    var staff = (S.data.staff || []).filter(function (x) { return x.is_active !== false; }).slice().sort(staffNameCmp);
+    var sel = m.sel || {};
+    var chips = staff.map(function (x) {
+      var on = !!sel[x.id];
+      return '<button type="button" class="off-chip-btn' + (on ? ' on' : '') + '" data-action="toggleOffStaff" data-id="' + esc(x.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(x.name) + '</button>';
+    }).join('');
+    return '<div class="sheet-head"><h2>' + esc(tplKV(t('schedOffTitle'), { day: dd ? (dd.full || dd.iso) : m.dayIso })) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<p class="sheet-desc">' + esc(t('schedOffDesc')) + '</p>' +
+      '<div class="off-grid" role="group" aria-label="' + esc(t('schedOffEdit')) + '">' + chips + '</div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="submitOffEdit">' + esc(t('save')) + '</button></div>';
+  }
+  function toggleOffStaff(staffId) {
+    var m = S.modal; if (!m || m.type !== 'offEdit' || !canEditNow()) return;
+    m.sel = m.sel || {};
+    m.sel[staffId] = !m.sel[staffId];
+    m.error = '';
+    renderModal();
+  }
+  function submitOffEdit() {
+    var m = S.modal; if (!m || m.type !== 'offEdit' || !canEditNow()) return;
+    var btn = $('m-submit'); if (btn) btn.disabled = true;
+    modalFail('');
+    var staff = (S.data.staff || []).filter(function (x) { return x.is_active !== false; }).slice().sort(staffNameCmp);
+    var names = staff.filter(function (x) { return m.sel && m.sel[x.id]; }).map(function (x) { return String(x.name || '').trim(); }).filter(Boolean);
+    api.setScheduleDayOff(S.token, m.dayIso, names.join(', ')).then(function (res) {
+      if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(errorText(res && res.error)); }
+      S.modal = null; renderModal();
+      toast(t('schedOffSaved'));
+      refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { modalFail(t('schedSqlNoFn')); return; }
+      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
+    });
+  }
+  /* v73: CSV 백업 — 근무표(시프트 + 휴무) 와 급여(주차별 · 전체 합계)를 한 파일로. UTF-8 BOM · Excel 호환 · 직원 이름 A–Z */
+  function csvCell(v) {
+    var s2 = v == null ? '' : String(v);
+    if (/[",\r\n]/.test(s2)) return '"' + s2.replace(/"/g, '""') + '"';
+    return s2;
+  }
+  function buildBackupCsv() {
+    var weeks = (S.data.weeks || []).slice().sort(function (a, b) { return String(a.week_start).localeCompare(String(b.week_start)); });
+    var cols = ['section', 'week_start', 'week_label', 'week_range', 'day_iso', 'day', 'position', 'start_time', 'end_time', 'hours', 'staff', 'day_off', 'pay_type', 'days_worked', 'scheduled_hours', 'final_hours', 'rate', 'extra_hours', 'bonus_php', 'pay_php'];
+    var rows = [cols.join(',')];
+    function push(o) { rows.push(cols.map(function (c) { return csvCell(o[c]); }).join(',')); }
+    var posRank = { 'Back-Up': 1, 'Cashier': 2, 'Barista': 3, 'Kitchen': 4 };
+    weeks.forEach(function (w) {
+      (w.days || []).slice().sort(function (a, b) { return String(a.iso).localeCompare(String(b.iso)); }).forEach(function (d) {
+        var shifts = (d.shifts || []).slice().sort(function (a, b) {
+          return ((posRank[a.pos] || 9) - (posRank[b.pos] || 9)) || (a.start - b.start) || (a.end - b.end) || staffNameCmp({ name: a.name, id: a.staff_id || '' }, { name: b.name, id: b.staff_id || '' });
+        });
+        shifts.forEach(function (sh) {
+          push({ section: 'schedule', week_start: w.week_start, week_label: w.week_label, week_range: w.week_range, day_iso: d.iso, day: d.short || '', position: sh.pos,
+            start_time: schedHourText(sh.start), end_time: schedHourText(sh.end), hours: sh.end - sh.start, staff: sh.name, day_off: d.off || '' });
+        });
+        offNamesOf(d).forEach(function (nm) {
+          push({ section: 'dayoff', week_start: w.week_start, week_label: w.week_label, week_range: w.week_range, day_iso: d.iso, day: d.short || '', staff: nm, day_off: d.off || '' });
+        });
+      });
+    });
+    function pushPayroll(period) {
+      var list = [];
+      try { list = computePayroll(period); } catch (e) { list = []; }
+      var wk = period === 'all' ? null : weekByStart(period);
+      list.slice().sort(function (a, b) { return staffNameCmp(a, b); }).forEach(function (r) {
+        var rate = r.pay_type === 'daily' ? Number(r.daily_rate || 0) : Number(r.hourly_rate || 0);
+        push({ section: 'payroll', week_start: period === 'all' ? 'ALL' : period, week_label: wk ? wk.week_label : t('payrollAll'), week_range: wk ? wk.week_range : '',
+          hours: r.final_hours, staff: r.name, pay_type: r.pay_type === 'daily' ? 'daily' : 'hourly', days_worked: r.days_worked, scheduled_hours: r.hours,
+          final_hours: r.final_hours, rate: rate, extra_hours: r.adj_hours, bonus_php: r.bonus_php, pay_php: r.pay });
+      });
+    }
+    if (isAdminView()) {
+      weeks.forEach(function (w) { pushPayroll(w.week_start); });
+      pushPayroll('all');
+    }
+    return rows.join('\r\n') + '\r\n';
+  }
+  function backupCsv() {
+    if (!canEditNow()) return;
+    try {
+      var csv = '\uFEFF' + buildBackupCsv();
+      var fname = 'cafe-luke-backup-' + todayISO() + '.csv';
+      if (typeof Blob === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') { toast(t('schedBackupFail')); return; }
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast(t('schedBackupDone'));
+    } catch (e) { toast(t('schedBackupFail')); }
   }
 
   /* ---------------------------------------------------------------- view: stock */
@@ -8270,14 +8979,24 @@
     var cls = b > 0 ? ' is-plus' : (b < 0 ? ' is-minus' : '');
     return '<div class="pay-adj-bonus ro' + (b ? ' on' : '') + cls + '"><span class="pay-adj-lbl">' + esc(t('payAdjBonusTitle')) + '</span><b class="pay-adj-bval">' + esc(payBonusText(b)) + '</b></div>';
   }
-  /* v68: 시트 수식과 같은 급여 계산식 줄 — '실근무 18.5h (시급 ₱72.5) + 보너스 ₱500 = ₱1,841.25' · 공제는 '− 공제 ₱300' */
+  /* v73: 일급 계산식 앞부분 — '일급 3일 × ₱300 + 추가 0h × ₱37.5' (뒤에 보너스/공제 + ' = ₱급여') */
+  function payDailyFormulaPart(r) {
+    var dr = Number(r.daily_rate || 0);
+    return t('payDailyWord') + ' ' + (Number(r.days_worked) || 0) + t('payDayUnit') + ' × ' + cleanPeso(dr) + ' + ' + t('payExtraWord') + ' ' + hourNumText(r.adj_hours || 0) + 'h × ' + cleanPeso(dr / 8);
+  }
+  function payBonusTextPart(bonusPhp) {
+    var b = payBonusRound(bonusPhp);
+    if (b > 0) return ' + ' + t('payAdjBonusWord') + ' ' + cleanPeso(b);
+    if (b < 0) return ' − ' + t('payAdjDeductWord') + ' ' + cleanPeso(-b);
+    return '';
+  }
+  /* v68 · v73: 급여 계산식 줄 — 시급 '실근무 18.5h (시급 ₱72.5) + 보너스 ₱500 = ₱1,841.25' · 일급 '일급 3일 × ₱300 + 추가 0h × ₱37.5 = ₱900.00' */
   function payFormulaText(r, editWeek) {
+    var bonusTxt = payBonusTextPart(r.bonus_php);
+    if (r.pay_type === 'daily') return payDailyFormulaPart(r) + bonusTxt + ' = ' + peso(r.pay);
     var rateTxt = (!editWeek && r.rate_mixed) ? String(r.rate_text || '') : hourNumText(r.hourly_rate || 0);
     var s2 = t('payAdjFinal') + ' ' + hourNumText(r.final_hours) + 'h (' + t('rateShort') + ' ₱' + rateTxt + ')';
-    var b = payBonusRound(r.bonus_php);
-    if (b > 0) s2 += ' + ' + t('payAdjBonusWord') + ' ' + cleanPeso(b);
-    else if (b < 0) s2 += ' − ' + t('payAdjDeductWord') + ' ' + cleanPeso(-b);
-    s2 += ' = ' + peso(r.pay);
+    s2 += bonusTxt + ' = ' + peso(r.pay);
     return s2;
   }
   /* 실근무 계산식 조각 — 단일 주: 기본(또는 수동) ±커버 + 초과 − 지각 · 4주 전체: 기본（수동 포함） 합계 + 초과 − 지각 */
@@ -8312,8 +9031,10 @@
     var totalPay = rows.reduce(function (n, r) { return n + r.pay; }, 0);
     var body = rows.length ? rows.map(function (r) {
       var badges = '';
+      var isDaily = r.pay_type === 'daily';
+      if (isDaily) badges += '<span class="pay-type-pill">' + esc(t('payDailyTag')) + '</span>';
       if (!r.is_active) badges += '<span class="pill red sm">' + esc(t('blockedTag')) + '</span>';
-      if (!r.hourly_rate) badges += '<span class="pill orange sm">' + esc(t('setRate')) + '</span>';
+      if (!isDaily && !r.hourly_rate) badges += '<span class="pill orange sm">' + esc(t('setRate')) + '</span>';
       var covCls = r.cover_hours ? (r.cover_hours > 0 ? ' plus' : ' minus') : '';
       /* v24: 긴 '커버 조정 (Cover +/-)' 라벨 제거 — 2줄 레이아웃
          v52: 평소엔 근무시간 숫자만 깔끔하게 — admin 은 숫자를 탭해 실근무시간 수정, 수동 입력 행엔 작은 '수동' 칩만 */
@@ -8327,16 +9048,21 @@
         ? '<button type="button" class="pay-hrs-btn' + (ovr ? ' is-ovr' : '') + '" data-action="openHoursEdit" data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(t('payHoursTitle') + ' · ' + r.name) + '">' + hrsCore + '</button>'
         : (ovr ? '<span class="pay-hrs-wrap">' + hrsCore + '</span>' : hrsCore);
       /* v49: 입력칸에 data-week=선택한 주 — 그 주(week_start)에만 저장되고 이전 주는 바뀌지 않는다 · 4주 전체는 주별 시급 요약 표시 */
-      var rateHtml = (mayEdit && editWeek)
-        ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
-        : '<span class="pay-rate-ro">₱ ' + esc(editWeek ? hourNumText(r.hourly_rate || 0) : (r.rate_text || hourNumText(r.hourly_rate || 0))) + ' /h</span>';
+      /* v73: 일급 직원은 시급 입력 대신 일급(₱/일) 입력 — 그 직원의 staff.daily_rate 를 바꾼다 (admin_set_staff_pay_type) */
+      var rateHtml = isDaily
+        ? ((mayEdit && editWeek)
+          ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.daily_rate ? esc(String(r.daily_rate)) : '') + '" data-daily-rate-input data-staff-id="' + esc(r.staff_id) + '" aria-label="' + esc(r.name) + ' ' + esc(t('payDailyRate')) + '"></label><span>' + esc(t('payPerDay')) + '</span>'
+          : '<span class="pay-rate-ro">₱ ' + esc(hourNumText(r.daily_rate || 0)) + ' ' + esc(t('payPerDay')) + '</span>')
+        : ((mayEdit && editWeek)
+          ? '<label class="pay-rate"><span>₱</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + (r.hourly_rate ? esc(String(r.hourly_rate)) : '') + '" data-rate-input data-staff-id="' + esc(r.staff_id) + '" data-week="' + esc(editWeek) + '" aria-label="' + esc(r.name) + ' ' + esc(t('rateCol')) + '"></label><span>/h</span>'
+          : '<span class="pay-rate-ro">₱ ' + esc(editWeek ? hourNumText(r.hourly_rate || 0) : (r.rate_text || hourNumText(r.hourly_rate || 0))) + ' /h</span>');
       /* v67: 지각 · 초과근무 30분 조정 — 주 선택 화면(admin)에서만 버튼 · 나머지는 결과 줄·메모만 읽기 전용
          v68: 보너스/공제 (₱) 컨트롤 + 시트 수식 줄 추가 (양수 보너스 초록 · 음수 공제 핑크) */
       var lateMin = Number(r.late_min || 0), otMin = Number(r.ot_min || 0);
       var bonusPhp = payBonusRound(r.bonus_php);
       var hasAdj = lateMin > 0 || otMin > 0 || bonusPhp !== 0;
       var adjNoteTxt = r.adj_note ? String(r.adj_note) : '';
-      var showAdjInfo = canEditHours || hasAdj || !!adjNoteTxt;
+      var showAdjInfo = canEditHours || hasAdj || !!adjNoteTxt || isDaily;  /* v73: 일급 행은 조정이 없어도 계산식(일급 N일 × …)을 항상 보여준다 */
       var adjHtml = '', sumHtml = '', noteHtml = '', payHtml = '', bonusRoHtml = '';
       if (showAdjInfo) {
         var eqParts = payAdjEqParts(r, editWeek);
@@ -8373,6 +9099,7 @@
         '<div class="stat"><span>' + esc(t('payrollTotal')) + '</span><b>' + peso(totalPay) + '</b></div>' +
       '</section>' +
       '<p class="hint">' + esc(t('payrollHint')) + (mayEdit ? ' ' + esc(t(editWeek ? 'payrollWeekRateHint' : 'payrollPickWeek')) : '') + (canEditHours ? ' ' + esc(t('payrollAdjHint')) : '') + '</p>' +
+      (rows.some(function (r) { return r.pay_type === 'daily'; }) ? '<p class="hint pay-daily-hint">' + esc(t('payDailyHint')) + '</p>' : '') +
       '<section class="card pay-card">' + body + '</section>' +
       (rows.length ? '<button class="btn ghost block pay-copy" data-action="copyPay">' + esc(t('copyPayBtn')) + '</button>' : '');
   }
@@ -8391,6 +9118,11 @@
       /* v68: 보너스/공제가 있으면 금액을 계산식 끝에 붙인다 — ' + 보너스 ₱500' · ' − 공제 ₱300' */
       var b = payBonusRound(r.bonus_php);
       var bonusTxt = b > 0 ? (' + ' + t('payCopyBonus') + ' ' + cleanPeso(b)) : (b < 0 ? (' − ' + t('payCopyDeduct') + ' ' + cleanPeso(-b)) : '');
+      /* v73: 일급 직원은 일급 계산식을 그대로 적는다 — '이름(일급 3일 × ₱300 + 추가 0h × ₱37.5) ₱900' */
+      if (r.pay_type === 'daily') {
+        lines.push(r.name + '(' + payDailyFormulaPart(r) + bonusTxt + ') ' + cleanPeso(r.pay));
+        return;
+      }
       /* v67: 지각 · 초과근무 조정이 있으면 계산식을 함께 표기 — '기본 48h + 커버 +2h + 초과 1h − 지각 0.5h = 48.5h' */
       if (r.late_min || r.ot_min) {
         var eq = payAdjEqParts(r, p === 'all' ? null : p).join(' ');
@@ -9543,29 +10275,10 @@
   }
 
   /* ---------------------------------------------------------------- view: staff */
-  /* v48: 직원 탭 정렬 — 일반 직원은 이름 A–Z(대소문자 무시) · 관리자 계정 · admin · staff 계정은 맨 아래 고정 순서 */
-  /* 공개 저장소에 관리자 계정 문자열을 그대로 적지 않기 위해 조각으로 조립 (값은 동일) */
-  var STAFF_PINNED_ACCOUNTS = ['rya' + 'ngki', 'admin', 'staff'];
-  function staffPinnedRank(st) {
-    var id = String(st && st.id || '').trim().toLowerCase();
-    var nm = String(st && st.name || '').trim().toLowerCase();
-    for (var i = 0; i < STAFF_PINNED_ACCOUNTS.length; i++) {
-      if (id === STAFF_PINNED_ACCOUNTS[i] || nm === STAFF_PINNED_ACCOUNTS[i]) return i;
-    }
-    return -1;
-  }
-  function staffSortCmp(a, b) {
-    var ra = staffPinnedRank(a), rb = staffPinnedRank(b);
-    if (ra !== -1 || rb !== -1) {
-      if (ra === -1) return -1;
-      if (rb === -1) return 1;
-      return ra - rb;
-    }
-    var na = String(a && a.name || '').trim().toLowerCase(), nb = String(b && b.name || '').trim().toLowerCase();
-    if (na < nb) return -1;
-    if (na > nb) return 1;
-    return String(a && a.id || '').localeCompare(String(b && b.id || ''));
-  }
+  /* v73: Staff 탭 정렬은 이름 A–Z 하나로 통일 (기량님 지시 '직원 순서를 이름순으로')
+     · v48 의 관리자 계정 3개 하단 고정 · v55 의 본인 카드 최상단 고정은 이름순 안에서 자리를 잡는다
+       (본인 카드의 6종 바로가기 · owner-card 스타일은 그대로 유지) */
+  function staffSortCmp(a, b) { return staffNameCmp(a, b); }
   /* v55: 관리자(role === 'admin') 본인 카드 전용 바로가기 6종 — 검정 outline SVG (앱 기존 stroke 규칙: 24 viewBox · stroke-width 2 · round cap/join) */
   var QUICK_CCTV_SVG = '<svg class="owner-quick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
     '<rect x="2.8" y="7.2" width="12.8" height="8.4" rx="2.4"/>' +
@@ -9611,6 +10324,11 @@
         ' aria-label="' + esc(lb) + '" title="' + esc(lb) + '" onclick="event.stopPropagation()">' +
         it.svg + '</a>';
     }).join('') + '</div>';
+  }
+  /* v73: 직원 카드 급여 한 줄 — 시급 '시급 ₱75.00/h' · 일급 '일급 ₱300.00/일' */
+  function staffPayMetaText(st) {
+    if (staffPayTypeOf(st) === 'daily') return esc(t('payDailyWord')) + ' ' + peso(staffDailyRateOf(st)) + esc(t('payPerDay'));
+    return esc(t('rateShort')) + ' ' + peso(st.hourly_rate) + '/h';
   }
   function staffCardHtml(st, meId, former, ownerQuick) {
     var self = st.id === meId;
@@ -9676,7 +10394,7 @@
         '<div class="avatar" style="background:' + esc(st.color || staffColor(st.name, st.id)) + ';color:#1e293b">' + esc(initials(st.name)) + '</div>' +
         '<div class="staff-mid">' +
           '<div class="staff-name"><span>' + esc(st.name) + '</span>' + resignBadge + (locked ? '<span class="pill red sm">' + esc(t('lockedBadge')) + '</span>' : '') + (self ? '<span class="pill gray sm">' + esc(t('meWord')) + '</span>' : '') + '</div>' +
-          '<div class="staff-meta">' + (showActive ? esc(t('active')) : esc(t('blocked'))) + ' · ' + esc(t('rateShort')) + ' ' + peso(st.hourly_rate) + '/h</div>' +
+          '<div class="staff-meta">' + (showActive ? esc(t('active')) : esc(t('blocked'))) + ' · ' + staffPayMetaText(st) + '</div>' +
         '</div>' +
         '<span class="pill ' + (showActive ? 'green' : 'red') + '">' + (showActive ? esc(t('activeTag')) : esc(t('blockedTag'))) + '</span>' +
       /* v58: 바깥 직원 카드에서 7×24 가능시간 미니 그리드 숨김 (모달 안 편집기는 그대로) */
@@ -9712,20 +10430,16 @@
     var posManage = canEditNow()
       ? '<div class="staff-top-row' + (addStaffBtn ? '' : ' single') + '">' + posManageBtn + addStaffBtn + '</div>'
       : '';
-    /* v55: 최상단 고정 관리자(role === 'admin') 본인 카드 — S.me.id 와 일치하는 직원 행을 맨 위로 옮기고 6종 바로가기 내장
-       · 나머지 직원 A–Z · admin · staff 하단 고정은 v48 그대로 · admin_readonly · staff 에는 적용/노출하지 않는다 */
-    var owner = (S.me && S.me.role === 'admin' && sub === 'active')
-      ? activeList.filter(function (s) { return s.id === meId; })[0] || null
-      : null;
-    var base = sub === 'former' ? formerList : (owner ? activeList.filter(function (s) { return s !== owner; }) : activeList);
+    /* v73: 직원 순서는 이름 A–Z 하나로 통일 (기량님 지시) — 재직 중 · 퇴사자 각각 이름순
+       · 관리자(role === 'admin') 본인의 카드에는 6종 바로가기(owner-card)가 그대로 붙지만, 위치는 이름순 */
+    var ownerId = (S.me && S.me.role === 'admin' && sub === 'active') ? meId : null;
+    var base = sub === 'former' ? formerList : activeList;
     /* 특정 포지션 필터: 해당 포지션을 가진 직원만 (Admin 은 positions 가 없으면 all 에서만 표시) */
     var list = pos === 'all' ? base : base.filter(function (s) { return cleanStaffPositions(s.positions).indexOf(pos) !== -1; });
-    var ownerShown = !!owner && (pos === 'all' || cleanStaffPositions(owner.positions).indexOf(pos) !== -1);
-    var ownerHtml = ownerShown ? staffCardHtml(owner, meId, false, true) : '';
-    var cards = list.map(function (st) { return staffCardHtml(st, meId, sub === 'former'); }).join('');
+    var cards = list.map(function (st) { return staffCardHtml(st, meId, sub === 'former', !!ownerId && st.id === ownerId); }).join('');
     var emptyMsg = (base.length && pos !== 'all') ? t('staffPosEmpty') : t(sub === 'former' ? 'staffFormerEmpty' : 'staffActiveEmpty');
-    var body = (ownerHtml || list.length)
-      ? '<div class="staff-list">' + ownerHtml + cards + '</div>'
+    var body = list.length
+      ? '<div class="staff-list">' + cards + '</div>'
       : '<div class="card empty-box"><p class="muted small" style="margin:0">' + esc(emptyMsg) + '</p></div>';
     return seg + chips + posManage +
       body +
@@ -9821,9 +10535,17 @@
       '<div class="modal-actions"><button class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
       '<button class="btn primary" id="m-submit" data-action="submitAddStaff">' + esc(t('addStaff')) + '</button></div>';
   }
+  /* v73: 직원 정보 모달 — 급여 기준(시급/일급) 토글 + 그 기준의 단가 입력. 초깃값은 staff.pay_type · hourly_rate · daily_rate */
+  function staffPayDraftOf(st) {
+    var pt = staffPayTypeOf(st);
+    return { payType: pt, rateHourly: (st && st.hourly_rate) ? String(st.hourly_rate) : '', rateDaily: (st && st.daily_rate != null) ? String(st.daily_rate) : '' };
+  }
   function staffProfileModalHtml(m) {
     var st = (S.data.staff || []).filter(function (s) { return s.id === m.targetId; })[0] || {};
     var d = m.draft || {};
+    var payType = m.payType === 'daily' ? 'daily' : 'hourly';
+    var payRateVal = payType === 'daily' ? (m.rateDaily != null ? m.rateDaily : '') : (m.rateHourly != null ? m.rateHourly : '');
+    var payRateLabel = payType === 'daily' ? t('payDailyRate') : t('payHourlyRate');
     var hireVal = d.hire != null ? d.hire : (st.hire_date || '');
     var phoneVal = d.phone != null ? d.phone : (st.phone || '');
     var notesVal = d.notes != null ? d.notes : (st.notes || '');
@@ -9835,6 +10557,14 @@
     var resignHint = formerStaff ? t('resignDateHintFormer') : t('resignDateHint');
     return '<div class="sheet-head"><h2>' + esc(tpl(t('staffProfileTitle'), m.name || st.name || '')) + '</h2>' +
         '<button class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      '<div class="field"><span>' + esc(t('payTypeLabel')) + '</span>' +
+        '<div class="seg sm pay-type-seg" role="group" aria-label="' + esc(t('payTypeLabel')) + '">' +
+          '<button type="button" class="' + (payType === 'hourly' ? 'on' : '') + '" data-action="pickPayType" data-v="hourly" aria-pressed="' + (payType === 'hourly' ? 'true' : 'false') + '">' + esc(t('payTypeHourly')) + '</button>' +
+          '<button type="button" class="' + (payType === 'daily' ? 'on' : '') + '" data-action="pickPayType" data-v="daily" aria-pressed="' + (payType === 'daily' ? 'true' : 'false') + '">' + esc(t('payTypeDaily')) + '</button>' +
+        '</div></div>' +
+      '<div class="field"><span>' + esc(payRateLabel) + '</span>' +
+        '<input id="m-payrate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="' + esc(payRateVal) + '" aria-label="' + esc(payRateLabel) + '">' +
+        (payType === 'daily' ? '<p class="pay-daily-hint">' + esc(t('payDailyHint')) + '</p>' : '') + '</div>' +
       '<div class="field"><span>' + esc(t('fieldHireDate')) + '</span><input id="m-hire" type="date" value="' + esc(hireVal) + '"></div>' +
       '<div class="field"><span>' + esc(resignLb) + '</span>' +
         '<div class="resign-row"><input id="m-resign" type="date" value="' + esc(resignVal) + '" aria-label="' + esc(resignLb) + '">' +
@@ -10161,8 +10891,12 @@
     else if (m.type === 'confirmCatalogDelete') inner = confirmCatalogDeleteHtml(m);
     else if (m.type === 'inventoryForm') inner = inventoryFormModalHtml(m);
     else if (m.type === 'confirmInventoryDelete') inner = confirmInventoryDeleteHtml(m);
-    else if (m.type === 'sync') inner = syncModalHtml(m);
-    else if (m.type === 'confirmRestore') inner = confirmRestoreHtml(m);
+    /* v73: 시트 동기화 모달(sync · confirmRestore) 제거 — 아래 v73 편집 모달로 대체 */
+    else if (m.type === 'shiftForm') inner = shiftFormModalHtml(m);
+    else if (m.type === 'confirmShiftDelete') inner = confirmShiftDeleteHtml(m);
+    else if (m.type === 'confirmCopyWeek') inner = confirmCopyWeekHtml(m);
+    else if (m.type === 'confirmPublish') inner = confirmPublishHtml(m);
+    else if (m.type === 'offEdit') inner = offEditModalHtml(m);
     else if (m.type === 'bell') inner = bellModalHtml(m);
     else if (m.type === 'annNew') inner = annNewModalHtml(m);
     else if (m.type === 'confirmAnnDelete') inner = confirmAnnDeleteHtml(m);
@@ -10205,7 +10939,7 @@
       if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
         try { document.activeElement.blur(); } catch (e3) {}
       }
-    } else if (m.type === 'payHours' || m.type === 'payAdjNote' || m.type === 'payBonus') {
+    } else if (m.type === 'shiftForm' || m.type === 'payHours' || m.type === 'payAdjNote' || m.type === 'payBonus') {
       /* v52 · v67 · v68: 실근무시간 수정 · 지각/초과근무 메모 · 보너스/공제 금액 시트도 열자마자 숫자 키보드가 올라오지 않게 시트에만 포커스 */
       if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e4) { try { sheet.focus(); } catch (e5) {} } }
       if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.blur) {
@@ -10267,39 +11001,8 @@
   function myUnreadReqs() { return allShiftRequests().filter(function (r) { return r && r.unread; }); }
   /* v25: 시트 동기화 차단/오류(blocked/error) · 승인 건 시트 불일치(mismatch)만 🔔 알림으로 노출.
      정상(ok/no_change) · 기록 없음 · 대기 요청은 표시하지 않는다 (상단 상태 박스는 제거됨). */
-  function syncAlertItems() {
-    /* v25: 동기화 오류/불일치 알림은 role='admin'(량키)만 — admin_readonly 알림창엔 재고 부족 알림만 */
-    if (!(S.me && S.me.role === 'admin')) return [];
-    var out = [], seenWeeks = {};
-    var sum = syncSummary();
-    if (sum) {
-      (Array.isArray(sum.by_week) ? sum.by_week : []).forEach(function (x) {
-        if (!x || !x.week_start || seenWeeks[x.week_start]) return;
-        if (x.status === 'blocked' || x.status === 'error') {
-          seenWeeks[x.week_start] = 1;
-          out.push({ kind: 'sync_error', week_start: x.week_start, status: x.status, error_code: x.error_code || '', issue_count: x.issue_count || 0, created_at: x.created_at || '' });
-        } else if ((x.status === 'ok' || x.status === 'no_change') && (x.conflict_count || 0) > 0 && !syncConflictAcked(x.week_start, x.conflict_count)) {
-          /* v69: 충돌이 있었지만 그대로 반영됨 — 확인 필요 알림 (확인 버튼으로 닫을 때까지) */
-          seenWeeks[x.week_start] = 1;
-          out.push({ kind: 'sync_conflict', week_start: x.week_start, conflict_count: x.conflict_count, created_at: x.created_at || '' });
-        }
-      });
-      var last = sum.last || null;
-      if (last && !seenWeeks[last.week_start || '']) {
-        if (last.status === 'blocked' || last.status === 'error') {
-          seenWeeks[last.week_start || ''] = 1;
-          out.push({ kind: 'sync_error', week_start: last.week_start || '', status: last.status, error_code: last.error_code || '', issue_count: last.issue_count || 0, created_at: last.created_at || '' });
-        } else if ((last.status === 'ok' || last.status === 'no_change') && (last.conflict_count || 0) > 0 && !syncConflictAcked(last.week_start || '', last.conflict_count)) {
-          seenWeeks[last.week_start || ''] = 1;
-          out.push({ kind: 'sync_conflict', week_start: last.week_start || '', conflict_count: last.conflict_count, created_at: last.created_at || '' });
-        }
-      }
-    }
-    allShiftRequests().forEach(function (r) {
-      if (r && r.status === 'mismatch') out.push({ kind: 'mismatch', req: r });
-    });
-    return out;
-  }
+  /* v73: 시트 동기화 알림 카드(차단 · 충돌 확인 필요 · 승인 불일치) 제거 — 시트 동기화를 쓰지 않는다 */
+  function syncAlertItems() { return []; }
   function syncAlertUnreadCount() {
     var n = 0;
     syncAlertItems().forEach(function (a) {
@@ -13277,7 +13980,16 @@
       case 'openStaffProfile': {
         if (!canEditNow()) break;
         var spst = (S.data.staff || []).filter(function (s) { return s.id === id; })[0];
-        S.modal = { type: 'staffProfile', targetId: id, name: spst ? spst.name : '', positions: spst ? cleanStaffPositions(spst.positions) : [], availability: spst ? cleanAvailability(spst.availability) : cleanAvailability() };
+        var spPay = staffPayDraftOf(spst || {});
+        S.modal = { type: 'staffProfile', targetId: id, name: spst ? spst.name : '', positions: spst ? cleanStaffPositions(spst.positions) : [], availability: spst ? cleanAvailability(spst.availability) : cleanAvailability(), payType: spPay.payType, rateHourly: spPay.rateHourly, rateDaily: spPay.rateDaily };
+        renderModal(); break;
+      }
+      case 'pickPayType': {
+        /* v73: 직원 정보 모달 — 시급/일급 토글 (입력 중인 단가는 기준별로 따로 기억) */
+        if (!S.modal || S.modal.type !== 'staffProfile' || !canEditNow()) break;
+        var ptEl = $('m-payrate');
+        if (ptEl) { if (S.modal.payType === 'daily') S.modal.rateDaily = ptEl.value; else S.modal.rateHourly = ptEl.value; }
+        S.modal.payType = el.getAttribute('data-v') === 'daily' ? 'daily' : 'hourly';
         renderModal(); break;
       }
       case 'submitStaffProfile': submitStaffProfile(); break;
@@ -13343,7 +14055,22 @@
       case 'submitInventoryForm': submitInventoryForm(); break;
       case 'askDeleteInventory': if (!canEditNow()) break; askDeleteInventory(id); break;
       case 'doDeleteInventory': doDeleteInventory(id); break;
-      case 'openSync': openSyncModal(); break;
+      /* v73: 앱 내 근무표 편집 · 게시 · CSV 백업 · 휴무 편집 */
+      case 'openShiftAdd': openShiftAdd(el.getAttribute('data-day')); break;
+      case 'openShiftEdit': openShiftEdit(id); break;
+      case 'submitShiftForm': submitShiftForm(); break;
+      case 'askDeleteShift': askDeleteShift(id); break;
+      case 'doDeleteShift': doDeleteShift(id, el); break;
+      case 'copyLastWeek': copyLastWeek(); break;
+      case 'copyToNextWeek': copyToNextWeek(el.getAttribute('data-week'), el.getAttribute('data-from')); break;
+      case 'doCopyWeek': doCopyWeek(el); break;
+      case 'openPublish': openPublishConfirm(); break;
+      case 'doPublish': doPublish(el); break;
+      case 'backupCsv': backupCsv(); break;
+      case 'openOffEdit': openOffEdit(el.getAttribute('data-day')); break;
+      case 'toggleOffStaff': toggleOffStaff(id); break;
+      case 'submitOffEdit': submitOffEdit(); break;
+      case 'openSync': break;  /* v73: 시트 동기화 제거 */
       case 'reloadSync': if (S.modal && S.modal.type === 'sync') { S.modal.loading = true; S.modal.err = ''; renderModal(); loadSyncAdmin(); } break;
       case 'toggleSyncLog': {
         /* v53: 최근 동기화 로그 접기/펼치기 — S.syncLogOpen 에 보관 (모달을 다시 그려도 유지 · 기본 접힘) */
@@ -13688,6 +14415,8 @@
   }
   function onChange(e) {
     var tg = e.target;
+    /* v73: 근무 추가/수정 폼 — select 를 바꾸면 요약 줄 갱신 */
+    if (tg.id && /^sf-(day|pos|staff|start|end)$/.test(tg.id)) { refreshShiftSummary(); return; }
     if (tg.id === 'm-phone') {
       /* v41: 전화번호 형식 통일 — blur/change 시 숫자만 11자리면 0000-000-0000 으로 바꿔 보여준다 */
       var fp = formatPhone(tg.value);
@@ -13714,6 +14443,12 @@
       var rate = rateRaw === '' ? 0 : Number(rateRaw);
       if (!(rate >= 0) || rate > 1e5) { toast(t('errRate')); return; }
       saveRate(tg.getAttribute('data-staff-id'), rate, tg.getAttribute('data-week'));
+    } else if (tg.matches && tg.matches('[data-daily-rate-input]')) {
+      /* v73: 일급 직원 일급(₱/일) 수정 */
+      var drRaw = tg.value.trim();
+      var drRate = drRaw === '' ? 0 : Number(drRaw);
+      if (!(drRate >= 0) || drRate > 1e5) { toast(t('errDailyRate')); return; }
+      saveDailyRate(tg.getAttribute('data-staff-id'), drRate);
     } else if (tg.matches && tg.matches('[data-doc-field]')) {
       if (S.modal && S.modal.type === 'docForm') {
         var field = tg.getAttribute('data-doc-field');
@@ -13792,6 +14527,8 @@
     manilaParts: manilaParts, fmtDocDate: fmtDocDate, fmtSyncTime: fmtSyncTime, fmtAnnWhen: fmtAnnWhen, fmtDeadlineAt: fmtDeadlineAt,
     shiftTsMs: shiftTsMs, dayStartMs: dayStartMs, weekMondayOfDay: weekMondayOfDay, addDays: addDays
   };
+  /* v73: CSV 백업 생성기 — 회귀 테스트용 읽기 전용 헬퍼 노출 */
+  window.CAFE_LUKE_BACKUP = { build: buildBackupCsv };
   /* v65: 발주 목록 주간 사용량 파서 — 회귀 테스트용 읽기 전용 헬퍼 노출 (표시 전용 · DB 저장 없음) */
   window.CAFE_LUKE_USAGE = {
     fromNote: orderUsageFromNote, weeklyTail: orderUsageWeeklyTail, sourcePack: orderUsageSourcePack, ofItem: orderUsageOfItem, text: orderUsageText
