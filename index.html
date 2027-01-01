@@ -1220,25 +1220,21 @@
   .sched-editor .btn { min-width: 0; min-height: 40px; padding: 0 4px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 12px; }
   .sched-editor-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
   .sched-editor-meta b { color: var(--orange-dark); font-weight: 800; }
-  /* v74: 관리자 강제 픽스 줄 · 스케줄 확인 모달 강제 픽스 버튼 */
-  .sched-force-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-  .sched-force-label { flex: 1 1 0; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
-  .sched-force-btn { flex: 0 0 auto; min-height: 36px; }
+  /* v77: 편집 바 가운데 칸 = 픽스 버튼 / 픽스됨 배지 · 아래 한 줄에 픽스 시각 · 대상 주차 */
+  .sched-editor .sched-fix-badge { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 40px; padding: 0 4px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sched-fix-meta { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: -2px 2px 0; min-width: 0; font-size: 11px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
   .sched-force-at { font-size: 11px; font-weight: 700; color: var(--muted); }
+  /* v74: 스케줄 확인 모달 픽스 버튼 */
   .sc-force-btn { width: 100%; min-height: 42px; }
   .sc-force-done { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .sc-force-week { margin: 0; font-size: 13px; font-weight: 800; color: var(--orange-dark); }
   .wchip.add { border-style: dashed; border-color: var(--orange); color: var(--orange-dark); background: #FFF7ED; }
   .wk-add-btn { flex: 0 0 auto; border: 1px solid var(--line); background: #F1F1F3; color: #222; border-radius: 999px; height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-  .off-edit-btn { flex: 0 0 auto; border: 1px dashed #C9CBD1; background: #fff; color: #555; border-radius: 999px; height: 24px; padding: 0 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .shift-form-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shift-form-2col .field { margin: 0; min-width: 0; }
   .shift-form-summary { margin: 2px 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: #222; }
   .pay-type-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #FFF1E6; color: var(--orange-dark); border: 1px solid #FBD5B5; white-space: nowrap; }
   .pay-daily-hint { font-size: 11px; color: var(--muted); margin: 2px 0 0; line-height: 1.4; }
-  .off-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
-  .off-chip-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; height: 38px; padding: 0 12px; font-size: 13px; font-weight: 800; color: #333; cursor: pointer; }
-  .off-chip-btn.on { background: #111; color: #fff; border-color: #111; }
   .shift-del-btn { margin-top: 6px; }
 </style>
 </head>
@@ -1319,10 +1315,12 @@
       schedShiftDay: 'Day', schedShiftPos: 'Position', schedShiftStaff: 'Staff', schedShiftStart: 'Start', schedShiftEnd: 'End', schedShiftPickStaff: 'Select staff',
       schedShiftSaved: 'Shift saved', schedShiftDeleted: 'Shift deleted', schedShiftDelete: 'Delete shift', schedShiftDeleteTitle: 'Delete this shift?', schedShiftDeleteDesc: 'The shift is removed from the schedule.', schedShiftDeleteBtn: 'Delete',
       errShiftStaff: 'Select a staff member.', errShiftTime: 'End time must be after the start time.', errShiftOverlap: 'This staff already has an overlapping shift that day.', errShiftDup: 'This staff already has the same shift that day.', errShiftBad: 'Check the shift details.',
-      schedCopyLast: '📋 Copy last week', schedCopyLastTitle: 'Copy last week', schedCopyLastDesc: 'Copy {from} into {to}?', schedCopyDone: 'Copied {n} shifts', schedCopyNone: 'No shifts to copy from last week', schedCopyExists: '{to} already has {n} shifts. Replace them?', schedCopyReplace: 'Replace', schedCopyBtn: 'Copy', schedCopyNextChip: '＋ Next week', schedCopyNextTitle: 'Create next week', schedCopyNextDesc: 'Copy {to} into the new week {from}?',
+      schedCopyDone: 'Copied {n} shifts', schedCopyNone: 'No shifts to copy from last week', schedCopyExists: '{to} already has {n} shifts. Replace them?', schedCopyReplace: 'Replace', schedCopyBtn: 'Copy', schedCopyNextChip: '＋ Next week', schedCopyNextTitle: 'Create next week', schedCopyNextDesc: 'Copy {to} into the new week {from}?',
       schedPublish: '📤 Publish', schedPublishTitle: 'Publish schedule', schedPublishDesc: 'Publish {week}? Every active staff gets a notice and a push alert. They can reply Looks good or Needs changes right on the notice.', schedPublishBtn: 'Publish', schedPublishDone: 'Published · {n} notified', schedPublished: 'Published', schedPublishSql: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
       schedBackup: '⬇ CSV backup', schedBackupDone: 'CSV backup downloaded', schedBackupFail: 'Could not create the backup file',
-      schedOffEdit: 'Edit day off', schedOffTitle: 'Day off · {day}', schedOffDesc: 'Select the staff off that day.', schedOffSaved: 'Day off saved',
+      /* v77: 편집 바 픽스 대상 표시 · 가능시간 밖 근무 확인 창 */
+      schedFixTarget: 'Fix target · {range}',
+      schedUnavailTitle: 'Outside available time', schedUnavailMsg: "{name}'s unavailable time is included ({range}). Continue anyway?", schedUnavailEdit: 'Edit', schedUnavailGo: 'Continue anyway',
       schedSqlNeeded: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
       payTypeLabel: 'Pay type', payTypeHourly: 'Hourly', payTypeDaily: 'Daily', payHourlyRate: 'Hourly rate (₱/h)', payDailyRate: 'Daily rate (₱/day)', payTypeSaved: 'Pay type saved',
       payDailyWord: 'Daily', payDayUnit: 'd', payExtraWord: 'extra', payPerDay: '/day', payDailyTag: 'Daily',
@@ -1607,17 +1605,17 @@
       scChangeClosed: 'Change requests closed (Sun 12:00 PM)',
       scErrChangeClosed: 'Change requests closed (Sun 12:00 PM) — you can still tap Looks good.',
       scChangeOpenHint: 'Changed your mind? You can still request a change until Sun 12:00 PM.',
-      /* v74: 금·토 자동 공지/리마인더 문구 제거 — 일요일 15:00 마감 공지 + 확정(강제 픽스) 상태만 표시 */
+      /* v74 · v77: 금·토 자동 공지/리마인더 문구 제거 — 일요일 15:00 마감 공지 + 확정(픽스 포함) 상태만 표시 */
       scPhaseSunClose: 'Sun 15:00 closing notice', scPhaseSunCloseSent: 'Sun 15:00 closing notice sent',
-      scPhaseLocked: 'Finalized', scPhaseForced: 'Finalized by admin', scStaffFinalized: 'Schedule is finalized',
-      scForceBtn: '🔒 Force finalize', scForceTitle: 'Force finalize schedule', scForceRowLabel: 'schedule check',
+      scPhaseLocked: 'Finalized', scPhaseForced: 'Finalized', scStaffFinalized: 'Schedule is finalized',
+      scForceBtn: '🔒 Finalize', scForceTitle: 'Finalize schedule',
       scForceDesc: "Finalize {week} even though {n} staff haven't confirmed yet?",
       scForceAll: 'Everyone has confirmed. Finalize {week}?',
       scForceNote: 'You can still edit the schedule and publish it again later.',
-      scForceConfirmBtn: 'Force finalize', scForceDone: 'Schedule finalized',
+      scForceConfirmBtn: 'Finalize', scForceDone: 'Schedule finalized',
       scForceAlready: 'This week is already finalized',
       scForceSql: 'Run the Cafe Luke v74 SQL in Supabase SQL Editor first.',
-      scFinalizedBadge: 'Finalized', scForcedBadge: 'Force finalized',
+      scFinalizedBadge: 'Finalized', scForcedBadge: 'Finalized',
       scTabOk: 'Confirmed', scTabPending: 'Pending', scTabChanges: 'Change requests',
       /* v51: 🎬 Reels */
       staffPosSocialMedia: 'Social Media', staffPosBadgeSocialMedia: '🎬 Social Media',
@@ -1703,10 +1701,12 @@
       schedShiftDay: '요일', schedShiftPos: '포지션', schedShiftStaff: '직원', schedShiftStart: '시작', schedShiftEnd: '종료', schedShiftPickStaff: '직원 선택',
       schedShiftSaved: '근무를 저장했어요', schedShiftDeleted: '근무를 삭제했어요', schedShiftDelete: '근무 삭제', schedShiftDeleteTitle: '이 근무를 삭제할까요?', schedShiftDeleteDesc: '근무표에서 이 근무가 빠져요.', schedShiftDeleteBtn: '삭제',
       errShiftStaff: '직원을 선택해 주세요.', errShiftTime: '종료 시간이 시작 시간보다 뒤여야 해요.', errShiftOverlap: '그 날 같은 직원에게 이미 겹치는 근무가 있어요.', errShiftDup: '그 날 같은 직원에게 이미 같은 근무가 있어요.', errShiftBad: '근무 내용을 확인해 주세요.',
-      schedCopyLast: '📋 지난주 복사', schedCopyLastTitle: '지난주 복사', schedCopyLastDesc: '{from} 근무표를 {to} 로 복사할까요?', schedCopyDone: '근무 {n}개를 복사했어요', schedCopyNone: '지난주에 복사할 근무표가 없어요', schedCopyExists: '{to} 에 이미 근무 {n}개가 있어요. 덮어쓸까요?', schedCopyReplace: '덮어쓰기', schedCopyBtn: '복사', schedCopyNextChip: '＋ 다음 주', schedCopyNextTitle: '다음 주 만들기', schedCopyNextDesc: '{from} 근무표를 그대로 다음 주({to})로 복사해서 만들까요?',
+      schedCopyDone: '근무 {n}개를 복사했어요', schedCopyNone: '지난주에 복사할 근무표가 없어요', schedCopyExists: '{to} 에 이미 근무 {n}개가 있어요. 덮어쓸까요?', schedCopyReplace: '덮어쓰기', schedCopyBtn: '복사', schedCopyNextChip: '＋ 다음 주', schedCopyNextTitle: '다음 주 만들기', schedCopyNextDesc: '{from} 근무표를 그대로 다음 주({to})로 복사해서 만들까요?',
       schedPublish: '📤 게시', schedPublishTitle: '근무표 게시', schedPublishDesc: '{week} 근무표를 게시할까요? 전체 재직 직원에게 공지와 푸시 알림이 가요. 직원은 공지 카드에서 Looks good / Needs changes 로 답해요.', schedPublishBtn: '게시', schedPublishDone: '게시했어요 · {n}명에게 알림', schedPublished: '게시됨', schedPublishSql: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
       schedBackup: '⬇ CSV 백업', schedBackupDone: 'CSV 백업을 내려받았어요', schedBackupFail: '백업 파일을 만들지 못했어요',
-      schedOffEdit: '휴무 편집', schedOffTitle: '휴무 · {day}', schedOffDesc: '그 날 쉬는 직원을 선택해 주세요.', schedOffSaved: '휴무를 저장했어요',
+      /* v77: 편집 바 픽스 대상 표시 · 가능시간 밖 근무 확인 창 */
+      schedFixTarget: '픽스 대상 · {range}',
+      schedUnavailTitle: '가능시간 밖 근무', schedUnavailMsg: '{name}님의 불가능한 시간이 포함되어 있어요 ({range}). 그대로 진행할까요?', schedUnavailEdit: '수정하기', schedUnavailGo: '이대로 진행',
       schedSqlNeeded: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
       payTypeLabel: '급여 기준', payTypeHourly: '시급', payTypeDaily: '일급', payHourlyRate: '시급 (₱/h)', payDailyRate: '일급 (₱/일)', payTypeSaved: '급여 기준을 저장했어요',
       payDailyWord: '일급', payDayUnit: '일', payExtraWord: '추가', payPerDay: '/일', payDailyTag: '일급',
@@ -1990,17 +1990,17 @@
       scChangeClosed: '수정 요청 마감 (일 12:00)',
       scErrChangeClosed: '수정 요청은 일요일 12:00에 마감됐어요. 이대로 괜찮으면 Looks good을 눌러 주세요.',
       scChangeOpenHint: '일정이 바뀌었으면 일요일 12:00 전까지 수정 요청을 보낼 수 있어요.',
-      /* v74: 금·토 자동 공지/리마인더 문구 제거 — 일요일 15:00 마감 공지 + 확정(강제 픽스) 상태만 표시 */
+      /* v74 · v77: 금·토 자동 공지/리마인더 문구 제거 — 일요일 15:00 마감 공지 + 확정(픽스 포함) 상태만 표시 */
       scPhaseSunClose: '일요일 15:00 마감 공지', scPhaseSunCloseSent: '일요일 15:00 마감 공지 발송됨',
-      scPhaseLocked: '확정됨', scPhaseForced: '강제 확정됨', scStaffFinalized: '확정됨',
-      scForceBtn: '🔒 강제 픽스', scForceTitle: '근무표 강제 픽스', scForceRowLabel: '근무표 확인 마감',
+      scPhaseLocked: '확정됨', scPhaseForced: '픽스됨', scStaffFinalized: '확정됨',
+      scForceBtn: '🔒 픽스', scForceTitle: '근무표 픽스',
       scForceDesc: '아직 확인하지 않은 직원 {n}명이 있어도 이번 주 근무표를 확정합니다.',
       scForceAll: '모든 직원이 확인했어요. 이번 주 근무표를 확정할까요?',
       scForceNote: '확정 후에도 근무표를 수정해 다시 게시할 수 있어요.',
-      scForceConfirmBtn: '강제 픽스', scForceDone: '근무표를 확정했어요',
+      scForceConfirmBtn: '픽스', scForceDone: '근무표를 확정했어요',
       scForceAlready: '이미 확정된 주차예요',
       scForceSql: 'Supabase SQL Editor에서 Cafe Luke v74 SQL을 먼저 실행해 주세요.',
-      scFinalizedBadge: '확정됨', scForcedBadge: '강제 픽스됨',
+      scFinalizedBadge: '확정됨', scForcedBadge: '픽스됨',
       scTabOk: '확정', scTabPending: '미확인', scTabChanges: '수정 요청',
       /* v51: 🎬 Reels */
       staffPosSocialMedia: '소셜미디어', staffPosBadgeSocialMedia: '🎬 소셜미디어',
@@ -7413,11 +7413,11 @@
   /* ---------------------------------------------------------------- schedule blocks */
   var SCHED_POSITIONS = ['Back-Up', 'Cashier', 'Barista', 'Kitchen'];
   function offStripHtml(d) {
+    /* v77: ✎ 휴무 편집 버튼 삭제 — 휴무는 근무 저장/삭제 때 자동 계산되는 칩만 표시 */
     var offs = offNamesOf(d);
     return '<span class="off-label">' + esc(t('dayOff')) + '</span>' + (offs.length
       ? offs.map(function (n) { return '<span class="off-chip"><span class="dot-sm" style="background:' + staffColor(n) + '"></span>' + esc(n) + '</span>'; }).join('')
-      : '<span class="off-none">' + esc(t('offNone')) + '</span>') +
-      (canEditNow() && d.iso ? '<button type="button" class="off-edit-btn" data-action="openOffEdit" data-day="' + esc(d.iso) + '" aria-label="' + esc(t('schedOffEdit')) + '">✎ ' + esc(t('schedOffEdit')) + '</button>' : '');
+      : '<span class="off-none">' + esc(t('offNone')) + '</span>');
   }
   function schedPositions(day) {
     var extra = [];
@@ -8452,26 +8452,33 @@
   }
   function schedEditorBarHtml(w) {
     var pubAt = schedPublishedAt(w.week_start);
-    /* v74: 다음 주 근무표 확인 강제 픽스 — 금·토 자동 공지 대신 관리자가 직접 확정 */
+    /* v77: 3칸 [📤 게시] [🔒 픽스] [⬇ CSV 백업] — 📋 지난주 복사 버튼과 아래 픽스 줄은 삭제(＋ 다음 주 칩 복사는 유지)
+       가운데 칸: 확인 대상 주차(schedule_check.week_start)가 아직 확정 전이면 🔒 픽스 버튼(누르면 그 주차를 픽스 · v74 와 같음),
+       이미 확정이면 상태 배지(🔒 픽스됨 / 🔒 확정됨). 선택 주차가 확인 대상 주차가 아니면 버튼은 그대로 두고 아래 줄에 픽스 대상을 적어 준다. */
     var sc = scState();
-    var forceRow = '';
-    if (canEditNow() && sc && sc.week_start) {
-      var fin = scFinalized(sc);
-      forceRow = '<div class="sched-force-row">' +
-        '<span class="sched-force-label">' + esc(scWeekRangeText(sc.week_start)) + ' ' + esc(t('scForceRowLabel')) + '</span>' +
-        (fin
-          ? '<span class="pill ' + (sc.forced ? 'orange' : 'green') + ' sm">🔒 ' + esc(scForceBadgeText(sc)) + '</span>' +
-            (sc.forced && sc.forced_at ? '<span class="sched-force-at">' + esc(fmtAnnWhen(sc.forced_at)) + '</span>' : '')
-          : '<button type="button" class="btn ghost sm sched-force-btn" data-action="askForceFinalize" data-week="' + esc(sc.week_start) + '">' + esc(t('scForceBtn')) + '</button>') +
-      '</div>';
+    var fixCell = '', fixMeta = '';
+    if (sc && sc.week_start) {
+      if (scFinalized(sc)) {
+        fixCell = '<span class="pill ' + (sc.forced ? 'orange' : 'green') + ' sched-fix-badge">🔒 ' + esc(scForceBadgeText(sc)) + '</span>';
+        if (sc.forced) {
+          var fbits = [scWeekRangeText(sc.week_start)];
+          if (sc.forced_at) fbits.push(fmtAnnWhen(sc.forced_at));
+          fixMeta = '<div class="sched-fix-meta">' + esc(fbits.join(' · ')) + '</div>';
+        }
+      } else {
+        fixCell = '<button type="button" class="btn ghost sm" data-action="askForceFinalize" data-week="' + esc(sc.week_start) + '" title="' + esc(scWeekRangeText(sc.week_start)) + '">' + esc(t('scForceBtn')) + '</button>';
+        if (sc.week_start !== w.week_start) fixMeta = '<div class="sched-fix-meta">' + esc(tplKV(t('schedFixTarget'), { range: scWeekRangeText(sc.week_start) })) + '</div>';
+      }
+    } else {
+      fixCell = '<button type="button" class="btn ghost sm" disabled>' + esc(t('scForceBtn')) + '</button>';
     }
     return '<div class="sched-editor">' +
-      '<button type="button" class="btn ghost sm" data-action="copyLastWeek">' + esc(t('schedCopyLast')) + '</button>' +
       '<button type="button" class="btn ghost sm" data-action="openPublish">' + esc(t('schedPublish')) + '</button>' +
+      fixCell +
       '<button type="button" class="btn ghost sm" data-action="backupCsv">' + esc(t('schedBackup')) + '</button>' +
       '<div class="sched-editor-meta"><span>' + esc(w.week_range || '') + '</span>' +
         (pubAt ? '<span><b>' + esc(t('schedPublished')) + '</b> · ' + esc(fmtSyncTime(pubAt)) + '</span>' : '') +
-      '</div>' + forceRow +
+      '</div>' + fixMeta +
     '</div>';
   }
   function findShiftById(id) {
@@ -8492,7 +8499,7 @@
     if (!w) return;
     var iso = (dayIso && (w.days || []).some(function (x) { return x.iso === dayIso; })) ? dayIso : (w.days[0] ? w.days[0].iso : null);
     if (!iso) return;
-    S.modal = { type: 'shiftForm', mode: 'add', id: null, weekStart: w.week_start, dayIso: iso, pos: 'Cashier', start_idx: 0, end_idx: 8, staff_id: '' };
+    S.modal = { type: 'shiftForm', mode: 'add', id: null, weekStart: w.week_start, dayIso: iso, origDay: iso, pos: 'Cashier', start_idx: 0, end_idx: 8, staff_id: '' };
     renderModal();
   }
   function openShiftEdit(shiftId) {
@@ -8500,7 +8507,7 @@
     var hit = findShiftById(shiftId);
     if (!hit) return;
     var sh = hit.shift;
-    S.modal = { type: 'shiftForm', mode: 'edit', id: sh.id, weekStart: hit.week.week_start, dayIso: hit.day.iso, pos: sh.pos, start_idx: Number(sh.start), end_idx: Number(sh.end), staff_id: sh.staff_id || '' };
+    S.modal = { type: 'shiftForm', mode: 'edit', id: sh.id, weekStart: hit.week.week_start, dayIso: hit.day.iso, origDay: hit.day.iso, pos: sh.pos, start_idx: Number(sh.start), end_idx: Number(sh.end), staff_id: sh.staff_id || '' };
     renderModal();
   }
   function shiftFormModalHtml(m) {
@@ -8563,24 +8570,90 @@
       default: return t('errShiftBad');
     }
   }
+  /* ================================================================ v77: 자동 휴무·가능시간 경고
+     · 가능시간(availability): 7일(mon..sun) × 24시간 중 '가능한 시각'만 0..23 정수 배열로 저장돼 있다(cleanAvailability).
+       전부 비어 있으면(합 0) 미설정 → 경고 없음 · 168(하루 24h × 7일)이면 전부 가능 → 경고 없음
+     · 시프트 인덱스 k(0..23)의 시각은 (7 + k) % 24 = schedHour(k) 그대로 */
+  var AVAIL_KEY_BY_DOW = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function availDayKeyOfIso(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return '';
+    return AVAIL_KEY_BY_DOW[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()] || '';
+  }
+  /* 선택 직원 availability 에서 이 근무 시간대에 겹치는 '불가능한 시간'을 연속 구간 문자열로 돌려준다 — 없으면 null */
+  function shiftAvailConflict(dayIso, staffId, si, ei) {
+    var st = (S.data.staff || []).filter(function (x) { return x && x.id === staffId; })[0];
+    if (!st) return null;
+    var av = cleanAvailability(st.availability);
+    var total = availCount(av);
+    if (!total || total >= 168) return null;
+    var key = availDayKeyOfIso(dayIso);
+    if (!key) return null;
+    var on = {};
+    (av[key] || []).forEach(function (h) { on[h] = 1; });
+    var bad = [];
+    for (var k = Number(si); k < Number(ei); k++) { if (!on[schedHour(k)]) bad.push(k); }
+    if (!bad.length) return null;
+    var parts = [], a = bad[0], prev = bad[0];
+    for (var i = 1; i <= bad.length; i++) {
+      if (i < bad.length && bad[i] === prev + 1) { prev = bad[i]; continue; }
+      parts.push(schedHourText(a) + '–' + schedHourText(prev + 1));
+      a = bad[i]; prev = bad[i];
+    }
+    return { name: String(st.name || '').trim(), ranges: parts.join(', ') };
+  }
+  function shiftSummaryText(m) {
+    var w = weekByStart(m.weekStart);
+    var ddHit = ((w && w.days) || []).filter(function (x) { return x.iso === m.dayIso; })[0];
+    var stHit = (S.data.staff || []).filter(function (x) { return x.id === m.staff_id; })[0];
+    var hrs = Math.max(0, Number(m.end_idx) - Number(m.start_idx));
+    return (ddHit ? (ddHit.short + ' ' + ddHit.md) : (m.dayIso || '')) + ' · ' + m.pos + ' · ' + schedHourText(m.start_idx) + '–' + schedHourText(m.end_idx) + ' (' + hrs + 'h)' + (stHit ? ' · ' + stHit.name : '');
+  }
+  /* v77: 가능시간 밖 근무 확인 창 — [수정하기](폼으로 복귀 · 입력값 유지) / [이대로 진행](그대로 저장) */
+  function confirmUnavailShiftHtml(m) {
+    return '<div class="sheet-head"><h2>⚠️ ' + esc(t('schedUnavailTitle')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+      (m.label ? '<div class="shift-form-summary">' + esc(m.label) + '</div>' : '') +
+      '<p class="sheet-desc">' + esc(tplKV(t('schedUnavailMsg'), { name: m.name || '', range: m.ranges || '' })) + '</p>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="editUnavailShift">' + esc(t('schedUnavailEdit')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="proceedUnavailShift">' + esc(t('schedUnavailGo')) + '</button></div>';
+  }
   function submitShiftForm() {
     var m = S.modal; if (!m || m.type !== 'shiftForm' || !canEditNow()) return;
-    var dayEl = $('sf-day'), posEl = $('sf-pos'), staffEl = $('sf-staff'), sEl = $('sf-start'), eEl = $('sf-end'), btn = $('m-submit');
+    var dayEl = $('sf-day'), posEl = $('sf-pos'), staffEl = $('sf-staff'), sEl = $('sf-start'), eEl = $('sf-end');
     var dayIso = (dayEl && dayEl.value) || m.dayIso, pos = (posEl && posEl.value) || m.pos;
     var staffId = staffEl ? staffEl.value : '';
     var si = Number(sEl && sEl.value !== '' ? sEl.value : m.start_idx), ei = Number(eEl && eEl.value !== '' ? eEl.value : m.end_idx);
     modalFail('');
     if (!staffId) return modalFail(t('errShiftStaff'));
     if (!(si >= 0 && ei <= 24 && ei > si)) return modalFail(t('errShiftTime'));
-    if (btn) btn.disabled = true;
-    api.saveScheduleShift(S.token, { id: m.id, day_iso: dayIso, pos: pos, start_idx: si, end_idx: ei, staff_id: staffId }).then(function (res) {
-      if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(shiftErrText(res && res.error)); }
-      if (dayIso && dayIso !== m.dayIso) S.dayIso = dayIso;
+    var form = { type: 'shiftForm', mode: m.mode, id: m.id, weekStart: m.weekStart, dayIso: dayIso, origDay: m.origDay || m.dayIso, pos: pos, staff_id: staffId, start_idx: si, end_idx: ei };
+    var warn = shiftAvailConflict(dayIso, staffId, si, ei);
+    if (warn) {
+      S.modal = { type: 'confirmUnavailShift', form: form, name: warn.name, ranges: warn.ranges, label: shiftSummaryText(form) };
+      renderModal();
+      return;
+    }
+    doSaveShift(form, $('m-submit'));
+  }
+  function doSaveShift(f, btn) {
+    if (!canEditNow()) return;
+    var dayIso = f.dayIso, pos = f.pos, staffId = f.staff_id, si = Number(f.start_idx), ei = Number(f.end_idx);
+    modalFail('');
+    if (!staffId) return modalFail(t('errShiftStaff'));
+    if (!(si >= 0 && ei <= 24 && ei > si)) return modalFail(t('errShiftTime'));
+    var b = btn || $('m-submit');
+    if (b) b.disabled = true;
+    api.saveScheduleShift(S.token, { id: f.id, day_iso: dayIso, pos: pos, start_idx: si, end_idx: ei, staff_id: staffId }).then(function (res) {
+      if (!res || res.ok !== true) { if (b) b.disabled = false; return modalFail(shiftErrText(res && res.error)); }
+      if (dayIso && dayIso !== f.origDay) S.dayIso = dayIso;
       S.modal = null; renderModal();
       toast(t('schedShiftSaved'));
-      refreshDataQuiet();
+      /* v77: 저장 후 그 날(날짜를 옮겼으면 원래 날도) 휴무를 자동 계산·반영 */
+      refreshDataQuiet().then(function () { return autoApplyDayOffs([dayIso, f.origDay]); });
     }).catch(function (e) {
-      if (btn) btn.disabled = false;
+      if (b) b.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
       if (isMissingFnError(e && e.message)) { modalFail(t('schedSqlNoFn')); return; }
       modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
@@ -8600,12 +8673,15 @@
   }
   function doDeleteShift(shiftId, btn) {
     if (!canEditNow()) return;
+    var hit = findShiftById(shiftId);
     if (btn) btn.disabled = true;
     api.deleteScheduleShift(S.token, shiftId).then(function (res) {
       if (!res || res.ok !== true) { if (btn) btn.disabled = false; toast(errorText(res && res.error)); return; }
+      var delIso = (res && res.day_iso) || (hit && hit.day && hit.day.iso);
       S.modal = null; renderModal();
       toast(t('schedShiftDeleted'));
-      refreshDataQuiet();
+      /* v77: 삭제 후 그 날 휴무를 자동 계산·반영 */
+      refreshDataQuiet().then(function () { return autoApplyDayOffs([delIso]); });
     }).catch(function (e) {
       if (btn) btn.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
@@ -8617,15 +8693,57 @@
     var n = 0; if (w) (w.days || []).forEach(function (d) { n += (d.shifts || []).length; });
     return n;
   }
-  function copyLastWeek() {
-    if (!canEditNow()) return;
-    var w = weekByStart(S.weekStart); if (!w) return;
-    var from = addDays(w.week_start, -7);
-    var src = weekByStart(from);
-    if (countWeekShifts(src) === 0) { toast(t('schedCopyNone')); return; }
-    var dstCount = countWeekShifts(w);
-    S.modal = { type: 'confirmCopyWeek', from: from, to: w.week_start, fromLabel: (src && src.week_label) || from, toLabel: w.week_label || w.week_start, overwrite: dstCount > 0, count: dstCount };
-    renderModal();
+  /* v77: 자동 휴무 — 그 날 시프트가 0건인 재직 staff(퇴사 예정일 지난 직원 제외)를 휴무로 계산 → admin_set_schedule_dayoff 로 저장
+     · role = 'staff' 만(관리자 admin · 읽기 전용 admin_readonly 제외) · 이름 A–Z 순 저장
+     · 그 날 시프트가 0건이면 서버에 행이 없어(no_day) 저장할 곳이 없으므로 건너뛴다 */
+  function findDayByIso(iso) {
+    var hit = null;
+    (S.data.weeks || []).some(function (w) {
+      return (w.days || []).some(function (d) { if (d.iso === iso) { hit = d; return true; } return false; });
+    });
+    return hit;
+  }
+  function autoDayOffNames(dayIso) {
+    var dd = findDayByIso(dayIso);
+    if (!dd) return null;
+    var working = {}, workingName = {};
+    (dd.shifts || []).forEach(function (sh) {
+      if (sh.staff_id) working[sh.staff_id] = 1;
+      var nm = String(sh.name || '').trim().toLowerCase();
+      if (nm) workingName[nm] = 1;
+    });
+    return (S.data.staff || []).filter(function (x) {
+      if (!x || x.role !== 'staff' || x.is_active === false) return false;
+      if (isResignedNow(x)) return false;
+      var rd = resignDateOf(x);
+      if (rd && dayIso > rd) return false;
+      return true;
+    }).sort(staffNameCmp).filter(function (x) {
+      var nm = String(x.name || '').trim().toLowerCase();
+      return !working[x.id] && !(nm && workingName[nm]);
+    }).map(function (x) { return String(x.name || '').trim(); }).filter(Boolean);
+  }
+  function autoApplyDayOffOne(iso) {
+    var dd = findDayByIso(iso);
+    if (!dd) return Promise.resolve();
+    var names = autoDayOffNames(iso);
+    if (names == null) return Promise.resolve();
+    var next = names.join(', ');
+    if (String(dd.off || '').trim() === next) return Promise.resolve();
+    return api.setScheduleDayOff(S.token, iso, next).then(function (res) {
+      if (res && res.ok === true) {
+        dd.off = (res.off_text == null ? '' : res.off_text);
+        render();
+      } else if (res && res.error === 'unauthorized') { handleUnauthorized(); }
+    }).catch(function (e) { if (e && e.message === 'unauthorized') handleUnauthorized(); });
+  }
+  function autoApplyDayOffs(dayIsos) {
+    if (!canEditNow()) return Promise.resolve();
+    var seen = {}, list = [];
+    (dayIsos || []).forEach(function (iso) { if (iso && !seen[iso]) { seen[iso] = 1; list.push(iso); } });
+    var chain = Promise.resolve();
+    list.forEach(function (iso) { chain = chain.then(function () { return autoApplyDayOffOne(iso); }); });
+    return chain;
   }
   function copyToNextWeek(nextStart, fromStart) {
     if (!canEditNow()) return;
@@ -8637,8 +8755,8 @@
   function confirmCopyWeekHtml(m) {
     var desc = m.overwrite
       ? tplKV(t('schedCopyExists'), { to: m.toLabel, n: m.count })
-      : tplKV(m.next ? t('schedCopyNextDesc') : t('schedCopyLastDesc'), { from: m.fromLabel, to: m.toLabel });
-    return '<div class="confirm-body"><h2>' + esc(t(m.next ? 'schedCopyNextTitle' : 'schedCopyLastTitle')) + '</h2><p>' + esc(desc) + '</p></div>' +
+      : tplKV(t('schedCopyNextDesc'), { from: m.fromLabel, to: m.toLabel });
+    return '<div class="confirm-body"><h2>' + esc(t('schedCopyNextTitle')) + '</h2><p>' + esc(desc) + '</p></div>' +
       '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
       '<button type="button" class="btn primary" id="m-submit" data-action="doCopyWeek">' + esc(t(m.overwrite ? 'schedCopyReplace' : 'schedCopyBtn')) + '</button></div>';
   }
@@ -8736,62 +8854,7 @@
       toast(t('saveFailed'));
     });
   }
-  /* 휴무 편집 — 그 날 쉬는 직원 선택 (재직 직원 · 이름 A–Z) → admin_set_schedule_dayoff */
-  function openOffEdit(dayIso) {
-    if (!canEditNow() || !dayIso) return;
-    var dd = null;
-    (S.data.weeks || []).some(function (w) { return (w.days || []).some(function (x) { if (x.iso === dayIso) { dd = x; return true; } return false; }); });
-    if (!dd) return;
-    var offs = offNamesOf(dd), sel = {};
-    (S.data.staff || []).forEach(function (x) {
-      var nm = String(x.name || '').trim().toLowerCase();
-      if (nm && offs.some(function (o) { return String(o).trim().toLowerCase() === nm; })) sel[x.id] = true;
-    });
-    S.modal = { type: 'offEdit', dayIso: dayIso, sel: sel, error: '' };
-    renderModal();
-  }
-  function offEditModalHtml(m) {
-    var dd = null;
-    (S.data.weeks || []).some(function (w) { return (w.days || []).some(function (x) { if (x.iso === m.dayIso) { dd = x; return true; } return false; }); });
-    var staff = (S.data.staff || []).filter(function (x) { return x.is_active !== false; }).slice().sort(staffNameCmp);
-    var sel = m.sel || {};
-    var chips = staff.map(function (x) {
-      var on = !!sel[x.id];
-      return '<button type="button" class="off-chip-btn' + (on ? ' on' : '') + '" data-action="toggleOffStaff" data-id="' + esc(x.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(x.name) + '</button>';
-    }).join('');
-    return '<div class="sheet-head"><h2>' + esc(tplKV(t('schedOffTitle'), { day: dd ? (dd.full || dd.iso) : m.dayIso })) + '</h2>' +
-        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' +
-      '<p class="sheet-desc">' + esc(t('schedOffDesc')) + '</p>' +
-      '<div class="off-grid" role="group" aria-label="' + esc(t('schedOffEdit')) + '">' + chips + '</div>' +
-      '<div class="m-error" id="m-error"></div>' +
-      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
-      '<button type="button" class="btn primary" id="m-submit" data-action="submitOffEdit">' + esc(t('save')) + '</button></div>';
-  }
-  function toggleOffStaff(staffId) {
-    var m = S.modal; if (!m || m.type !== 'offEdit' || !canEditNow()) return;
-    m.sel = m.sel || {};
-    m.sel[staffId] = !m.sel[staffId];
-    m.error = '';
-    renderModal();
-  }
-  function submitOffEdit() {
-    var m = S.modal; if (!m || m.type !== 'offEdit' || !canEditNow()) return;
-    var btn = $('m-submit'); if (btn) btn.disabled = true;
-    modalFail('');
-    var staff = (S.data.staff || []).filter(function (x) { return x.is_active !== false; }).slice().sort(staffNameCmp);
-    var names = staff.filter(function (x) { return m.sel && m.sel[x.id]; }).map(function (x) { return String(x.name || '').trim(); }).filter(Boolean);
-    api.setScheduleDayOff(S.token, m.dayIso, names.join(', ')).then(function (res) {
-      if (!res || res.ok !== true) { if (btn) btn.disabled = false; return modalFail(errorText(res && res.error)); }
-      S.modal = null; renderModal();
-      toast(t('schedOffSaved'));
-      refreshDataQuiet();
-    }).catch(function (e) {
-      if (btn) btn.disabled = false;
-      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
-      if (isMissingFnError(e && e.message)) { modalFail(t('schedSqlNoFn')); return; }
-      modalFail(e && e.message === 'network' ? 'Network error' : t('errGeneric'));
-    });
-  }
+  /* v77: ✎ 휴무 편집 모달 삭제 — 휴무는 근무 저장/삭제 뒤 자동 계산·저장(autoApplyDayOffs)만 사용한다 */
   /* v73: CSV 백업 — 근무표(시프트 + 휴무) 와 급여(주차별 · 전체 합계)를 한 파일로. UTF-8 BOM · Excel 호환 · 직원 이름 A–Z */
   function csvCell(v) {
     var s2 = v == null ? '' : String(v);
@@ -10561,10 +10624,15 @@
     var posManage = canEditNow()
       ? '<div class="staff-top-row' + (addStaffBtn ? '' : ' single') + '">' + posManageBtn + addStaffBtn + '</div>'
       : '';
-    /* v73: 직원 순서는 이름 A–Z 하나로 통일 (기량님 지시) — 재직 중 · 퇴사자 각각 이름순
-       · 관리자(role === 'admin') 본인의 카드에는 6종 바로가기(owner-card)가 그대로 붙지만, 위치는 이름순 */
+    /* v73: 직원 순서 이름 A–Z 통일 · v77(추가 지시): 재직 중 목록은 관리자(role === 'admin') 카드를 항상 맨 위에 고정
+       (공개 저장소 PII 0 — 실명 대신 role 로 판별) · 급여 · 근무표 편집 선택 · CSV 는 그대로 A–Z */
     var ownerId = (S.me && S.me.role === 'admin' && sub === 'active') ? meId : null;
     var base = sub === 'former' ? formerList : activeList;
+    if (sub !== 'former') {
+      var adminFirst = base.filter(function (s) { return s.role === 'admin'; }).sort(staffNameCmp);
+      var restAz = base.filter(function (s) { return s.role !== 'admin'; }).sort(staffNameCmp);
+      base = adminFirst.concat(restAz);
+    }
     /* 특정 포지션 필터: 해당 포지션을 가진 직원만 (Admin 은 positions 가 없으면 all 에서만 표시) */
     var list = pos === 'all' ? base : base.filter(function (s) { return cleanStaffPositions(s.positions).indexOf(pos) !== -1; });
     var cards = list.map(function (st) { return staffCardHtml(st, meId, sub === 'former', !!ownerId && st.id === ownerId); }).join('');
@@ -11028,7 +11096,7 @@
     else if (m.type === 'confirmCopyWeek') inner = confirmCopyWeekHtml(m);
     else if (m.type === 'confirmPublish') inner = confirmPublishHtml(m);
     else if (m.type === 'confirmForceFinalize') inner = confirmForceFinalizeHtml(m);  /* v74 */
-    else if (m.type === 'offEdit') inner = offEditModalHtml(m);
+    else if (m.type === 'confirmUnavailShift') inner = confirmUnavailShiftHtml(m);  /* v77 */
     else if (m.type === 'bell') inner = bellModalHtml(m);
     else if (m.type === 'annNew') inner = annNewModalHtml(m);
     else if (m.type === 'confirmAnnDelete') inner = confirmAnnDeleteHtml(m);
@@ -14206,18 +14274,26 @@
       case 'submitShiftForm': submitShiftForm(); break;
       case 'askDeleteShift': askDeleteShift(id); break;
       case 'doDeleteShift': doDeleteShift(id, el); break;
-      case 'copyLastWeek': copyLastWeek(); break;
       case 'copyToNextWeek': copyToNextWeek(el.getAttribute('data-week'), el.getAttribute('data-from')); break;
       case 'doCopyWeek': doCopyWeek(el); break;
       case 'openPublish': openPublishConfirm(); break;
       case 'doPublish': doPublish(el); break;
-      /* v74: 관리자 강제 픽스 */
+      /* v74 · v77: 관리자 픽스 */
       case 'askForceFinalize': if (!canEditNow()) break; askForceFinalize(el.getAttribute('data-week')); break;
       case 'doForceFinalize': doForceFinalize(el); break;
       case 'backupCsv': backupCsv(); break;
-      case 'openOffEdit': openOffEdit(el.getAttribute('data-day')); break;
-      case 'toggleOffStaff': toggleOffStaff(id); break;
-      case 'submitOffEdit': submitOffEdit(); break;
+      /* v77: 가능시간 밖 근무 확인 창 — 수정하기(폼 복귀) / 이대로 진행(저장) */
+      case 'editUnavailShift': {
+        if (!S.modal || S.modal.type !== 'confirmUnavailShift') break;
+        S.modal = S.modal.form;
+        renderModal();
+        break;
+      }
+      case 'proceedUnavailShift': {
+        if (!S.modal || S.modal.type !== 'confirmUnavailShift') break;
+        doSaveShift(S.modal.form, el);
+        break;
+      }
       case 'openSync': break;  /* v73: 시트 동기화 제거 */
       case 'reloadSync': if (S.modal && S.modal.type === 'sync') { S.modal.loading = true; S.modal.err = ''; renderModal(); loadSyncAdmin(); } break;
       case 'toggleSyncLog': {
