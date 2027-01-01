@@ -1220,6 +1220,14 @@
   .sched-editor .btn { min-width: 0; min-height: 40px; padding: 0 4px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 12px; }
   .sched-editor-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
   .sched-editor-meta b { color: var(--orange-dark); font-weight: 800; }
+  /* v74: 관리자 강제 픽스 줄 · 스케줄 확인 모달 강제 픽스 버튼 */
+  .sched-force-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+  .sched-force-label { flex: 1 1 0; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
+  .sched-force-btn { flex: 0 0 auto; min-height: 36px; }
+  .sched-force-at { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sc-force-btn { width: 100%; min-height: 42px; }
+  .sc-force-done { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .sc-force-week { margin: 0; font-size: 13px; font-weight: 800; color: var(--orange-dark); }
   .wchip.add { border-style: dashed; border-color: var(--orange); color: var(--orange-dark); background: #FFF7ED; }
   .wk-add-btn { flex: 0 0 auto; border: 1px solid var(--line); background: #F1F1F3; color: #222; border-radius: 999px; height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
   .off-edit-btn { flex: 0 0 auto; border: 1px dashed #C9CBD1; background: #fff; color: #555; border-radius: 999px; height: 24px; padding: 0 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
@@ -1594,14 +1602,22 @@
       scPendingEmpty: 'Everyone has confirmed.', scChangesEmpty: 'No change requests.', scOkEmpty: 'No one has confirmed yet.',
       scLoading: 'Loading…', scLoadFail: 'Could not load the schedule check status.',
       scAdminDone: 'Handled', scAdminNotDone: 'Open',
-      scResolveHint: 'Check this once you have reflected the change. Edit the schedule in the Google Sheet and run sync.',
+      scResolveHint: 'Check this once you have reflected the change. Edit the schedule in the Schedule tab editor and tap 📤 Publish.',  /* v74: 앱 내 편집기 안내 */
       scReadonlyNote: 'Read-only — you can view the status only.',
       scChangeClosed: 'Change requests closed (Sun 12:00 PM)',
       scErrChangeClosed: 'Change requests closed (Sun 12:00 PM) — you can still tap Looks good.',
       scChangeOpenHint: 'Changed your mind? You can still request a change until Sun 12:00 PM.',
-      scPhaseFriSent: 'Fri notice sent', scPhaseFriPending: 'Fri 15:00 notice scheduled', scPhaseSat: 'Sat reminder',
-      scPhaseDue: 'Final notice Sun 12:00', scPhaseLock: 'Auto-lock Sun 15:00', scPhaseLocked: 'Locked',
-      scStageFri: 'Fri notice', scStageSat: 'Sat reminder', scStageSun: 'Sun notice',
+      /* v74: 금·토 자동 공지/리마인더 문구 제거 — 일요일 15:00 마감 공지 + 확정(강제 픽스) 상태만 표시 */
+      scPhaseSunClose: 'Sun 15:00 closing notice', scPhaseSunCloseSent: 'Sun 15:00 closing notice sent',
+      scPhaseLocked: 'Finalized', scPhaseForced: 'Finalized by admin', scStaffFinalized: 'Schedule is finalized',
+      scForceBtn: '🔒 Force finalize', scForceTitle: 'Force finalize schedule', scForceRowLabel: 'schedule check',
+      scForceDesc: "Finalize {week} even though {n} staff haven't confirmed yet?",
+      scForceAll: 'Everyone has confirmed. Finalize {week}?',
+      scForceNote: 'You can still edit the schedule and publish it again later.',
+      scForceConfirmBtn: 'Force finalize', scForceDone: 'Schedule finalized',
+      scForceAlready: 'This week is already finalized',
+      scForceSql: 'Run the Cafe Luke v74 SQL in Supabase SQL Editor first.',
+      scFinalizedBadge: 'Finalized', scForcedBadge: 'Force finalized',
       scTabOk: 'Confirmed', scTabPending: 'Pending', scTabChanges: 'Change requests',
       /* v51: 🎬 Reels */
       staffPosSocialMedia: 'Social Media', staffPosBadgeSocialMedia: '🎬 Social Media',
@@ -1969,14 +1985,22 @@
       scPendingEmpty: '미확인 직원이 없어요.', scChangesEmpty: '수정 요청이 없어요.', scOkEmpty: '아직 확정한 직원이 없어요.',
       scLoading: '불러오는 중…', scLoadFail: '현황을 불러오지 못했어요.',
       scAdminDone: '반영함', scAdminNotDone: '미처리',
-      scResolveHint: '수정 요청을 반영한 뒤 체크해 주세요. 실제 근무표는 구글 시트에서 고치고 동기화하면 됩니다.',
+      scResolveHint: '수정 요청을 반영한 뒤 체크해 주세요. 근무표는 Schedule 탭 편집기에서 고치고 📤 게시하면 됩니다.',  /* v74: 앱 내 편집기 안내 */
       scReadonlyNote: '읽기 전용 — 현황만 볼 수 있어요.',
       scChangeClosed: '수정 요청 마감 (일 12:00)',
       scErrChangeClosed: '수정 요청은 일요일 12:00에 마감됐어요. 이대로 괜찮으면 Looks good을 눌러 주세요.',
       scChangeOpenHint: '일정이 바뀌었으면 일요일 12:00 전까지 수정 요청을 보낼 수 있어요.',
-      scPhaseFriSent: '금요일 공지 발송됨', scPhaseFriPending: '금요일 15:00 공지 예정', scPhaseSat: '토요일 리마인더',
-      scPhaseDue: '최종 공지 일요일 12:00', scPhaseLock: '자동 확정 일요일 15:00', scPhaseLocked: '자동 확정됨',
-      scStageFri: '금요일 공지', scStageSat: '토요일 리마인더', scStageSun: '일요일 공지',
+      /* v74: 금·토 자동 공지/리마인더 문구 제거 — 일요일 15:00 마감 공지 + 확정(강제 픽스) 상태만 표시 */
+      scPhaseSunClose: '일요일 15:00 마감 공지', scPhaseSunCloseSent: '일요일 15:00 마감 공지 발송됨',
+      scPhaseLocked: '확정됨', scPhaseForced: '강제 확정됨', scStaffFinalized: '확정됨',
+      scForceBtn: '🔒 강제 픽스', scForceTitle: '근무표 강제 픽스', scForceRowLabel: '근무표 확인 마감',
+      scForceDesc: '아직 확인하지 않은 직원 {n}명이 있어도 이번 주 근무표를 확정합니다.',
+      scForceAll: '모든 직원이 확인했어요. 이번 주 근무표를 확정할까요?',
+      scForceNote: '확정 후에도 근무표를 수정해 다시 게시할 수 있어요.',
+      scForceConfirmBtn: '강제 픽스', scForceDone: '근무표를 확정했어요',
+      scForceAlready: '이미 확정된 주차예요',
+      scForceSql: 'Supabase SQL Editor에서 Cafe Luke v74 SQL을 먼저 실행해 주세요.',
+      scFinalizedBadge: '확정됨', scForcedBadge: '강제 픽스됨',
       scTabOk: '확정', scTabPending: '미확인', scTabChanges: '수정 요청',
       /* v51: 🎬 Reels */
       staffPosSocialMedia: '소셜미디어', staffPosBadgeSocialMedia: '🎬 소셜미디어',
@@ -2665,6 +2689,8 @@
     setScheduleDayOff: function (token, dayIso, offText) { return rpc('admin_set_schedule_dayoff', { p_token: token, p_day_iso: dayIso, p_off_text: offText == null ? null : offText }); },
     copyScheduleWeek: function (token, fromWeek, toWeek, overwrite) { return rpc('admin_copy_schedule_week', { p_token: token, p_from_week: fromWeek, p_to_week: toWeek, p_overwrite: !!overwrite }); },
     publishScheduleWeek: function (token, weekStart) { return rpc('admin_publish_schedule_week', { p_token: token, p_week_start: weekStart }); },
+    /* v74: 관리자 강제 픽스 — 직원 미확인 상태여도 그 주차 확인 단계를 확정 (admin 전용) */
+    forceFinalizeScheduleWeek: function (token, weekStart) { return rpc('admin_force_finalize_schedule_week', { p_token: token, p_week_start: weekStart == null ? null : weekStart }); },
     setStaffPayType: function (token, staffId, payType, dailyRate) { return rpc('admin_set_staff_pay_type', { p_token: token, p_staff_id: staffId, p_pay_type: payType, p_daily_rate: dailyRate == null ? null : dailyRate }); },
     upsertDoc: function (token, doc) {
       return rpc('upsert_cafe_doc', {
@@ -3202,6 +3228,15 @@
               db.demoVersion = 30;
               this.save(db);
             }
+            /* v74: 관리자 강제 픽스 기록(schedule_check_weeks.forced_at · forced_by) — demoVersion 31 */
+            if (!db.demoVersion || db.demoVersion < 31) {
+              (db.schedule_check_weeks || []).forEach(function (w) {
+                if (w && !Object.prototype.hasOwnProperty.call(w, 'forced_at')) w.forced_at = null;
+                if (w && !Object.prototype.hasOwnProperty.call(w, 'forced_by')) w.forced_by = null;
+              });
+              db.demoVersion = 31;
+              this.save(db);
+            }
             if (!db.next_cashier_seq) {
               db.next_cashier_seq = 1;
               this.save(db);
@@ -3529,20 +3564,26 @@
       var scChangeClosedNow = scNow >= scCutoffMs;
       var scCutoffIso = new Date(scCutoffMs).toISOString();
       var scAnnRow = demoScAnnouncement(db, scWeek);
+      var scwRow = (db.schedule_check_weeks || []).filter(function (w) { return w && w.week_start === scWeek; })[0] || {};
+      var scForcedNow = !!scwRow.forced_at;  /* v74: 관리자 강제 픽스 */
+      var scForcedIso = scwRow.forced_at || null;
+      var scFinalizedNow = scLockedNow || scForcedNow;
       if (isAdmin) {
         var scc = demoScCounts(db, scWeek);
-        var scw = (db.schedule_check_weeks || []).filter(function (w) { return w && w.week_start === scWeek; })[0] || {};
+        var scw = scwRow;
         out.schedule_check = {
-          week_start: scWeek, locked: scLockedNow, change_closed: scChangeClosedNow, change_cutoff_at: scCutoffIso, announcement_id: scAnnRow ? scAnnRow.id : null,
+          week_start: scWeek, locked: scLockedNow, finalized: scFinalizedNow, forced: scForcedNow, forced_at: scForcedIso, forced_by: scw.forced_by || null,
+          change_closed: scChangeClosedNow, change_cutoff_at: scCutoffIso, announcement_id: scAnnRow ? scAnnRow.id : null,
           total: scc.total, ok_count: scc.ok_count, pending_count: scc.pending_count,
           change_count: scc.change_count, change_unresolved_count: scc.change_unresolved_count,
           friday_sent_at: scw.friday_sent_at || null, saturday_sent_at: scw.saturday_sent_at || null, sunday_sent_at: scw.sunday_sent_at || null,
-          phase: scLockedNow ? 'locked' : (scw.sunday_sent_at ? 'sunday' : (scw.saturday_sent_at ? 'saturday' : (scw.friday_sent_at ? 'friday' : 'waiting')))
+          phase: scForcedNow ? 'finalized' : (scLockedNow ? 'locked' : (scw.sunday_sent_at ? 'sunday' : 'waiting'))
         };
       } else if (me.role === 'staff') {
         var mySc = (db.schedule_check_responses || []).filter(function (r) { return r && r.week_start === scWeek && r.staff_id === me.id; })[0] || null;
         out.schedule_check = {
-          week_start: scWeek, locked: scLockedNow, change_closed: scChangeClosedNow, change_cutoff_at: scCutoffIso, announcement_id: scAnnRow ? scAnnRow.id : null, has_announcement: !!scAnnRow,
+          week_start: scWeek, locked: scFinalizedNow, finalized: scFinalizedNow, forced: scForcedNow, forced_at: scForcedIso,
+          change_closed: scChangeClosedNow, change_cutoff_at: scCutoffIso, announcement_id: scAnnRow ? scAnnRow.id : null, has_announcement: !!scAnnRow,
           status: mySc ? mySc.status : null, reason: mySc ? (mySc.reason || '') : '', stage: mySc ? mySc.stage : null, updated_at: mySc ? mySc.updated_at : null
         };
       } else {
@@ -4997,6 +5038,8 @@
       var week = weekStart ? String(weekStart) : nextWeekStartAt(nowMs);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || weekMondayOfDay(week) !== week) return { ok: false, error: 'bad_week' };
       if (nowMs >= scheduleCheckLockMs(week)) return { ok: false, error: 'locked' };
+      /* v74: 관리자가 강제 픽스한 주차는 시각과 무관하게 응답 마감 */
+      if ((db.schedule_check_weeks || []).some(function (w) { return w && w.week_start === week && w.forced_at; })) return { ok: false, error: 'locked', forced: true };
       var st = String(status == null ? '' : status).trim();
       var rsn = String(reason == null ? '' : reason).trim();
       if (st !== 'ok' && st !== 'change_requested') return { ok: false, error: 'bad_status' };
@@ -5071,9 +5114,13 @@
       var changeClosed = nowMs >= changeCutoffMs;
       var changeCutoffIso = new Date(changeCutoffMs).toISOString();
       var ann = demoScAnnouncement(db, week);
+      var wrow = (db.schedule_check_weeks || []).filter(function (w) { return w && w.week_start === week; })[0] || {};
+      var forced = !!wrow.forced_at;  /* v74: 관리자 강제 픽스 */
+      var finalized = locked || forced;
       if (me.role === 'staff') {
         var my = (db.schedule_check_responses || []).filter(function (r) { return r && r.week_start === week && r.staff_id === me.id; })[0] || null;
-        return { ok: true, week_start: week, locked: locked, change_closed: changeClosed, change_cutoff_at: changeCutoffIso, announcement_id: ann ? ann.id : null,
+        return { ok: true, week_start: week, locked: finalized, finalized: finalized, forced: forced, forced_at: wrow.forced_at || null,
+          change_closed: changeClosed, change_cutoff_at: changeCutoffIso, announcement_id: ann ? ann.id : null,
           status: my ? my.status : null, reason: my ? (my.reason || '') : '', stage: my ? my.stage : null, updated_at: my ? my.updated_at : null };
       }
       if (!isAdminViewUser(me)) return { ok: false, error: 'forbidden' };
@@ -5093,10 +5140,30 @@
         else if (x.status === 'ok') cnt.ok++;
         else if (x.status === 'change_requested') { if (!x.admin_done) { cnt.change++; cnt.change_unresolved++; } }  /* v45: 반영함 처리된 건은 제외 */
       });
-      var wrow = (db.schedule_check_weeks || []).filter(function (w) { return w && w.week_start === week; })[0] || {};
-      return { ok: true, week_start: week, locked: locked, change_closed: changeClosed, change_cutoff_at: changeCutoffIso, announcement_id: ann ? ann.id : null,
+      return { ok: true, week_start: week, locked: locked, finalized: finalized, forced: forced, forced_at: wrow.forced_at || null, forced_by: wrow.forced_by || null,
+        change_closed: changeClosed, change_cutoff_at: changeCutoffIso, announcement_id: ann ? ann.id : null,
         friday_sent_at: wrow.friday_sent_at || null, saturday_sent_at: wrow.saturday_sent_at || null, sunday_sent_at: wrow.sunday_sent_at || null,
         counts: cnt, staff: rows };
+    },
+    /* v74: 관리자 강제 픽스 — 직원이 아직 확인하지 않아도 그 주차 확인 단계를 확정 (admin 전용 · 멱등) */
+    forceFinalizeScheduleWeek: function (token, weekStart) {
+      var db = demo.load();
+      var me = demo.me(token, db);
+      if (!me) return { ok: false, error: 'unauthorized' };
+      if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
+      var nowMs = demoNowMs();
+      var week = weekStart ? String(weekStart) : nextWeekStartAt(nowMs);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || weekMondayOfDay(week) !== week) return { ok: false, error: 'bad_week' };
+      db.schedule_check_weeks = db.schedule_check_weeks || [];
+      var row = db.schedule_check_weeks.filter(function (w) { return w && w.week_start === week; })[0];
+      var already = !!(row && row.forced_at);
+      var nowIso = new Date(nowMs).toISOString();
+      if (!row) { row = { week_start: week, friday_sent_at: null, saturday_sent_at: null, sunday_sent_at: null, created_at: nowIso }; db.schedule_check_weeks.push(row); }
+      if (!row.forced_at) { row.forced_at = nowIso; row.forced_by = me.id; }
+      demo.save(db);
+      var cnt = demoScCounts(db, week);
+      return { ok: true, week_start: week, finalized: true, forced: true, already_forced: already, forced_at: row.forced_at, forced_by: row.forced_by,
+        locked: true, phase: 'finalized', total: cnt.total, ok_count: cnt.ok_count, pending_count: cnt.pending_count, change_count: cnt.change_count };
     },
     logout: function () { return { ok: true }; }
   };
@@ -8378,13 +8445,26 @@
   }
   function schedEditorBarHtml(w) {
     var pubAt = schedPublishedAt(w.week_start);
+    /* v74: 다음 주 근무표 확인 강제 픽스 — 금·토 자동 공지 대신 관리자가 직접 확정 */
+    var sc = scState();
+    var forceRow = '';
+    if (canEditNow() && sc && sc.week_start) {
+      var fin = scFinalized(sc);
+      forceRow = '<div class="sched-force-row">' +
+        '<span class="sched-force-label">' + esc(scWeekRangeText(sc.week_start)) + ' ' + esc(t('scForceRowLabel')) + '</span>' +
+        (fin
+          ? '<span class="pill ' + (sc.forced ? 'orange' : 'green') + ' sm">🔒 ' + esc(scForceBadgeText(sc)) + '</span>' +
+            (sc.forced && sc.forced_at ? '<span class="sched-force-at">' + esc(fmtAnnWhen(sc.forced_at)) + '</span>' : '')
+          : '<button type="button" class="btn ghost sm sched-force-btn" data-action="askForceFinalize" data-week="' + esc(sc.week_start) + '">' + esc(t('scForceBtn')) + '</button>') +
+      '</div>';
+    }
     return '<div class="sched-editor">' +
       '<button type="button" class="btn ghost sm" data-action="copyLastWeek">' + esc(t('schedCopyLast')) + '</button>' +
       '<button type="button" class="btn ghost sm" data-action="openPublish">' + esc(t('schedPublish')) + '</button>' +
       '<button type="button" class="btn ghost sm" data-action="backupCsv">' + esc(t('schedBackup')) + '</button>' +
       '<div class="sched-editor-meta"><span>' + esc(w.week_range || '') + '</span>' +
         (pubAt ? '<span><b>' + esc(t('schedPublished')) + '</b> · ' + esc(fmtSyncTime(pubAt)) + '</span>' : '') +
-      '</div>' +
+      '</div>' + forceRow +
     '</div>';
   }
   function findShiftById(id) {
@@ -8602,6 +8682,50 @@
       if (btn) btn.disabled = false;
       if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
       if (isMissingFnError(e && e.message)) { toast(t('schedSqlNoFn')); return; }
+      toast(t('saveFailed'));
+    });
+  }
+  /* v74: 관리자 강제 픽스 — 확인 모달 → admin_force_finalize_schedule_week (admin 전용 · 멱등) */
+  function askForceFinalize(weekStart) {
+    if (!canEditNow()) return;
+    var sc = scState();
+    var week = weekStart || (sc && sc.week_start) || S.weekStart;
+    if (!week) return;
+    var pending = null;
+    if (S.modal && S.modal.type === 'scheduleCheck' && S.scData && S.scData.week_start === week && S.scData.counts) pending = Number(S.scData.counts.pending) || 0;
+    else if (sc && sc.week_start === week) pending = Number(sc.pending_count) || 0;
+    var wk = weekByStart(week);
+    var label = (wk && (wk.week_label || wk.week_range)) || scWeekRangeText(week) || week;
+    S.modal = { type: 'confirmForceFinalize', weekStart: week, weekLabel: label, pending: pending == null ? 0 : pending };
+    renderModal();
+  }
+  function confirmForceFinalizeHtml(m) {
+    var n = Number(m.pending) || 0;
+    var desc = n > 0 ? tfmt('scForceDesc', { n: n, week: m.weekLabel }) : tfmt('scForceAll', { n: 0, week: m.weekLabel });
+    return '<div class="confirm-body"><h2>🔒 ' + esc(t('scForceTitle')) + '</h2>' +
+      '<p class="sc-force-week">' + esc(m.weekLabel || '') + '</p>' +
+      '<p>' + esc(desc) + '</p>' +
+      '<p class="muted small">' + esc(t('scForceNote')) + '</p></div>' +
+      '<div class="m-error" id="m-error"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('cancel')) + '</button>' +
+      '<button type="button" class="btn primary" id="m-submit" data-action="doForceFinalize">' + esc(t('scForceConfirmBtn')) + '</button></div>';
+  }
+  function doForceFinalize(btn) {
+    var m = S.modal; if (!m || m.type !== 'confirmForceFinalize' || !canEditNow()) return;
+    if (btn) btn.disabled = true;
+    api.forceFinalizeScheduleWeek(S.token, m.weekStart).then(function (res) {
+      if (!res || res.ok !== true) {
+        if (btn) btn.disabled = false;
+        toast(res && res.error === 'forbidden' ? t('scErrForbidden') : errorText(res && res.error));
+        return;
+      }
+      S.modal = null; renderModal();
+      toast(res.already_forced ? t('scForceAlready') : t('scForceDone'));
+      refreshDataQuiet();
+    }).catch(function (e) {
+      if (btn) btn.disabled = false;
+      if (e && e.message === 'unauthorized') { handleUnauthorized(); return; }
+      if (isMissingFnError(e && e.message)) { toast(t('scForceSql')); return; }
       toast(t('saveFailed'));
     });
   }
@@ -10896,6 +11020,7 @@
     else if (m.type === 'confirmShiftDelete') inner = confirmShiftDeleteHtml(m);
     else if (m.type === 'confirmCopyWeek') inner = confirmCopyWeekHtml(m);
     else if (m.type === 'confirmPublish') inner = confirmPublishHtml(m);
+    else if (m.type === 'confirmForceFinalize') inner = confirmForceFinalizeHtml(m);  /* v74 */
     else if (m.type === 'offEdit') inner = offEditModalHtml(m);
     else if (m.type === 'bell') inner = bellModalHtml(m);
     else if (m.type === 'annNew') inner = annNewModalHtml(m);
@@ -11863,18 +11988,19 @@
     if (a.length !== 3 || b.length !== 3) return String(weekStart);
     return a[1] + '/' + a[2] + ' – ' + b[1] + '/' + b[2];
   }
+  /* v74: 금·토 자동 공지/리마인더 단계 표시 제거 — 일요일 15:00 마감 공지 · 확정(강제 픽스 포함) 상태만 */
+  function scFinalized(sc) {
+    if (!sc) return false;
+    return !!(sc.finalized || sc.forced || sc.locked);
+  }
   function scPhaseText(sc) {
     if (!sc) return '';
-    var bits = [];
-    if (sc.locked) bits.push(t('scPhaseLocked'));
-    bits.push(sc.friday_sent_at ? t('scPhaseFriSent') : t('scPhaseFriPending'));
-    if (sc.saturday_sent_at) bits.push(t('scPhaseSat') + (S.lang === 'ko' ? ' 발송됨' : ' sent'));
-    bits.push(t('scPhaseDue'));
-    bits.push(t('scPhaseLock'));
-    return bits.join(' · ');
+    if (sc.forced) return t('scPhaseForced');
+    if (sc.finalized || sc.locked) return t('scPhaseLocked');
+    return sc.sunday_sent_at ? t('scPhaseSunCloseSent') : t('scPhaseSunClose');
   }
-  function scStageLabel(stage) {
-    return stage === 'saturday' ? t('scStageSat') : (stage === 'sunday' ? t('scStageSun') : t('scStageFri'));
+  function scForceBadgeText(sc) {
+    return sc && sc.forced ? t('scPhaseForced') : t('scPhaseLocked');
   }
   function scAdminCounts() {
     var sc = scState() || {};
@@ -11905,6 +12031,7 @@
     var c = scAdminCounts();
     var desc = tfmt('scSummaryInline', { ok: c.ok, pending: c.pending, change: c.change });
     if (c.unres > 0) desc += ' · ' + tfmt('scUnresolvedBadge', { n: c.unres });
+    if (sc.forced) desc += ' · ' + t('scPhaseForced');  /* v74 */
     return '<div class="sync-alert-list"><button type="button" class="sync-alert-card sc-alert-card' + (c.unres > 0 ? ' is-unresolved' : '') + '" data-action="openScheduleCheck">' +
       '<span class="sync-alert-ic" aria-hidden="true">📅</span>' +
       '<span class="sync-alert-main"><span class="sync-alert-title">' + esc(t('scAdminTitle')) + '</span>' +
@@ -11931,7 +12058,7 @@
         h += '<div class="sc-result change">✏️ ' + esc(t('scChangeRequested')) + '</div>';
         if (sc.reason) h += '<div class="sc-reason-view">' + esc(sc.reason) + '</div>';
       }
-      h += '<div class="sc-locked">🔒 ' + esc(t('scLocked')) + '</div></div>';
+      h += '<div class="sc-locked">🔒 ' + esc(sc.forced ? t('scStaffFinalized') : t('scLocked')) + '</div></div>';
       return h;
     }
     if (status === 'ok') h += '<div class="sc-result ok">✅ ' + esc(t('scConfirmed')) + '</div>';
@@ -11980,8 +12107,10 @@
     var staff = Array.isArray(d.staff) ? d.staff : [];
     var tab = m.tab === 'pending' ? 'pending' : (m.tab === 'changes' ? 'changes' : 'ok');
     var html = head;
+    var fin = scFinalized(d);  /* v74: 강제 픽스 포함 확정 상태 */
     html += '<div class="sc-modal-week"><span>' + esc(scWeekRangeText(d.week_start)) + '</span>' +
-      (d.locked ? '<span class="pill gray sm">🔒 ' + esc(t('scLocked')) + '</span>' : '') + '</div>';
+      (d.forced ? '<span class="pill orange sm">🔒 ' + esc(t('scPhaseForced')) + '</span>'
+        : (d.locked ? '<span class="pill gray sm">🔒 ' + esc(t('scLocked')) + '</span>' : '')) + '</div>';
     html += '<div class="sc-summary">' + esc(tfmt('scSummaryInline', { ok: ok, pending: pending, change: change })) + '</div>';
     if (unres > 0) html += '<div class="sc-unres-line">' + esc(tfmt('scUnresolvedLine', { n: unres })) + '</div>';
     html += '<div class="seg sm sc-tabs" role="tablist">' +
@@ -12018,7 +12147,7 @@
               '<div class="sc-change-head"><span class="sc-name">' + esc(shortName(r.name || r.staff_id)) + '</span>' +
               (done ? '' : '<span class="pill red sm sc-open-tag">' + esc(t('scAdminNotDone')) + '</span>') + '</div>' +
               '<div class="sc-change-reason">' + esc(r.reason || '') + '</div>' +
-              '<div class="sc-change-foot"><span class="sc-time">' + esc(fmtAnnWhen(r.updated_at)) + (r.stage ? ' · ' + esc(scStageLabel(r.stage)) : '') + '</span>' + chk + '</div>' +
+              '<div class="sc-change-foot"><span class="sc-time">' + esc(fmtAnnWhen(r.updated_at)) + '</span>' + chk + '</div>' +
               '</div>';
           }).join('') + '</div>'
         : '<p class="muted small sc-empty">' + esc(t('scChangesEmpty')) + '</p>';
@@ -12026,8 +12155,17 @@
     if (!canEditNow()) html += '<div class="req-info sc-ro-note">' + esc(t('scReadonlyNote')) + '</div>';
     else if (tab === 'changes' && change > 0) html += '<div class="req-info sc-hint">' + esc(t('scResolveHint')) + '</div>';
     html += '<div class="sc-phase">' + esc(scPhaseText({
-      locked: d.locked, friday_sent_at: d.friday_sent_at, saturday_sent_at: d.saturday_sent_at, sunday_sent_at: d.sunday_sent_at
+      locked: !!d.locked, finalized: !!d.finalized, forced: !!d.forced, sunday_sent_at: d.sunday_sent_at
     })) + '</div>';
+    /* v74: 관리자 강제 픽스 버튼 / 확정 배지 */
+    if (canEditNow()) {
+      if (fin) {
+        html += '<div class="sc-force-done"><span class="pill ' + (d.forced ? 'orange' : 'green') + ' sm">🔒 ' + esc(scForceBadgeText(d)) + '</span>' +
+          (d.forced && d.forced_at ? '<span class="sc-force-at">' + esc(fmtAnnWhen(d.forced_at)) + '</span>' : '') + '</div>';
+      } else {
+        html += '<button type="button" class="btn ghost sc-force-btn" data-action="askForceFinalize" data-week="' + esc(d.week_start || '') + '">' + esc(t('scForceBtn')) + '</button>';
+      }
+    }
     html += '<div class="modal-actions"><button type="button" class="btn ghost" data-action="closeModal">' + esc(t('close')) + '</button></div>';
     return html;
   }
@@ -14066,6 +14204,9 @@
       case 'doCopyWeek': doCopyWeek(el); break;
       case 'openPublish': openPublishConfirm(); break;
       case 'doPublish': doPublish(el); break;
+      /* v74: 관리자 강제 픽스 */
+      case 'askForceFinalize': if (!canEditNow()) break; askForceFinalize(el.getAttribute('data-week')); break;
+      case 'doForceFinalize': doForceFinalize(el); break;
       case 'backupCsv': backupCsv(); break;
       case 'openOffEdit': openOffEdit(el.getAttribute('data-day')); break;
       case 'toggleOffStaff': toggleOffStaff(id); break;
