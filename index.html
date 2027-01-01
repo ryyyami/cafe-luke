@@ -1320,7 +1320,7 @@
       schedShiftSaved: 'Shift saved', schedShiftDeleted: 'Shift deleted', schedShiftDelete: 'Delete shift', schedShiftDeleteTitle: 'Delete this shift?', schedShiftDeleteDesc: 'The shift is removed from the schedule.', schedShiftDeleteBtn: 'Delete',
       errShiftStaff: 'Select a staff member.', errShiftTime: 'End time must be after the start time.', errShiftOverlap: 'This staff already has an overlapping shift that day.', errShiftDup: 'This staff already has the same shift that day.', errShiftBad: 'Check the shift details.',
       schedCopyLast: '📋 Copy last week', schedCopyLastTitle: 'Copy last week', schedCopyLastDesc: 'Copy {from} into {to}?', schedCopyDone: 'Copied {n} shifts', schedCopyNone: 'No shifts to copy from last week', schedCopyExists: '{to} already has {n} shifts. Replace them?', schedCopyReplace: 'Replace', schedCopyBtn: 'Copy', schedCopyNextChip: '＋ Next week', schedCopyNextTitle: 'Create next week', schedCopyNextDesc: 'Copy {to} into the new week {from}?',
-      schedPublish: '📤 Publish', schedPublishTitle: 'Publish schedule', schedPublishDesc: 'Publish {week}? Every active staff gets a notice and a push alert.', schedPublishBtn: 'Publish', schedPublishDone: 'Published · {n} notified', schedPublished: 'Published', schedPublishSql: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
+      schedPublish: '📤 Publish', schedPublishTitle: 'Publish schedule', schedPublishDesc: 'Publish {week}? Every active staff gets a notice and a push alert. They can reply Looks good or Needs changes right on the notice.', schedPublishBtn: 'Publish', schedPublishDone: 'Published · {n} notified', schedPublished: 'Published', schedPublishSql: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
       schedBackup: '⬇ CSV backup', schedBackupDone: 'CSV backup downloaded', schedBackupFail: 'Could not create the backup file',
       schedOffEdit: 'Edit day off', schedOffTitle: 'Day off · {day}', schedOffDesc: 'Select the staff off that day.', schedOffSaved: 'Day off saved',
       schedSqlNeeded: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
@@ -1704,7 +1704,7 @@
       schedShiftSaved: '근무를 저장했어요', schedShiftDeleted: '근무를 삭제했어요', schedShiftDelete: '근무 삭제', schedShiftDeleteTitle: '이 근무를 삭제할까요?', schedShiftDeleteDesc: '근무표에서 이 근무가 빠져요.', schedShiftDeleteBtn: '삭제',
       errShiftStaff: '직원을 선택해 주세요.', errShiftTime: '종료 시간이 시작 시간보다 뒤여야 해요.', errShiftOverlap: '그 날 같은 직원에게 이미 겹치는 근무가 있어요.', errShiftDup: '그 날 같은 직원에게 이미 같은 근무가 있어요.', errShiftBad: '근무 내용을 확인해 주세요.',
       schedCopyLast: '📋 지난주 복사', schedCopyLastTitle: '지난주 복사', schedCopyLastDesc: '{from} 근무표를 {to} 로 복사할까요?', schedCopyDone: '근무 {n}개를 복사했어요', schedCopyNone: '지난주에 복사할 근무표가 없어요', schedCopyExists: '{to} 에 이미 근무 {n}개가 있어요. 덮어쓸까요?', schedCopyReplace: '덮어쓰기', schedCopyBtn: '복사', schedCopyNextChip: '＋ 다음 주', schedCopyNextTitle: '다음 주 만들기', schedCopyNextDesc: '{from} 근무표를 그대로 다음 주({to})로 복사해서 만들까요?',
-      schedPublish: '📤 게시', schedPublishTitle: '근무표 게시', schedPublishDesc: '{week} 근무표를 게시할까요? 전체 재직 직원에게 공지와 푸시 알림이 가요.', schedPublishBtn: '게시', schedPublishDone: '게시했어요 · {n}명에게 알림', schedPublished: '게시됨', schedPublishSql: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
+      schedPublish: '📤 게시', schedPublishTitle: '근무표 게시', schedPublishDesc: '{week} 근무표를 게시할까요? 전체 재직 직원에게 공지와 푸시 알림이 가요. 직원은 공지 카드에서 Looks good / Needs changes 로 답해요.', schedPublishBtn: '게시', schedPublishDone: '게시했어요 · {n}명에게 알림', schedPublished: '게시됨', schedPublishSql: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
       schedBackup: '⬇ CSV 백업', schedBackupDone: 'CSV 백업을 내려받았어요', schedBackupFail: '백업 파일을 만들지 못했어요',
       schedOffEdit: '휴무 편집', schedOffTitle: '휴무 · {day}', schedOffDesc: '그 날 쉬는 직원을 선택해 주세요.', schedOffSaved: '휴무를 저장했어요',
       schedSqlNeeded: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
@@ -3853,18 +3853,25 @@
       if (!count) return { ok: false, error: 'empty_week', week_start: ws };
       if (!Array.isArray(db.schedule_publishes)) db.schedule_publishes = [];
       if (!Array.isArray(db.announcements)) db.announcements = [];
-      var nowIso = new Date().toISOString();
+      if (!Array.isArray(db.schedule_check_weeks)) db.schedule_check_weeks = [];
+      var nowMs = demoNowMs();
+      var nowIso = new Date(nowMs).toISOString();
       var label = wk.week_label || demoWeekLabel(ws), range = wk.week_range || demoWeekRange(ws);
       var pub = db.schedule_publishes.filter(function (p) { return p && p.week_start === ws; })[0];
       if (!pub) { pub = { week_start: ws }; db.schedule_publishes.push(pub); }
       pub.published_at = nowIso; pub.published_by = me.id; pub.shift_count = count;
+      /* v75: schedule_check_weeks — 없으면 만들고, 있으면 friday_sent_at 이 빈 경우에만 채운다 (forced_at · sunday_sent_at 등은 보존) */
+      var scw = db.schedule_check_weeks.filter(function (w) { return w && w.week_start === ws; })[0];
+      if (!scw) { scw = { week_start: ws, friday_sent_at: null, saturday_sent_at: null, sunday_sent_at: null, created_at: nowIso }; db.schedule_check_weeks.push(scw); }
+      if (!scw.friday_sent_at) scw.friday_sent_at = nowIso;
       var recipients = (db.staff || []).filter(function (x) { return x && x.is_active !== false && !isResignedNow(x); }).map(function (x) { return x.id; });
       var aid = 'ann-pub-' + ws + '-' + Date.now();
-      var title = '📅 주간 근무표 게시 · ' + label;
-      var body = range + ' 근무표가 게시되었어요. 앱의 Schedule 탭에서 내 근무를 확인해 주세요.';
-      db.announcements.push({ id: aid, title: title, body: body, kind: 'general', schedule_week: ws, target_groups: ['all'], target_staff_ids: [], recipient_staff_ids: recipients, created_by: me.id, created_at: nowIso });
+      /* v75: 게시 공지 = 주간 근무표 확인(schedule_check) 공지 — 직원 공지 카드에 Looks good / Needs changes 버튼 (SQL admin_publish_schedule_week v75 와 동일) */
+      var title = ('📅 Schedule for ' + label + ' is out').slice(0, 120);
+      var body = ('The schedule for ' + range + ' is out. Tap "Looks good" or "Needs changes".').slice(0, 2000);
+      db.announcements.push({ id: aid, title: title, body: body, kind: 'schedule_check', schedule_week: ws, target_groups: ['all'], target_staff_ids: [], recipient_staff_ids: recipients, created_by: me.id, created_at: nowIso });
       demo.save(db);
-      return { ok: true, week_start: ws, week_label: label, week_range: range, shift_count: count, recipient_count: recipients.length, push_queued: 0, announcement_id: aid, published_at: nowIso };
+      return { ok: true, week_start: ws, week_label: label, week_range: range, shift_count: count, recipient_count: recipients.length, push_queued: 0, announcement_id: aid, announcement_kind: 'schedule_check', published_at: nowIso };
     },
     setStaffPayType: function (token, staffId, payType, dailyRate) {
       var db = demo.load();
