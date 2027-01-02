@@ -2615,7 +2615,40 @@
     else stopLiveTimer();
   }
   function shiftMetaText(sh) { return schedHour(sh.start) + '–' + schedHour(sh.end) + ' · ' + (sh.end - sh.start) + 'h'; }
-  function offNamesOf(d) { return String(d.off || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  /* ---------------------------------------------------------------- v78: 데이오프(Day Off) 제외 계정
+     기량님 요청(2027-01-02): 데이오프(Day Off)에 직원 1명과 공용 스태프 · 읽기 전용 관리자 · 소유자 계정이 뜨지 않게
+     · 공개 저장소(cafe-luke-app)에 실명을 적지 않는 규칙(v52 PII 0) 때문에 이름/id 원문 대신
+       v66/v72 와 같은 FNV-1a 32bit 해시(trim + 소문자)로 비교한다.
+     · 제외 대상 4가지 = ① 직원 1명(데이오프 표시 제외) ② 공용 스태프 계정
+       ③ 읽기 전용 관리자 계정 ④ 소유자(role 'admin') 계정 — 뒤의 둘은 계정 id/이름 해시 + role 로 막는다.
+     · 저장된 기존 d.off 문자열(서버)에도 적용: offNamesOf → 화면(일간·주간 휴무 칩 · 없으면 '없음'/'None')
+       · CSV dayoff 행이 모두 이 함수를 거친다.
+     · v77 자동 휴무(autoDayOffNames)에도 같은 제외: 근무 저장/삭제 뒤 admin_set_schedule_dayoff 로 새로 저장되는
+       데이오프 문자열에는 다시 들어가지 않는다. DB/SQL 변경 없음(프런트엔드 전용). */
+  var DAYOFF_EXCLUDED_HASHES = [2150934372, 1734124753, 3224845115, 885536276, 2484370435, 3362312004, 3653436608];
+  var DAYOFF_EXCLUDED_ROLES = { admin: 1, admin_readonly: 1 };
+  function dayOffHash(v) {
+    var s = String(v == null ? '' : v).trim().toLowerCase(), h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function isDayOffExcludedName(v) {
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    if (!s) return false;
+    if (DAYOFF_EXCLUDED_ROLES[s]) return true;
+    return DAYOFF_EXCLUDED_HASHES.indexOf(dayOffHash(s)) !== -1;
+  }
+  function isDayOffExcluded(stOrName) {
+    if (stOrName == null) return false;
+    if (typeof stOrName === 'object') {
+      if (DAYOFF_EXCLUDED_ROLES[String(stOrName.role == null ? '' : stOrName.role).trim().toLowerCase()]) return true;
+      return isDayOffExcludedName(stOrName.name) || isDayOffExcludedName(stOrName.id);
+    }
+    return isDayOffExcludedName(stOrName);
+  }
+  /* v78: 화면·CSV 에 보이는 데이오프 이름 = 저장된 d.off 에서 제외 계정을 걸러낸 목록 */
+  function offNamesOf(d) { return String(d.off || '').split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x && !isDayOffExcluded(x); }); }
+  function offTextOf(d) { return offNamesOf(d).join(', '); }
   function assignTracks(list) {
     var sorted = list.slice().sort(function (a, b) { return a.start - b.start || a.end - b.end; });
     var ends = [], map = new Map();
@@ -8693,8 +8726,8 @@
     var n = 0; if (w) (w.days || []).forEach(function (d) { n += (d.shifts || []).length; });
     return n;
   }
-  /* v77: 자동 휴무 — 그 날 시프트가 0건인 재직 staff(퇴사 예정일 지난 직원 제외)를 휴무로 계산 → admin_set_schedule_dayoff 로 저장
-     · role = 'staff' 만(관리자 admin · 읽기 전용 admin_readonly 제외) · 이름 A–Z 순 저장
+  /* v77 · v78: 자동 휴무 — 그 날 시프트가 0건인 재직 staff(퇴사 예정일 지난 직원 제외 · 데이오프 제외 계정 제외)를 휴무로 계산 → admin_set_schedule_dayoff 로 저장
+     · role = 'staff' 만(관리자 admin · 읽기 전용 admin_readonly 제외) · 이름 A–Z 순 저장 · v78 isDayOffExcluded 로 일반 직원 1명·공용 스태프 계정도 제외
      · 그 날 시프트가 0건이면 서버에 행이 없어(no_day) 저장할 곳이 없으므로 건너뛴다 */
   function findDayByIso(iso) {
     var hit = null;
@@ -8715,6 +8748,7 @@
     return (S.data.staff || []).filter(function (x) {
       if (!x || x.role !== 'staff' || x.is_active === false) return false;
       if (isResignedNow(x)) return false;
+      if (isDayOffExcluded(x)) return false;  /* v78: 데이오프 제외 계정(직원 1명 · 공용 스태프 계정) */
       var rd = resignDateOf(x);
       if (rd && dayIso > rd) return false;
       return true;
@@ -8874,10 +8908,10 @@
         });
         shifts.forEach(function (sh) {
           push({ section: 'schedule', week_start: w.week_start, week_label: w.week_label, week_range: w.week_range, day_iso: d.iso, day: d.short || '', position: sh.pos,
-            start_time: schedHourText(sh.start), end_time: schedHourText(sh.end), hours: sh.end - sh.start, staff: sh.name, day_off: d.off || '' });
+            start_time: schedHourText(sh.start), end_time: schedHourText(sh.end), hours: sh.end - sh.start, staff: sh.name, day_off: offTextOf(d) });
         });
         offNamesOf(d).forEach(function (nm) {
-          push({ section: 'dayoff', week_start: w.week_start, week_label: w.week_label, week_range: w.week_range, day_iso: d.iso, day: d.short || '', staff: nm, day_off: d.off || '' });
+          push({ section: 'dayoff', week_start: w.week_start, week_label: w.week_label, week_range: w.week_range, day_iso: d.iso, day: d.short || '', staff: nm, day_off: offTextOf(d) });
         });
       });
     });
