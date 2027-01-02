@@ -1220,6 +1220,9 @@
   .sched-editor .btn { min-width: 0; min-height: 40px; padding: 0 4px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 12px; }
   /* v77: 편집 바 가운데 칸 = 픽스 버튼 / 픽스됨 배지 (v79: 버튼 아래 캡션 줄은 통째로 제거) */
   .sched-editor .sched-fix-badge { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 40px; padding: 0 4px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v80: 편집 바를 주 스트립 위로 — .view flex gap(12px)만 남기고 편집 바 위아래 margin · 메인 주 스트립 위아래 padding 제거(이중 간격 방지) */
+  .view > .sched-editor { margin: 0; }
+  .view > .week-strip { padding-top: 0; padding-bottom: 0; }
   /* ===== v79: 숨긴 스케줄 (주별 숨김 · 다시 표시 · localStorage 전용) ===== */
   .sched-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
   .sched-hidden-btn { position: relative; width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: #222; }
@@ -8617,12 +8620,13 @@
     }
 
     /* v25: 상단 '● 시트 동기화' 상태 박스 제거 — 동기화 차단/오류·승인 불일치는 헤더 🔔 알림으로만 알린다
-       1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
-    /* v73: 관리자용 앱 내 근무표 편집 바 — 지난주 복사 · 게시 · CSV 백업 (+ 게시 시각) */
+       v80: 1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 편집 바(관리자: 게시 · 픽스 · CSV 백업) → 3줄 주간 선택 → 요일 선택(일간) → 스케줄 → 내 근무 카드
+       일간·주간 보기 모두 도구줄 → 편집 바 → 주 스트립 → 요일 스트립/주간 카드 순서 그대로 */
+    /* v73: 관리자용 앱 내 근무표 편집 바 — 게시 · 픽스 · CSV 백업 */
     var editorBar = canEditNow() ? schedEditorBarHtml(w) : '';
     return schedToolbar + hiddenBanner +
-      '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
       editorBar +
+      '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
       zone + myCard + payrollCard + pinLink;
   }
 
