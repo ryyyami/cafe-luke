@@ -1218,12 +1218,30 @@
   /* ===== v73: in-app schedule editor · pay type (hourly/daily) · CSV backup ===== */
   .sched-editor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 2px 0 4px; }
   .sched-editor .btn { min-width: 0; min-height: 40px; padding: 0 4px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 12px; }
-  .sched-editor-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
-  .sched-editor-meta b { color: var(--orange-dark); font-weight: 800; }
-  /* v77: 편집 바 가운데 칸 = 픽스 버튼 / 픽스됨 배지 · 아래 한 줄에 픽스 시각 · 대상 주차 */
+  /* v77: 편집 바 가운데 칸 = 픽스 버튼 / 픽스됨 배지 (v79: 버튼 아래 캡션 줄은 통째로 제거) */
   .sched-editor .sched-fix-badge { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 40px; padding: 0 4px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sched-fix-meta { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: -2px 2px 0; min-width: 0; font-size: 11px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
-  .sched-force-at { font-size: 11px; font-weight: 700; color: var(--muted); }
+  /* ===== v79: 숨긴 스케줄 (주별 숨김 · 다시 표시 · localStorage 전용) ===== */
+  .sched-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
+  .sched-hidden-btn { position: relative; width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: #222; }
+  .sched-hidden-btn:active { background: #E9E9EC; }
+  .sched-hidden-btn svg { width: 19px; height: 19px; display: block; }
+  .sched-hidden-btn.has-hidden { border-color: #FDBA74; background: var(--orange-soft); color: var(--orange-dark); }
+  .hidden-count { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 9.5px; font-weight: 800; display: inline-grid; place-items: center; line-height: 1; box-shadow: 0 0 0 2px var(--bg); }
+  .tt-head-actions { display: inline-flex; align-items: center; gap: 6px; align-self: center; flex: 0 0 auto; }
+  .eye-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #333; display: inline-grid; place-items: center; padding: 0; cursor: pointer; flex: 0 0 auto; }
+  .eye-btn svg { width: 17px; height: 17px; display: block; }
+  .eye-btn:active { background: #E9E9EC; }
+  .eye-btn.on { border-color: var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
+  .hidden-week-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #FBD5B5; background: var(--orange-soft); border-radius: 14px; padding: 7px 8px 7px 12px; min-width: 0; }
+  .hidden-week-tag { font-size: 12.5px; font-weight: 800; color: var(--orange-dark); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hidden-week-banner .btn { flex: 0 0 auto; min-height: 32px; font-size: 12px; padding: 0 10px; border-radius: 10px; background: #fff; }
+  .hidden-week-list { display: flex; flex-direction: column; gap: 8px; }
+  .hidden-week-row { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 6px 8px 6px 12px; min-width: 0; }
+  .hidden-week-row.on { border-color: var(--orange); background: var(--orange-soft); }
+  .hidden-week-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 0; background: transparent; padding: 8px 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .hidden-week-main b { font-size: 13.5px; font-weight: 800; color: #111; line-height: 1.3; }
+  .hidden-week-main span { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  .hidden-week-empty { padding: 18px 4px; text-align: center; margin: 0; }
   /* v74: 스케줄 확인 모달 픽스 버튼 */
   .sc-force-btn { width: 100%; min-height: 42px; }
   .sc-force-done { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -1318,8 +1336,11 @@
       schedCopyDone: 'Copied {n} shifts', schedCopyNone: 'No shifts to copy from last week', schedCopyExists: '{to} already has {n} shifts. Replace them?', schedCopyReplace: 'Replace', schedCopyBtn: 'Copy', schedCopyNextChip: '＋ Next week', schedCopyNextTitle: 'Create next week', schedCopyNextDesc: 'Copy {to} into the new week {from}?',
       schedPublish: '📤 Publish', schedPublishTitle: 'Publish schedule', schedPublishDesc: 'Publish {week}? Every active staff gets a notice and a push alert. They can reply Looks good or Needs changes right on the notice.', schedPublishBtn: 'Publish', schedPublishDone: 'Published · {n} notified', schedPublished: 'Published', schedPublishSql: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
       schedBackup: '⬇ CSV backup', schedBackupDone: 'CSV backup downloaded', schedBackupFail: 'Could not create the backup file',
-      /* v77: 편집 바 픽스 대상 표시 · 가능시간 밖 근무 확인 창 */
-      schedFixTarget: 'Fix target · {range}',
+      /* v79: 숨긴 스케줄 — 주별 숨김·다시 표시 (eye toggle · localStorage 전용) */
+      hiddenSchedules: 'Hidden schedules', hiddenSchedulesEmpty: 'No hidden schedules', hiddenWeekShifts: '{n} shifts',
+      hideWeek: 'Hide this week', unhideWeek: 'Unhide', hideWeekDone: 'Hid {label}', unhideWeekDone: 'Showing {label} again',
+      hideWeekLast: 'You can’t hide the last visible week.', hiddenWeekTag: 'Hidden week',
+      /* v77: 가능시간 밖 근무 확인 창 */
       schedUnavailTitle: 'Outside available time', schedUnavailMsg: "{name}'s unavailable time is included ({range}). Continue anyway?", schedUnavailEdit: 'Edit', schedUnavailGo: 'Continue anyway',
       schedSqlNeeded: 'Run the Cafe Luke v73 SQL in Supabase SQL Editor first.',
       payTypeLabel: 'Pay type', payTypeHourly: 'Hourly', payTypeDaily: 'Daily', payHourlyRate: 'Hourly rate (₱/h)', payDailyRate: 'Daily rate (₱/day)', payTypeSaved: 'Pay type saved',
@@ -1704,8 +1725,11 @@
       schedCopyDone: '근무 {n}개를 복사했어요', schedCopyNone: '지난주에 복사할 근무표가 없어요', schedCopyExists: '{to} 에 이미 근무 {n}개가 있어요. 덮어쓸까요?', schedCopyReplace: '덮어쓰기', schedCopyBtn: '복사', schedCopyNextChip: '＋ 다음 주', schedCopyNextTitle: '다음 주 만들기', schedCopyNextDesc: '{from} 근무표를 그대로 다음 주({to})로 복사해서 만들까요?',
       schedPublish: '📤 게시', schedPublishTitle: '근무표 게시', schedPublishDesc: '{week} 근무표를 게시할까요? 전체 재직 직원에게 공지와 푸시 알림이 가요. 직원은 공지 카드에서 Looks good / Needs changes 로 답해요.', schedPublishBtn: '게시', schedPublishDone: '게시했어요 · {n}명에게 알림', schedPublished: '게시됨', schedPublishSql: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
       schedBackup: '⬇ CSV 백업', schedBackupDone: 'CSV 백업을 내려받았어요', schedBackupFail: '백업 파일을 만들지 못했어요',
-      /* v77: 편집 바 픽스 대상 표시 · 가능시간 밖 근무 확인 창 */
-      schedFixTarget: '픽스 대상 · {range}',
+      /* v79: 숨긴 스케줄 — 주별 숨김·다시 표시 (eye toggle · localStorage 전용) */
+      hiddenSchedules: '숨긴 스케줄', hiddenSchedulesEmpty: '숨긴 스케줄이 없어요', hiddenWeekShifts: '근무 {n}개',
+      hideWeek: '이 주 숨기기', unhideWeek: '다시 표시', hideWeekDone: '{label} 주를 숨겼어요', unhideWeekDone: '{label} 주를 다시 표시해요',
+      hideWeekLast: '마지막으로 남은 주는 숨길 수 없어요.', hiddenWeekTag: '숨긴 주',
+      /* v77: 가능시간 밖 근무 확인 창 */
       schedUnavailTitle: '가능시간 밖 근무', schedUnavailMsg: '{name}님의 불가능한 시간이 포함되어 있어요 ({range}). 그대로 진행할까요?', schedUnavailEdit: '수정하기', schedUnavailGo: '이대로 진행',
       schedSqlNeeded: 'Supabase SQL Editor 에서 Cafe Luke v73 SQL 을 먼저 실행해 주세요.',
       payTypeLabel: '급여 기준', payTypeHourly: '시급', payTypeDaily: '일급', payHourlyRate: '시급 (₱/h)', payDailyRate: '일급 (₱/일)', payTypeSaved: '급여 기준을 저장했어요',
@@ -8329,6 +8353,127 @@
     });
   }
 
+  /* ================================================================ v79: 숨긴 스케줄 (주별 숨김 · 다시 표시)
+     · 숨김 상태는 이 기기의 localStorage('cafe_luke_hidden_weeks_v1', week_start ISO 배열)에만 저장 — DB/SQL 변경 없음
+     · 숨김·다시 표시는 관리자(canEditNow)만: 일간 카드 헤더 '＋ 근무 추가' 옆 눈 아이콘(이 주 숨기기/다시 표시),
+       월간 옆 눈 아이콘 → '숨긴 스케줄' 모달(숨긴 주를 최신순으로 보여 주고 행의 눈 아이콘으로 다시 표시)
+     · 숨긴 주는 메인 주 선택 스트립에서 빠진다 · 마지막으로 남은 한 주는 숨길 수 없다 */
+  var HIDDEN_WEEKS_KEY = 'cafe_luke_hidden_weeks_v1';
+  var EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/>' +
+    '<path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function hiddenWeekIso(x) { var s = String(x == null ? '' : x); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; }
+  function hiddenWeeksLoad() {
+    try {
+      var raw = localStorage.getItem(HIDDEN_WEEKS_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      arr.forEach(function (x) { var s = hiddenWeekIso(x); if (s && out.indexOf(s) === -1) out.push(s); });
+      return out;
+    } catch (e) { return []; }
+  }
+  function hiddenWeeksSave(list) {
+    var out = [];
+    (list || []).forEach(function (x) { var s = hiddenWeekIso(x); if (s && out.indexOf(s) === -1) out.push(s); });
+    try { localStorage.setItem(HIDDEN_WEEKS_KEY, JSON.stringify(out)); } catch (e) {}
+    return out;
+  }
+  function hiddenWeekSet() { var set = {}; hiddenWeeksLoad().forEach(function (k) { set[k] = 1; }); return set; }
+  function schedWeekHidden(ws) { return !!ws && !!hiddenWeekSet()[ws]; }
+  /* 이 데이터에 실제로 있는 숨긴 주 목록 (최신순) */
+  function hiddenWeeksInData() {
+    var hid = hiddenWeekSet();
+    return (S.data && S.data.weeks ? S.data.weeks : []).filter(function (wk) { return wk && hid[wk.week_start]; })
+      .sort(function (a, b) { return String(b.week_start).localeCompare(String(a.week_start)); });
+  }
+  /* 메인 주 선택 스트립에 보일 주 — 관리자만 숨김 목록을 적용한다 (staff · admin_readonly 화면은 그대로) */
+  function schedStripWeeks() {
+    var weeks = (S.data && S.data.weeks) || [];
+    if (!canEditNow()) return weeks.slice();
+    var hid = hiddenWeekSet();
+    var vis = weeks.filter(function (wk) { return wk && !hid[wk.week_start]; });
+    if (!vis.length && weeks.length) {
+      /* 안전장치: 데이터가 바뀌어 보이는 주가 하나도 없으면 가장 최근 주 하나는 남겨 둔다 */
+      var sorted = weeks.slice().sort(function (a, b) { return String(a.week_start).localeCompare(String(b.week_start)); });
+      vis = [sorted[sorted.length - 1]];
+    }
+    return vis;
+  }
+  function hiddenWeekCount() { return hiddenWeeksInData().length; }
+  function hiddenWeekShiftCount(wk) {
+    return (wk && wk.days ? wk.days : []).reduce(function (n, dd) { return n + ((dd && dd.shifts ? dd.shifts.length : 0)); }, 0);
+  }
+  /* 숨긴 주를 숨기면: 이번 주(마닐라 오늘 기준)가 남아 있으면 이번 주, 아니면 그 주 다음으로 가까운 보이는 주 → 없으면 가장 이른 보이는 주 */
+  function pickVisibleWeekFor(list, hiddenWs) {
+    var man = manilaTodayISO();
+    for (var i = 0; i < list.length; i++) if (inWeek(man, list[i])) return list[i];
+    var sorted = list.slice().sort(function (a, b) { return String(a.week_start).localeCompare(String(b.week_start)); });
+    for (var j = 0; j < sorted.length; j++) if (String(sorted[j].week_start) > String(hiddenWs || '')) return sorted[j];
+    return sorted[0] || null;
+  }
+  function toggleWeekHidden(ws) {
+    if (!canEditNow()) return;
+    ws = hiddenWeekIso(ws);
+    var wk = ws ? weekByStart(ws) : null;
+    if (!wk) return;
+    var hid = hiddenWeekSet();
+    var label = wk.week_label || wk.week_start;
+    if (hid[ws]) {
+      delete hid[ws];
+      hiddenWeeksSave(Object.keys(hid));
+      toast(tfmt('unhideWeekDone', { label: label }));
+      render();
+      return;
+    }
+    var weeks = S.data.weeks || [];
+    var remain = weeks.filter(function (x) { return x && !hid[x.week_start] && x.week_start !== ws; });
+    if (!remain.length) { toast(t('hideWeekLast')); return; }
+    hid[ws] = 1;
+    hiddenWeeksSave(Object.keys(hid));
+    toast(tfmt('hideWeekDone', { label: label }));
+    if (S.weekStart === ws) {
+      var target = pickVisibleWeekFor(remain, ws);
+      if (target) {
+        S.weekStart = target.week_start;
+        S.dayIso = inWeek(todayISO(), target) ? todayISO() : target.week_start;
+        S.payWeek = target.week_start;
+      }
+    }
+    render();
+  }
+  function unhideWeekByStart(ws) {
+    if (!canEditNow()) return;
+    ws = hiddenWeekIso(ws);
+    if (!ws) return;
+    var hid = hiddenWeekSet();
+    if (!hid[ws]) return;
+    delete hid[ws];
+    hiddenWeeksSave(Object.keys(hid));
+    var wk = weekByStart(ws);
+    toast(tfmt('unhideWeekDone', { label: (wk && wk.week_label) || ws }));
+    if (S.modal && S.modal.type === 'hiddenSchedules') renderModal();
+    render();
+  }
+  function hiddenSchedulesModalHtml(m) {
+    var list = hiddenWeeksInData();
+    var rows = list.map(function (wk) {
+      var on = wk.week_start === S.weekStart;
+      return '<div class="hidden-week-row' + (on ? ' on' : '') + '">' +
+        '<button type="button" class="hidden-week-main" data-action="pickHiddenWeek" data-week="' + esc(wk.week_start) + '">' +
+          '<b>' + esc(wk.week_range || wk.week_label || wk.week_start) + '</b>' +
+          '<span>' + esc(wk.week_label || wk.week_start) + ' · ' + esc(tfmt('hiddenWeekShifts', { n: hiddenWeekShiftCount(wk) })) + '</span>' +
+        '</button>' +
+        '<button type="button" class="eye-btn on hid-unhide-btn" data-action="unhideWeek" data-week="' + esc(wk.week_start) + '" aria-label="' + esc(t('unhideWeek')) + '" title="' + esc(t('unhideWeek')) + '">' + EYE_SVG + '</button>' +
+      '</div>';
+    }).join('');
+    var body = rows ? '<div class="hidden-week-list">' + rows + '</div>' : '<p class="hidden-week-empty muted small">' + esc(t('hiddenSchedulesEmpty')) + '</p>';
+    return '<div class="sheet-head"><h2>' + esc(t('hiddenSchedules')) + '</h2>' +
+        '<button type="button" class="icon-btn" data-action="closeModal" aria-label="' + esc(t('close')) + '">✕</button></div>' + body;
+  }
+
   /* ---------------------------------------------------------------- view: schedule */
   /* v57: Schedule 일간 헤더 '수정' 버튼 — 모노크롬 연필 outline 아이콘(앱 stroke 스타일) */
   var SCHED_EDIT_ICON_SVG = '<svg class="tt-edit-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
@@ -8347,7 +8492,13 @@
       if (sh.staff_id) return sh.staff_id === S.me.id;
       return String(sh.name || '').toLowerCase() === String(S.me.name || '').toLowerCase();
     }
-    var weekChips = weeks.map(function (wk) {
+    /* v79: 숨긴 주는 메인 주 선택 스트립에서 빠진다 (관리자만 · 숨김 목록이 비어 있으면 그대로) */
+    var stripWeeks = schedStripWeeks();
+    var hiddenView = canEditNow() && !!w && schedWeekHidden(w.week_start);
+    var hiddenBanner = hiddenView ? '<div class="hidden-week-banner">' +
+      '<span class="hidden-week-tag">' + esc(t('hiddenWeekTag')) + ' · ' + esc(w.week_label || w.week_start) + '</span>' +
+      '<button type="button" class="btn ghost sm" data-action="unhideWeek" data-week="' + esc(w.week_start) + '">' + esc(t('unhideWeek')) + '</button></div>' : '';
+    var weekChips = stripWeeks.map(function (wk) {
       var on = wk.week_start === w.week_start;
       var cur = inWeek(today, wk);
       return '<button class="wchip ' + (on ? 'on' : '') + '" data-action="setWeek" data-week="' + esc(wk.week_start) + '">' +
@@ -8419,8 +8570,13 @@
       : (S.me.role === 'staff'
         ? '<button class="btn primary sm sched-req-btn" data-action="openReqStart">' + esc(t('reqBtn')) + '</button>'
         : '');
+    /* v79: 월간 옆 눈 아이콘 — 숨긴 스케줄 모달 (관리자 전용 · 숨긴 주가 있으면 개수 배지) */
+    var hiddenN = canEditNow() ? hiddenWeekCount() : 0;
+    var hiddenSchedBtn = canEditNow()
+      ? '<button type="button" class="icon-btn sched-hidden-btn' + (hiddenN ? ' has-hidden' : '') + '" data-action="openHiddenSchedules" aria-label="' + esc(t('hiddenSchedules')) + '" title="' + esc(t('hiddenSchedules')) + '">' + EYE_OFF_SVG + (hiddenN ? '<span class="hidden-count">' + hiddenN + '</span>' : '') + '</button>'
+      : '';
     /* v33: 스케줄 상단 검정 Daily Checklist 버튼 카드 제거 → 하단 Checklist 탭(전용 페이지)에서 연다 (v37: 모든 재직 직원) */
-    var schedToolbar = '<div class="sched-toolbar">' + modeSeg + schedRightBtn + '</div>';
+    var schedToolbar = '<div class="sched-toolbar"><div class="sched-left">' + modeSeg + hiddenSchedBtn + '</div>' + schedRightBtn + '</div>';
 
     /* v28: 월간 달력 — 주간 선택 칩 · 요일 스트립 대신 월별 달력 화면만 렌더 */
     if (S.scheduleMode === 'month' && canMonth) {
@@ -8444,8 +8600,12 @@
       var grid = timetableHtml(d, isMine);
       /* v57: 일간 헤더의 'N명 근무' 자리 — 관리자에게는 '＋ 근무 추가' 버튼 · admin_readonly·staff 는 기존 카운트 유지
          v73: 구글 시트 '수정' 링크 제거 → 앱 안에서 근무 추가(openShiftAdd) */
+      /* v79: '＋ 근무 추가' 옆 눈 아이콘 — 지금 보는 주를 메인 스트립에서 숨기기 / 숨긴 주면 다시 표시 */
+      var weekEyeBtn = canEditNow()
+        ? '<button type="button" class="eye-btn tt-eye-btn' + (hiddenView ? ' on' : '') + '" data-action="toggleWeekHidden" data-week="' + esc(w.week_start) + '" aria-label="' + esc(t(hiddenView ? 'unhideWeek' : 'hideWeek')) + '" title="' + esc(t(hiddenView ? 'unhideWeek' : 'hideWeek')) + '">' + (hiddenView ? EYE_SVG : EYE_OFF_SVG) + '</button>'
+        : '';
       var dayCountOrEdit = canEditNow()
-        ? '<button type="button" class="tt-edit-btn" data-action="openShiftAdd" data-day="' + esc(d.iso) + '" aria-label="' + esc(t('schedAddShift')) + '">' + esc(t('schedAddShift')) + '</button>'
+        ? '<span class="tt-head-actions"><button type="button" class="tt-edit-btn" data-action="openShiftAdd" data-day="' + esc(d.iso) + '" aria-label="' + esc(t('schedAddShift')) + '">' + esc(t('schedAddShift')) + '</button>' + weekEyeBtn + '</span>'
         : '<span class="tt-count">' + esc(tpl(t('dayCount'), String(Object.keys(workingNames).length))) + '</span>';
       zone = '<div class="day-strip">' + dayTabs + '</div>' +
         '<section class="card day-card tt-card">' +
@@ -8460,7 +8620,7 @@
        1줄 도구줄(일간/주간 · 오른쪽 버튼) → 2줄 주간 선택 → 3줄 요일 선택(일간) → 스케줄 → 내 근무 카드 */
     /* v73: 관리자용 앱 내 근무표 편집 바 — 지난주 복사 · 게시 · CSV 백업 (+ 게시 시각) */
     var editorBar = canEditNow() ? schedEditorBarHtml(w) : '';
-    return schedToolbar +
+    return schedToolbar + hiddenBanner +
       '<div class="week-strip" role="tablist">' + weekChips + '</div>' +
       editorBar +
       zone + myCard + payrollCard + pinLink;
@@ -8478,29 +8638,19 @@
     Object.keys(map || {}).forEach(function (k) { out = out.split('{' + k + '}').join(String(map[k] == null ? '' : map[k])); });
     return out;
   }
-  function schedPublishedAt(weekStart) {
-    var pubs = (S.data && Array.isArray(S.data.schedule_publishes)) ? S.data.schedule_publishes : [];
-    var hit = pubs.filter(function (p) { return p && p.week_start === weekStart; })[0];
-    return hit && hit.published_at ? hit.published_at : null;
-  }
   function schedEditorBarHtml(w) {
-    var pubAt = schedPublishedAt(w.week_start);
-    /* v77: 3칸 [📤 게시] [🔒 픽스] [⬇ CSV 백업] — 📋 지난주 복사 버튼과 아래 픽스 줄은 삭제(＋ 다음 주 칩 복사는 유지)
+    /* v77: 3칸 [📤 게시] [🔒 픽스] [⬇ CSV 백업] — 📋 지난주 복사 버튼 삭제(＋ 다음 주 칩 복사는 유지)
        가운데 칸: 확인 대상 주차(schedule_check.week_start)가 아직 확정 전이면 🔒 픽스 버튼(누르면 그 주차를 픽스 · v74 와 같음),
-       이미 확정이면 상태 배지(🔒 픽스됨 / 🔒 확정됨). 선택 주차가 확인 대상 주차가 아니면 버튼은 그대로 두고 아래 줄에 픽스 대상을 적어 준다. */
+       이미 확정이면 상태 배지(🔒 픽스됨 / 🔒 확정됨).
+       v79: 버튼 아래 캡션 줄(주 날짜 범위 · 픽스 대상 · 게시됨 · 픽스 시각)은 통째로 제거 — 3칸 버튼만 남긴다.
+       픽스 동작은 그대로: 확인 대상 주차를 확정하고 확인 창에서 그 주차를 보여 준다. */
     var sc = scState();
-    var fixCell = '', fixMeta = '';
+    var fixCell = '';
     if (sc && sc.week_start) {
       if (scFinalized(sc)) {
         fixCell = '<span class="pill ' + (sc.forced ? 'orange' : 'green') + ' sched-fix-badge">🔒 ' + esc(scForceBadgeText(sc)) + '</span>';
-        if (sc.forced) {
-          var fbits = [scWeekRangeText(sc.week_start)];
-          if (sc.forced_at) fbits.push(fmtAnnWhen(sc.forced_at));
-          fixMeta = '<div class="sched-fix-meta">' + esc(fbits.join(' · ')) + '</div>';
-        }
       } else {
         fixCell = '<button type="button" class="btn ghost sm" data-action="askForceFinalize" data-week="' + esc(sc.week_start) + '" title="' + esc(scWeekRangeText(sc.week_start)) + '">' + esc(t('scForceBtn')) + '</button>';
-        if (sc.week_start !== w.week_start) fixMeta = '<div class="sched-fix-meta">' + esc(tplKV(t('schedFixTarget'), { range: scWeekRangeText(sc.week_start) })) + '</div>';
       }
     } else {
       fixCell = '<button type="button" class="btn ghost sm" disabled>' + esc(t('scForceBtn')) + '</button>';
@@ -8509,9 +8659,6 @@
       '<button type="button" class="btn ghost sm" data-action="openPublish">' + esc(t('schedPublish')) + '</button>' +
       fixCell +
       '<button type="button" class="btn ghost sm" data-action="backupCsv">' + esc(t('schedBackup')) + '</button>' +
-      '<div class="sched-editor-meta"><span>' + esc(w.week_range || '') + '</span>' +
-        (pubAt ? '<span><b>' + esc(t('schedPublished')) + '</b> · ' + esc(fmtSyncTime(pubAt)) + '</span>' : '') +
-      '</div>' + fixMeta +
     '</div>';
   }
   function findShiftById(id) {
@@ -11130,6 +11277,7 @@
     else if (m.type === 'confirmCopyWeek') inner = confirmCopyWeekHtml(m);
     else if (m.type === 'confirmPublish') inner = confirmPublishHtml(m);
     else if (m.type === 'confirmForceFinalize') inner = confirmForceFinalizeHtml(m);  /* v74 */
+    else if (m.type === 'hiddenSchedules') inner = hiddenSchedulesModalHtml(m);  /* v79 */
     else if (m.type === 'confirmUnavailShift') inner = confirmUnavailShiftHtml(m);  /* v77 */
     else if (m.type === 'bell') inner = bellModalHtml(m);
     else if (m.type === 'annNew') inner = annNewModalHtml(m);
@@ -14078,6 +14226,26 @@
         if (w) S.dayIso = inWeek(todayISO(), w) ? todayISO() : w.week_start;
         S.payWeek = S.weekStart;  /* v50: Schedule 하단 급여 카드 주차도 선택한 근무표 주차로 기본 연동 */
         render(); break;
+      }
+      /* v79: 숨긴 스케줄 — 주별 숨김 토글 · 숨긴 스케줄 모달 · 모달 안 눈 아이콘으로 다시 표시 · 숨긴 주 보기 */
+      case 'toggleWeekHidden': toggleWeekHidden(el.getAttribute('data-week')); break;
+      case 'openHiddenSchedules':
+        if (!canEditNow()) break;
+        S.modal = { type: 'hiddenSchedules' }; renderModal(); break;
+      case 'unhideWeek': unhideWeekByStart(el.getAttribute('data-week')); break;
+      case 'pickHiddenWeek': {
+        if (!canEditNow()) break;
+        var hw = el.getAttribute('data-week');
+        if (!hw || !weekByStart(hw)) break;
+        S.modal = null; renderModal();
+        if (S.scheduleMode === 'month') S.scheduleMode = 'week';
+        S.weekStart = hw;
+        var hwk = weekByStart(hw);
+        if (hwk) S.dayIso = inWeek(todayISO(), hwk) ? todayISO() : hwk.week_start;
+        S.payWeek = hw;
+        render();
+        window.scrollTo(0, 0);
+        break;
       }
       case 'setDay': S.dayIso = el.getAttribute('data-day'); render(); break;
       case 'setSchedMode': {
